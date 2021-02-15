@@ -1,4 +1,4 @@
-@import '~@/assets/css/var';
+// @import '~@/assets/css/var';
 
 .Header {
   position: fixed;
@@ -10,7 +10,7 @@
   width: 100%;
   height: 64px;
   background-color: #fff;
-  box-shadow: 0 2px 1px rgba($color-title, 0.05);
+  box-shadow: 0 2px 1px rgba(#25243e, 0.05);
 }
 
 .Placeholder {

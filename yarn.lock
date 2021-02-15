@@ -3900,7 +3900,7 @@ cookie@^0.4.0:
 
 "cool-common-css@git+https://e.coding.net/frontend-git/frontend/common-css.git":
   version "1.0.0"
-  resolved "git+https://e.coding.net/frontend-git/frontend/common-css.git#d931b4720cd02d97e06b660fa5b7a8f44f5a0499"
+  resolved "git+https://e.coding.net/frontend-git/frontend/common-css.git#1aeb4f480c8239349460e22c3c99ad360aebd979"
 
 copy-anything@^2.0.1:
   version "2.0.3"
