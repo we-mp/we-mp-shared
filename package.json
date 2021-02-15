@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "description": "微前端方案 icestark 的框架应用模板，用于快速初始化框架应用",
   "dependencies": {
+    "@ice/stark-app": "^1.2.1",
     "@icedesign/container": "^1.x",
     "@types/react": "^16.9.20",
     "@types/react-dom": "^16.9.5",
