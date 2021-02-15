@@ -1,9 +1,5 @@
 import React from 'react';
 
-export default function UserLayout({ children }: { children: React.ReactNode }) {
-  return (
-    <div className="user-layout">
-      {children}
-    </div>
-  );
+export default function UserLayout({ children, pathname }: { children: React.ReactNode; pathname: string }) {
+  return <div className="user-layout">{children}</div>;
 }

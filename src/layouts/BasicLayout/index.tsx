@@ -8,12 +8,12 @@ declare global {
   }
 }
 
-export default function BasicLayout({ children }: { children: React.ReactNode; pathname: string }) {
+export default function BasicLayout({ children, pathname }: { children: React.ReactNode; pathname: string }) {
   // const { children, pathname } = props;
 
   return (
     <div>
-      <Header />
+      <Header pathname={pathname} />
       {children}
     </div>
     // <Shell

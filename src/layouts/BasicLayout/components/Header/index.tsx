@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { PropsWithChildren, useEffect, useState } from 'react';
 import { appHistory, registerAppEnter } from '@ice/stark-app';
 
 import style from './index.module.scss';
@@ -57,21 +57,17 @@ function getActiveIdx(pathname: string) {
   return Nav.findIndex((item) => item.path === pathname);
 }
 
-export default () => {
+export default ({
+  pathname,
+}: PropsWithChildren<{
+  pathname: string;
+}>) => {
   const [hoverIdx, setHoverIdx] = useState(-1);
   const [activeIdx, setActiveIdx] = useState(-1);
 
   useEffect(() => {
-    setActiveIdx(getActiveIdx(history.location.pathname));
-
-    const unListen = history.listen(() => {
-      setActiveIdx(getActiveIdx(history.location.pathname));
-    });
-
-    return () => {
-      unListen();
-    };
-  }, []);
+    setActiveIdx(getActiveIdx(pathname));
+  }, [pathname]);
 
   return (
     <>
