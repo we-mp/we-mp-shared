@@ -1,0 +1,49 @@
+{
+  "name": "@icedesign/stark-layout-scaffold",
+  "version": "0.1.0",
+  "description": "微前端方案 icestark 的框架应用模板，用于快速初始化框架应用",
+  "dependencies": {
+    "@icedesign/container": "^1.x",
+    "@types/react": "^16.9.20",
+    "@types/react-dom": "^16.9.5",
+    "classnames": "^2.2.5",
+    "cool-common-css": "git+https://e.coding.net/frontend-git/frontend/common-css.git",
+    "moment": "^2.24.0",
+    "prop-types": "^15.5.8",
+    "react": "^16.8.0",
+    "react-dom": "^16.8.0"
+  },
+  "devDependencies": {
+    "@iceworks/spec": "^1.0.0",
+    "build-plugin-fusion": "^0.1.0",
+    "build-plugin-icestark": "^2.0.0",
+    "build-plugin-moment-locales": "^0.1.0",
+    "eslint": "^6.8.0",
+    "ice.js": "^1.0.0",
+    "stylelint": "^13.7.2"
+  },
+  "scripts": {
+    "start": "icejs start",
+    "build": "icejs build",
+    "lint": "npm run eslint && npm run stylelint",
+    "eslint": "eslint --cache --ext .js,.jsx,.ts,.tsx ./",
+    "eslint:fix": "npm run eslint -- --fix",
+    "stylelint": "stylelint \"**/*.{css,scss,less}\""
+  },
+  "engines": {
+    "node": ">=8.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/alibaba-fusion/materials/tree/master/scaffolds/ice-stark-layout"
+  },
+  "iceworks": {
+    "type": "react",
+    "adapter": "adapter-react-v3"
+  },
+  "ideMode": {
+    "name": "ice-react"
+  },
+  "private": true,
+  "originTemplate": "@icedesign/stark-layout-scaffold"
+}

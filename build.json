@@ -1,0 +1,21 @@
+{
+  "plugins": [
+    [
+      "build-plugin-icestark",
+      {
+        "uniqueName": "frameworkJsonp"
+      }
+    ],
+    [
+      "build-plugin-moment-locales",
+      {
+        "locales": [
+          "zh-cn"
+        ]
+      }
+    ]
+  ],
+  "sassLoaderOptions": {
+    "prependData": "@import '~@/assets/css/com.scss';"
+  }
+}
