@@ -1,6 +1,6 @@
 import React from 'react';
-import PageNav from './components/PageNav';
 import Header from './components/Header';
+import PageLayout from '../PageLayout';
 
 declare global {
   interface Window {
@@ -14,7 +14,7 @@ export default function BasicLayout({ children, pathname }: { children: React.Re
   return (
     <div>
       <Header pathname={pathname} />
-      {children}
+      <PageLayout pathname={pathname}>{children}</PageLayout>
     </div>
     // <Shell
     //   type="brand"

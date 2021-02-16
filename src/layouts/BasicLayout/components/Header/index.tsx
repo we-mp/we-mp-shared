@@ -1,37 +1,20 @@
 import React, { PropsWithChildren, useEffect, useState } from 'react';
-import { appHistory, registerAppEnter } from '@ice/stark-app';
+import { appHistory } from '@ice/stark-app';
 
 import style from './index.module.scss';
-import { history } from 'ice';
+import { getNavInfo, INavItem, NavList } from '../../navConfig';
 
-interface INavItem {
-  name: string;
-  path: string;
-  desc: string;
-  child?: INavItem[];
-}
-
-const Nav: INavItem[] = [
-  {
-    name: '消息推送',
-    path: '/push',
-    desc: '',
-    child: [
-      {
-        name: '智能推送',
-        path: '/push#/plan',
-        desc: '不限次数，多种智能推送方案',
-      },
-      {
-        name: '群发推送',
-        path: '/push#/plan',
-        desc: '公众号默认推送方式',
-      },
-    ],
-  },
-];
-
-const SubNav = ({ show, list, onMouseLeave }: { list: INavItem[]; show: boolean; onMouseLeave: () => void }) => (
+const SubNav = ({
+  show,
+  list,
+  parentPath,
+  onMouseLeave,
+}: {
+  list: INavItem[];
+  show: boolean;
+  parentPath: string;
+  onMouseLeave: () => void;
+}) => (
   <div className={style.SubNav} style={{ display: show ? 'block' : 'none' }} onMouseLeave={onMouseLeave}>
     <ul>
       {list.map((item) => (
@@ -39,7 +22,7 @@ const SubNav = ({ show, list, onMouseLeave }: { list: INavItem[]; show: boolean;
           className={style.SubNavItem}
           key={item.name}
           onClick={() => {
-            appHistory.push(item.path);
+            appHistory.push(`${parentPath}${item.path}`);
           }}
         >
           <i className={style.SubNavItemIcon} />
@@ -53,10 +36,6 @@ const SubNav = ({ show, list, onMouseLeave }: { list: INavItem[]; show: boolean;
   </div>
 );
 
-function getActiveIdx(pathname: string) {
-  return Nav.findIndex((item) => item.path === pathname);
-}
-
 export default ({
   pathname,
 }: PropsWithChildren<{
@@ -66,7 +45,7 @@ export default ({
   const [activeIdx, setActiveIdx] = useState(-1);
 
   useEffect(() => {
-    setActiveIdx(getActiveIdx(pathname));
+    setActiveIdx(getNavInfo(pathname).parentIdx);
   }, [pathname]);
 
   return (
@@ -74,7 +53,7 @@ export default ({
       <header className={style.Header}>
         <img className={style.Logo} />
         <nav className={style.Nav}>
-          {Nav.map((item, itemIdx) => (
+          {NavList.map((item, itemIdx) => (
             <div key={item.name}>
               <a
                 className={`${style.NavItem} ${activeIdx === itemIdx ? style.NavItemActive : ''}`}
@@ -87,6 +66,7 @@ export default ({
               </a>
               {item.child && (
                 <SubNav
+                  parentPath={item.path}
                   list={item.child}
                   show={hoverIdx === itemIdx}
                   onMouseLeave={() => {

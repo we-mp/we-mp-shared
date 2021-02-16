@@ -15,12 +15,23 @@ const appConfig: IAppConfig = {
     getApps: async () => {
       const apps = [
         {
-          path: '/push',
+          path: '/message_push/push',
           title: '智能推送',
           sandbox: true,
           umd: true,
-          url: ['http://127.0.0.1:3333/index.js', 'http://127.0.0.1:3333/index.css'],
+          url: ['http://127.0.0.1:3333/js/index.js', 'http://127.0.0.1:3333/css/index.css'],
+          // rootId: 'root',
+          // hashType: true,
         },
+        // {
+        //   path: '/message_push/mass',
+        //   title: '群发推送',
+        //   sandbox: true,
+        //   umd: true,
+        //   url: ['http://127.0.0.1:3335/js/index.js', 'http://127.0.0.1:3335/css/index.css'],
+        //   // rootId: 'root',
+        //   // hashType: true,
+        // },
         {
           path: '/seller',
           title: '商家平台',

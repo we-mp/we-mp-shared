@@ -2,7 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { AppLink } from '@ice/stark';
 import { Nav } from '@alifd/next';
-import { asideMenuConfig } from '../../menuConfig';
+import { asideMenuConfig } from '../../navConfig';
 
 const { SubNav } = Nav;
 const NavItem = Nav.Item;
@@ -20,23 +20,18 @@ function getNavMenuItems(menusData: any[], isCollapse: boolean) {
   }
 
   return menusData
-    .filter(item => item.name && !item.hideInMenu)
+    .filter((item) => item.name && !item.hideInMenu)
     .map((item, index) => {
       return getSubMenuOrItem(item, index, isCollapse);
     });
 }
 
 function getSubMenuOrItem(item: IMenuItem, index: number, isCollapse: boolean) {
-  if (item.children && item.children.some(child => child.name)) {
+  if (item.children && item.children.some((child) => child.name)) {
     const childrenItems = getNavMenuItems(item.children, false);
     if (childrenItems && childrenItems.length > 0) {
       const subNav = (
-        <SubNav
-          key={index}
-          icon={item.icon}
-          label={item.name}
-          mode={isCollapse ? 'popup' : 'inline'}
-        >
+        <SubNav key={index} icon={item.icon} label={item.name} mode={isCollapse ? 'popup' : 'inline'}>
           {childrenItems}
         </SubNav>
       );
@@ -47,9 +42,7 @@ function getSubMenuOrItem(item: IMenuItem, index: number, isCollapse: boolean) {
   }
   const navItem = (
     <NavItem key={item.path} icon={item.icon}>
-      <AppLink to={item.path}>
-        {item.name}
-      </AppLink>
+      <AppLink to={item.path}>{item.name}</AppLink>
     </NavItem>
   );
 
