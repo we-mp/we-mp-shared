@@ -19,7 +19,7 @@ const appConfig: IAppConfig = {
           title: '智能推送',
           sandbox: true,
           umd: true,
-          url: ['http://127.0.0.1:3333/js/index.js', 'http://127.0.0.1:3333/css/index.css'],
+          url: ['http://0.0.0.0:3333/js/index.js', 'http://0.0.0.0:3333/css/index.css'],
           // rootId: 'root',
           // hashType: true,
         },

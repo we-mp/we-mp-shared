@@ -93,7 +93,7 @@ const NavList: INavItem[] = [
     child: [
       {
         name: '智能推送',
-        path: '/push/plan',
+        path: '/push',
         desc: '不限次数，多种智能推送方案',
       },
       {

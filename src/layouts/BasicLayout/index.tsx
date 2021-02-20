@@ -2,6 +2,8 @@ import React from 'react';
 import Header from './components/Header';
 import PageLayout from '../PageLayout';
 
+import style from './index.module.scss';
+
 declare global {
   interface Window {
     webpackJsonp: any[];
@@ -12,7 +14,7 @@ export default function BasicLayout({ children, pathname }: { children: React.Re
   // const { children, pathname } = props;
 
   return (
-    <div>
+    <div className={style.BasicLayout}>
       <Header pathname={pathname} />
       <PageLayout pathname={pathname}>{children}</PageLayout>
     </div>
