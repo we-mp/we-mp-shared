@@ -23,7 +23,7 @@
   padding-left: 0;
   padding-right: 0;
   border: none;
-  color: $color-sub-title !important;
+  color: $color-text1-5 !important;
 }
 
 // Input - 文本状态
@@ -35,13 +35,13 @@
 }
 
 .InputTextInput {
-  color: $color-title !important;
+  color: $color-text1-4 !important;
 }
 
 .AddArticleBtn {
-  border: 1px solid $brand-primary;
+  border: 1px solid $color-brand1-6;
   border-radius: 6px;
-  color: $brand-primary;
+  color: $color-brand1-6;
   text-align: center;
   width: 100%;
   font-size: 14px;
