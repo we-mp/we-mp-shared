@@ -54,7 +54,7 @@ export default ({
         <img className={style.Logo} />
         <nav className={style.Nav}>
           {NavList.map((item, itemIdx) => (
-            <div key={item.name}>
+            <div key={item.name} className={style.NavItemWrapper}>
               <a
                 className={`${style.NavItem} ${activeIdx === itemIdx ? style.NavItemActive : ''}`}
                 onMouseEnter={() => {

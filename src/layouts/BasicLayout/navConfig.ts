@@ -87,6 +87,23 @@ export interface INavItem {
 
 const NavList: INavItem[] = [
   {
+    name: '自动回复',
+    path: '/reply',
+    desc: '',
+    child: [
+      {
+        name: '关键词回复',
+        path: '/keyword',
+        desc: '关键词回复设置',
+      },
+      {
+        name: '关注回复',
+        path: '/subscribe',
+        desc: '关注回复设置',
+      },
+    ],
+  },
+  {
     name: '消息推送',
     path: '/message_push',
     desc: '',
@@ -94,7 +111,7 @@ const NavList: INavItem[] = [
       {
         name: '智能推送',
         path: '/push',
-        desc: '不限次数，多种智能推送方案',
+        desc: '不限次数及推送内容',
       },
       {
         name: '群发推送',
@@ -115,8 +132,8 @@ function getNavInfo(pathname: string) {
   return {
     parentIdx,
     parentItem,
-    item: parentItem?.child?.find((item) => item.path === lastPath),
-    itemIdx: parentItem?.child?.findIndex((item) => item.path === lastPath),
+    item: parentItem?.child?.find((item) => lastPath.indexOf(item.path) > -1),
+    itemIdx: parentItem?.child?.findIndex((item) => lastPath.indexOf(item.path) > -1),
   };
 }
 
