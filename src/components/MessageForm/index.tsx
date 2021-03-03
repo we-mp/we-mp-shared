@@ -5,7 +5,7 @@ import ImageForm from './comps/Image';
 import MiniForm from './comps/Mini';
 import TextForm from './comps/Text';
 
-import formStyles from '@/subtree/shared/src/assets/css/form.module.scss';
+import formStyles from '../../assets/css/form.module.scss';
 import { IOfficeAccountItem } from '../../models/OfficialAccount';
 
 type IMessageItem = Wechat.Message.IMessageItem;
