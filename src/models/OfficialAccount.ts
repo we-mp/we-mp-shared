@@ -1,0 +1,67 @@
+/** 公众号类型 */
+enum OfficeAccountServiceType {
+  /** 订阅号 */
+  SUBSCRIBE,
+  /** 老订阅号 */
+  SUBSCRIBE_UPGRADE,
+  /** 服务号 */
+  SERVICE,
+}
+
+/** 公众号认证状态 */
+enum OfficeAccountVerifyType {
+  /** 未认证 */
+  UN_VERIFY = -1,
+  /** 微信认证 */
+  VERIFY_WECHAT,
+  /** 新浪微博认证 */
+  VERIFY_SINA_WEIBO,
+  /** 腾讯微博认证 */
+  VERIFY_TX_WEIBO,
+  /** 待认证微信名称 */
+  NAME_VERIFY_WECHAT,
+  /** 待认证新浪微博名称 */
+  NAME_VERIFY_SINA_WEIBO,
+  /** 待认证腾讯微博名称 */
+  NAME_VERIFY_TX_WEIBO,
+}
+
+/** 公众号item */
+export interface IOfficeAccountItem {
+  /** 公众号id */
+  id: number;
+  /** 别名 */
+  alias: string;
+  /** 公众号appId */
+  appID: string;
+  /** logo */
+  headImg: string;
+  /** 公众号名称 */
+  nickname: string;
+  /** 公众号原始Id */
+  userName: string;
+  /** 二维码  */
+  qrcodeUrl: string;
+  /** 主体名称 */
+  principalName: string;
+  /** 公众号类型 */
+  serviceTypeInfo: OfficeAccountServiceType;
+  /** 公众号认证状态 */
+  verifyTypeInfo: OfficeAccountVerifyType;
+  open_card: string;
+  open_pay: string;
+  open_scan: string;
+  open_shake: string;
+  open_store: string;
+  funcInfo: number[];
+  businessInfo: { open_card: string; open_pay: string; open_scan: string; open_shake: string; open_store: string };
+}
+
+/** 公众号列表 */
+export interface IOfficeAccountList {
+  page: number;
+  pageSize: number;
+  total: number;
+  last: boolean;
+  list: IOfficeAccountItem[];
+}
