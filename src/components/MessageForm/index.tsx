@@ -9,6 +9,7 @@ import formStyles from '../../assets/css/form.module.scss';
 import { IOfficeAccountItem } from '../../models/OfficialAccount';
 
 type IMessageItem = Wechat.Message.IMessageItem;
+type RadioProps = ConstructorParameters<typeof Radio.Group>['0'];
 
 const { Radio } = form;
 
@@ -32,10 +33,20 @@ const Article: FC<{
   isEditing: boolean;
   item: Wechat.Message.IMessageItem;
   officialAccountList: IOfficeAccountItem[];
+  radioProps?: RadioProps;
   handleDelete: (itemIdx: number) => void;
   putMessage: <T extends IMessageItem>(itemIdx: number, item: T) => void;
   handleTypeChange: (itemIdx: number, value: Wechat.Message.IMessageItem['msgType']) => void;
-}> = ({ item, itemIdx, isEditing, officialAccountList, handleDelete, handleTypeChange, putMessage }) => {
+}> = ({
+  item,
+  itemIdx,
+  isEditing,
+  officialAccountList,
+  radioProps = {},
+  handleDelete,
+  handleTypeChange,
+  putMessage,
+}) => {
   const Form = useMemo(() => {
     switch (item.msgType) {
       case 'text':
@@ -87,6 +98,7 @@ const Article: FC<{
         onChange={(newVal) => {
           handleTypeChange(itemIdx, String(newVal));
         }}
+        {...radioProps}
       />
 
       {Form}
@@ -108,23 +120,27 @@ const Article: FC<{
   );
 };
 
-export default ({
-  isEditing,
-  messageList,
-  officialAccountList,
-  addMessage,
-  putMessage,
-  handleDelete,
-  handleTypeChange,
-}: {
-  isEditing: boolean;
+interface MessageFormProps {
+  isEditing?: boolean;
   officialAccountList: IOfficeAccountItem[];
   messageList: Wechat.Message.IMessageItem[];
+  radioProps?: ConstructorParameters<typeof Radio.Group>['0'];
   addMessage: () => void;
   handleDelete: (itemIdx: number) => void;
   putMessage: <T extends IMessageItem>(itemIdx: number, item: T) => void;
   handleTypeChange: (itemIdx: number, value: Wechat.Message.IMessageItem['msgType']) => void;
-}) => {
+}
+
+export default ({
+  isEditing = true,
+  messageList = [],
+  officialAccountList = [],
+  radioProps,
+  addMessage,
+  putMessage,
+  handleDelete,
+  handleTypeChange,
+}: MessageFormProps) => {
   return (
     <div className="mt2n">
       {messageList.map((item, itemIdx) => (
@@ -138,6 +154,7 @@ export default ({
           putMessage={putMessage}
           handleTypeChange={handleTypeChange}
           officialAccountList={officialAccountList}
+          radioProps={radioProps}
         />
       ))}
 
