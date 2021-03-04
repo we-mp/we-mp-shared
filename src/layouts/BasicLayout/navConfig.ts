@@ -104,6 +104,11 @@ const NavList: INavItem[] = [
     ],
   },
   {
+    name: '自定义菜单',
+    path: '/menu',
+    desc: '',
+  },
+  {
     name: '消息推送',
     path: '/message_push',
     desc: '',

@@ -36,7 +36,7 @@ export default ({ children, pathname }: PropsWithChildren<{ pathname: string }>)
 
   return (
     <div className={style.LayoutBasic}>
-      <div className={style.Side}>
+      <div className={style.Side} style={{ display: parentNavList.child ? 'block' : 'none' }}>
         <nav className={style.Nav}>
           {parentNavList.child?.map((item, itemIdx) => (
             <a

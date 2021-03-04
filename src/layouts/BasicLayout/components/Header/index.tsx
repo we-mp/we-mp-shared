@@ -9,11 +9,13 @@ const SubNav = ({
   list,
   parentPath,
   onMouseLeave,
+  onClick,
 }: {
   list: INavItem[];
   show: boolean;
   parentPath: string;
   onMouseLeave: () => void;
+  onClick: (item: INavItem) => void;
 }) => (
   <div className={style.SubNav} style={{ display: show ? 'block' : 'none' }} onMouseLeave={onMouseLeave}>
     <ul>
@@ -22,7 +24,7 @@ const SubNav = ({
           className={style.SubNavItem}
           key={item.name}
           onClick={() => {
-            appHistory.push(`${parentPath}${item.path}`);
+            onClick(item);
           }}
         >
           <i className={style.SubNavItemIcon} />
@@ -60,6 +62,11 @@ export default ({
                 onMouseEnter={() => {
                   setHoverIdx(itemIdx);
                 }}
+                onClick={() => {
+                  if (item.child) return;
+
+                  appHistory.push(`${item.path}`);
+                }}
               >
                 <span className={style.NavItemName}>{item.name}</span>
                 <i />
@@ -70,6 +77,10 @@ export default ({
                   list={item.child}
                   show={hoverIdx === itemIdx}
                   onMouseLeave={() => {
+                    setHoverIdx(-1);
+                  }}
+                  onClick={(childItem) => {
+                    appHistory.push(`${item.path}${childItem.path}`);
                     setHoverIdx(-1);
                   }}
                 />
