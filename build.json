@@ -1,21 +1,19 @@
 {
+  "proxy": {
+    "/api": {
+      "enable": true,
+      "target": "http://dev.isairdrop.top"
+    }
+  },
   "plugins": [
     [
       "build-plugin-icestark",
       {
         "uniqueName": "frameworkJsonp"
       }
-    ],
-    [
-      "build-plugin-moment-locales",
-      {
-        "locales": [
-          "zh-cn"
-        ]
-      }
     ]
   ],
   "sassLoaderOptions": {
-    "prependData": "@import '~@/assets/css/com.scss';"
+    "additionalData": "@import '~@/assets/css/com.scss';"
   }
 }

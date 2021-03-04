@@ -3,25 +3,26 @@
   "version": "0.1.0",
   "description": "微前端方案 icestark 的框架应用模板，用于快速初始化框架应用",
   "dependencies": {
-    "@ice/stark-app": "^1.2.1",
+    "@ice/stark-app": "^1.4.0",
     "@icedesign/container": "^1.x",
-    "@types/react": "^16.9.20",
-    "@types/react-dom": "^16.9.5",
+    "@types/react": "^17.0.2",
+    "@types/react-dom": "^17.0.1",
+    "axios": "^0.21.1",
     "classnames": "^2.2.5",
     "cool-common-css": "git+https://e.coding.net/frontend-git/frontend/common-css.git",
     "moment": "^2.24.0",
     "prop-types": "^15.5.8",
-    "react": "^16.8.0",
-    "react-dom": "^16.8.0"
+    "react": "^17.0.1",
+    "react-dom": "^17.0.1",
+    "react-router": "^5.2.0"
   },
   "devDependencies": {
+    "@ice/stark": "^2.2.1",
     "@iceworks/spec": "^1.0.0",
-    "build-plugin-fusion": "^0.1.0",
-    "build-plugin-icestark": "^2.0.0",
-    "build-plugin-moment-locales": "^0.1.0",
-    "eslint": "^6.8.0",
-    "ice.js": "^1.0.0",
-    "stylelint": "^13.7.2"
+    "build-plugin-icestark": "^2.0.6",
+    "eslint": "^7.21.0",
+    "ice.js": "^1.16.0",
+    "stylelint": "^13.11.0"
   },
   "scripts": {
     "start": "icejs start",
