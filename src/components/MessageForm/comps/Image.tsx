@@ -26,8 +26,9 @@ export default ({
       officialAccountList,
       onItemTap(e, type) {
         putMessage<IMessageItem>(itemIdx, {
-          ...item,
+          msgType: item.msgType,
           data: {
+            ...item.data,
             imageUrl: e.url,
             mediaId: e.id,
             type,
