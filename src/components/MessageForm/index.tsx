@@ -108,15 +108,7 @@ const Article: FC<{
   );
 };
 
-export default ({
-  isEditing,
-  messageList,
-  officialAccountList,
-  addMessage,
-  putMessage,
-  handleDelete,
-  handleTypeChange,
-}: {
+interface MessageFormProps {
   isEditing: boolean;
   officialAccountList: IOfficeAccountItem[];
   messageList: Wechat.Message.IMessageItem[];
@@ -124,7 +116,17 @@ export default ({
   handleDelete: (itemIdx: number) => void;
   putMessage: <T extends IMessageItem>(itemIdx: number, item: T) => void;
   handleTypeChange: (itemIdx: number, value: Wechat.Message.IMessageItem['msgType']) => void;
-}) => {
+}
+
+export default ({
+  isEditing = true,
+  messageList = [],
+  officialAccountList = [],
+  addMessage,
+  putMessage,
+  handleDelete,
+  handleTypeChange,
+}: MessageFormProps) => {
   return (
     <div className="mt2n">
       {messageList.map((item, itemIdx) => (
