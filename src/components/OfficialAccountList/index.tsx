@@ -2,8 +2,8 @@ import { IOfficeAccountItem } from '../../models/OfficialAccount';
 import React from 'react';
 import './index.scss';
 
-function OfficialAccountList(props: { list: IOfficeAccountItem[]; current: number; onChange: (id: number) => void }) {
-  const { list, current, onChange } = props;
+function OfficialAccountList(props: { list: IOfficeAccountItem[]; current: number;updateTime?:string; onChange: (id: number) => void },) {
+  const { list, current,updateTime, onChange } = props;
 
   function changeCheck(id: number) {
     if (current === id) return;
@@ -42,7 +42,7 @@ function OfficialAccountList(props: { list: IOfficeAccountItem[]; current: numbe
                   >
                     {item.nickname}
                   </div>
-                  <div className="official-account-item-update-time">5分钟前更新</div>
+                  {updateTime && <div className="official-account-item-update-time">{updateTime}</div>}
                 </div>
               </li>
             );
