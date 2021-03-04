@@ -109,7 +109,7 @@ const Article: FC<{
 };
 
 interface MessageFormProps {
-  isEditing: boolean;
+  isEditing?: boolean;
   officialAccountList: IOfficeAccountItem[];
   messageList: Wechat.Message.IMessageItem[];
   addMessage: () => void;
