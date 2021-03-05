@@ -1,26 +1,20 @@
-import React from 'react';
+import React, { useContext } from 'react';
 import { form } from '@cool/cool-ui';
+import { messageFormStoreDispatcher, messageFormStoreState } from '..';
 
 type IMessageItem = Wechat.Message.IMessageTextItem;
 
 const { Input } = form;
-export default ({
-  item,
-  itemIdx,
-  isEditing,
-  putMessage,
-}: {
-  itemIdx: number;
-  isEditing: boolean;
-  item: IMessageItem;
-  putMessage: <T extends IMessageItem>(itemIdx: number, item: T) => void;
-}) => {
+export default ({ item, itemIdx }: { itemIdx: number; item: IMessageItem }) => {
+  const { isPreview } = useContext(messageFormStoreState);
+  const { onPutItem } = useContext(messageFormStoreDispatcher);
+
   return (
     <form.Article label="文本内容">
       <Input.TextArea
         value={item.data.content}
         placeholder="请输入文本内容"
-        isPreview={!isEditing}
+        isPreview={isPreview}
         autoHeight={{ minRows: 10, maxRows: 20 }}
         className="mt2n"
         style={{
@@ -28,7 +22,7 @@ export default ({
           width: '100%',
         }}
         onChange={(content) => {
-          putMessage(itemIdx, {
+          onPutItem(itemIdx, {
             ...item,
             data: {
               content,
