@@ -1,9 +1,7 @@
 import { Button, form } from '@cool/cool-ui';
 import Img from '@icedesign/img';
-import React, { PropsWithChildren, useMemo } from 'react';
-
-import { ImageManagerApi } from '../../ImageManager';
-import { IOfficeAccountItem } from '../../../models/OfficialAccount';
+import React, { PropsWithChildren, useContext, useMemo } from 'react';
+import { messageFormStoreState, messageFormStoreDispatcher } from '..';
 
 type IMessageItem = Wechat.Message.IMessageMiniItem;
 
@@ -12,44 +10,26 @@ const { Input } = form;
 export default ({
   item,
   itemIdx,
-  isEditing,
-  officialAccountList,
-  putMessage,
+  onChooseImage,
 }: PropsWithChildren<{
+  isPreview: boolean;
   itemIdx: number;
-  isEditing: boolean;
   item: IMessageItem;
-  officialAccountList: IOfficeAccountItem[];
-  putMessage: <T extends IMessageItem>(itemIdx: number, item: T) => void;
+  onChooseImage: () => void;
 }>) => {
+  const { isPreview } = useContext(messageFormStoreState);
+  const { onPutItem } = useContext(messageFormStoreDispatcher);
+
   const inputBaseProps = useMemo(() => {
     return {
       className: 'mt2n',
       style: { display: 'block', width: '100%' },
-      isPreview: !isEditing,
+      isPreview,
     };
-  }, [isEditing]);
-
-  function upload() {
-    const { close } = ImageManagerApi({
-      officialAccountList,
-      onItemTap(e, type) {
-        putMessage<IMessageItem>(itemIdx, {
-          ...item,
-          data: {
-            ...item.data,
-            thumbMediaId: e.id,
-            thumbUrl: e.url,
-            type,
-          },
-        });
-        close();
-      },
-    });
-  }
+  }, [isPreview]);
 
   function handleChange(key: keyof IMessageItem['data'], val: string) {
-    putMessage<IMessageItem>(itemIdx, {
+    onPutItem<IMessageItem>(itemIdx, {
       ...item,
       data: {
         ...item.data,
@@ -75,18 +55,21 @@ export default ({
       <form.Article label="卡片封面">
         <>
           {item.data.thumbUrl && (
-            <Img
-              width={550}
-              height={200}
-              src={item.data.thumbUrl}
-              type="contain"
-              shape="rounded"
-              style={{ background: '#f7f8f9', margin: '10px 0' }}
-            />
+            <div
+              style={{
+                background: '#f7f8f9',
+                margin: '10px 0',
+                width: '100%',
+                height: '200px',
+                textAlign: 'center',
+              }}
+            >
+              <Img height={200} src={item.data.thumbUrl} type="contain" />
+            </div>
           )}
 
-          {isEditing && (
-            <Button className="mt2n" onClick={upload}>
+          {!isPreview && (
+            <Button className="mt2n" onClick={onChooseImage}>
               点击选择图片
             </Button>
           )}
