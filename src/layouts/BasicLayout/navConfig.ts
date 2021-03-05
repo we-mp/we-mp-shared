@@ -114,14 +114,14 @@ const NavList: INavItem[] = [
     desc: '',
     child: [
       {
-        name: '智能推送',
-        path: '/push',
-        desc: '不限次数及推送内容',
-      },
-      {
         name: '群发推送',
         path: '/mass',
         desc: '公众号默认推送方式',
+      },
+      {
+        name: '智能推送',
+        path: '/push',
+        desc: '不限次数及推送内容',
       },
     ],
   },
