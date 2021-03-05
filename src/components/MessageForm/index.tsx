@@ -17,6 +17,7 @@ export interface IMessageFormProps extends IStoreDispatcher, IStoreState {
 interface IStoreState {
   /** 是否可预览状态 */
   isPreview: boolean;
+  /** 可选择的消息类型 */
   typeOptions: Array<{ label: string; value: Wechat.Message.IMessageItem['msgType'] }>;
 }
 
