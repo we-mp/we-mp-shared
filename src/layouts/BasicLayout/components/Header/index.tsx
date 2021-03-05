@@ -63,7 +63,12 @@ export default ({
                   setHoverIdx(itemIdx);
                 }}
                 onClick={() => {
-                  if (item.child) return;
+                  // if (item.child) return;
+
+                  if (item.child) {
+                    appHistory.push(`${item.path}${item.child[0].path}`);
+                    return;
+                  }
 
                   appHistory.push(`${item.path}`);
                 }}

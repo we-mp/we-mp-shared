@@ -1,22 +1,27 @@
 // @import '~@/assets/css/var';
 
+$HeaderHeight: 48px;
+
 .Header {
   position: fixed;
   left: 0;
   top: 0;
-  z-index: 10;
+  z-index: 50;
   display: flex;
   align-items: center;
   justify-content: space-between;
   width: 100%;
-  height: 64px;
+  height: $HeaderHeight;
   background-color: #fff;
-  box-shadow: 0 2px 1px rgba(#25243e, 0.05);
+  // border-bottom: 1px solid #e7e8e9;
+  // box-shadow: 0 2px 1px rgba(#25243e, 0.05);
+  border-bottom: 1px solid #ebeced;
+  box-shadow: 0 2px 4px 0 rgb(175, 186, 200, 0.17);
 }
 
 .Placeholder {
   flex-shrink: 0;
-  height: 64px;
+  height: $HeaderHeight;
 }
 
 .Nav {
@@ -40,22 +45,27 @@
   // align-items: center;
   // justify-content: center;
   font-size: 14px;
-  color: $color-title;
-  height: 64px;
+  // color: $color-title;
+  color: $color-text1-3;
+  height: $HeaderHeight;
   cursor: pointer;
   padding: 0 24px;
 
   &:hover {
     color: $brand-primary;
-    font-weight: 500;
+    // font-weight: 500;
     // background-color: rgba($color-title, 0.5);
+  }
+
+  &:active {
+    text-decoration: none;
   }
 }
 
 .NavItemName {
   position: relative;
   display: block;
-  line-height: 64px;
+  line-height: $HeaderHeight;
   &::after {
     content: '';
     position: absolute;
@@ -70,22 +80,23 @@
 
 .NavItemActive {
   // color: $brand-primary;
-  font-weight: 500;
-  .NavItemName {
-    &::after {
-      opacity: 1;
-    }
-  }
+  // font-weight: 500;
+  color: $color-brand1-6;
+  // .NavItemName {
+  //   &::after {
+  //     opacity: 1;
+  //   }
+  // }
 }
 
 .SubNav {
   position: absolute;
   z-index: 0;
   left: 24px;
-  top: 96px;
+  top: $HeaderHeight + 24px;
   background: #fff;
   border-radius: 6px;
-  box-shadow: 0 0 7px rgba(#000, 0.04);
+  box-shadow: 0 2px 7px rgba(#000, 0.06);
   padding: 24px 24px 24px 24px;
   max-width: 600px + 12px * 8;
   width: max-content;

@@ -26,3 +26,9 @@ li {
 p {
   margin: 0;
 }
+
+a {
+  &:active {
+    text-decoration: none;
+  }
+}
