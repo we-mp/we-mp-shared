@@ -21,7 +21,7 @@ interface IStoreState {
 }
 
 interface IStoreDispatcher {
-  addItem: () => void;
+  onAddItem: () => void;
   onPutItem: <T extends IMessageItem>(itemIdx: number, item: T) => void;
   onDeleteItem: (itemIdx: number) => void;
   onChooseImage: (callback: IImageManagerProps['onItemTap']) => void;
@@ -37,7 +37,7 @@ export const messageFormStoreDispatcher = createContext<IStoreDispatcher>({
   onDeleteItem: () => {},
   onChooseImage: () => {},
   onTypeChange: () => {},
-  addItem: () => {},
+  onAddItem: () => {},
 });
 
 export default ({
@@ -45,7 +45,7 @@ export default ({
   messageList = [],
   radioProps,
   typeOptions,
-  addItem,
+  onAddItem,
   onPutItem,
   onDeleteItem,
   onTypeChange,
@@ -64,9 +64,9 @@ export default ({
       onDeleteItem,
       onChooseImage,
       onTypeChange,
-      addItem,
+      onAddItem,
     };
-  }, [onPutItem, onDeleteItem, onChooseImage, onTypeChange, addItem]);
+  }, [onPutItem, onDeleteItem, onChooseImage, onTypeChange, onAddItem]);
 
   return (
     <div className="mt2n">
@@ -87,7 +87,7 @@ export default ({
             style={{
               display: isPreview ? 'none' : 'block',
             }}
-            onClick={addItem}
+            onClick={onAddItem}
           >
             + 新增推送内容
           </button>
