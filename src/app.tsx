@@ -13,7 +13,7 @@ const apps = [
     umd: true,
     url: isDev
       ? ['http://192.168.31.83:3333/js/index.js', 'http://192.168.31.83:3333/css/index.css']
-      : ['./we_mp/js/index.js', './we_mp/css/index.css'],
+      : ['/we_mp/js/index.js', '/we_mp/css/index.css'],
   },
   {
     path: '/reply/keyword',
