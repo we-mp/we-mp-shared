@@ -22,7 +22,9 @@ const apps = [
     sandbox: true,
     cache: false,
     umd: true,
-    url: ['http://192.168.31.6:3333/js/index.js', 'http://192.168.31.6:3333/css/index.css'],
+    url: isDev
+      ? ['http://192.168.31.6:3333/js/index.js', 'http://192.168.31.6:3333/css/index.css']
+      : ['/we_mp_keyword/js/index.js', '/we_mp_keyword/css/index.css'],
   },
   {
     path: '/reply/subscribe',
@@ -30,7 +32,9 @@ const apps = [
     sandbox: true,
     cache: false,
     umd: true,
-    url: ['http://192.168.31.6:3334/js/index.js', 'http://192.168.31.6:3334/css/index.css'],
+    url: isDev
+      ? ['http://192.168.31.6:3334/js/index.js', 'http://192.168.31.6:3334/css/index.css']
+      : ['/we_mp_subscribe/js/index.js', '/we_mp_subscribe/css/index.css'],
   },
   {
     path: '/menu',
@@ -38,7 +42,9 @@ const apps = [
     sandbox: true,
     cache: false,
     umd: true,
-    url: ['http://192.168.31.83:3334/js/index.js', 'http://192.168.31.83:3334/css/index.css'],
+    url: isDev
+      ? ['http://192.168.31.83:3334/js/index.js', 'http://192.168.31.83:3334/css/index.css']
+      : ['/we_mp_menu/js/index.js', '/we_mp_menu/css/index.css'],
   },
 ];
 
