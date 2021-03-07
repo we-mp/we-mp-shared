@@ -13,7 +13,7 @@ const apps = [
     umd: true,
     cache: false,
     url: isDev
-      ? ['http://192.168.31.83:3333/js/index.js', 'http://192.168.31.83:3333/css/index.css']
+      ? ['http://localhost:3333/js/index.js', 'http://localhost:3333/css/index.css']
       : ['/we_mp/js/index.js', '/we_mp/css/index.css'],
   },
   {
