@@ -13,7 +13,7 @@ import style from './index.module.scss';
 
 type IType = Wechat.Message.IMessageImageItem['data']['type'];
 
-interface IImageManagerProps {
+export interface IImageManagerProps {
   onClose?: () => void;
   officialAccountList: IOfficeAccountItem[];
   onItemTap?: (item: IMediaImageItem, type: IType) => void;

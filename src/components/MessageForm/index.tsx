@@ -1,168 +1,99 @@
-import React, { FC, useMemo } from 'react';
-import { Button, form } from '@cool/cool-ui';
+import React, { createContext, useMemo } from 'react';
+import type { GroupProps } from '@alifd/next/types/radio';
 
-import ImageForm from './comps/Image';
-import MiniForm from './comps/Mini';
-import TextForm from './comps/Text';
+// Comps
+import Article from './comps/Article';
 
 import formStyles from '../../assets/css/form.module.scss';
-import { IOfficeAccountItem } from '../../models/OfficialAccount';
+import { IImageManagerProps } from '../ImageManager';
 
 type IMessageItem = Wechat.Message.IMessageItem;
-type RadioProps = ConstructorParameters<typeof Radio.Group>['0'];
 
-const { Radio } = form;
-
-const Options: Array<{ label: string; value: Wechat.Message.IMessageItem['msgType'] }> = [
-  {
-    label: '文本',
-    value: 'text',
-  },
-  {
-    label: '小程序',
-    value: 'miniProgramPage',
-  },
-  {
-    label: '图片',
-    value: 'image',
-  },
-];
-
-const Article: FC<{
-  itemIdx: number;
-  isEditing: boolean;
-  item: Wechat.Message.IMessageItem;
-  officialAccountList: IOfficeAccountItem[];
-  radioProps?: RadioProps;
-  handleDelete: (itemIdx: number) => void;
-  putMessage: <T extends IMessageItem>(itemIdx: number, item: T) => void;
-  handleTypeChange: (itemIdx: number, value: Wechat.Message.IMessageItem['msgType']) => void;
-}> = ({
-  item,
-  itemIdx,
-  isEditing,
-  officialAccountList,
-  radioProps = {},
-  handleDelete,
-  handleTypeChange,
-  putMessage,
-}) => {
-  const Form = useMemo(() => {
-    switch (item.msgType) {
-      case 'text':
-        return (
-          <TextForm
-            itemIdx={itemIdx}
-            isEditing={isEditing}
-            item={item as Wechat.Message.IMessageTextItem}
-            putMessage={putMessage}
-          />
-        );
-
-      case 'miniProgramPage':
-        return (
-          <MiniForm
-            isEditing={isEditing}
-            itemIdx={itemIdx}
-            officialAccountList={officialAccountList}
-            item={item as Wechat.Message.IMessageMiniItem}
-            putMessage={putMessage}
-          />
-        );
-
-      case 'image':
-        return (
-          <ImageForm
-            itemIdx={itemIdx}
-            isEditing={isEditing}
-            officialAccountList={officialAccountList}
-            item={item as Wechat.Message.IMessageImageItem}
-            putMessage={putMessage}
-          />
-        );
-
-      default:
-        return null;
-    }
-  }, [isEditing, item, itemIdx, officialAccountList, putMessage]);
-
-  return (
-    <article className={formStyles.Article}>
-      <Radio.Group
-        shape="button"
-        size="large"
-        value={item.msgType}
-        dataSource={Options}
-        isPreview={!isEditing}
-        className="next-radio-group-full mt0n mb2n"
-        onChange={(newVal) => {
-          handleTypeChange(itemIdx, String(newVal));
-        }}
-        {...radioProps}
-      />
-
-      {Form}
-      {isEditing && (
-        <footer className={formStyles.ArticleFooter}>
-          <Button
-            onClick={() => {
-              handleDelete(itemIdx);
-            }}
-            type="normal"
-            className="mt2n"
-            warning
-          >
-            删除
-          </Button>
-        </footer>
-      )}
-    </article>
-  );
-};
-
-interface MessageFormProps {
-  isEditing?: boolean;
-  officialAccountList: IOfficeAccountItem[];
+export interface IMessageFormProps extends IStoreDispatcher, IStoreState {
   messageList: Wechat.Message.IMessageItem[];
-  radioProps?: ConstructorParameters<typeof Radio.Group>['0'];
-  addMessage: () => void;
-  handleDelete: (itemIdx: number) => void;
-  putMessage: <T extends IMessageItem>(itemIdx: number, item: T) => void;
-  handleTypeChange: (itemIdx: number, value: Wechat.Message.IMessageItem['msgType']) => void;
+  radioProps?: GroupProps;
 }
 
+interface IStoreState {
+  /** 是否可预览状态 */
+  isPreview: boolean;
+  /** 可选择的消息类型 */
+  typeOptions: Array<{ label: string; value: Wechat.Message.IMessageItem['msgType'] }>;
+}
+
+interface IStoreDispatcher {
+  onAddItem: () => void;
+  onPutItem: <T extends IMessageItem>(itemIdx: number, item: T) => void;
+  onDeleteItem: (itemIdx: number) => void;
+  onChooseImage: (callback: IImageManagerProps['onItemTap']) => void;
+  onTypeChange: (itemIdx: number, value: Wechat.Message.IMessageItem['msgType']) => void;
+}
+
+export const messageFormStoreState = createContext<IStoreState>({
+  isPreview: false,
+  typeOptions: [],
+});
+export const messageFormStoreDispatcher = createContext<IStoreDispatcher>({
+  onPutItem: () => {},
+  onDeleteItem: () => {},
+  onChooseImage: () => {},
+  onTypeChange: () => {},
+  onAddItem: () => {},
+});
+
 export default ({
-  isEditing = true,
+  isPreview = false,
   messageList = [],
-  officialAccountList = [],
   radioProps,
-  addMessage,
-  putMessage,
-  handleDelete,
-  handleTypeChange,
-}: MessageFormProps) => {
+  typeOptions,
+  onAddItem,
+  onPutItem,
+  onDeleteItem,
+  onTypeChange,
+  onChooseImage,
+}: IMessageFormProps) => {
+  const storeState = useMemo<IStoreState>(() => {
+    return {
+      isPreview,
+      typeOptions,
+    };
+  }, [isPreview, typeOptions]);
+
+  const storeDispatcher = useMemo<IStoreDispatcher>(() => {
+    return {
+      onPutItem,
+      onDeleteItem,
+      onChooseImage,
+      onTypeChange,
+      onAddItem,
+    };
+  }, [onPutItem, onDeleteItem, onChooseImage, onTypeChange, onAddItem]);
+
   return (
     <div className="mt2n">
-      {messageList.map((item, itemIdx) => (
-        <Article
-          item={item}
-          // eslint-disable-next-line react/no-array-index-key
-          key={itemIdx}
-          itemIdx={itemIdx}
-          isEditing={isEditing}
-          handleDelete={handleDelete}
-          putMessage={putMessage}
-          handleTypeChange={handleTypeChange}
-          officialAccountList={officialAccountList}
-          radioProps={radioProps}
-        />
-      ))}
+      <messageFormStoreState.Provider value={storeState}>
+        <messageFormStoreDispatcher.Provider value={storeDispatcher}>
+          {messageList.map((item, itemIdx) => (
+            <Article
+              item={item}
+              // eslint-disable-next-line react/no-array-index-key
+              key={itemIdx}
+              itemIdx={itemIdx}
+              radioProps={radioProps}
+            />
+          ))}
 
-      {isEditing && (
-        <button className={formStyles.AddArticleBtn} onClick={addMessage}>
-          + 新增推送内容
-        </button>
-      )}
+          <button
+            className={formStyles.AddArticleBtn}
+            style={{
+              display: isPreview ? 'none' : 'block',
+            }}
+            onClick={onAddItem}
+          >
+            + 新增推送内容
+          </button>
+        </messageFormStoreDispatcher.Provider>
+      </messageFormStoreState.Provider>
     </div>
   );
 };
