@@ -53,7 +53,7 @@ export default ({
   return (
     <>
       <header className={style.Header}>
-        <img className={style.Logo} src="/images/logo.svg" />
+        <img className={style.Logo} src="https://cdn.qqchat.airdropx.top/we-mp/images/logo.svg" />
         <nav className={style.Nav}>
           {NavList.map((item, itemIdx) => (
             <div key={item.name} className={style.NavItemWrapper}>
