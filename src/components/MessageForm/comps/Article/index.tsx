@@ -1,4 +1,4 @@
-import { Button, form } from '@cool/cool-ui';
+import { Button, form, Icon } from '@cool/cool-ui';
 import React, { FC, useContext, useMemo } from 'react';
 import type { RadioProps } from '@alifd/next/types/radio';
 
@@ -19,7 +19,9 @@ const Article: FC<{
   radioProps?: RadioProps;
 }> = ({ item, itemIdx, radioProps = {} }) => {
   const { isPreview, typeOptions } = useContext(messageFormStoreState);
-  const { onPutItem, onDeleteItem, onChooseImage, onTypeChange } = useContext(messageFormStoreDispatcher);
+  const { onPutItem, onDeleteItem, onChooseImage, onTypeChange, onMoveUpItem, onMoveDownItem } = useContext(
+    messageFormStoreDispatcher,
+  );
 
   const Form = useMemo(() => {
     const baseProps = {
@@ -97,17 +99,22 @@ const Article: FC<{
       {Form}
 
       <footer className={formStyles.ArticleFooter} style={{ display: isPreview ? 'none' : 'flex' }}>
-        <Button
-          onClick={() => {
-            onDeleteItem(itemIdx);
-          }}
-          type="normal"
-          className="mt2n"
-          size="small"
-          warning
-        >
-          删除
-        </Button>
+        <Button.Group className="mt2n" size="medium">
+          <Button type="secondary" onClick={() => onMoveUpItem(itemIdx)}>
+            上移
+          </Button>
+          <Button type="secondary" onClick={() => onMoveDownItem(itemIdx)}>
+            下移
+          </Button>
+          <Button
+            onClick={() => {
+              onDeleteItem(itemIdx);
+            }}
+            type="secondary"
+          >
+            <Icon type="ashbin" />
+          </Button>
+        </Button.Group>
       </footer>
     </article>
   );
