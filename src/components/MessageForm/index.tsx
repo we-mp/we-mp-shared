@@ -27,6 +27,8 @@ interface IStoreDispatcher {
   onDeleteItem: (itemIdx: number) => void;
   onChooseImage: (callback: IImageManagerProps['onItemTap']) => void;
   onTypeChange: (itemIdx: number, value: Wechat.Message.IMessageItem['msgType']) => void;
+  onMoveUpItem: (itemIdx: number) => void;
+  onMoveDownItem: (itemIdx: number) => void;
 }
 
 export const messageFormStoreState = createContext<IStoreState>({
@@ -39,6 +41,8 @@ export const messageFormStoreDispatcher = createContext<IStoreDispatcher>({
   onChooseImage: () => {},
   onTypeChange: () => {},
   onAddItem: () => {},
+  onMoveUpItem: () => {},
+  onMoveDownItem: () => {},
 });
 
 export default ({
@@ -51,6 +55,8 @@ export default ({
   onDeleteItem,
   onTypeChange,
   onChooseImage,
+  onMoveUpItem,
+  onMoveDownItem,
 }: IMessageFormProps) => {
   const storeState = useMemo<IStoreState>(() => {
     return {
@@ -66,8 +72,10 @@ export default ({
       onChooseImage,
       onTypeChange,
       onAddItem,
+      onMoveUpItem,
+      onMoveDownItem,
     };
-  }, [onPutItem, onDeleteItem, onChooseImage, onTypeChange, onAddItem]);
+  }, [onPutItem, onDeleteItem, onChooseImage, onTypeChange, onAddItem, onMoveUpItem, onMoveDownItem]);
 
   return (
     <div className="mt2n">
