@@ -54,7 +54,7 @@ const SelectOfficialAccount = ({ onClose, onSubmit, initialChoseIds = [], list }
           >
             取 消
           </Button>
-          <Button size="large" type="primary" className="ml2n" onClick={handleOk}>
+          <Button size="large" type="primary" className="ml1n" onClick={handleOk}>
             确 认
           </Button>
         </div>
