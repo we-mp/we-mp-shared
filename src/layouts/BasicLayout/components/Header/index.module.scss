@@ -2,6 +2,13 @@
 
 $HeaderHeight: 48px;
 
+.Logo {
+  display: block;
+  width: auto;
+  height: 24px;
+  margin: 0 0 0 24px;
+}
+
 .Header {
   position: fixed;
   left: 0;
@@ -138,4 +145,15 @@ $HeaderHeight: 48px;
   color: $color-caption;
   margin: 6px 0 0 0;
   font-size: 14px;
+}
+
+.UserInfo {
+  margin: 0 24px 0 0;
+}
+.Avatar {
+  display: block;
+
+  width: 32px;
+  height: 32px;
+  border-radius: 100px;
 }

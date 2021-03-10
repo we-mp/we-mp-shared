@@ -53,7 +53,7 @@ export default ({
   return (
     <>
       <header className={style.Header}>
-        <img className={style.Logo} />
+        <img className={style.Logo} src="/images/logo.svg" />
         <nav className={style.Nav}>
           {NavList.map((item, itemIdx) => (
             <div key={item.name} className={style.NavItemWrapper}>
@@ -93,7 +93,9 @@ export default ({
             </div>
           ))}
         </nav>
-        <div className={style.UserInfo} />
+        <div className={style.UserInfo}>
+          <img className={style.Avatar} src="https://pig-imgs.inairdrop.top/monayCat/static/image/com/avatar_bg.svg" />
+        </div>
       </header>
       <div className={style.Placeholder} />
     </>
