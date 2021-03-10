@@ -121,6 +121,8 @@
   }
 }
 
-.next-dialog-header {
-  font-weight: bold;
+.next-loading-fixed {
+  .next-loading-tip {
+    position: fixed;
+  }
 }

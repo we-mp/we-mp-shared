@@ -6,4 +6,11 @@ export default class {
     const res = await request.get<IOfficeAccountList>('/api/official_account/find');
     return res.data;
   }
+
+  async getSubscribeUpdateTime(ids: number[]) {
+    const res = await request.post('/api/subscription/find_by_official', {
+      ids,
+    });
+    return res.data;
+  }
 }
