@@ -79,9 +79,11 @@ export default ({
       <form.Article label="小程序appId">
         <Input
           {...inputBaseProps}
+          name="miniAppid"
           value={item.data.appid}
           defaultValue={item.data.appid}
           placeholder="请输入小程序appId"
+          autoComplete="on"
           onChange={(val) => {
             handleChange('appid', val);
           }}
@@ -91,9 +93,11 @@ export default ({
       <form.Article label="小程序路径">
         <Input
           {...inputBaseProps}
+          name="miniPagePath"
           value={item.data.pagePath}
           defaultValue={item.data.pagePath}
           placeholder="请输入小程序路径"
+          autoComplete="on"
           onChange={(val) => {
             handleChange('pagePath', val);
           }}
