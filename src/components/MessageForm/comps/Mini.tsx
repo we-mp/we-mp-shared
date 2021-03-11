@@ -82,7 +82,7 @@ export default ({
           name="miniAppid"
           value={item.data.appid}
           defaultValue={item.data.appid}
-          placeholder="请输入小程序appId"
+          placeholder="请输入小程序appId，需先关联小程序"
           autoComplete="on"
           onChange={(val) => {
             handleChange('appid', val);
