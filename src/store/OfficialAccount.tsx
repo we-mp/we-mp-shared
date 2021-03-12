@@ -1,26 +1,29 @@
+import getPrevOrNextDateText from '@/libs/getPrevOrNextDateText';
+import services from '@/services';
+import { IOfficialAccountExtraItem } from '@/subtree/shared/src/models/OfficialAccount';
 import { useImmerState, useMount } from 'cool-hooks';
 import React, { createContext, PropsWithChildren, useContext, useMemo } from 'react';
 
-import services from '@/services';
-import { IOfficeAccountList } from '../models/OfficialAccount';
-
 interface IStoreState {
-  list: IOfficeAccountList['list'];
+  list: IOfficialAccountExtraItem[];
 }
 
 interface IStoreDispatcher {
-  setList: (list: IOfficeAccountList['list']) => void;
+  setList: (list: IOfficialAccountExtraItem[]) => void;
+  setTime: (list: Array<{ id: number; time: number }>) => void;
 }
 
 const initialState: IStoreState = {
   list: [],
 };
 
-const stateCtx = createContext<IStoreState>(initialState);
-const dispatcherCtx = createContext<IStoreDispatcher>({
+const initialDispatcher = {
   setList: () => {},
-});
+  setTime: () => {},
+};
 
+const stateCtx = createContext<IStoreState>(initialState);
+const dispatcherCtx = createContext<IStoreDispatcher>(initialDispatcher);
 const Provider = ({ children }: PropsWithChildren<{}>) => {
   const [state, setState] = useImmerState(initialState);
   const dispatcher = useMemo<IStoreDispatcher>(() => {
@@ -30,8 +33,21 @@ const Provider = ({ children }: PropsWithChildren<{}>) => {
       });
     }
 
+    function setTime(timeList) {
+      setState((draft) => {
+        draft.list = draft.list.map((item) => {
+          const idx = timeList.map((timeItem) => timeItem.id).indexOf(item.id);
+          return {
+            ...item,
+            time: `${getPrevOrNextDateText(timeList[idx].time).text}更新`,
+          };
+        });
+      });
+    }
+
     return {
       setList,
+      setTime,
     };
   }, [setState]);
 
@@ -51,10 +67,10 @@ const Provider = ({ children }: PropsWithChildren<{}>) => {
   );
 };
 
-const officialAccountStore = {
+const OfficialAccountStore = {
   useState: () => useContext(stateCtx),
   useDispatcher: () => useContext(dispatcherCtx),
   Provider,
 };
 
-export default officialAccountStore;
+export default OfficialAccountStore;
