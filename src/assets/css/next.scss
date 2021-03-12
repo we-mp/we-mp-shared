@@ -121,6 +121,75 @@
   }
 }
 
-.next-dialog-header {
-  font-weight: bold;
+.next-loading-fixed {
+  .next-loading-tip {
+    position: fixed;
+  }
+}
+
+.next-loading-full {
+  display: block;
+  height: 100%;
+  .next-loading-wrap {
+    height: 100%;
+  }
+}
+
+@font-face {
+  font-family: 'next'; /* project id 2413764 */
+  src: url('//at.alicdn.com/t/font_2413764_73nj2od1qgv.eot');
+  src: url('//at.alicdn.com/t/font_2413764_73nj2od1qgv.eot?#iefix') format('embedded-opentype'),
+    url('//at.alicdn.com/t/font_2413764_73nj2od1qgv.woff2') format('woff2'),
+    url('//at.alicdn.com/t/font_2413764_73nj2od1qgv.woff') format('woff'),
+    url('//at.alicdn.com/t/font_2413764_73nj2od1qgv.ttf') format('truetype'),
+    url('//at.alicdn.com/t/font_2413764_73nj2od1qgv.svg#next') format('svg');
+}
+
+.next-icon-move-up {
+  &:before {
+    font-family: 'next';
+    content: '\e622';
+  }
+}
+
+.next-icon-move-left {
+  &:before {
+    font-family: 'next';
+    content: '\e621';
+  }
+}
+
+.next-icon-menu {
+  &:before {
+    font-family: 'next';
+    content: '\e623';
+  }
+}
+
+.next-icon-keyword {
+  &:before {
+    font-family: 'next';
+    content: '\e60e';
+  }
+}
+
+.next-icon-ai {
+  &:before {
+    font-family: 'next';
+    content: '\e6ac';
+  }
+}
+
+.next-icon-push {
+  &:before {
+    font-family: 'next';
+    content: '\e6bd';
+  }
+}
+
+.next-icon-follow {
+  &:before {
+    font-family: 'next';
+    content: '\e633';
+  }
 }

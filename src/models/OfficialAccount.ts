@@ -65,3 +65,7 @@ export interface IOfficeAccountList {
   last: boolean;
   list: IOfficeAccountItem[];
 }
+
+export interface IOfficialAccountExtraItem extends IOfficeAccountItem {
+  time?: string;
+}

@@ -1,8 +1,12 @@
-import { IOfficeAccountItem } from '../../models/OfficialAccount';
+import { IOfficialAccountExtraItem } from '../../models/OfficialAccount';
 import React from 'react';
 import './index.scss';
 
-function OfficialAccountList(props: { list: IOfficeAccountItem[]; current: number; onChange: (id: number) => void },) {
+function OfficialAccountList(props: {
+  list: IOfficialAccountExtraItem[];
+  current: number;
+  onChange: (id: number) => void;
+}) {
   const { list, current, onChange } = props;
 
   function changeCheck(id: number) {
@@ -42,6 +46,8 @@ function OfficialAccountList(props: { list: IOfficeAccountItem[]; current: numbe
                   >
                     {item.nickname}
                   </div>
+
+                  {item.time && <div className="official-account-item-updatetime">{item.time}</div>}
                 </div>
               </li>
             );

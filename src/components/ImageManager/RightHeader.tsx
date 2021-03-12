@@ -11,16 +11,19 @@ function RightHeader({ onUpload }: { onUpload?: (file: File) => Promise<void> })
 
     try {
       await onUpload?.(file);
-
       Message.success({
         title: '上传成功',
         className: 'message-filled',
       });
     } catch (err) {
-      //   $snackbar.byError(err);
+      if (err.isAxiosError) {
+        Message.warning({
+          title: err.response.data,
+          className: 'message-filled',
+        });
+      }
     } finally {
       setUploadStatus('default');
-      //   loadingIns.destroy();
     }
   }
 
