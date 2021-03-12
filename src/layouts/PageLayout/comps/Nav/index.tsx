@@ -33,8 +33,9 @@ function Nav({ pathname, isFold }: { pathname: string; isFold: boolean }) {
               appHistory.push(`${parentNavList.path}${item.path}`);
             }}
           >
-            {/* <i className={style.NavItemIcon} /> */}
-            <Icon />
+            <i className={style.NavItemIcon}>
+              <Icon type={item.icon} size={22} className={style.NavItemIconContent} />
+            </i>
             <span className={style.NavItemName}>{item.name}</span>
           </div>
           {/* <span className={style.NavItemBottomName}>{item.shortName}</span> */}

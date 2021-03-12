@@ -6,6 +6,7 @@ export interface INavItem {
   nav?: {
     visible?: boolean;
   };
+  icon?: string;
   child?: INavItem[];
 }
 
@@ -23,12 +24,14 @@ const NavList: INavItem[] = [
         shortName: '关键词',
         path: '/keyword',
         desc: '关键词回复设置',
+        icon: 'keyword',
       },
       {
         name: '关注回复',
         shortName: '关注',
         path: '/subscribe',
         desc: '关注回复设置',
+        icon: 'follow',
       },
     ],
   },
@@ -47,6 +50,7 @@ const NavList: INavItem[] = [
         shortName: '配置',
         path: '/setting',
         desc: '支持丰富的触发效果',
+        icon: 'menu',
       },
     ],
   },
@@ -68,6 +72,7 @@ const NavList: INavItem[] = [
         shortName: '智能',
         path: '/push',
         desc: '不限次数及推送内容',
+        icon: 'ai',
       },
     ],
   },

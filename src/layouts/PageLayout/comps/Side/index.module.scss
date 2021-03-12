@@ -78,15 +78,20 @@ $width: 240px;
 }
 
 .NavItemIcon {
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   flex-shrink: 0;
   width: 32px;
   height: 32px;
-  margin: 0 12px 0 0;
+  line-height: 32px;
+  margin: 0 8px 0 0;
   border-radius: 4px;
-  background: #f4f5f6;
 }
 
+.NavItemIconContent {
+  transform: translate3d(0, -2px, 0);
+}
 .NavItemName {
   display: block;
   word-wrap: break-word;
@@ -103,15 +108,6 @@ $width: 240px;
   &:hover {
     color: $brand-primary;
   }
-}
-
-.NavFold {
-  // width: 48px + 16px;
-  // overflow: hidden;
-  // .NavItemName {
-  //   // opacity: 0;
-  //   display: none;
-  // }
 }
 
 .NavItemBottomName {
