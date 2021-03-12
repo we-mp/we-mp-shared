@@ -1,0 +1,46 @@
+@function rgb($r, $g: null, $b: null) {
+  @if ($g == null) {
+    @return unquote('rgb(#{$r})');
+  }
+
+  @if ($g and $b) {
+    @return unquote('rgb(#{$r}, #{$g}, #{$b})');
+  }
+
+  @error "wrong number of arguments";
+}
+
+@import '~cool-common-css/src/normalize.scss';
+@import '~cool-common-css/src/atom.scss';
+@import '~cool-common-css/src/responsive.scss';
+@import '~cool-common-css/src/fonts/Roboto.scss';
+@import '~@alifd/theme-white/dist/next.css';
+@import '~@/subtree/shared/src/assets/css/next.scss';
+
+body {
+  font-family: Roboto, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, 'Noto Sans', 'sans-serif',
+    'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji' !important;
+}
+
+.icestark-child-app {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  ul,
+  ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    margin-left: 0;
+  }
+
+  p {
+    margin: 0;
+  }
+}
