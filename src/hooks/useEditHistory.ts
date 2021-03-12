@@ -1,4 +1,5 @@
-import { useMemo, useState } from 'react';
+import { usePersistFn } from 'ahooks';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { History } from 'stateshot';
 
 // interface Json {
@@ -11,38 +12,40 @@ interface StateWrapper<T> {
 
 export default function useEditHistory<T>(initalState?: T) {
   const history = useMemo(() => new History<StateWrapper<T>>(), []);
-
   const [canUndo, setCanUndo] = useState(false);
   const [canRedo, setCanRedo] = useState(false);
 
-  function updateUndoRedo() {
+  const updateUndoRedo = useCallback(() => {
     const { hasRedo, hasUndo } = history;
     setCanRedo(hasRedo);
     setCanUndo(hasUndo);
-  }
+  }, [history]);
 
-  function push(state: T) {
-    history.pushSync({ data: state });
-    updateUndoRedo();
-  }
+  const push = useCallback(
+    (state: T) => {
+      history.pushSync({ data: state });
+      updateUndoRedo();
+    },
+    [history, updateUndoRedo],
+  );
 
-  function undo() {
+  const undo = useCallback(() => {
     const state = (history.undo() as History<StateWrapper<T>>).get();
     updateUndoRedo();
     return state;
-  }
+  }, [history, updateUndoRedo]);
 
-  function redo() {
+  const redo = useCallback(() => {
     const state = (history.redo() as History<StateWrapper<T>>).get();
     updateUndoRedo();
     return state;
-  }
+  }, [history, updateUndoRedo]);
 
-  function reset() {
+  const reset = useCallback(() => {
     history.reset();
     setCanUndo(false);
     setCanRedo(false);
-  }
+  }, [history]);
 
   return {
     canRedo,

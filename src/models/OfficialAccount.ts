@@ -67,5 +67,5 @@ export interface IOfficeAccountList {
 }
 
 export interface IOfficialAccountExtraItem extends IOfficeAccountItem {
-  updateTime?: string;
+  time?: string;
 }
