@@ -3,7 +3,7 @@ import { IOfficeAccountList } from '../models/OfficialAccount';
 
 export default class {
   async getList() {
-    const res = await request.get<IOfficeAccountList>('/api/official_account/find');
+    const res = await request.get<IOfficeAccountList>('/api/official_account/find?page=0&page_size=100');
     return res.data;
   }
 
