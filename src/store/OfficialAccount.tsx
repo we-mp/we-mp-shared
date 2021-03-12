@@ -37,6 +37,15 @@ const Provider = ({ children }: PropsWithChildren<{}>) => {
       setState((draft) => {
         draft.list = draft.list.map((item) => {
           const idx = timeList.map((timeItem) => timeItem.id).indexOf(item.id);
+
+          if(idx < 0){
+            return {
+              ...item,
+              time: ''
+            }
+          }
+
+
           return {
             ...item,
             time: `${getPrevOrNextDateText(timeList[idx].time).text}更新`,
