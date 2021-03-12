@@ -1,8 +1,8 @@
-import getPrevOrNextDateText from '@/libs/getPrevOrNextDateText';
 import services from '@/services';
 import { IOfficialAccountExtraItem } from '@/subtree/shared/src/models/OfficialAccount';
 import { useImmerState, useMount } from 'cool-hooks';
 import React, { createContext, PropsWithChildren, useContext, useMemo } from 'react';
+import getPrevOrNextDateText from '../libs/getPrevOrNextDateText';
 
 interface IStoreState {
   list: IOfficialAccountExtraItem[];
@@ -38,13 +38,12 @@ const Provider = ({ children }: PropsWithChildren<{}>) => {
         draft.list = draft.list.map((item) => {
           const idx = timeList.map((timeItem) => timeItem.id).indexOf(item.id);
 
-          if(idx < 0){
+          if (idx < 0 || timeList[idx].time <= 0) {
             return {
               ...item,
-              time: ''
-            }
+              time: '',
+            };
           }
-
 
           return {
             ...item,
