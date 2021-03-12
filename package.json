@@ -3,7 +3,8 @@
   "version": "0.1.0",
   "description": "微前端方案 icestark 的框架应用模板，用于快速初始化框架应用",
   "dependencies": {
-    "@alifd/theme-white": "^0.4.2",
+    "@alifd/theme-white": "^0.5.3",
+    "@cool/cool-ui": "git+https://e.coding.net/frontend-git/cool-ui/Cool-UI.git",
     "@ice/stark-app": "^1.4.0",
     "@icedesign/container": "^1.x",
     "@types/react": "^17.0.2",

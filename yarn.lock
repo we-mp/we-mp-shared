@@ -75,10 +75,10 @@
     resize-observer-polyfill "^1.5.1"
     shallow-element-equals "^1.0.1"
 
-"@alifd/theme-white@^0.4.2":
-  version "0.4.2"
-  resolved "https://registry.npm.taobao.org/@alifd/theme-white/download/@alifd/theme-white-0.4.2.tgz?cache=0&sync_timestamp=1614851010726&other_urls=https%3A%2F%2Fregistry.npm.taobao.org%2F%40alifd%2Ftheme-white%2Fdownload%2F%40alifd%2Ftheme-white-0.4.2.tgz#ee0a46d245b3b59be0dd608360d2baec8e437c99"
-  integrity sha1-7gpG0kWztZvg3WCDYNK67I5DfJk=
+"@alifd/theme-white@^0.5.3":
+  version "0.5.3"
+  resolved "https://registry.npm.taobao.org/@alifd/theme-white/download/@alifd/theme-white-0.5.3.tgz#5711c011912cfcd3283bce6b36d0bd8114f0569c"
+  integrity sha1-VxHAEZEs/NMoO85rNtC9gRTwVpw=
   dependencies:
     "@alifd/next" "~1.22.x"
 
@@ -1223,6 +1223,12 @@
   dependencies:
     exec-sh "^0.3.2"
     minimist "^1.2.0"
+
+"@cool/cool-ui@git+https://e.coding.net/frontend-git/cool-ui/Cool-UI.git":
+  version "1.0.0"
+  resolved "git+https://e.coding.net/frontend-git/cool-ui/Cool-UI.git#f5b7430e1273487975ef72097d25be84d02ceaa7"
+  dependencies:
+    prop-types "^15.5.8"
 
 "@csstools/convert-colors@^1.4.0":
   version "1.4.0"

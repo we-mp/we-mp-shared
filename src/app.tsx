@@ -37,8 +37,8 @@ const apps = [
       : ['/we_mp_subscribe/js/index.js', '/we_mp_subscribe/css/index.css'],
   },
   {
-    path: '/menu',
-    title: '自定义菜单',
+    path: '/menu/setting',
+    title: '配置自定义菜单',
     sandbox: true,
     cache: false,
     umd: true,

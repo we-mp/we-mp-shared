@@ -1,0 +1,125 @@
+$width: 240px;
+
+.Side {
+  position: relative;
+  z-index: 10;
+  // height: 100%;
+  flex-shrink: 0;
+  width: $width;
+}
+
+.SideContainer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: $width;
+  // position: fixed;
+  // height: 100%;
+  height: 100%;
+  background-color: #f8f9fb;
+  border-top: 1px solid #f1f2f3;
+  border-right: 1px solid #f1f2f3;
+}
+
+.SideFold {
+  width: 64px;
+
+  .SideContainer {
+    width: 64px;
+    transition: width 0.3s ease-in;
+  }
+
+  &:hover {
+    // width: 210px;
+    // transition: width 0.3s ease-out;
+    // transform: translate3d(0, 0, 0);
+    //  will-change: width;
+    // will-change: auto;
+    .SideContainer {
+      width: $width;
+      will-change: width;
+      transition: width 0.3s ease-out;
+    }
+    .NavItemBottomName {
+      opacity: 0;
+      transition: opacity 0s;
+    }
+  }
+}
+
+// .SideUnFold {
+//   width: 220px;
+//   transition: all 0.3s ease;
+// }
+
+.Nav {
+  padding: 24px 8px;
+}
+
+.NavItem {
+  display: flex;
+  align-items: center;
+  margin: 12px 0;
+  padding: 8px 8px;
+  border-radius: 8px;
+  font-size: 14px;
+  color: $color-sub-title;
+  cursor: pointer;
+  text-decoration: none;
+  &:hover {
+    // color: $brand-primary;
+    // font-weight: 500;
+    color: $color-sub-title;
+    background: #eeeff4;
+  }
+  &:active {
+    text-decoration: none;
+  }
+}
+
+.NavItemIcon {
+  display: block;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  margin: 0 12px 0 0;
+  border-radius: 4px;
+  background: #f4f5f6;
+}
+
+.NavItemName {
+  display: block;
+  word-wrap: break-word;
+  word-break: break-all;
+  // text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.NavItemActive {
+  color: $brand-primary;
+  font-weight: 500;
+  background: #eeeff4;
+  &:hover {
+    color: $brand-primary;
+  }
+}
+
+.NavFold {
+  // width: 48px + 16px;
+  // overflow: hidden;
+  // .NavItemName {
+  //   // opacity: 0;
+  //   display: none;
+  // }
+}
+
+.NavItemBottomName {
+  display: block;
+  margin: -10px auto -6px;
+  text-align: center;
+  font-size: 12px;
+  color: $color-paragraph;
+  opacity: 1;
+  transition: opacity 0.3s 0.5s ease;
+}
