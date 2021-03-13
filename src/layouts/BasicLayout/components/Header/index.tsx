@@ -3,6 +3,7 @@ import { appHistory } from '@ice/stark-app';
 
 import style from './index.module.scss';
 import { getNavInfo, INavItem, NavList } from '../../navConfig';
+import { Icon } from '@alifd/next';
 
 const SubNav = ({
   show,
@@ -27,7 +28,15 @@ const SubNav = ({
             onClick(item);
           }}
         >
-          <i className={style.SubNavItemIcon} />
+          <i className={style.SubNavItemIcon}>
+            <Icon
+              type={item.icon}
+              size={32}
+              style={{
+                transform: 'translate3d(0,-5px,0)',
+              }}
+            />
+          </i>
           <p>
             <b className={style.SubNavItemName}>{item.name}</b>
             <span className={style.SubNavItemDesc}>{item.desc}</span>

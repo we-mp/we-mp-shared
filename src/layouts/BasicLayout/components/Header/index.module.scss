@@ -110,7 +110,7 @@ $HeaderHeight: 48px;
   background: #fff;
   border-radius: 6px;
   box-shadow: 0 2px 7px rgba(#000, 0.06);
-  padding: 24px 24px 24px 24px;
+  padding: 16px;
   max-width: 600px + 12px * 8;
   width: max-content;
   border: 1px solid #f1f2f3;
@@ -129,13 +129,16 @@ $HeaderHeight: 48px;
 }
 
 .SubNavItemIcon {
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   flex-shrink: 0;
   margin: 0 16px 0 0;
+  color: $color-brand1-6;
   width: 56px;
   height: 56px;
   border-radius: 4px;
-  background: #f6f7f8 no-repeat center;
+  // background: #f6f7f8 no-repeat center;
   background-size: cover;
 }
 
