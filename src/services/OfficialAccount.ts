@@ -20,4 +20,11 @@ export default class {
     });
     return res.data;
   }
+
+  async getKeywordUpdateTime(ids:number[]){
+    const res = await request.post('/api/keyword/find_by_official',{
+      ids
+    });
+    return res.data;
+  }
 }
