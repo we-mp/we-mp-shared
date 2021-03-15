@@ -1,4 +1,4 @@
-import React, { useContext, useState } from 'react';
+import React, { useCallback, useContext, useEffect, useState } from 'react';
 import { Button, form } from '@cool/cool-ui';
 import { messageFormStoreDispatcher, messageFormStoreState } from '..';
 import PopInsert from './PopInsert';
@@ -10,16 +10,30 @@ export default ({ item, itemIdx }: { itemIdx: number; item: IMessageItem }) => {
   const { isPreview } = useContext(messageFormStoreState);
   const { onPutItem } = useContext(messageFormStoreDispatcher);
 
-  const [cursorIdx, setCursorIdx] = useState(item.data.content.length);
+  const [cursorIdx, setCursorIdx] = useState(0);
 
-  function handleInsert(insertValue: string) {
-    onPutItem(itemIdx, {
-      ...item,
-      data: {
-        content: `${item.data.content.slice(0, cursorIdx)}${insertValue}${item.data.content.slice(cursorIdx)}`,
-      },
-    });
-  }
+  const handleInsert = useCallback(
+    (insertValue: string) => {
+      let content = insertValue;
+      if (item.data.content && item.data.content.length !== 0) {
+        content = `${item.data.content.slice(0, cursorIdx)}${insertValue}${item.data.content.slice(cursorIdx)}`;
+      }
+
+      onPutItem(itemIdx, {
+        ...item,
+        data: {
+          content,
+        },
+      });
+    },
+    [cursorIdx, item, itemIdx, onPutItem],
+  );
+
+  useEffect(() => {
+    if (item.msgType !== 'text') return;
+
+    setCursorIdx(item.data.content ? item.data.content.length : 0);
+  }, [item.data.content, item.msgType]);
 
   return (
     <form.Article label="文本内容">
