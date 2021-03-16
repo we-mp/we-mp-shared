@@ -153,21 +153,8 @@ function Nav({ pathname }: { pathname: string }) {
   const [activeIdx, setActiveIdx] = useState(-1);
 
   useEffect(() => {
-    console.log(pathname);
-    // // setActiveIdx(getNavInfo(pathname).parentIdx);
-    // let parentIdx = -1;
-    // for (let i = 0; i < NavList.length; i += 1) {
-    //   const item = NavList[i];
-    //   if (item.path === pathname) {
-    //     parentIdx = i;
-    //     break;
-    //   }
-    // }
     const parentIdx = findNavIdx(pathname, NavList);
-
     setActiveIdx(parentIdx);
-
-    console.log(parentIdx);
   }, [pathname]);
 
   return (
