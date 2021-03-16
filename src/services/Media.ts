@@ -39,7 +39,7 @@ export default class {
   ) {
     const nextPage = page;
     const nextPageSize = extraOptions.pageSize ?? 10;
-    const res = await request.get<IMediaImageResData>('/api/platform_image/find_page', {
+    const res = await request.get<IMediaImageResData>(`/api/media/image/mp/list/${mpId}`, {
       params: {
         page: nextPage,
         page_size: nextPageSize,

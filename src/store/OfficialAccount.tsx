@@ -1,5 +1,5 @@
 import services from '@/services';
-import { IOfficialAccountExtraItem } from '@/subtree/shared/src/models/OfficialAccount';
+import { IOfficialAccountExtraItem } from '../models/OfficialAccount';
 import { useImmerState, useMount } from 'cool-hooks';
 import React, { createContext, PropsWithChildren, useContext, useMemo } from 'react';
 import getPrevOrNextDateText from '../libs/getPrevOrNextDateText';
