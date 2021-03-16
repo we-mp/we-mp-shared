@@ -47,7 +47,7 @@ function OfficialAccountList(props: {
                     {item.nickname}
                   </div>
 
-                  {item.updateTime && <div className="official-account-item-updatetime">{item.updateTime}</div>}
+                  {item.time && <div className="official-account-item-updatetime">{item.time}</div>}
                 </div>
               </li>
             );

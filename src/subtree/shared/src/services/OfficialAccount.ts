@@ -3,7 +3,7 @@ import { IOfficeAccountList } from '../models/OfficialAccount';
 
 export default class {
   async getList() {
-    const res = await request.get<IOfficeAccountList>('/api/official_account/find');
+    const res = await request.get<IOfficeAccountList>('/api/official_account/find?page=0&page_size=100');
     return res.data;
   }
 
@@ -12,5 +12,27 @@ export default class {
       ids,
     });
     return res.data;
+  }
+
+  async getMenuUpdateTime(ids: number[]) {
+    const res = await request.post('/api/menu/find_by_official', {
+      ids,
+    });
+    return res.data;
+  }
+
+  async getKeywordUpdateTime(ids: number[]) {
+    const res = await request.post('/api/keyword/find_by_official', {
+      ids,
+    });
+    return res.data;
+  }
+
+  async previewMessage(id: number, messageList: Wechat.Message.IMessageItem[]) {
+    return (await request.post('/api/official_account/preview', { id, messageList })).data;
+  }
+
+  async getPreviewQrCode(id: number) {
+    return (await request.get<{ url: string }>(`/api/official_account/temporary_qr/${id}`)).data;
   }
 }
