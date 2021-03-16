@@ -3,74 +3,7 @@ import { appHistory } from '@ice/stark-app';
 
 import style from './index.module.scss';
 import { Icon } from '@cool/cool-ui';
-import { getNavInfo, INavItem } from '../../navConfig';
-
-const NavList: INavItem[] = [
-  {
-    name: '公众号助手',
-    path: '/reply/keyword',
-    desc: '',
-    child: [
-      {
-        name: '自动回复',
-        path: '/reply/keyword',
-        desc: '',
-        child: [
-          {
-            name: '关键词回复',
-            path: '/reply/keyword',
-            desc: '关键词回复设置',
-            icon: 'keyword',
-          },
-          {
-            name: '关注回复',
-            path: '/reply/subscribe',
-            desc: '关注回复设置',
-            icon: 'follow',
-          },
-        ],
-      },
-      {
-        name: '自定义菜单',
-        path: '/menu/setting',
-        desc: '',
-        child: [
-          {
-            name: '配置自定义菜单',
-            path: '/menu/setting',
-            desc: '支持丰富的触发效果',
-            icon: 'menu',
-          },
-        ],
-      },
-    ],
-  },
-  {
-    name: '消息推送',
-    path: '/message_push/push',
-    desc: '',
-    child: [
-      {
-        name: '智能推送',
-        path: '/message_push/push',
-        desc: '不限次数及推送内容',
-        icon: 'ai',
-      },
-    ],
-  },
-  {
-    name: '公众号管理',
-    desc: '',
-    path: '',
-    child: [
-      {
-        name: '公众号列表',
-        path: '',
-        desc: '',
-      },
-    ],
-  },
-];
+import { INavItem, NavList } from '../../navConfig';
 
 const SubNavItem = ({ item }: { item: INavItem }) => {
   return (
@@ -98,17 +31,7 @@ const SubNavItem = ({ item }: { item: INavItem }) => {
   );
 };
 
-const SubNav = ({
-  show,
-  list,
-  onMouseLeave,
-}: {
-  list: INavItem[];
-  show: boolean;
-  parentPath: string;
-  onMouseLeave: () => void;
-  onClick: (item: INavItem) => void;
-}) => (
+const SubNav = ({ show, list, onMouseLeave }: { list: INavItem[]; show: boolean; onMouseLeave: () => void }) => (
   <div className={style.SubNav} style={{ display: show ? 'block' : 'none' }} onMouseLeave={onMouseLeave}>
     <ul>
       {list.map((item, itemIdx) => {
@@ -129,33 +52,8 @@ const SubNav = ({
   </div>
 );
 
-function findNavIdx(pathname: string, list: INavItem[]) {
-  let parentIdx = -1;
-  for (let i = 0; i < list.length; i += 1) {
-    const item = list[i];
-
-    if (pathname.indexOf(item.path) === 0) {
-      parentIdx = i;
-      break;
-    } else if (item.child) {
-      if (findNavIdx(pathname, item.child) !== -1) {
-        parentIdx = i;
-        break;
-      }
-    }
-  }
-
-  return parentIdx;
-}
-
-function Nav({ pathname }: { pathname: string }) {
+function Nav({ activeIdx }: { activeIdx: number }) {
   const [hoverIdx, setHoverIdx] = useState(-1);
-  const [activeIdx, setActiveIdx] = useState(-1);
-
-  useEffect(() => {
-    const parentIdx = findNavIdx(pathname, NavList);
-    setActiveIdx(parentIdx);
-  }, [pathname]);
 
   return (
     <nav className={style.Nav}>

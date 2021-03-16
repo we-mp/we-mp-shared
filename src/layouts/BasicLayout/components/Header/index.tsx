@@ -5,15 +5,15 @@ import Nav from '../Nav';
 import style from './index.module.scss';
 
 export default ({
-  pathname,
+  activeIdx,
 }: PropsWithChildren<{
-  pathname: string;
+  activeIdx: number;
 }>) => {
   return (
     <>
       <header className={style.Header}>
         <img className={style.Logo} src="https://cdn.qqchat.airdropx.top/we-mp/images/logo.svg" />
-        <Nav pathname={pathname} />
+        <Nav activeIdx={activeIdx} />
         <div className={style.UserInfo}>
           <img className={style.Avatar} src="https://pig-imgs.inairdrop.top/monayCat/static/image/com/avatar_bg.svg" />
         </div>

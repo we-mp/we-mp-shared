@@ -1,36 +1,25 @@
-import { INavItem, getNavInfo } from '@/layouts/BasicLayout/navConfig';
+import { INavItem, getNavInfo, findNavIdx } from '@/layouts/BasicLayout/navConfig';
 import { appHistory } from '@ice/stark';
 import React, { useEffect, useState } from 'react';
 import { Icon } from '@cool/cool-ui';
 
 import style from '../Side/index.module.scss';
 
-function Nav({ pathname, isFold }: { pathname: string; isFold: boolean }) {
+function Nav({ pathname, isFold, navList }: { navList: INavItem[]; isFold: boolean; pathname: string }) {
   const [activeIdx, setActiveIdx] = useState(-1);
-  const [parentNavList, setParentNavList] = useState<INavItem>({
-    name: '',
-    path: '',
-    desc: '',
-    child: [],
-  });
 
   useEffect(() => {
-    const info = getNavInfo(pathname);
-
-    if (info.parentItem) {
-      setParentNavList(info.parentItem);
-      setActiveIdx(info.itemIdx ?? -1);
-    }
-  }, [pathname]);
+    setActiveIdx(findNavIdx(pathname, navList));
+  }, [pathname, navList]);
 
   return (
     <nav className={`${style.Nav} ${style.NavFold}`}>
-      {parentNavList.child?.map((item, itemIdx) => (
+      {navList.map((item, itemIdx) => (
         <div key={item.name}>
           <div
             className={`${style.NavItem} ${itemIdx === activeIdx ? style.NavItemActive : ''}`}
             onClick={() => {
-              appHistory.push(`${parentNavList.path}${item.path}`);
+              appHistory.push(item.path);
             }}
           >
             <i className={style.NavItemIcon}>
