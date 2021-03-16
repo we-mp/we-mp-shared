@@ -31,7 +31,11 @@ export default function BasicLayout({ children, pathname }: { children: React.Re
     <div className={style.BasicLayout}>
       <Header activeIdx={activeIdx} />
       {
-        <PageLayout navList={activeIdx > -1 ? NavList[activeIdx].child : []} pathname={pathname}>
+        <PageLayout
+          nav={NavList[activeIdx]}
+          navList={activeIdx > -1 ? NavList[activeIdx].child : []}
+          pathname={pathname}
+        >
           {children}
         </PageLayout>
       }

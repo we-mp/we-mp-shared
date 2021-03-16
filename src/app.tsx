@@ -4,9 +4,10 @@ import PageLoading from '@/components/PageLoading';
 import FrameworkLayout from '@/layouts/FrameworkLayout';
 
 // TODO
-const isDev = process.env.NODE_ENV !== 'development';
+const isDev = process.env.NODE_ENV === 'development';
 
-const baseUrl = 'http://dev.isairdrop.top';
+// const baseUrl = 'http://dev.isairdrop.top';
+const baseUrl = '';
 
 const apps = [
   {
@@ -46,7 +47,7 @@ const apps = [
     cache: false,
     umd: true,
     url: isDev
-      ? ['http://192.168.31.83:3334/js/index.js', 'http://192.168.31.83:3334/css/index.css']
+      ? ['http://localhost:3334/js/index.js', 'http://localhost:3334/css/index.css']
       : [`${baseUrl}/we_mp_menu/js/index.js`, `${baseUrl}/we_mp_menu/css/index.css`],
   },
 ];

@@ -1,4 +1,5 @@
 import { ComponentType } from 'react';
+import OfficialAccountHelperLayout from '../OfficialAccountHelperLayout';
 import PageLayout from '../PageLayout';
 
 export interface INavItem {
@@ -86,7 +87,7 @@ const NavList: INavItem[] = [
     name: '公众号助手',
     path: '/reply/keyword',
     desc: '',
-
+    layout: OfficialAccountHelperLayout,
     child: [
       {
         name: '自动回复',
