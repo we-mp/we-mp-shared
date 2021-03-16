@@ -3,7 +3,10 @@ import { runApp, IAppConfig } from 'ice';
 import PageLoading from '@/components/PageLoading';
 import FrameworkLayout from '@/layouts/FrameworkLayout';
 
-const isDev = process.env.NODE_ENV === 'development';
+// TODO
+const isDev = process.env.NODE_ENV !== 'development';
+
+const baseUrl = 'http://dev.isairdrop.top';
 
 const apps = [
   {
@@ -14,7 +17,7 @@ const apps = [
     cache: false,
     url: isDev
       ? ['http://localhost:3333/js/index.js', 'http://localhost:3333/css/index.css']
-      : ['/we_mp/js/index.js', '/we_mp/css/index.css'],
+      : [`${baseUrl}/we_mp/js/index.js`, `${baseUrl}/we_mp/css/index.css`],
   },
   {
     path: '/reply/keyword',
@@ -24,7 +27,7 @@ const apps = [
     umd: true,
     url: isDev
       ? ['http://192.168.31.6:3333/js/index.js', 'http://192.168.31.6:3333/css/index.css']
-      : ['/we_mp_keyword/js/index.js', '/we_mp_keyword/css/index.css'],
+      : [`${baseUrl}/we_mp_keyword/js/index.js`, `${baseUrl}/we_mp_keyword/css/index.css`],
   },
   {
     path: '/reply/subscribe',
@@ -34,7 +37,7 @@ const apps = [
     umd: true,
     url: isDev
       ? ['http://192.168.31.6:3334/js/index.js', 'http://192.168.31.6:3334/css/index.css']
-      : ['/we_mp_subscribe/js/index.js', '/we_mp_subscribe/css/index.css'],
+      : [`${baseUrl}/we_mp_subscribe/js/index.js`, `${baseUrl}/we_mp_subscribe/css/index.css`],
   },
   {
     path: '/menu/setting',
@@ -44,7 +47,7 @@ const apps = [
     umd: true,
     url: isDev
       ? ['http://192.168.31.83:3334/js/index.js', 'http://192.168.31.83:3334/css/index.css']
-      : ['/we_mp_menu/js/index.js', '/we_mp_menu/css/index.css'],
+      : [`${baseUrl}/we_mp_menu/js/index.js`, `${baseUrl}/we_mp_menu/css/index.css`],
   },
 ];
 
