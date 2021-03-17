@@ -1,7 +1,9 @@
-import React, { PropsWithChildren, useState } from 'react';
+import React, { PropsWithChildren, useEffect, useState } from 'react';
 import { useMount, useSearchQuery } from 'cool-hooks';
 import { appHistory } from '@ice/stark-app';
 // import { store } from '@ice/stark-data';
+import { event } from '@ice/stark-data';
+import queryString from 'querystring';
 
 import officialAccountStore from '@/subtree/shared/src/store/OfficialAccount';
 
@@ -16,13 +18,23 @@ interface Props {
 function onItemTap(id: number, pathname: string) {
   // console.log(id, pathname);
   if (pathname.indexOf('/menu/setting') === 0) {
-    appHistory.push(`/menu/setting?id=${id}`);
+    event.emit('history', {
+      method: 'push',
+      // path: `/menu/setting?id=${id}`,
+      path: `?id=${id}`,
+    });
+    // appHistory.push(`/menu/setting?id=${id}`);
   }
 }
 
 function OfficialAccountHelper({ children, pathname }: PropsWithChildren<Props>) {
   const officialAccountState = officialAccountStore.useState();
   const [activeId, setActiveId] = useState(-1);
+
+  useEffect(() => {
+    const { id } = queryString.parse(location.search.replace('?', ''));
+    setActiveId(Number(id));
+  }, [location.search]);
 
   return (
     <div className={styles.Layout}>
@@ -33,7 +45,7 @@ function OfficialAccountHelper({ children, pathname }: PropsWithChildren<Props>)
               key={item.id}
               className={`${styles.TabNavItem} ${activeId === item.id && styles.TabNavItemChose}`}
               onClick={() => {
-                setActiveId(item.id);
+                // setActiveId(item.id);
                 onItemTap(item.id, pathname);
               }}
             >

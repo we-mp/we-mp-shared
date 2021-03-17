@@ -14,6 +14,7 @@
     "classnames": "^2.2.5",
     "cool-common-css": "git+https://e.coding.net/frontend-git/frontend/common-css.git",
     "cool-hooks": "git+https://e.coding.net/frontend-git/frontend/hooks.git",
+    "history": "^5.0.0",
     "moment": "^2.24.0",
     "prop-types": "^15.5.8",
     "react": "^17.0.1",
