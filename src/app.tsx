@@ -47,7 +47,7 @@ const apps = [
     cache: false,
     umd: true,
     url: isDev
-      ? ['http://localhost:3334/js/index.js', 'http://localhost:3334/css/index.css']
+      ? ['http://localhost:3021/js/index.js', 'http://localhost:3021/css/index.css']
       : [`${baseUrl}/we_mp_menu/js/index.js`, `${baseUrl}/we_mp_menu/css/index.css`],
   },
 ];
