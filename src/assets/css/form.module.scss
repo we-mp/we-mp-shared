@@ -1,9 +1,10 @@
 .Article {
-  border: 1px solid #eee;
+  border: 1px solid $color-fill1-3;
   padding: 24px;
   border-radius: 6px;
   margin: 16px 0;
   box-shadow: 0 5px 15px rgba(#000, 0.03);
+  background: #fff;
 }
 
 .ArticleFooter {
