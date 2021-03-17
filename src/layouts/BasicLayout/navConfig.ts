@@ -137,19 +137,19 @@ const NavList: INavItem[] = [
       },
     ],
   },
-  {
-    name: '公众号管理',
-    desc: '',
-    path: '/official_account/list',
-    layout: PageLayout,
-    child: [
-      {
-        name: '公众号列表',
-        path: '',
-        desc: '',
-      },
-    ],
-  },
+  // {
+  //   name: '公众号管理',
+  //   desc: '',
+  //   path: '/official_account/list',
+  //   layout: PageLayout,
+  //   child: [
+  //     {
+  //       name: '公众号列表',
+  //       path: '',
+  //       desc: '',
+  //     },
+  //   ],
+  // },
 ];
 
 // function getNavInfo(pathname: string) {

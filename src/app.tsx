@@ -27,7 +27,7 @@ const apps = [
     cache: false,
     umd: true,
     url: isDev
-      ? ['http://192.168.31.6:3333/js/index.js', 'http://192.168.31.6:3333/css/index.css']
+      ? ['http://localhost:3011/js/index.js', 'http://localhost:3011/css/index.css']
       : [`${baseUrl}/we_mp_keyword/js/index.js`, `${baseUrl}/we_mp_keyword/css/index.css`],
   },
   {
@@ -37,7 +37,7 @@ const apps = [
     cache: false,
     umd: true,
     url: isDev
-      ? ['http://192.168.31.6:3334/js/index.js', 'http://192.168.31.6:3334/css/index.css']
+      ? ['http://localhost:3012/js/index.js', 'http://localhost:3012/css/index.css']
       : [`${baseUrl}/we_mp_subscribe/js/index.js`, `${baseUrl}/we_mp_subscribe/css/index.css`],
   },
   {

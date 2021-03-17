@@ -16,15 +16,21 @@ interface Props {
 }
 
 function onItemTap(id: number, pathname: string) {
-  // console.log(id, pathname);
-  if (pathname.indexOf('/menu/setting') === 0) {
-    event.emit('history', {
-      method: 'push',
-      // path: `/menu/setting?id=${id}`,
-      path: `?id=${id}`,
-    });
-    // appHistory.push(`/menu/setting?id=${id}`);
-  }
+  event.emit('history', {
+    method: 'push',
+    // path: `/menu/setting?id=${id}`,
+    path: `?id=${id}`,
+  });
+
+  // // console.log(id, pathname);
+  // if (pathname.indexOf('/menu/setting') === 0) {
+  //   event.emit('history', {
+  //     method: 'push',
+  //     // path: `/menu/setting?id=${id}`,
+  //     path: `?id=${id}`,
+  //   });
+  //   // appHistory.push(`/menu/setting?id=${id}`);
+  // }
 }
 
 function OfficialAccountHelper({ children, pathname }: PropsWithChildren<Props>) {
