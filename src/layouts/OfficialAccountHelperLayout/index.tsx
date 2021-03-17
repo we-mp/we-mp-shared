@@ -35,7 +35,7 @@ function onItemTap(id: number, pathname: string) {
 }
 
 const Nav = ({ pathname, activeId }: { pathname: string; activeId: number }) => {
-  // const officialAccountState = officialAccountStore.useState();
+  const officialAccountState = officialAccountStore.useState();
   // TODO
   // const officialAccountState = {
   //   page: 0,
