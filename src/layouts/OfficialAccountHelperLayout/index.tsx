@@ -56,6 +56,7 @@ const Nav = ({ pathname, activeId }: { pathname: string; activeId: number }) => 
               }}
             />
             <span className={styles.TabNavItemNickname}>{item.nickname}</span>
+            <i className={styles.TabNavItemSplit} />
           </div>
         );
       })}
