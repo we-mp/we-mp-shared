@@ -1,6 +1,8 @@
-import React, { PropsWithChildren, useEffect, useMemo, useState, ComponentType } from 'react';
+import { event } from '@ice/stark-data';
+import { appHistory } from '@ice/stark-app';
+import React, { PropsWithChildren, useEffect, useMemo, useState } from 'react';
+
 import Header from './components/Header';
-// import PageLayout from '../PageLayout';
 
 import style from './index.module.scss';
 import { findNavIdx, NavList } from './navConfig';
@@ -11,9 +13,19 @@ declare global {
   }
 }
 
-export default function BasicLayout({ children, pathname }: { children: React.ReactNode; pathname: string }) {
-  // const { children, pathname } = props;
+function onAppHistoryRequestChange({
+  method,
+  path,
+  jumpOutside,
+}: {
+  method: 'push';
+  path: string;
+  jumpOutside: boolean;
+}) {
+  appHistory[method](path);
+}
 
+export default function BasicLayout({ children, pathname }: { children: React.ReactNode; pathname: string }) {
   const [activeIdx, setActiveIdx] = useState(-1);
   const PageLayout = useMemo(() => {
     return activeIdx !== -1 && NavList[activeIdx].layout
@@ -27,6 +39,13 @@ export default function BasicLayout({ children, pathname }: { children: React.Re
     setActiveIdx(parentIdx);
   }, [pathname]);
 
+  useEffect(() => {
+    event.on('appHistory', onAppHistoryRequestChange);
+    return () => {
+      event.off('appHistory', onAppHistoryRequestChange);
+    };
+  }, []);
+
   return (
     <div className={style.BasicLayout}>
       <Header activeIdx={activeIdx} />
@@ -39,20 +58,6 @@ export default function BasicLayout({ children, pathname }: { children: React.Re
           {children}
         </PageLayout>
       }
-
-      {/* <PageLayout pathname={pathname}>{children}</PageLayout> */}
     </div>
-    // <Shell
-    //   type="brand"
-    //   style={{
-    //     minHeight: '100vh',
-    //   }}
-    // >
-    //   <Shell.Navigation>
-    //     <PageNav pathname={pathname} />
-    //   </Shell.Navigation>
-
-    //   <Shell.Content>{children}</Shell.Content>
-    // </Shell>
   );
 }

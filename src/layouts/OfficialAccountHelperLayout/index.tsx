@@ -1,7 +1,5 @@
 import React, { PropsWithChildren, useEffect, useState } from 'react';
-import { useMount, useSearchQuery } from 'cool-hooks';
-import { appHistory } from '@ice/stark-app';
-// import { store } from '@ice/stark-data';
+
 import { event } from '@ice/stark-data';
 import queryString from 'querystring';
 
@@ -35,14 +33,8 @@ function onItemTap(id: number, pathname: string) {
   // }
 }
 
-const Nav = ({ pathname }: { pathname: string }) => {
+const Nav = ({ pathname, activeId }: { pathname: string; activeId: number }) => {
   const officialAccountState = officialAccountStore.useState();
-  const [activeId, setActiveId] = useState(-1);
-
-  useEffect(() => {
-    const { id } = queryString.parse(location.search.replace('?', ''));
-    setActiveId(Number(id));
-  }, [location.search]);
 
   return (
     <div className={styles.TabNav}>
@@ -70,37 +62,61 @@ const Nav = ({ pathname }: { pathname: string }) => {
   );
 };
 
+const Aside = ({ navList, activeId }: { navList: INavItem[]; activeId: number }) => {
+  return (
+    <div className={styles.Aside}>
+      {navList.map((item) => (
+        <div className={styles.MenuArticle} key={item.name}>
+          <b className={styles.MenuArticleName}>{item.name}</b>
+          <ul className={styles.MenuArticleList}>
+            {item.child?.map((childItem) => (
+              <li
+                className={`${styles.MenuItem} ${childItem.name === '关注回复' ? styles.MenuItemChose : ''}`}
+                key={childItem.name}
+                onClick={() => {
+                  event.emit('history', {
+                    method: 'push',
+                    jumpOutside: true,
+                    path: `${item.path}?id=${activeId}`,
+                  });
+                  // appHistory.push('/reply/keyword?id=4');
+                }}
+              >
+                <Icon type={childItem.icon} className={styles.MenuItemIcon} size={16} />
+                <span className={styles.MenuItemName}>{childItem.name}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  );
+};
+
 function OfficialAccountHelper({ children, pathname, navList }: PropsWithChildren<Props>) {
+  const [activeId, setActiveId] = useState(-1);
+
+  useEffect(() => {
+    const { id } = queryString.parse(location.search.replace('?', ''));
+    setActiveId(Number(id));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [location.search]);
+
   return (
     <div className={styles.Layout}>
-      <Nav pathname={pathname} />
+      <Nav pathname={pathname} activeId={activeId} />
       <div className={styles.Container}>
-        <div className={styles.Aside}>
-          {navList.map((item) => (
-            <div className={styles.MenuArticle} key={item.name}>
-              <b className={styles.MenuArticleName}>{item.name}</b>
-              <ul className={styles.MenuArticleList}>
-                {item.child?.map((childItem) => (
-                  <li
-                    className={`${styles.MenuItem} ${childItem.name === '关注回复' ? styles.MenuItemChose : ''}`}
-                    key={childItem.name}
-                  >
-                    <Icon type={childItem.icon} className={styles.MenuItemIcon} size={16} />
-                    <span className={styles.MenuItemName}>{childItem.name}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
+        <Aside navList={navList} activeId={activeId} />
         <div className={styles.Page}>{children}</div>
       </div>
     </div>
   );
 }
 
-export default ({ children, ...props }: PropsWithChildren<Props>) => (
-  <officialAccountStore.Provider>
-    <OfficialAccountHelper {...props}>{children}</OfficialAccountHelper>
-  </officialAccountStore.Provider>
-);
+export default ({ children, ...props }: PropsWithChildren<Props>) => {
+  return (
+    <officialAccountStore.Provider>
+      <OfficialAccountHelper {...props}>{children}</OfficialAccountHelper>
+    </officialAccountStore.Provider>
+  );
+};
