@@ -1,5 +1,4 @@
 import { useHistory } from 'ice';
-import queryString from 'querystring';
 import { event } from '@ice/stark-data';
 import React, { useEffect } from 'react';
 
@@ -7,7 +6,7 @@ function Jump() {
   const history = useHistory();
 
   useEffect(() => {
-    event.emit('appHistory', JSON.parse(queryString.parse(history.location.search.replace('?', '')).payload as string));
+    event.emit('appHistory', history.location.state.payload);
   }, []);
 
   return <div>Jump</div>;
