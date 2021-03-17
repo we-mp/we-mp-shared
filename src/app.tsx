@@ -3,7 +3,6 @@ import { runApp, IAppConfig } from 'ice';
 import PageLoading from '@/components/PageLoading';
 import FrameworkLayout from '@/layouts/FrameworkLayout';
 
-// TODO
 const isDev = process.env.NODE_ENV === 'development';
 
 // const baseUrl = 'http://dev.isairdrop.top';

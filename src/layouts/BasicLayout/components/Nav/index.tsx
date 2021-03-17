@@ -11,6 +11,7 @@ const SubNavItem = ({ item }: { item: INavItem }) => {
       className={style.SubNavItem}
       key={item.name}
       onClick={() => {
+        if (location.pathname.indexOf(item.path) === 0) return;
         appHistory.push(`${item.path}`);
       }}
     >
@@ -65,6 +66,7 @@ function Nav({ activeIdx }: { activeIdx: number }) {
               setHoverIdx(itemIdx);
             }}
             onClick={() => {
+              if (location.pathname.indexOf(item.path) === 0) return;
               setHoverIdx(-1);
               appHistory.push(`${item.path}`);
             }}
