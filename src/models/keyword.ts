@@ -9,10 +9,10 @@ export type IReplyKeywordsPlanStatus =
   | 'delete' // 已删除
   | 'runing'; // 已启用
 
-/** 关键词同步类型 */
+/** 关键词复制类型 */
 export type IReplyKeywordsPlanSyncType =
-  | 'all' // 同步所有
-  | 'one'; // 同步一个
+  | 'all' // 复制所有
+  | 'one'; // 复制一个
 
 export interface IReplyKeywordsItem {
   /** 关键词名称 */
@@ -62,7 +62,7 @@ export interface IGetReplyKeywordsPlanListRes {
   list: IGetReplyKeywordsPlanListItem[];
 }
 
-/** 关键词同步检查结果 */
+/** 关键词复制检查结果 */
 export interface IReplyKeywordsPlanSyncRepeatItem {
   officialId: number;
   officialName: string;
