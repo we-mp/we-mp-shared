@@ -6,8 +6,9 @@ import queryString from 'querystring';
 import officialAccountStore from '@/subtree/shared/src/store/OfficialAccount';
 
 import styles from './index.module.scss';
-import { INavItem } from '../BasicLayout/navConfig';
+import { findNavIdx, INavItem } from '../BasicLayout/navConfig';
 import { Icon } from '@alifd/next';
+import { appHistory } from '@ice/stark';
 
 interface Props {
   nav: INavItem;
@@ -63,23 +64,35 @@ const Nav = ({ pathname, activeId }: { pathname: string; activeId: number }) => 
 };
 
 const Aside = ({ navList, activeId }: { navList: INavItem[]; activeId: number }) => {
+  const [activeIdx, setActiveIdx] = useState(-1);
+  const [childActiveIdx, setChildActiveIdx] = useState(-1);
+
+  useEffect(() => {
+    const parentIdx = findNavIdx(location.pathname, navList);
+    setActiveIdx(parentIdx);
+    if (parentIdx > -1 && navList[parentIdx].child) {
+      setChildActiveIdx(findNavIdx(location.pathname, navList[parentIdx].child!));
+    }
+  }, [location.pathname]);
+
   return (
     <div className={styles.Aside}>
-      {navList.map((item) => (
+      {navList.map((item, itemIdx) => (
         <div className={styles.MenuArticle} key={item.name}>
           <b className={styles.MenuArticleName}>{item.name}</b>
           <ul className={styles.MenuArticleList}>
-            {item.child?.map((childItem) => (
+            {item.child?.map((childItem, childItemIdx) => (
               <li
-                className={`${styles.MenuItem} ${childItem.name === '关注回复' ? styles.MenuItemChose : ''}`}
+                className={`${styles.MenuItem} ${
+                  itemIdx === activeIdx && childItemIdx === childActiveIdx ? styles.MenuItemChose : ''
+                }`}
                 key={childItem.name}
                 onClick={() => {
                   event.emit('history', {
                     method: 'push',
                     jumpOutside: true,
-                    path: `${item.path}?id=${activeId}`,
+                    path: `${childItem.path}?id=${activeId}`,
                   });
-                  // appHistory.push('/reply/keyword?id=4');
                 }}
               >
                 <Icon type={childItem.icon} className={styles.MenuItemIcon} size={16} />
