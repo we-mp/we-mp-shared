@@ -1,33 +1,87 @@
-import { Icon } from '@cool/cool-ui';
-import { useUnmount } from 'cool-hooks';
+import { Balloon, Icon } from '@cool/cool-ui';
+import { useMount, usePersistFn, useUnmount } from 'cool-hooks';
 import { event } from '@ice/stark-data';
 import React, { useEffect, useRef, useState } from 'react';
-import officialAccountStore from '@/subtree/shared/src/store/OfficialAccount';
 
 import styles from './index.module.scss';
+import services from '@/services';
+import { IGroupOfficeAccountList, IOfficeAccountItem } from '@/subtree/shared/src/models/OfficialAccount';
 
-function onItemTap(id: number, pathname: string) {
-  event.emit('history', {
-    method: 'push',
-    // path: `/menu/setting?id=${id}`,
-    path: `?id=${id}`,
-  });
-}
+const Controller = ({ onScrollBack, onScrollNext }: { onScrollBack: () => void; onScrollNext: () => void }) => {
+  return (
+    <div className={styles.TabNavController}>
+      <div className={styles.TabNavControllerBtn} onClick={onScrollBack}>
+        <Icon type="arrow-left" size={14} />
+      </div>
+      <div className={styles.TabNavControllerBtn} onClick={onScrollNext}>
+        <Icon type="arrow-right" size={14} />
+      </div>
+    </div>
+  );
+};
+
+const TabArticle = ({
+  item,
+  activeId,
+  onItemTap,
+}: {
+  item: IOfficeAccountItem;
+  activeId: number;
+  onItemTap: () => void;
+}) => {
+  return (
+    <Balloon.Tooltip
+      align="t"
+      delay={600}
+      className="next-tooltip-black"
+      trigger={
+        <div className={`${styles.TabNavItem} ${activeId === item.id && styles.TabNavItemChose}`} onClick={onItemTap}>
+          <i
+            className={styles.TabNavItemAvatar}
+            style={{
+              backgroundImage: `url(${item.headImg})`,
+            }}
+          />
+          <span className={styles.TabNavItemNickname}>{item.nickname}</span>
+          <i className={styles.TabNavItemSplit} />
+        </div>
+      }
+    >
+      {item.nickname}
+    </Balloon.Tooltip>
+  );
+};
 
 const Tab = ({ pathname, activeId }: { pathname: string; activeId: number }) => {
-  const officialAccountState = officialAccountStore.useState();
-
   const [slideX, setSlideX] = useState(0);
   const [showController, setShowController] = useState(false);
   const listRef = useRef<HTMLDivElement>(null);
   const listWrapperRef = useRef<HTMLDivElement>(null);
+  const [state, setState] = useState<IGroupOfficeAccountList>({
+    page: 10,
+    pageSize: 10,
+    total: 0,
+    last: false,
+    list: [],
+  });
+
+  const initData = usePersistFn(async () => {
+    const res = await services.groupOfficial.getList();
+    setState(res);
+  });
+
+  useMount(() => {
+    initData();
+  });
 
   useEffect(() => {
-    setShowController(listRef.current?.clientWidth > listWrapperRef.current?.clientWidth);
-  }, [officialAccountState]);
+    setShowController((listRef.current?.clientWidth ?? 0) > (listWrapperRef.current?.clientWidth ?? 0));
+  }, [state]);
 
   useUnmount(() => {
+    // @ts-ignore ref.Current
     listRef.current = null;
+    // @ts-ignore ref.Current
     listWrapperRef.current = null;
   });
 
@@ -43,54 +97,65 @@ const Tab = ({ pathname, activeId }: { pathname: string; activeId: number }) => 
         }}
         ref={listRef}
       >
-        {officialAccountState.list.map((item) => {
-          return (
-            <div
-              key={item.id}
-              className={`${styles.TabNavItem} ${activeId === item.id && styles.TabNavItemChose}`}
-              onClick={() => {
-                // setActiveId(item.id);
-                onItemTap(item.id, pathname);
-              }}
-            >
-              <i
-                className={styles.TabNavItemAvatar}
-                style={{
-                  backgroundImage: `url(${item.headImg})`,
-                }}
-              />
-              <span className={styles.TabNavItemNickname}>{item.nickname}</span>
-              <i className={styles.TabNavItemSplit} />
-            </div>
-          );
+        {state.list.map((item) => {
+          return item.officialInfoList.length ? (
+            <section key={item.id} className={styles.GroupSection}>
+              <p className={styles.GroupSectionName}>
+                {item.name}
+                <Balloon.Tooltip
+                  className="next-tooltip-black"
+                  style={{
+                    display: item ? 'block' : 'none',
+                  }}
+                  trigger={
+                    <span
+                      className={styles.GroupSectionType}
+                      style={{
+                        background: '#ECC043',
+                        color: '#FFFFFF',
+                        borderColor: '#ECC043',
+                      }}
+                    >
+                      影
+                    </span>
+                  }
+                >
+                  影子组内的所有账号将自动保持同步设置
+                </Balloon.Tooltip>
+              </p>
+              {item.officialInfoList.map((childItem) => (
+                <TabArticle
+                  item={childItem}
+                  key={childItem.id}
+                  activeId={activeId}
+                  onItemTap={() => {
+                    event.emit('history', {
+                      method: 'push',
+                      path: `?id=${childItem.id}`,
+                    });
+                  }}
+                />
+              ))}
+            </section>
+          ) : null;
         })}
       </div>
-      <div className={styles.TabNavController}>
-        <div
-          className={styles.TabNavControllerBtn}
-          onClick={() => {
-            setSlideX((prevState) => {
-              if (prevState >= -100) return 0;
-              return prevState + 100;
-            });
-          }}
-        >
-          <Icon type="arrow-left" size={14} />
-        </div>
-        <div
-          className={styles.TabNavControllerBtn}
-          onClick={() => {
-            setSlideX((prevState) => {
-              if (prevState + listRef.current!.clientWidth < listWrapperRef.current!.clientWidth) {
-                return listWrapperRef.current!.clientWidth - listRef.current!.clientWidth;
-              }
-              return prevState - 100;
-            });
-          }}
-        >
-          <Icon type="arrow-right" size={14} />
-        </div>
-      </div>
+      <Controller
+        onScrollBack={() => {
+          setSlideX((prevState) => {
+            if (prevState >= -100) return 0;
+            return prevState + 100;
+          });
+        }}
+        onScrollNext={() => {
+          setSlideX((prevState) => {
+            if (prevState + listRef.current!.clientWidth < listWrapperRef.current!.clientWidth) {
+              return listWrapperRef.current!.clientWidth - listRef.current!.clientWidth;
+            }
+            return prevState - 100;
+          });
+        }}
+      />
     </div>
   );
 };
