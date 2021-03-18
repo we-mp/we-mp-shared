@@ -49,6 +49,16 @@ const apps = [
       ? ['http://localhost:3021/js/index.js', 'http://localhost:3021/css/index.css']
       : [`${baseUrl}/we_mp_menu/js/index.js`, `${baseUrl}/we_mp_menu/css/index.css`],
   },
+  {
+    path: '/official_account/list',
+    title: '公众号列表',
+    sandbox: true,
+    cache: false,
+    umd: true,
+    url: isDev
+      ? ['http://localhost:3212/js/index.js', 'http://localhost:3212/css/index.css']
+      : [`${baseUrl}/we_mp_official_account_list/js/index.js`, `${baseUrl}/we_mp_official_account_list/css/index.css`],
+  },
 ];
 
 const appConfig: IAppConfig = {
