@@ -1,10 +1,5 @@
-import { usePersistFn } from 'ahooks';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { History } from 'stateshot';
-
-// interface Json {
-//   [key: string]: string | number | boolean | Json | Json[];
-// }
 
 interface StateWrapper<T> {
   data: T;
