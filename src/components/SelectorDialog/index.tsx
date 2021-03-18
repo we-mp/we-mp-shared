@@ -51,7 +51,7 @@ function SelectorDialog({
       <div className={styles.Selector} ref={dialogSelector}>
         <div className={styles.Aside}>
           {asideTop !== undefined ? <div className={styles.AsideTop}>{asideTop}</div> : null}
-          <div className={styles.AsideContent}>{aside}</div>
+          <div className={`${styles.AsideContent} scroll-bar-pretty`}>{aside}</div>
         </div>
         <div className={styles.Container}>
           <header className={styles.Header}>
