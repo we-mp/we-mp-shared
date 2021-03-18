@@ -55,6 +55,8 @@ export interface IOfficeAccountItem {
   open_store: string;
   funcInfo: number[];
   businessInfo: { open_card: string; open_pay: string; open_scan: string; open_shake: string; open_store: string };
+  masterId: number;
+  isMaster: boolean;
 }
 
 /** 公众号列表 */
@@ -77,6 +79,7 @@ export interface IGroupOfficeAccountItem {
   officialInfoList: IOfficeAccountItem[];
   officialNum: number;
   userID: number;
+  masterId: number; // 服务端暂时没有返回
 }
 export interface IGroupOfficeAccountList {
   page: number;
