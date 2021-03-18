@@ -77,8 +77,8 @@ export interface IGroupOfficeAccountItem {
   id: number;
   name: string;
   officialInfoList: IOfficeAccountItem[];
-  officialNum: number;
-  userID: number;
+  // officialNum: number;
+  // userID: number;
   masterId: number; // 服务端暂时没有返回
 }
 export interface IGroupOfficeAccountList {
