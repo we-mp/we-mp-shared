@@ -1,0 +1,160 @@
+.Selector {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 0 0 60px;
+  box-sizing: border-box;
+}
+
+.SelectorFooter {
+  position: absolute;
+  z-index: 0;
+  width: calc(100% - 15px);
+  // top: calc(100% - 152px);
+  bottom: 0;
+  left: 0;
+  padding: 16px 24px;
+  // flex-shrink: 0;
+  &::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 50px;
+    pointer-events: none;
+    background-image: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0.35) 2%,
+      rgba(255, 255, 255, 0.61) 7%,
+      rgba(255, 255, 255, 0.79) 16%,
+      rgba(255, 255, 255, 0.91) 30%,
+      rgba(255, 255, 255, 0.97) 48%,
+      rgba(255, 255, 255, 1) 71%,
+      #ffffff 100%
+    );
+  }
+}
+
+.MenuList {
+  width: 208px;
+  margin: 24px auto;
+}
+.MenuItem {
+  display: flex;
+  align-items: center;
+  width: 208px;
+  margin: 0 0 16px;
+  padding: 16px 24px;
+  opacity: 1;
+  border-radius: 8px;
+  opacity: 1;
+  font-size: 16px;
+  font-family: PingFangSC, PingFangSC-Semibold;
+  font-weight: 600;
+  text-align: left;
+  color: #37352f;
+  line-height: 22px;
+  letter-spacing: 0px;
+  box-sizing: border-box;
+  cursor: pointer;
+  &:hover {
+    color: #2254f4;
+  }
+}
+
+.MenuItemChose {
+  background: #ffffff;
+  color: #2254f4;
+}
+
+.ListWrapper {
+  height: 100%;
+  overflow: scroll;
+}
+
+.List {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 16px;
+}
+.Item {
+  display: flex;
+  align-items: center;
+  width: 240px;
+  height: 80px;
+  margin: 8px;
+  padding: 0 16px;
+  box-sizing: border-box;
+  opacity: 1;
+  background: #ffffff;
+  border: 1px solid #e6e7eb;
+  border-radius: 6px;
+  box-shadow: 0px 2px 4px 0px rgba(0, 0, 0, 0.04);
+  cursor: pointer;
+  &:hover {
+    .ItemName {
+      color: #2254f4;
+    }
+  }
+}
+
+.ItemRadio {
+  display: block;
+  width: 16px;
+  height: 16px;
+  opacity: 1;
+  border: 1px solid #dcdee3;
+  border-radius: 5px;
+}
+
+.ItemAvatar {
+  width: 44px;
+  height: 44px;
+  opacity: 1;
+  margin: 0 0 0 16px;
+  border-radius: 50%;
+  background: #f7f8f9 no-repeat center;
+  background-size: cover;
+}
+
+.ItemName {
+  display: block;
+  margin: 0 0 0 12px;
+  width: 82px;
+  height: 22px;
+  opacity: 1;
+  font-size: 14px;
+  font-family: PingFangSC, PingFangSC-Medium;
+  font-weight: 500;
+  text-align: left;
+  color: #37352f;
+  line-height: 22px;
+  letter-spacing: 0px;
+}
+
+.ItemRadioIcon {
+  display: block;
+  width: 12px;
+  height: 12px;
+  color: #fff;
+  font-size: 12px;
+  transform: scale(0.5) translate3d(-2px, -5px, 0);
+  // &:before {
+  //   font-size: 12px;
+  // }
+}
+
+.ItemChose {
+  border: 2px solid #2254f4;
+  .ItemRadio {
+    background: #2254f4;
+    border: 1px solid #2254f4;
+  }
+  .ItemName {
+    color: #2254f4;
+  }
+}

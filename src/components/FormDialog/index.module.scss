@@ -1,0 +1,33 @@
+.Container {
+  width: 520px;
+}
+
+.Header {
+  padding: 24px;
+}
+
+.HeaderTitle {
+  display: block;
+  font-weight: bold;
+  font-size: 20px;
+  color: $color-text1-4;
+}
+
+.HeaderDesc {
+  font-size: 13px;
+  color: $color-text1-3;
+  line-height: 1.5;
+  margin: 8px 0 0 0;
+}
+
+.Footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #f7f8fa;
+  padding: 12px 24px;
+}
+
+.FooterBtn {
+  margin: 0 0 0 12px;
+}
