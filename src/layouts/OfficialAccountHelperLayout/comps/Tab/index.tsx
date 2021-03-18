@@ -1,7 +1,7 @@
 import { Balloon, Icon } from '@cool/cool-ui';
 import { useMount, usePersistFn, useUnmount } from 'cool-hooks';
 import { event } from '@ice/stark-data';
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 
 import styles from './index.module.scss';
 import services from '@/services';
@@ -91,7 +91,7 @@ const Tab = ({ pathname, activeId }: { pathname: string; activeId: number }) => 
       ref={listWrapperRef}
     >
       <div
-        className={styles.TabNav}
+        className={`${styles.TabNav}`}
         style={{
           transform: `translate3d(${slideX}px,0,0)`,
         }}
@@ -99,18 +99,21 @@ const Tab = ({ pathname, activeId }: { pathname: string; activeId: number }) => 
       >
         {state.list.map((item) => {
           return item.officialInfoList.length ? (
-            <section key={item.id} className={styles.GroupSection}>
+            <section
+              key={item.id}
+              className={`${styles.GroupSection} ${
+                item.id === 0 && state.list.length === 1 ? styles.GroupSectionUnGroup : ''
+              }`}
+            >
               <p className={styles.GroupSectionName}>
                 {item.name}
                 <Balloon.Tooltip
                   className="next-tooltip-black"
-                  style={{
-                    display: item ? 'block' : 'none',
-                  }}
                   trigger={
                     <span
                       className={styles.GroupSectionType}
                       style={{
+                        display: item.masterId > 0 ? 'block' : 'none',
                         background: '#ECC043',
                         color: '#FFFFFF',
                         borderColor: '#ECC043',
