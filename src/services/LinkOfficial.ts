@@ -14,4 +14,8 @@ export default class {
       slaveIds: [],
     });
   }
+
+  async check(id: number) {
+    return (await request.put(`/api/official_account/relation/check/${id}`)).data;
+  }
 }
