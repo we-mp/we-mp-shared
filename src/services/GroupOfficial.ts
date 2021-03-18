@@ -4,7 +4,13 @@ import { IGroupOfficeAccountList } from '../models/OfficialAccount';
 export default class {
   async getList() {
     const res = await request.get<IGroupOfficeAccountList>('/api/group_official/page?page=0&page_size=100');
-    return res.data;
+    const result: IGroupOfficeAccountList = res.data;
+
+    result.list.forEach((item, itemIdx) => {
+      result.list[itemIdx].masterId = item.officialInfoList.find((childItem) => childItem.masterId > 0)?.masterId ?? -1;
+    });
+
+    return result;
   }
   async create(name: string) {
     const res = await request.post<IGroupOfficeAccountList>('/api/group_official/insert', {
