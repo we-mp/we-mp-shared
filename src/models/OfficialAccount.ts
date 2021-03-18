@@ -69,3 +69,19 @@ export interface IOfficeAccountList {
 export interface IOfficialAccountExtraItem extends IOfficeAccountItem {
   time?: string;
 }
+
+/** 按分组公众号列表 */
+export interface IGroupOfficeAccountItem {
+  id: number;
+  name: string;
+  officialInfoList: IOfficeAccountItem[];
+  officialNum: number;
+  userID: number;
+}
+export interface IGroupOfficeAccountList {
+  page: number;
+  pageSize: number;
+  total: number;
+  last: boolean;
+  list: IGroupOfficeAccountItem[];
+}
