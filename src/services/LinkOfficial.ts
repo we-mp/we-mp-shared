@@ -7,4 +7,11 @@ export default class {
       slaveIds,
     });
   }
+
+  async cancelGroup(masterId: number) {
+    await request.post('/api/official_account/relation/insert', {
+      masterId,
+      slaveIds: [],
+    });
+  }
 }
