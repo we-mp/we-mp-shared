@@ -70,7 +70,7 @@ function setInitialQueryId(id: number, retryTimes = 0) {
     setTimeout(() => {
       switchQueryId(id);
       setInitialQueryId(id, retryTimes + 1);
-    }, 0);
+    }, 100);
   }
 }
 
