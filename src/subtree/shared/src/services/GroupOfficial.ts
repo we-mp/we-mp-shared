@@ -6,8 +6,20 @@ export default class {
     const res = await request.get<IGroupOfficeAccountList>('/api/group_official/page?page=0&page_size=100');
     const result: IGroupOfficeAccountList = res.data;
 
+    // 临时兼容影子组
+    // STEP: 找出组里面的masterId
+    // STEP: 将组的主号，放在最前面
     result.list.forEach((item, itemIdx) => {
-      result.list[itemIdx].masterId = item.officialInfoList.find((childItem) => childItem.isMaster)?.id ?? -1;
+      const masterIdx = item.officialInfoList.findIndex((childItem) => childItem.isMaster);
+
+      result.list[itemIdx].masterId = -1;
+      if (masterIdx > -1) {
+        const masterItem = item.officialInfoList[masterIdx];
+
+        result.list[itemIdx].masterId = masterItem.id;
+        result.list[itemIdx].officialInfoList.splice(masterIdx, 1);
+        result.list[itemIdx].officialInfoList = [masterItem, ...result.list[itemIdx].officialInfoList];
+      }
     });
 
     return result;
