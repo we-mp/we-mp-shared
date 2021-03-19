@@ -70,8 +70,17 @@ const Tab = ({ pathname, activeId }: { pathname: string; activeId: number }) => 
     setState(res);
   });
 
+  const handleReloadTab = usePersistFn(() => {
+    initData();
+  });
+
   useMount(() => {
     initData();
+    event.on('officialAccountHelperLayout/reloadTab', handleReloadTab);
+  });
+
+  useUnmount(() => {
+    event.off('officialAccountHelperLayout/reloadTab', handleReloadTab);
   });
 
   useEffect(() => {
