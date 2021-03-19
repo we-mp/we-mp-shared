@@ -38,10 +38,10 @@ export default class {
     });
   }
 
-  async moveTo(groupId: number, officialIds: number[]) {
-    await request.post<IGroupOfficeAccountList>('/api/group_official/insert_relation', {
+  async moveTo(groupId: number, targetId: number) {
+    await request.put<IGroupOfficeAccountList>('/api/group_official/move', {
       groupId,
-      officialIds,
+      targetId,
     });
   }
 }
