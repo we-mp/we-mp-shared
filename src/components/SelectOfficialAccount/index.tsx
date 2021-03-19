@@ -1,5 +1,5 @@
 import { useMount } from 'cool-hooks';
-import React, { useState } from 'react';
+import React, { PropsWithChildren, useState } from 'react';
 import { Dialog, Button } from '@cool/cool-ui';
 
 import { IOfficeAccountItem } from 'src/models/OfficialAccount';
@@ -13,7 +13,12 @@ interface ISelectOfficialAccountProps {
   list?: IOfficeAccountItem[];
 }
 
-const SelectOfficialAccount = ({ onClose, onSubmit, initialChoseIds = [], list }: ISelectOfficialAccountProps) => {
+const SelectOfficialAccount = ({
+  onClose,
+  onSubmit,
+  initialChoseIds = [],
+  list,
+}: PropsWithChildren<ISelectOfficialAccountProps>) => {
   const [choseIds, setChoseIds] = useState<number[]>(initialChoseIds);
   const [visible, setVisible] = useState(false);
 

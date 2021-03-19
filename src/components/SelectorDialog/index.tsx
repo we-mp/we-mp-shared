@@ -1,45 +1,58 @@
+import { useMount } from 'react-use';
 import { Dialog, Button } from '@cool/cool-ui';
-import React, { PropsWithChildren, ReactElement, useEffect, useRef } from 'react';
+import React, { PropsWithChildren, ReactElement, useRef } from 'react';
 
 import styles from './index.module.scss';
+
+function initHeight(dialogSelector: HTMLDivElement, times = 0) {
+  if (times > 5) return;
+
+  const parentNode = dialogSelector!.parentNode! as HTMLDivElement;
+  if (parentNode.style.maxHeight) {
+    parentNode.style.height = parentNode.style.maxHeight;
+  } else {
+    setTimeout(() => {
+      initHeight(dialogSelector, times + 1);
+    }, 100);
+  }
+}
 
 function SelectorDialog({
   footerRight,
   aside,
   asideTop,
   children,
+  onSubmit,
+  onCancel,
 }: PropsWithChildren<{
   asideTop?: ReactElement;
   aside?: ReactElement;
   footerRight?: ReactElement;
+  onSubmit?: () => void;
+  onCancel?: () => void;
 }>) {
   const dialogSelector = useRef<null | HTMLDivElement>(null);
 
-  useEffect(() => {
-    dialogSelector.current?.parentNode?.style.height = dialogSelector.current?.parentNode?.style.maxHeight;
-  }, []);
+  useMount(() => {
+    initHeight(dialogSelector.current!);
+  });
+
+  // useEffect(() => {
+  //   console.log(dialogSelector.current?.parentNode?.style.maxHeight);
+  //   dialogSelector.current?.parentNode?.style.height = dialogSelector.current?.parentNode?.style.maxHeight;
+  // }, [dialogSelector.current]);
 
   return (
     <Dialog
       closeMode={['esc', 'mask']}
       footer={
         <footer className={styles.Footer}>
-          <div className={styles.FooterRight}>
-            {footerRight}
-            <div className={styles.ChoseInfo}>
-              <span className={styles.ChoseInfoTitle}>已选择 2个</span>
-              <ul className={styles.ChoseInfoList}>
-                <li className={styles.ChoseInfoItem} />
-                <li className={styles.ChoseInfoItem} />
-                <li className={styles.ChoseInfoItem} />
-              </ul>
-            </div>
-          </div>
+          <div className={styles.FooterRight}>{footerRight}</div>
           <div className={styles.FooterLeft}>
-            <Button size="large" type="primary" className={styles.FooterBtn}>
+            <Button size="large" type="primary" className={styles.FooterBtn} onClick={onSubmit}>
               确 定
             </Button>
-            <Button size="large" className={styles.FooterBtn} type="secondary">
+            <Button size="large" className={styles.FooterBtn} type="secondary" onClick={onCancel}>
               取 消
             </Button>
           </div>
@@ -47,6 +60,8 @@ function SelectorDialog({
       }
       className="next-dialog-no-padding"
       visible
+      isFullScreen={false}
+      shouldUpdatePosition
     >
       <div className={styles.Selector} ref={dialogSelector}>
         <div className={styles.Aside}>

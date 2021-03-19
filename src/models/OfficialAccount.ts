@@ -55,8 +55,9 @@ export interface IOfficeAccountItem {
   open_store: string;
   funcInfo: number[];
   businessInfo: { open_card: string; open_pay: string; open_scan: string; open_shake: string; open_store: string };
-  masterId: number;
   isMaster: boolean;
+  haveRelation: boolean;
+  masterInfo: IGroupOfficeAccountItem;
 }
 
 /** 公众号列表 */

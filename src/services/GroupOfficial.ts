@@ -7,7 +7,7 @@ export default class {
     const result: IGroupOfficeAccountList = res.data;
 
     result.list.forEach((item, itemIdx) => {
-      result.list[itemIdx].masterId = item.officialInfoList.find((childItem) => childItem.masterId > 0)?.masterId ?? -1;
+      result.list[itemIdx].masterId = item.officialInfoList.find((childItem) => childItem.isMaster)?.id ?? -1;
     });
 
     return result;
