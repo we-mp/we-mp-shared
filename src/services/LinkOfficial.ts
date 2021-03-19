@@ -17,10 +17,10 @@ export default class {
     return (await request.put<IOfficeAccountItem>(`/api/official_account/relation/check/${id}`)).data;
   }
 
-  async changeMaster(masterId: number, newMasterId: number) {
+  async changeMaster(oldMasterId: number, newMasterId: number) {
     return (
       await request.put('/api/official_account/relation/adjustment', {
-        masterId,
+        oldMasterId,
         newMasterId,
       })
     ).data;

@@ -72,8 +72,9 @@ export const useLinkCover = () => {
   });
 
   const initLinkState = usePersistFn(async (id: number) => {
-    const res = await services.linkOfficial.check(id);
+    if(id <= 0) return;
 
+    const res = await services.linkOfficial.check(id);
     setLinkState({
       coverVisible: res.haveRelation && id !== res.masterInfo.id,
       masterInfo: {
