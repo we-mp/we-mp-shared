@@ -1,93 +1,25 @@
-import { Balloon, form, Icon, Menu } from '@cool/cool-ui';
+import { form, Message, MessageProps } from '@cool/cool-ui';
 import { usePersistFn, useMount } from 'cool-hooks';
-import React, { PropsWithChildren, useEffect, useMemo, useRef, useState } from 'react';
+import React, { PropsWithChildren, useEffect, useMemo, useState } from 'react';
 
 import services from '../../../../../services';
 import { IGroupOfficeAccountItem, IGroupOfficeAccountList, IOfficeAccountItem } from '../../models/OfficialAccount';
 
 import SelectorDialog from '../SelectorDialog';
+import ChoseInfo from './Comps/ChoseInfo';
+import Item from './Comps/Item';
+import MenuItem from './Comps/MenuItem';
 
 import styles from './index.module.scss';
 
-const Item = ({ item, isChose, onClick }: { item: IOfficeAccountItem; isChose: boolean; onClick: () => void }) => {
-  const inInLinkGroup = useMemo(() => item.haveRelation, [item.haveRelation]);
-  const isMaster = useMemo(() => item.isMaster, [item.isMaster]);
-
-  return (
-    <li
-      className={`${styles.Item} ${isChose && styles.ItemChose} ${inInLinkGroup && !isMaster && styles.ItemDisable}`}
-      onClick={() => {
-        if (inInLinkGroup && !isMaster) return;
-        onClick();
-      }}
-    >
-      <i className={styles.ItemRadio}>
-        <Icon type="select" className={styles.ItemRadioIcon} />
-      </i>
-      <i
-        className={styles.ItemAvatar}
-        style={{
-          backgroundImage: `url(${item.headImg})`,
-        }}
-      />
-      <b className={styles.ItemName}>{item.nickname}</b>
-      {item.isMaster && (
-        <span
-          className={styles.GroupArticleTagItem}
-          style={{
-            flexShrink: 0,
-            color: '#C6A138',
-            backgroundColor: '#FFFAEA',
-          }}
-        >
-          主号
-        </span>
-      )}
-
-      <Balloon.Tooltip
-        style={{
-          display: inInLinkGroup && !isMaster ? 'block' : 'none',
-        }}
-        className="next-tooltip-black"
-        trigger={<span className={styles.ItemTooltip} />}
-      >
-        影子组必须保存相同的选择状态，请通过主号选择
-      </Balloon.Tooltip>
-    </li>
-  );
-};
-
-const ChoseInfo = ({ list }: { list: IOfficeAccountItem[] }) => {
-  return (
-    <div className={styles.ChoseInfo}>
-      <span className={styles.ChoseInfoTitle}>已选择 {list.length}个</span>
-      <ul className={styles.ChoseInfoList}>
-        {list.map((item) => (
-          <Balloon.Tooltip
-            key={item.id}
-            trigger={
-              <li
-                className={styles.ChoseInfoItem}
-                key={item.id}
-                style={{
-                  backgroundImage: `url(${item.headImg})`,
-                }}
-              />
-            }
-            className="next-tooltip-black"
-          >
-            {item.nickname}
-          </Balloon.Tooltip>
-        ))}
-      </ul>
-    </div>
-  );
-};
-
 function OfficialAccountSelector({
+  title = '公众号选择器',
+  messageProps,
   onSubmit,
   onCancel,
 }: PropsWithChildren<{
+  title?: string;
+  messageProps?: MessageProps;
   onSubmit?: (choseIds: number[]) => void;
   onCancel?: () => void;
 }>) {
@@ -257,51 +189,20 @@ function OfficialAccountSelector({
 
   return (
     <SelectorDialog
+      title={title}
+      headerRight={messageProps && <Message {...messageProps} />}
       aside={
         <ul className={styles.MenuList}>
-          {/* <li className={`${styles.MenuItem} ${menuChoseIdx === 0 && styles.MenuItemChose}`}>全部公众号 (0/10)</li> */}
           {list.map((item, itemIdx) => (
-            <li
-              className={`${styles.MenuItem} ${menuChoseIdx === itemIdx && styles.MenuItemChose}`}
+            <MenuItem
               key={item.id}
-              onClick={() => {
+              item={item}
+              choseIds={choseIds}
+              isChose={menuChoseIdx === itemIdx}
+              onItemTap={() => {
                 setMenuChoseIdx(itemIdx);
               }}
-              style={{
-                display: item.officialInfoList.length ? 'flex' : 'none',
-              }}
-            >
-              <b
-                style={{
-                  fontWeight: 500,
-                }}
-              >
-                {item.name}
-              </b>
-              <Balloon.Tooltip
-                className="next-tooltip-black"
-                trigger={
-                  <span
-                    className={styles.GroupSectionType}
-                    style={{
-                      display: item.masterId > 0 ? 'block' : 'none',
-                      background: '#ECC043',
-                      color: '#FFFFFF',
-                      borderColor: '#ECC043',
-                      margin: 0,
-                    }}
-                  >
-                    影
-                  </span>
-                }
-              >
-                影子组内的所有账号将自动保持同步设置
-              </Balloon.Tooltip>
-              <span style={{ margin: '0 0 0 4px', display: 'inline-block' }}>
-                ({item.officialInfoList.filter((childItem) => choseIds.includes(childItem.id)).length}/
-                {item.officialInfoList.length})
-              </span>
-            </li>
+            />
           ))}
         </ul>
       }
