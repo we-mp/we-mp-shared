@@ -58,6 +58,8 @@ export interface IOfficeAccountItem {
   isMaster: boolean;
   haveRelation: boolean;
   masterInfo: IOfficeAccountItem;
+  activityFansNum: number;
+  fansNum: number;
 }
 
 /** 公众号列表 */
