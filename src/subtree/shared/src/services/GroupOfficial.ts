@@ -2,9 +2,21 @@ import request from '@/libs/request';
 import { IGroupOfficeAccountList } from '../models/OfficialAccount';
 
 export default class {
-  async getList() {
+  async getList({ hideEmptyGroup }: { hideEmptyGroup?: boolean }) {
     const res = await request.get<IGroupOfficeAccountList>('/api/group_official/page?page=0&page_size=100');
     const result: IGroupOfficeAccountList = res.data;
+
+    // STEP: 按需删除数组
+    if (hideEmptyGroup) {
+      result.list.forEach((item) => {
+        if (!item.officialInfoList.length) {
+          result.list.splice(
+            result.list.findIndex((childItem) => childItem.id === item.id),
+            1,
+          );
+        }
+      });
+    }
 
     // 临时兼容影子组
     // STEP: 找出组里面的masterId
