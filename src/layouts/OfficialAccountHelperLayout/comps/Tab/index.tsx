@@ -68,10 +68,13 @@ function getCurrentQueryId() {
 function setInitialQueryId(id: number, retryTimes = 0) {
   if (retryTimes > 10) return;
   if (!getCurrentQueryId()) {
-    setTimeout(() => {
-      switchQueryId(id);
-      setInitialQueryId(id, retryTimes + 1);
-    }, 100);
+    setTimeout(
+      () => {
+        switchQueryId(id);
+        setInitialQueryId(id, retryTimes + 1);
+      },
+      retryTimes === 0 ? 100 : 300,
+    );
   }
 }
 
