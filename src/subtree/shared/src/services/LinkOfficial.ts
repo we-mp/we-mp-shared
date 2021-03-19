@@ -10,14 +10,20 @@ export default class {
   }
 
   async cancelGroup(masterId: number) {
-    await request.post('/api/official_account/relation/insert', {
-      masterId,
-      slaveIds: [],
-    });
+    await request.delete(`/api/official_account/relation/delete/${masterId}`);
   }
 
   async check(id: number) {
     return (await request.put<IOfficeAccountItem>(`/api/official_account/relation/check/${id}`)).data;
+  }
+
+  async changeMaster(masterId: number, newMasterId: number) {
+    return (
+      await request.put('/api/official_account/relation/adjustment', {
+        masterId,
+        newMasterId,
+      })
+    ).data;
   }
 
   async cancel(masterId: number, slaveId: number) {
