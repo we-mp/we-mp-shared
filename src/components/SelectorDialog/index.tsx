@@ -20,11 +20,13 @@ function initHeight(dialogSelector: HTMLDivElement, times = 0) {
 function SelectorDialog({
   footerRight,
   aside,
+  title,
   asideTop,
   children,
   onSubmit,
   onCancel,
 }: PropsWithChildren<{
+  title?: string;
   asideTop?: ReactElement;
   aside?: ReactElement;
   footerRight?: ReactElement;
@@ -70,7 +72,7 @@ function SelectorDialog({
         </div>
         <div className={styles.Container}>
           <header className={styles.Header}>
-            <b className={styles.HeaderTitle}>公众号选择器</b>
+            <b className={styles.HeaderTitle}>{title}</b>
           </header>
           <div className={styles.Content}>{children}</div>
         </div>

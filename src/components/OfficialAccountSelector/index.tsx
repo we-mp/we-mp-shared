@@ -257,6 +257,7 @@ function OfficialAccountSelector({
 
   return (
     <SelectorDialog
+      title="公众号选择器"
       aside={
         <ul className={styles.MenuList}>
           {/* <li className={`${styles.MenuItem} ${menuChoseIdx === 0 && styles.MenuItemChose}`}>全部公众号 (0/10)</li> */}
