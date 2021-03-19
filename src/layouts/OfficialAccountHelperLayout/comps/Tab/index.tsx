@@ -7,6 +7,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import styles from './index.module.scss';
 import services from '@/services';
 import { IGroupOfficeAccountList, IOfficeAccountItem } from '@/subtree/shared/src/models/OfficialAccount';
+import { NavList } from '@/layouts/BasicLayout/navConfig';
 
 const Controller = ({ onScrollBack, onScrollNext }: { onScrollBack: () => void; onScrollNext: () => void }) => {
   return (
@@ -96,6 +97,23 @@ const Tab = ({ pathname, activeId }: { pathname: string; activeId: number }) => 
   const handleReloadTab = usePersistFn(() => {
     initData();
   });
+
+  // CANDO: 暂时没想到什么好方法
+  useEffect(() => {
+    if (!getCurrentQueryId()) {
+      const pathnameArray: string[] = [];
+      NavList.find((item) => item.name === '公众号助手')?.child?.forEach((item) => {
+        item.child?.forEach((childItem) => pathnameArray.push(childItem.path));
+      });
+
+      if (!pathnameArray.some((item) => location.pathname.indexOf(item) === 0)) return;
+
+      const id = state.list[0]?.officialInfoList[0]?.id;
+      if (id) {
+        setInitialQueryId(id);
+      }
+    }
+  }, [location.search]);
 
   useMount(() => {
     initData();
