@@ -23,6 +23,7 @@ function SelectorDialog({
   title,
   asideTop,
   children,
+  headerRight,
   onSubmit,
   onCancel,
 }: PropsWithChildren<{
@@ -30,6 +31,7 @@ function SelectorDialog({
   asideTop?: ReactElement;
   aside?: ReactElement;
   footerRight?: ReactElement;
+  headerRight?: ReactElement;
   onSubmit?: () => void;
   onCancel?: () => void;
 }>) {
@@ -73,6 +75,7 @@ function SelectorDialog({
         <div className={styles.Container}>
           <header className={styles.Header}>
             <b className={styles.HeaderTitle}>{title}</b>
+            {headerRight}
           </header>
           <div className={styles.Content}>{children}</div>
         </div>
