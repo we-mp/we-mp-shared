@@ -1,4 +1,5 @@
 import { Balloon, Icon } from '@cool/cool-ui';
+import queryString from 'querystring';
 import { useMount, usePersistFn, useUnmount } from 'cool-hooks';
 import { event } from '@ice/stark-data';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
@@ -32,7 +33,7 @@ const TabArticle = ({
   return (
     <Balloon.Tooltip
       align="t"
-      delay={600}
+      delay={800}
       className="next-tooltip-black"
       trigger={
         <div className={`${styles.TabNavItem} ${activeId === item.id && styles.TabNavItemChose}`} onClick={onItemTap}>
@@ -52,6 +53,27 @@ const TabArticle = ({
   );
 };
 
+function switchQueryId(id: number) {
+  event.emit('history', {
+    method: 'push',
+    path: `?id=${id}`,
+  });
+}
+
+function getCurrentQueryId() {
+  return queryString.parse(location.search.replace('?', '')).id;
+}
+
+function setInitialQueryId(id: number, retryTimes = 0) {
+  if (retryTimes > 10) return;
+  if (!getCurrentQueryId()) {
+    setTimeout(() => {
+      switchQueryId(id);
+      setInitialQueryId(id, retryTimes + 1);
+    }, 0);
+  }
+}
+
 const Tab = ({ pathname, activeId }: { pathname: string; activeId: number }) => {
   const [slideX, setSlideX] = useState(0);
   const [showController, setShowController] = useState(false);
@@ -66,7 +88,8 @@ const Tab = ({ pathname, activeId }: { pathname: string; activeId: number }) => 
   });
 
   const initData = usePersistFn(async () => {
-    const res = await services.groupOfficial.getList();
+    const res = await services.groupOfficial.getList({ hideEmptyGroup: true });
+    setInitialQueryId(res.list[0]?.officialInfoList[0]?.id);
     setState(res);
   });
 
@@ -141,10 +164,7 @@ const Tab = ({ pathname, activeId }: { pathname: string; activeId: number }) => 
                   key={childItem.id}
                   activeId={activeId}
                   onItemTap={() => {
-                    event.emit('history', {
-                      method: 'push',
-                      path: `?id=${childItem.id}`,
-                    });
+                    switchQueryId(childItem.id);
                   }}
                 />
               ))}
