@@ -55,6 +55,11 @@ export interface IOfficeAccountItem {
   open_store: string;
   funcInfo: number[];
   businessInfo: { open_card: string; open_pay: string; open_scan: string; open_shake: string; open_store: string };
+  isMaster: boolean;
+  haveRelation: boolean;
+  masterInfo: IOfficeAccountItem;
+  activityFansNum: number;
+  fansNum: number;
 }
 
 /** 公众号列表 */
@@ -68,4 +73,21 @@ export interface IOfficeAccountList {
 
 export interface IOfficialAccountExtraItem extends IOfficeAccountItem {
   time?: string;
+}
+
+/** 按分组公众号列表 */
+export interface IGroupOfficeAccountItem {
+  id: number;
+  name: string;
+  officialInfoList: IOfficeAccountItem[];
+  // officialNum: number;
+  // userID: number;
+  masterId: number; // 服务端暂时没有返回
+}
+export interface IGroupOfficeAccountList {
+  page: number;
+  pageSize: number;
+  total: number;
+  last: boolean;
+  list: IGroupOfficeAccountItem[];
 }

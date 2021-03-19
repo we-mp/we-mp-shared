@@ -35,4 +35,8 @@ export default class {
   async getPreviewQrCode(id: number) {
     return (await request.get<{ url: string }>(`/api/official_account/temporary_qr/${id}`)).data;
   }
+
+  async delete(id: number) {
+    return (await request.delete(`/api/official_account/delete/${id}`)).data;
+  }
 }
