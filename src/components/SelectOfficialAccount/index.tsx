@@ -1,10 +1,9 @@
 import { useMount } from 'cool-hooks';
-import React, { PropsWithChildren, useState } from 'react';
 import { Dialog, Button } from '@cool/cool-ui';
-
-import { IOfficeAccountItem } from 'src/models/OfficialAccount';
+import React, { PropsWithChildren, useState } from 'react';
 
 import styles from './index.module.scss';
+import { IOfficeAccountItem } from '../../models/OfficialAccount';
 
 interface ISelectOfficialAccountProps {
   onClose?: () => void;
