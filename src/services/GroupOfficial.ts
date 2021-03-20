@@ -8,14 +8,7 @@ export default class {
 
     // STEP: 按需删除数组
     if (hideEmptyGroup) {
-      result.list.forEach((item) => {
-        if (!item.officialInfoList.length) {
-          result.list.splice(
-            result.list.findIndex((childItem) => childItem.id === item.id),
-            1,
-          );
-        }
-      });
+      result.list = result.list.filter((item) => item.officialInfoList.length);
     }
 
     // 临时兼容影子组
