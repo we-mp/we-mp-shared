@@ -4,6 +4,7 @@ import PageLoading from '@/components/PageLoading';
 import FrameworkLayout from '@/layouts/FrameworkLayout';
 
 const isDev = process.env.NODE_ENV === 'development';
+const isUseDevUrl = true;
 
 // const baseUrl = 'http://dev.isairdrop.top';
 const baseUrl = '';
@@ -16,7 +17,11 @@ const apps = [
     umd: true,
     cache: false,
     url: isDev
-      ? ['http://localhost:3031/js/index.js', 'http://localhost:3031/css/index.css']
+      ? [
+          ...(isUseDevUrl
+            ? ['http://localhost:3031/js/index.js', 'http://localhost:3031/css/index.css']
+            : ['http://localhost:3031/js/index.js', 'http://localhost:3031/css/index.css']),
+        ]
       : [`${baseUrl}/we_mp/js/index.js`, `${baseUrl}/we_mp/css/index.css`],
   },
   {
