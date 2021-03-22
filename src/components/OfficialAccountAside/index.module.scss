@@ -1,0 +1,168 @@
+.Aside {
+  width: 240px;
+  box-shadow: 1px 0px 0px 0px #ebeced;
+}
+
+.Header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 72px;
+  border-bottom: 1px solid #ebeced;
+}
+
+.Tab {
+  // margin: 16px;
+  margin: 12px 0 0;
+}
+
+.Group {
+  // padding: 12px 0;
+}
+
+.GroupArticle {
+  margin: 8px 0 16px;
+}
+
+.GroupArticleHeader {
+  display: flex;
+  align-items: center;
+  opacity: 1;
+  font-size: 14px;
+  padding: 8px;
+  font-weight: 400;
+  text-align: left;
+  color: #37352f;
+  line-height: 20px;
+  letter-spacing: 0px;
+  cursor: pointer;
+  &:hover {
+    color: #2254f4;
+    // background: rgba(#2254f4, 0.04);
+  }
+}
+
+.GroupArticleContainer {
+  position: relative;
+  margin-top: -8px;
+}
+
+.GroupArticleName {
+  display: block;
+  margin: 0 0 0 4px;
+}
+
+.GroupList {
+  margin: 8px 0;
+  padding: 0 16px;
+}
+
+.GroupItem {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: 4px;
+  padding: 8px;
+  margin: 4px 0;
+  width: 100%;
+  box-sizing: border-box;
+  cursor: pointer;
+  &:hover {
+    .GroupItemName {
+      color: #2254f4;
+    }
+  }
+}
+
+.GroupItemAvatar {
+  display: block;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  opacity: 1;
+  border-radius: 4px;
+  background: #d4d5f2 no-repeat center;
+  background-size: cover;
+}
+
+.GroupItemInfo {
+  margin: 0 0 0 8px;
+  padding: 0;
+  width: 100%;
+}
+
+.GroupItemDesc {
+  display: block;
+  margin: 2px 0 0 0;
+  padding: 0;
+  font-size: 12px;
+  font-weight: 400;
+  text-align: left;
+  color: #9ca0a9;
+  line-height: 14px;
+  letter-spacing: 0px;
+  transform: scale(0.9);
+  transform-origin: 0 50%;
+}
+
+.GroupItemName {
+  font-size: 14px;
+  color: #4e565d;
+  font-weight: 400;
+  text-align: left;
+
+  line-height: 20px;
+  letter-spacing: 0px;
+}
+
+.GroupItemChose {
+  background: rgba(#2254f4, 0.04);
+  .GroupItemName {
+    color: #2254f4;
+  }
+}
+
+.Link {
+  .GroupArticleContainer {
+    margin-top: -16px;
+    margin-left: 32px;
+    &::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1px;
+      height: 100%;
+      border-left: 1px solid #ebeced;
+    }
+
+    .GroupItem {
+      margin-top: 0;
+      margin-bottom: 0;
+
+      &::before {
+        content: '';
+        position: absolute;
+        left: -16px;
+        top: 50%;
+        width: 16px;
+        height: 1px;
+        border-top: 1px solid #ebeced;
+      }
+    }
+
+    .GroupItemAvatar {
+      width: 24px;
+      height: 24px;
+    }
+
+    .GroupItemName {
+      font-size: 12px;
+    }
+
+    .GroupItemDesc {
+      display: none;
+    }
+  }
+}

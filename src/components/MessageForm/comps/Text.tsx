@@ -69,7 +69,7 @@ export default ({ item, itemIdx }: { itemIdx: number; item: IMessageItem }) => {
         }}
       />
 
-      <div style={{ display: 'flex', alignItems: 'center', paddingTop: '12px' }}>
+      <div style={{ display: isPreview ? 'none' : 'flex', alignItems: 'center', paddingTop: '12px' }}>
         <div style={{ fontSize: '12px', color: '#A2A6AD', marginRight: '12px' }}>点击插入</div>
         <Button.Group size="small">
           <Button>

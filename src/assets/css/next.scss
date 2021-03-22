@@ -1,7 +1,58 @@
+// Button
 .next-btn {
   font-weight: 500;
 }
 
+// Loading
+.next-loading-fixed {
+  .next-loading-tip {
+    position: fixed;
+  }
+}
+
+.next-loading-full {
+  display: block;
+  height: 100%;
+  .next-loading-wrap {
+    height: 100%;
+  }
+}
+
+.next-loading-opacity-60 {
+  .next-loading-masker {
+    opacity: 0.6;
+  }
+}
+
+.next-loading-clickable {
+  &.next-loading.next-open {
+    pointer-events: unset;
+  }
+}
+
+// Dialog
+.next-dialog-no-padding {
+  .next-dialog-body {
+    padding: 0;
+  }
+  .next-dialog-footer {
+    padding: 0;
+  }
+}
+
+.next-dialog-quick .next-dialog-body {
+  // padding: 20px 20px 20px 20px;
+  padding: 24px 24px 24px 24px;
+}
+
+// .next-dialog-body-flex-column {
+//   .next-dialog-body {
+//     display: flex;
+//     flex-direction: column;
+//   }
+// }
+
+// Split Button
 .next-split-btn-trigger {
   padding: 0 8px !important;
   border-left-color: rgba(0, 0, 0, 0.1) !important;
@@ -14,19 +65,33 @@
   }
 }
 
+// Overlay
 .next-overlay-wrapper .next-overlay-inner {
   margin-top: 4px;
 }
 
+// Radio
 .next-radio-button > label.checked .next-radio-label {
   font-weight: 500;
 }
 
+.next-radio-group-full {
+  display: flex !important;
+  .next-radio-wrapper {
+    width: 100%;
+  }
+  .next-radio-label {
+    text-align: center;
+  }
+}
+
+// Form
 .next-form-preview {
   font-size: 14px;
   color: $color-text1-5;
 }
 
+// TimePicker
 .next-time-picker2-menu:not(:last-child) {
   border-right: 1px solid $color-line1-1 !important;
 }
@@ -45,6 +110,13 @@
   border-radius: 100px;
 }
 
+.next-date-picker2-input {
+  .next-input {
+    background: transparent;
+  }
+}
+
+// Table
 .next-table {
   border: none !important;
 }
@@ -52,7 +124,15 @@
 .next-table td {
   border-right: none !important;
 }
+.next-table td .next-table-cell-wrapper {
+  padding: 16px;
+}
 
+.next-table th .next-table-cell-wrapper {
+  white-space: nowrap;
+}
+
+// Message
 .next-message.message-filled {
   padding: 14px 18px !important;
 
@@ -105,44 +185,80 @@
   }
 }
 
-.next-radio-group-full {
-  display: flex !important;
-  .next-radio-wrapper {
-    width: 100%;
+// Ballon
+.next-balloon-tooltip.next-tooltip-black {
+  background: rgba(#333336, 0.96);
+  color: #fff;
+  border: none;
+  .next-balloon-arrow {
+    .next-balloon-arrow-content {
+      border: none;
+      background: rgba(#333336, 0.96);
+      border-radius: 1px;
+    }
   }
-  .next-radio-label {
+}
+
+// PopMenu
+.next-balloon.next-pop-menu {
+  padding: 0;
+  .next-menu {
+    box-shadow: none;
+    border: none;
+  }
+}
+
+// Tabs
+.next-tabs-capsule.next-tab-capsule {
+  .next-tabs-nav {
+    padding: 4px;
+    background: #f2f3f7;
+    border-radius: 6px;
+  }
+  .next-tabs-tab {
+    border: none !important;
+    color: #636c78;
+  }
+  .next-tabs-tab-inner {
     text-align: center;
+    font-size: 14px;
+  }
+}
+.next-tabs-capsule.next-tab-capsule > .next-tabs-bar .next-tabs-tab.active {
+  z-index: 1;
+  color: #33383e;
+  font-weight: 600;
+  background-color: #fff;
+  border-radius: 4px !important;
+  border: none;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+  &:hover {
+    background: #fff;
   }
 }
 
-.next-date-picker2-input {
-  .next-input {
-    background: transparent;
+.next-small.next-tab-capsule {
+  .next-tabs-tab-inner {
+    text-align: center;
+    font-size: 12px;
   }
 }
 
-.next-loading-fixed {
-  .next-loading-tip {
-    position: fixed;
-  }
+.next-tabs-capsule.next-tab-capsule > .next-tabs-bar .next-tabs-tab:hover {
+  cursor: pointer;
+  color: #21242a;
+  background-color: unset;
 }
 
-.next-loading-full {
-  display: block;
-  height: 100%;
-  .next-loading-wrap {
-    height: 100%;
-  }
-}
-
+// Icon
 @font-face {
   font-family: 'next'; /* project id 2413764 */
-  src: url('//at.alicdn.com/t/font_2413764_73nj2od1qgv.eot');
-  src: url('//at.alicdn.com/t/font_2413764_73nj2od1qgv.eot?#iefix') format('embedded-opentype'),
-    url('//at.alicdn.com/t/font_2413764_73nj2od1qgv.woff2') format('woff2'),
-    url('//at.alicdn.com/t/font_2413764_73nj2od1qgv.woff') format('woff'),
-    url('//at.alicdn.com/t/font_2413764_73nj2od1qgv.ttf') format('truetype'),
-    url('//at.alicdn.com/t/font_2413764_73nj2od1qgv.svg#next') format('svg');
+  src: url('//at.alicdn.com/t/font_2413764_4666h6ptpwk.eot');
+  src: url('//at.alicdn.com/t/font_2413764_4666h6ptpwk.eot?#iefix') format('embedded-opentype'),
+    url('//at.alicdn.com/t/font_2413764_4666h6ptpwk.woff2') format('woff2'),
+    url('//at.alicdn.com/t/font_2413764_4666h6ptpwk.woff') format('woff'),
+    url('//at.alicdn.com/t/font_2413764_4666h6ptpwk.ttf') format('truetype'),
+    url('//at.alicdn.com/t/font_2413764_4666h6ptpwk.svg#next') format('svg');
 }
 
 .next-icon-move-up {
@@ -191,5 +307,19 @@
   &:before {
     font-family: 'next';
     content: '\e633';
+  }
+}
+
+.next-icon-wechat {
+  &:before {
+    font-family: 'next';
+    content: '\e625';
+  }
+}
+
+.next-icon-link {
+  &:before {
+    font-family: 'next';
+    content: '\e645';
   }
 }

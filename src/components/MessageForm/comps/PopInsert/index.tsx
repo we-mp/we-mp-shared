@@ -1,7 +1,5 @@
-import { Balloon } from '@alifd/next';
-import { BalloonProps } from '@alifd/next/types/balloon';
 import React, { PropsWithChildren, useMemo, useState } from 'react';
-import { form, Button } from '@cool/cool-ui';
+import { form, Button, Balloon, BalloonProps } from '@cool/cool-ui';
 import styles from './index.module.scss';
 
 const { Input } = form;
