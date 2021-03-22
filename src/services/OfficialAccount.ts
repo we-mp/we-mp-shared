@@ -1,28 +1,28 @@
 import request from '@/libs/request';
-import { IOfficeAccountList } from '../models/OfficialAccount';
+import { IOfficeAccountList, IOfficeAccountUpdateTimeList } from '../models/OfficialAccount';
 
 export default class {
   async getList() {
-    const res = await request.get<IOfficeAccountList>('/api/official_account/find?page=0&page_size=100');
+    const res = await request.get<IResponse<IOfficeAccountList>>('/api/official_account/find?page=0&page_size=100');
     return res.data;
   }
 
   async getSubscribeUpdateTime(ids: number[]) {
-    const res = await request.post('/api/subscription/find_by_official', {
+    const res = await request.post<IResponse<IOfficeAccountUpdateTimeList>>('/api/subscription/find_by_official', {
       ids,
     });
     return res.data;
   }
 
   async getMenuUpdateTime(ids: number[]) {
-    const res = await request.post('/api/menu/find_by_official', {
+    const res = await request.post<IResponse<IOfficeAccountUpdateTimeList>>('/api/menu/find_by_official', {
       ids,
     });
     return res.data;
   }
 
   async getKeywordUpdateTime(ids: number[]) {
-    const res = await request.post('/api/keyword/find_by_official', {
+    const res = await request.post<IResponse<IOfficeAccountUpdateTimeList>>('/api/keyword/find_by_official', {
       ids,
     });
     return res.data;
@@ -33,7 +33,7 @@ export default class {
   }
 
   async getPreviewQrCode(id: number) {
-    return (await request.get<{ url: string }>(`/api/official_account/temporary_qr/${id}`)).data;
+    return (await request.get<IResponse<{ url: string }>>(`/api/official_account/temporary_qr/${id}`)).data;
   }
 
   async delete(id: number) {

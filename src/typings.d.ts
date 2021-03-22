@@ -59,6 +59,14 @@ interface IResponse<T> {
   message: string;
 }
 
+interface IPage<T> {
+  page: number;
+  pageSize: number;
+  total: number;
+  last: boolean;
+  list: T[];
+}
+
 // function mixinStore<T extends Array<{ initialState: any }>>(storeArray: T) {
 //   const a = storeArray.map((item) => item.initialState);
 //   const b = a.reduce((prev, current) => ({ ...prev, ...current })) as UnionToIntersection<T[number]['initialState']>;
