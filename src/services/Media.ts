@@ -10,7 +10,7 @@ export default class {
   ) {
     const nextPage = page;
     const nextPageSize = extraOptions.pageSize ?? 10;
-    const res = await request.get<IMediaImageResData>('/api/platform_image/find_page', {
+    const res = await request.get<IResponse<IMediaImageResData>>('/api/platform_image/find_page', {
       params: {
         page: nextPage,
         page_size: nextPageSize,
@@ -22,7 +22,7 @@ export default class {
   async postLocalImage(file: File) {
     const formData = new FormData();
     formData.append('image', file);
-    const res = await request.post<IMediaImageItem>('/api/platform_image/insert', formData, {
+    const res = await request.post<IResponse<IMediaImageItem>>('/api/platform_image/insert', formData, {
       headers: {
         'Content-Type': 'multipart/form-data',
       },
@@ -39,7 +39,7 @@ export default class {
   ) {
     const nextPage = page;
     const nextPageSize = extraOptions.pageSize ?? 10;
-    const res = await request.get<IMediaImageResData>(`/api/media/image/mp/list/${mpId}`, {
+    const res = await request.get<IResponse<IMediaImageResData>>(`/api/media/image/mp/list/${mpId}`, {
       params: {
         page: nextPage,
         page_size: nextPageSize,

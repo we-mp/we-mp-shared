@@ -61,7 +61,7 @@ const Provider = ({ children }: PropsWithChildren<{}>) => {
 
   useMount(() => {
     const initData = async () => {
-      const res = await services.officialAccount.getList();
+      const { data: res } = await services.officialAccount.getList();
       dispatcher.setList(res.list);
     };
 
