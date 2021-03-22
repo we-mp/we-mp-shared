@@ -7,7 +7,7 @@ import {
 
 export default class {
   async getPlanList(id: number, page: number, pageSize: number) {
-    const res = await request.get<IGetReplyKeywordsPlanListRes>('/api/keyword/find', {
+    const res = await request.get<IResponse<IGetReplyKeywordsPlanListRes>>('/api/keyword/find', {
       params: {
         target_official_id: id,
         page,
@@ -26,7 +26,7 @@ export default class {
   }
 
   async getPlanDetail(id: number) {
-    const res = await request.get<IGetReplyKeywordsPlan>(`/api/keyword/get/${id}`);
+    const res = await request.get<IResponse<IGetReplyKeywordsPlan>>(`/api/keyword/get/${id}`);
     return res.data;
   }
 
@@ -74,7 +74,7 @@ export default class {
     if (planId) {
       checkObj.id = planId;
     }
-    const res = await request.put<IReplyKeywordsPlanSyncRepeat>('/api/keyword/check_sync', {
+    const res = await request.put<IResponse<IReplyKeywordsPlanSyncRepeat>>('/api/keyword/check_sync', {
       ...checkObj,
     });
 
