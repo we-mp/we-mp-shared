@@ -3,8 +3,8 @@ import { IGroupOfficeAccountList } from '../models/OfficialAccount';
 
 export default class {
   async getList({ hideEmptyGroup }: { hideEmptyGroup?: boolean } = {}) {
-    const res = await request.get<IGroupOfficeAccountList>('/api/group_official/page?page=0&page_size=100');
-    const result: IGroupOfficeAccountList = res.data;
+    const res = await request.get<IResponse<IGroupOfficeAccountList>>('/api/group_official/page?page=0&page_size=100');
+    const result: IGroupOfficeAccountList = res.data.data;
 
     // STEP: 按需删除数组
     if (hideEmptyGroup) {
@@ -30,14 +30,14 @@ export default class {
     return result;
   }
   async create(name: string) {
-    const res = await request.post<IGroupOfficeAccountList>('/api/group_official/insert', {
+    const res = await request.post<IResponse<IGroupOfficeAccountList>>('/api/group_official/insert', {
       name,
     });
     return res.data;
   }
 
   async rename(id: number, name: string) {
-    const res = await request.put<IGroupOfficeAccountList>('/api/group_official/update', {
+    const res = await request.put<IResponse<IGroupOfficeAccountList>>('/api/group_official/update', {
       id,
       name,
     });
@@ -45,18 +45,18 @@ export default class {
   }
 
   async delete(id: number) {
-    await request.delete<IGroupOfficeAccountList>(`/api/group_official/delete/${id}`);
+    await request.delete<IResponse<IGroupOfficeAccountList>>(`/api/group_official/delete/${id}`);
   }
 
   async moveOut(groupId: number, officialIds: number[]) {
-    await request.put<IGroupOfficeAccountList>('/api/group_official/delete_relation', {
+    await request.put<IResponse<IGroupOfficeAccountList>>('/api/group_official/delete_relation', {
       groupId,
       officialIds,
     });
   }
 
   async moveTo(groupId: number, targetId: number) {
-    await request.put<IGroupOfficeAccountList>('/api/group_official/move', {
+    await request.put<IResponse<IGroupOfficeAccountList>>('/api/group_official/move', {
       groupId,
       targetId,
     });

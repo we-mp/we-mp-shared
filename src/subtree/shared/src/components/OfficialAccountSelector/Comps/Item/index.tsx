@@ -5,15 +5,28 @@ import { IOfficeAccountItem } from '@/subtree/shared/src/models/OfficialAccount'
 
 import styles from './index.module.scss';
 
-export default ({ item, isChose, onClick }: { item: IOfficeAccountItem; isChose: boolean; onClick: () => void }) => {
-  const inInLinkGroup = useMemo(() => item.haveRelation, [item.haveRelation]);
-  const isMaster = useMemo(() => item.isMaster, [item.isMaster]);
+export default ({
+  item,
+  isChose,
+  disableLinkChildChoose,
+  onClick,
+}: {
+  item: IOfficeAccountItem;
+  isChose: boolean;
+  disableLinkChildChoose?: boolean;
+  onClick: () => void;
+}) => {
+  const isDisableLinkChildChoose = useMemo(() => disableLinkChildChoose && item.haveRelation && !item.isMaster, [
+    disableLinkChildChoose,
+    item.haveRelation,
+    item.isMaster,
+  ]);
 
   return (
     <li
-      className={`${styles.Item} ${isChose && styles.ItemChose} ${inInLinkGroup && !isMaster && styles.ItemDisable}`}
+      className={`${styles.Item} ${isChose && styles.ItemChose} ${isDisableLinkChildChoose && styles.ItemDisable}`}
       onClick={() => {
-        if (inInLinkGroup && !isMaster) return;
+        if (isDisableLinkChildChoose) return;
         onClick();
       }}
     >
@@ -42,7 +55,7 @@ export default ({ item, isChose, onClick }: { item: IOfficeAccountItem; isChose:
 
       <Balloon.Tooltip
         style={{
-          display: inInLinkGroup && !isMaster ? 'block' : 'none',
+          display: isDisableLinkChildChoose ? 'block' : 'none',
         }}
         className="next-tooltip-black"
         trigger={<span className={styles.ItemTooltip} />}

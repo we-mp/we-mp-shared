@@ -37,14 +37,18 @@ export default forwardRef(
         let res = LIST_DEFAULt;
         if (type === 'mp') {
           if (mpId) {
-            res = await services.media.getOfficialImageList(mpId, page, {
-              pageSize,
-            });
+            res = (
+              await services.media.getOfficialImageList(mpId, page, {
+                pageSize,
+              })
+            ).data;
           }
         } else {
-          res = await services.media.getLocalImageList(page, {
-            pageSize,
-          });
+          res = (
+            await services.media.getLocalImageList(page, {
+              pageSize,
+            })
+          ).data;
         }
 
         setState((draft) => {
