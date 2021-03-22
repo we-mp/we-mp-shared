@@ -53,7 +53,7 @@ type SpreadConst<A extends readonly [...any]> = A extends readonly [infer L, ...
 
 type UnionToIntersection<T> = (T extends any ? (x: T) => any : never) extends (x: infer R) => any ? R : never;
 
-interface IResopnse<T> {
+interface IResponse<T> {
   code: number;
   data: T;
   message: string;
