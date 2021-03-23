@@ -3962,7 +3962,7 @@ cookie@^0.4.0:
 
 "cool-hooks@git+https://e.coding.net/frontend-git/frontend/hooks.git":
   version "1.0.0"
-  resolved "git+https://e.coding.net/frontend-git/frontend/hooks.git#6da0142dbebf424565bc709145d7856e147f74bb"
+  resolved "git+https://e.coding.net/frontend-git/frontend/hooks.git#5533d62728ff2abb61cfae984563546ed709f728"
   dependencies:
     ahooks "^2.9.6"
     query-string "^6.14.1"
