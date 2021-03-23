@@ -1,7 +1,9 @@
 import { usePersistFn } from 'ahooks';
 import { event } from '@ice/stark-data';
-import React, { useEffect } from 'react';
-import { useComponentApi } from 'cool-hooks';
+import React, { useEffect, useState } from 'react';
+import { useComponentApi, useMount } from 'cool-hooks';
+
+import tokenHelper from '@/libs/token';
 
 // Comps
 import BasicLayout from '../BasicLayout';
@@ -15,6 +17,7 @@ export default function FrameworkLayout(props: {
   appEnter: { path: string };
 }) {
   const { pathname, children, appLeave, appEnter } = props;
+  const [hasInitToken, setHasInitToken] = useState(false);
   const Layout = pathname === '/login' ? UserLayout : BasicLayout;
   const [loginApi, loginApiPlaceholder] = useComponentApi(LoginPopup, {});
 
@@ -46,6 +49,11 @@ export default function FrameworkLayout(props: {
       event.off('unauthorized', handleUnauthorized);
     };
   }, [handleUnauthorized]);
+
+  useMount(() => {
+    tokenHelper.initToken();
+    setHasInitToken(true);
+  });
 
   return (
     <Layout pathname={pathname}>
