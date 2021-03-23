@@ -24,12 +24,14 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 8px 16px 8px;
+  padding: 8px;
   border-radius: 8px 8px 0 0;
 
   border: 1px solid transparent;
   // border-bottom: none;
   cursor: pointer;
+
+  transition: padding 0.3s ease;
 
   &::before,
   &::after {
@@ -91,20 +93,21 @@
   .TabNavItemNickname {
     display: none;
   }
-  &:nth-of-type(1) {
-    .TabNavItemNickname {
-      display: block;
-    }
-    // .TabNavItemSplit {
-    //   display: none;
-    // }
-  }
+  // &:nth-of-type(1) {
+  //   .TabNavItemNickname {
+  //     display: block;
+  //   }
+  //   // .TabNavItemSplit {
+  //   //   display: none;
+  //   // }
+  // }
 }
 
 .TabNavItemChose {
   z-index: 1;
+  padding-left: 16px;
+  padding-right: 16px;
   background: #f8f7fb;
-
   border-color: #e8e7e6;
   border-bottom-color: #f8f7fb;
 
@@ -181,7 +184,7 @@
     content: '';
     position: absolute;
     left: 0;
-    width: calc(100% - 14px);
+    width: calc(100% - 12px);
     bottom: 0;
     height: 2px;
     background: $color-brand1-6;
@@ -197,6 +200,7 @@
   background: rgba($color-brand1-6, 0.05);
   color: $color-brand1-6;
   padding: 2px 8px;
+  cursor: pointer;
 }
 
 .GroupSectionType {

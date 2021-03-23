@@ -1,13 +1,14 @@
-import { Balloon, Icon } from '@cool/cool-ui';
 import queryString from 'querystring';
-import { useMount, usePersistFn, useUnmount } from 'cool-hooks';
 import { event } from '@ice/stark-data';
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { Balloon, Icon } from '@cool/cool-ui';
+import React, { useEffect, useRef, useState } from 'react';
+import { useMount, usePersistFn, useUnmount } from 'cool-hooks';
+
+import services from '@/services';
+import { NavList } from '@/layouts/BasicLayout/navConfig';
+import { IGroupOfficeAccountList, IOfficeAccountItem } from '@/subtree/shared/src/models/OfficialAccount';
 
 import styles from './index.module.scss';
-import services from '@/services';
-import { IGroupOfficeAccountList, IOfficeAccountItem } from '@/subtree/shared/src/models/OfficialAccount';
-import { NavList } from '@/layouts/BasicLayout/navConfig';
 
 const Controller = ({ onScrollBack, onScrollNext }: { onScrollBack: () => void; onScrollNext: () => void }) => {
   return (
@@ -158,7 +159,13 @@ const Tab = ({ pathname, activeId }: { pathname: string; activeId: number }) => 
                 item.id === 0 && state.list.length === 1 ? styles.GroupSectionUnGroup : ''
               }`}
             >
-              <p className={styles.GroupSectionName}>
+              <p
+                className={styles.GroupSectionName}
+                onClick={() => {
+                  if (activeId === item.officialInfoList[0].id) return;
+                  switchQueryId(item.officialInfoList[0].id);
+                }}
+              >
                 {item.name}
                 <Balloon.Tooltip
                   className="next-tooltip-black"
