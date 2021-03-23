@@ -5,6 +5,7 @@ import services from '@/services';
 import { IMediaImageItem, IMediaImageResData } from '../../models/Media';
 
 import style from './Gallery.module.scss';
+import { Message } from '@cool/cool-ui';
 
 interface IGalleryProps {
   type: 'local' | 'mp';
@@ -37,14 +38,32 @@ export default forwardRef(
         let res = LIST_DEFAULt;
         if (type === 'mp') {
           if (mpId) {
-            res = await services.media.getOfficialImageList(mpId, page, {
-              pageSize,
-            });
+            try {
+              res = (
+                await services.media.getOfficialImageList(mpId, page, {
+                  pageSize,
+                })
+              ).data;
+            } catch (err) {
+              Message.warning({
+                title: err.response.data.message,
+                className: 'message-filled',
+              });
+            }
           }
         } else {
-          res = await services.media.getLocalImageList(page, {
-            pageSize,
-          });
+          try {
+            res = (
+              await services.media.getLocalImageList(page, {
+                pageSize,
+              })
+            ).data;
+          } catch (err) {
+            Message.warning({
+              title: err.response.data.message,
+              className: 'message-filled',
+            });
+          }
         }
 
         setState((draft) => {

@@ -91,3 +91,10 @@ export interface IGroupOfficeAccountList {
   last: boolean;
   list: IGroupOfficeAccountItem[];
 }
+
+export interface IOfficeAccountUpdateTimeList {
+  officialAccountList: Array<{
+    id: number;
+    time: number;
+  }>;
+}

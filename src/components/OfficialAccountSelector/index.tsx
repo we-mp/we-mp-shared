@@ -15,16 +15,21 @@ import styles from './index.module.scss';
 function OfficialAccountSelector({
   title = '公众号选择器',
   messageProps,
+  disableLinkChildChoose = true,
+  initialChoseIds = [],
   onSubmit,
   onCancel,
 }: PropsWithChildren<{
   title?: string;
+  initialChoseIds?: number[];
   messageProps?: MessageProps;
+  /** 是否禁止影子组副号选择 */
+  disableLinkChildChoose?: boolean;
   onSubmit?: (choseIds: number[]) => void;
   onCancel?: () => void;
 }>) {
   const [menuChoseIdx, setMenuChoseIdx] = useState(-1);
-  const [choseIds, setChoseIds] = useState<number[]>([]);
+  const [choseIds, setChoseIds] = useState<number[]>(initialChoseIds);
   const [state, setState] = useState<IGroupOfficeAccountList>({
     page: 10,
     pageSize: 10,
@@ -81,8 +86,15 @@ function OfficialAccountSelector({
   }, [listAll, choseIds]);
 
   const initData = usePersistFn(async () => {
-    const res = await services.groupOfficial.getList();
-    setState(res);
+    try {
+      const res = await services.groupOfficial.getList();
+      setState(res);
+    } catch (err) {
+      Message.warning({
+        title: err.response.data.message,
+        className: 'message-filled',
+      });
+    }
   });
 
   // 选择
@@ -95,11 +107,13 @@ function OfficialAccountSelector({
         const nextState = [...prevState];
         nextState.splice(idIdx, 1);
 
-        // STEP: 如果是影子组 => 全去除
-        if (item) {
-          item.officialInfoList.forEach((childItem) => {
-            nextState.splice(nextState.indexOf(childItem.id), 1);
-          });
+        if (disableLinkChildChoose) {
+          // STEP: 如果是影子组 => 全去除
+          if (item) {
+            item.officialInfoList.forEach((childItem) => {
+              if (nextState.indexOf(childItem.id) > -1) nextState.splice(nextState.indexOf(childItem.id), 1);
+            });
+          }
         }
 
         return nextState;
@@ -108,13 +122,15 @@ function OfficialAccountSelector({
       setChoseIds((prevState) => {
         const patchArray = [id];
 
-        // STEP: 如果是影子组 => 全选
-        if (item) {
-          item.officialInfoList.forEach((childItem) => {
-            if (childItem.id !== id) {
-              patchArray.push(childItem.id);
-            }
-          });
+        if (disableLinkChildChoose) {
+          // STEP: 如果是影子组 => 全选
+          if (item) {
+            item.officialInfoList.forEach((childItem) => {
+              if (childItem.id !== id) {
+                patchArray.push(childItem.id);
+              }
+            });
+          }
         }
 
         return [...prevState, ...patchArray];
@@ -122,7 +138,7 @@ function OfficialAccountSelector({
     }
   });
 
-  // 全选 TODO 主号
+  // 全选
   const handleSelectAll = usePersistFn(() => {
     const currentList = list[menuChoseIdx];
 
@@ -254,6 +270,7 @@ function OfficialAccountSelector({
                 <Item
                   key={item.id}
                   item={item}
+                  disableLinkChildChoose={disableLinkChildChoose}
                   isChose={choseIds.includes(item.id)}
                   onClick={() => {
                     handleChoseItem(item.id);
@@ -266,6 +283,7 @@ function OfficialAccountSelector({
                   <Item
                     key={item.id}
                     item={item}
+                    disableLinkChildChoose={disableLinkChildChoose}
                     isChose={choseIds.includes(item.id)}
                     onClick={() => {
                       handleChoseItem(item.id);

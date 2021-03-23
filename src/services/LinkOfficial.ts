@@ -14,7 +14,7 @@ export default class {
   }
 
   async check(id: number) {
-    return (await request.put<IOfficeAccountItem>(`/api/official_account/relation/check/${id}`)).data;
+    return (await request.put<IResponse<IOfficeAccountItem>>(`/api/official_account/relation/check/${id}`)).data;
   }
 
   async changeMaster(oldMasterId: number, newMasterId: number) {
