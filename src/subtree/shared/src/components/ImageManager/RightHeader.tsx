@@ -16,12 +16,10 @@ function RightHeader({ onUpload }: { onUpload?: (file: File) => Promise<void> })
         className: 'message-filled',
       });
     } catch (err) {
-      if (err.isAxiosError) {
-        Message.warning({
-          title: err.response.data,
-          className: 'message-filled',
-        });
-      }
+      Message.warning({
+        title: err.response.data.message,
+        className: 'message-filled',
+      });
     } finally {
       setUploadStatus('default');
     }

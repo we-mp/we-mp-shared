@@ -1,0 +1,51 @@
+import queryString from 'querystring';
+
+class TokenHelper {
+  token = '';
+
+  initToken() {
+    if (this.token) return;
+    let token = '';
+    const tokenSources = [this.getTokenFromLocalStorage, this.getTokenFromSearch];
+
+    for (let i = 0; i < tokenSources.length; i += 1) {
+      token = tokenSources[i].call(null) ?? '';
+      if (token) break;
+    }
+
+    this.saveToken(token);
+  }
+
+  private saveToken(token: string) {
+    if (!token) return;
+    this.token = token;
+
+    // STEP: 储存到本地
+    localStorage.setItem(
+      'tokenInfo',
+      JSON.stringify({
+        default: {
+          token,
+        },
+      }),
+    );
+  }
+
+  private getTokenFromSearch() {
+    return queryString.parse(location.search.replace('?', '')).token;
+  }
+
+  private getTokenFromLocalStorage() {
+    let token = '';
+    // STEP: 从localStorage中获取
+    const tokenFromLocalStorage = JSON.parse(localStorage.getItem('tokenInfo') ?? '{}');
+    if (tokenFromLocalStorage.default) {
+      token = tokenFromLocalStorage.default.token;
+    }
+    return token;
+  }
+}
+
+const tokenHelper = new TokenHelper();
+
+export default tokenHelper;

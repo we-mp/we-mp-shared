@@ -86,8 +86,15 @@ function OfficialAccountSelector({
   }, [listAll, choseIds]);
 
   const initData = usePersistFn(async () => {
-    const res = await services.groupOfficial.getList();
-    setState(res);
+    try {
+      const res = await services.groupOfficial.getList();
+      setState(res);
+    } catch (err) {
+      Message.warning({
+        title: err.response.data.message,
+        className: 'message-filled',
+      });
+    }
   });
 
   // 选择
