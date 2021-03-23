@@ -1,4 +1,4 @@
-import { Tab } from '@cool/cool-ui';
+import { Message, Tab } from '@cool/cool-ui';
 import React, { forwardRef, PropsWithChildren, useRef } from 'react';
 
 import services from '@/services';
@@ -13,8 +13,15 @@ export default forwardRef<{ close: () => void }, PropsWithChildren<{ onItemTap?:
     const GalleryRef = useRef<{ reloadData: () => void }>({ reloadData: () => {} });
 
     async function uploadPhoto(file: File) {
-      await services.media.postLocalImage(file);
-      await GalleryRef.current?.reloadData();
+      try {
+        await services.media.postLocalImage(file);
+        await GalleryRef.current?.reloadData();
+      } catch (err) {
+        Message.warning({
+          title: err.response.data.message,
+          className: 'message-filled',
+        });
+      }
     }
 
     return (

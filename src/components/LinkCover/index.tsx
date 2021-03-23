@@ -1,5 +1,5 @@
 import { usePersistFn } from 'cool-hooks';
-import { Loading, Popconfirm, Button } from '@cool/cool-ui';
+import { Loading, Popconfirm, Button, Message } from '@cool/cool-ui';
 import React, { PropsWithChildren, useState } from 'react';
 
 import services from '@/services';
@@ -74,14 +74,21 @@ export const useLinkCover = () => {
   const initLinkState = usePersistFn(async (id: number) => {
     if (id <= 0) return;
 
-    const { data: res } = await services.linkOfficial.check(id);
-    setLinkState({
-      coverVisible: res.haveRelation && id !== res.masterInfo.id,
-      masterInfo: {
-        id: res.masterInfo.id,
-        name: res.masterInfo.nickname,
-      },
-    });
+    try {
+      const { data: res } = await services.linkOfficial.check(id);
+      setLinkState({
+        coverVisible: res.haveRelation && id !== res.masterInfo.id,
+        masterInfo: {
+          id: res.masterInfo.id,
+          name: res.masterInfo.nickname,
+        },
+      });
+    } catch (err) {
+      Message.warning({
+        title: err.response.data.message,
+        className: 'message-filled',
+      });
+    }
   });
 
   const cancelLink = usePersistFn(async (id: number, onSuccess?: () => void) => {
@@ -90,7 +97,10 @@ export const useLinkCover = () => {
       initLinkState(id);
       onSuccess?.();
     } catch (err) {
-      catchAndShowError(err);
+      Message.warning({
+        title: err.response.data.message,
+        className: 'message-filled',
+      });
     }
   });
 
