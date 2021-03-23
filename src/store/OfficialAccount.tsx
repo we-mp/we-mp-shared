@@ -3,6 +3,7 @@ import { IOfficialAccountExtraItem } from '../models/OfficialAccount';
 import { useImmerState, useMount } from 'cool-hooks';
 import React, { createContext, PropsWithChildren, useContext, useMemo } from 'react';
 import getPrevOrNextDateText from '../libs/getPrevOrNextDateText';
+import { Message } from '@cool/cool-ui';
 
 interface IStoreState {
   list: IOfficialAccountExtraItem[];
@@ -61,8 +62,15 @@ const Provider = ({ children }: PropsWithChildren<{}>) => {
 
   useMount(() => {
     const initData = async () => {
-      const { data: res } = await services.officialAccount.getList();
-      dispatcher.setList(res.list);
+      try {
+        const { data: res } = await services.officialAccount.getList();
+        dispatcher.setList(res.list);
+      } catch (err) {
+        Message.warning({
+          title: err.response.data.message,
+          className: 'message-filled',
+        });
+      }
     };
 
     initData();
