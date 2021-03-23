@@ -1,6 +1,6 @@
 import queryString from 'querystring';
 
-class TokenHelper {
+export default class {
   token = '';
 
   initToken() {
@@ -16,7 +16,7 @@ class TokenHelper {
     this.saveToken(token);
   }
 
-  private saveToken(token: string) {
+  saveToken(token: string) {
     if (!token) return;
     this.token = token;
 
@@ -45,7 +45,3 @@ class TokenHelper {
     return token;
   }
 }
-
-const tokenHelper = new TokenHelper();
-
-export default tokenHelper;
