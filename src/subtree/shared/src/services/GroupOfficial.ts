@@ -3,7 +3,11 @@ import { IGroupOfficeAccountList } from '../models/OfficialAccount';
 
 export default class {
   async getList({ hideEmptyGroup }: { hideEmptyGroup?: boolean } = {}) {
-    const res = await request.get<IResponse<IGroupOfficeAccountList>>('/api/group_official/page?page=0&page_size=100');
+    const res = await request.get<IResponse<IGroupOfficeAccountList>>('/api/group_official/page?page=0&page_size=100', {
+      params: {
+        token: '098f6bcd4621d373cade4e832627b4f6',
+      },
+    });
     const result: IGroupOfficeAccountList = res.data.data;
 
     // STEP: 按需删除数组
