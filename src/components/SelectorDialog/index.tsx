@@ -63,8 +63,9 @@ function SelectorDialog({
         </footer>
       }
       className="next-dialog-no-padding"
+      onClose={onCancel}
       visible
-      isFullScreen={false}
+      isFullScreen
       shouldUpdatePosition
     >
       <div className={styles.Selector} ref={dialogSelector}>
