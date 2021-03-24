@@ -1,5 +1,6 @@
 import { Button, Message } from '@cool/cool-ui';
 import React, { ChangeEvent, useState } from 'react';
+import catchAndShowError from '../../libs/catchAndShowError';
 
 import style from './index.module.scss';
 
@@ -16,10 +17,7 @@ function RightHeader({ onUpload }: { onUpload?: (file: File) => Promise<void> })
         className: 'message-filled',
       });
     } catch (err) {
-      Message.warning({
-        title: err.response.data.message,
-        className: 'message-filled',
-      });
+      catchAndShowError(err);
     } finally {
       setUploadStatus('default');
     }
