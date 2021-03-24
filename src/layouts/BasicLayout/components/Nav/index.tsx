@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { appHistory } from '@ice/stark-app';
 
 import style from './index.module.scss';
@@ -32,8 +32,8 @@ const SubNavItem = ({ item }: { item: INavItem }) => {
   );
 };
 
-const SubNav = ({ show, list, onMouseLeave }: { list: INavItem[]; show: boolean; onMouseLeave: () => void }) => (
-  <div className={style.SubNav} style={{ display: show ? 'block' : 'none' }} onMouseLeave={onMouseLeave}>
+const SubNav = ({ list }: { list: INavItem[] }) => (
+  <div className={style.SubNav}>
     <ul>
       {list.map((item, itemIdx) => {
         return item.child ? (
@@ -54,35 +54,21 @@ const SubNav = ({ show, list, onMouseLeave }: { list: INavItem[]; show: boolean;
 );
 
 function Nav({ activeIdx }: { activeIdx: number }) {
-  const [hoverIdx, setHoverIdx] = useState(-1);
-
   return (
     <nav className={style.Nav}>
       {NavList.map((item, itemIdx) => (
         <div key={item.name} className={style.NavItemWrapper}>
           <a
             className={`${style.NavItem} ${activeIdx === itemIdx ? style.NavItemActive : ''}`}
-            onMouseEnter={() => {
-              setHoverIdx(itemIdx);
-            }}
             onClick={() => {
               if (location.pathname.indexOf(item.path) === 0) return;
-              setHoverIdx(-1);
               appHistory.push(`${item.path}`);
             }}
           >
             <span className={style.NavItemName}>{item.name}</span>
             <i />
           </a>
-          {item.child && (
-            <SubNav
-              list={item.child}
-              show={hoverIdx === itemIdx}
-              onMouseLeave={() => {
-                setHoverIdx(-1);
-              }}
-            />
-          )}
+          {item.child && <SubNav list={item.child} />}
         </div>
       ))}
     </nav>
