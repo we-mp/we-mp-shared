@@ -28,19 +28,6 @@ export default class {
     return res.data;
   }
 
-  async previewMessage(id: number, messageList: Wechat.Message.IMessageItem[]) {
-    return (await request.post('/api/push_plan/preview', { id, messageList })).data;
-  }
-
-  async getPreviewQrCode(id: number) {
-    return (await request.get<IResponse<{ url: string; callback: string }>>(`/api/push_plan/preview/qr_code/${id}`))
-      .data;
-  }
-
-  async getPreviewQrCodeResult(requestUrl: string) {
-    return (await request.get<IResponse<{ isSet: boolean }>>(`${requestUrl}`)).data;
-  }
-
   async delete(id: number) {
     return (await request.delete(`/api/official_account/delete/${id}`)).data;
   }
