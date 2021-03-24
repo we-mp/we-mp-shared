@@ -84,10 +84,7 @@ export const useLinkCover = () => {
         },
       });
     } catch (err) {
-      Message.warning({
-        title: err.response.data.message,
-        className: 'message-filled',
-      });
+      catchAndShowError(err);
     }
   });
 
@@ -97,10 +94,7 @@ export const useLinkCover = () => {
       initLinkState(id);
       onSuccess?.();
     } catch (err) {
-      Message.warning({
-        title: err.response.data.message,
-        className: 'message-filled',
-      });
+      catchAndShowError(err);
     }
   });
 
