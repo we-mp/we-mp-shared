@@ -1234,7 +1234,7 @@
 
 "@cool/cool-ui@git+https://e.coding.net/frontend-git/cool-ui/Cool-UI.git":
   version "1.0.0"
-  resolved "git+https://e.coding.net/frontend-git/cool-ui/Cool-UI.git#450e696d39834c3ac690e45fa7cbb6a2d2119ecb"
+  resolved "git+https://e.coding.net/frontend-git/cool-ui/Cool-UI.git#5dcb69d30975376860312b3a9fe330fea6a50a18"
   dependencies:
     prop-types "^15.5.8"
 
