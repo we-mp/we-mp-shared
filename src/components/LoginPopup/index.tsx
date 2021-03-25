@@ -56,15 +56,13 @@ export default ({ onClose, onSuccess }: PropsWithChildren<{ onClose?: () => void
   useInterval(
     () => {
       if (waitTimes > 60) {
-        // console.log('ok');
-        // handleSuccess();
         stopInterval();
         return;
       }
 
       checkStatus();
 
-      console.log('countdown');
+
       setWaitTimes((prevState) => prevState + 1);
     },
     interval,

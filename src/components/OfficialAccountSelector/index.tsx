@@ -3,6 +3,7 @@ import { usePersistFn, useMount } from 'cool-hooks';
 import React, { PropsWithChildren, useEffect, useMemo, useState } from 'react';
 
 import services from '../../../../../services';
+import catchAndShowError from '../../libs/catchAndShowError';
 import { IGroupOfficeAccountItem, IGroupOfficeAccountList, IOfficeAccountItem } from '../../models/OfficialAccount';
 
 import SelectorDialog from '../SelectorDialog';
@@ -90,10 +91,7 @@ function OfficialAccountSelector({
       const res = await services.groupOfficial.getList();
       setState(res);
     } catch (err) {
-      Message.warning({
-        title: err.response.data.message,
-        className: 'message-filled',
-      });
+      catchAndShowError(err);
     }
   });
 

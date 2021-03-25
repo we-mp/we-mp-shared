@@ -1,4 +1,4 @@
-import { Message, Tab } from '@cool/cool-ui';
+import { Tab } from '@cool/cool-ui';
 import React, { forwardRef, PropsWithChildren, useRef } from 'react';
 
 import services from '@/services';
@@ -7,6 +7,7 @@ import { IMediaImageItem } from '../../models/Media';
 // Comps
 import Gallery from './Gallery';
 import RightHeader from './RightHeader';
+import catchAndShowError from '../../libs/catchAndShowError';
 
 export default forwardRef<{ close: () => void }, PropsWithChildren<{ onItemTap?: (item: IMediaImageItem) => void }>>(
   ({ onItemTap }) => {
@@ -17,10 +18,7 @@ export default forwardRef<{ close: () => void }, PropsWithChildren<{ onItemTap?:
         await services.media.postLocalImage(file);
         await GalleryRef.current?.reloadData();
       } catch (err) {
-        Message.warning({
-          title: err.response.data.message,
-          className: 'message-filled',
-        });
+        catchAndShowError(err);
       }
     }
 

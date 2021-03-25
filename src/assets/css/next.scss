@@ -112,7 +112,7 @@
 
 .next-date-picker2-input {
   .next-input {
-    background: transparent;
+    background: transparent !important;
   }
 }
 
@@ -134,6 +134,13 @@
 
 .next-table th .next-table-cell-wrapper {
   white-space: nowrap;
+}
+
+.next-table-sort .next-icon {
+  top: -4px;
+  left: -5px;
+  transform: scale(0.8);
+  color: #98979b;
 }
 
 // Message
@@ -196,9 +203,23 @@
   border: none;
   .next-balloon-arrow {
     .next-balloon-arrow-content {
+      width: 8px;
+      height: 8px;
       border: none;
       background: rgba(#333336, 0.96);
       border-radius: 1px;
+    }
+  }
+}
+
+.next-balloon-tooltip.next-tooltip-white {
+  background: #fff;
+  border-color: $color-fill1-3;
+  color: $color-text1-3;
+  .next-balloon-arrow {
+    .next-balloon-arrow-content {
+      background: #fff;
+      border-color: $color-fill1-3;
     }
   }
 }
