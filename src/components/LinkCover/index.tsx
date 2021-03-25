@@ -1,5 +1,5 @@
 import { usePersistFn } from 'cool-hooks';
-import { Loading, Popconfirm, Button, Message } from '@cool/cool-ui';
+import { Loading, Popconfirm, Button } from '@cool/cool-ui';
 import React, { PropsWithChildren, useState } from 'react';
 
 import services from '@/services';
@@ -27,23 +27,18 @@ function LinkCover({
       indicator={
         <div className={styles.LinkCover}>
           <i className={styles.Icon} />
-          <p className={styles.Text}>
-            影子组内所有公众号将自动保持同步，无需重复设置
-            {/* 已关联至
-            <span className={styles.TextLink} onClick={goSetting}>
-              <Icon
-                type="link"
-                size={12}
-                style={{
-                  marginRight: '2px',
-                }}
-              />
-              {masterInfo.name}
-            </span>
-            ，相关设置将自动同步，无需重复操作 */}
-          </p>
+          <p className={styles.Text}>影子组内所有公众号将自动保持同步，无需重复设置</p>
           <footer className={styles.Footer}>
-            <Popconfirm title="是否取消关联" onConfirm={onCancelLink}>
+            <Popconfirm
+              title="是否取消关联"
+              onConfirm={onCancelLink}
+              okButtonProps={{
+                warning: true,
+              }}
+              cancelButtonProps={{
+                type: 'secondary',
+              }}
+            >
               <Button type="secondary" size="small">
                 取消关联
               </Button>
