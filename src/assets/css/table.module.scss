@@ -4,6 +4,9 @@
   border-radius: 8px;
   overflow: scroll;
   border: 1px solid #eaebec;
+  &::-webkit-scrollbar {
+    display: none;
+  }
 }
 
 .Header {
