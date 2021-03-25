@@ -136,6 +136,13 @@
   white-space: nowrap;
 }
 
+.next-table-sort .next-icon {
+  top: -4px;
+  left: -5px;
+  transform: scale(0.8);
+  color: #98979b;
+}
+
 // Message
 .next-message.message-filled {
   padding: 14px 18px !important;
