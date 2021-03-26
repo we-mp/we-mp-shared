@@ -32,9 +32,6 @@ function LinkCover({
             <Popconfirm
               title="是否取消关联"
               onConfirm={onCancelLink}
-              okButtonProps={{
-                warning: true,
-              }}
               cancelButtonProps={{
                 type: 'secondary',
               }}

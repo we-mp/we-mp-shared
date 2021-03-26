@@ -125,13 +125,17 @@
   border-right: none !important;
 }
 .next-table td .next-table-cell-wrapper {
-  padding: 16px;
+  padding: 12px;
 }
 
 .next-table th .next-table-cell-wrapper {
-  padding: 16px;
+  padding: 14px;
+  font-size: 13px;
 }
 
+.next-table-body {
+  font-size: 13px;
+}
 .next-table th .next-table-cell-wrapper {
   white-space: nowrap;
 }
