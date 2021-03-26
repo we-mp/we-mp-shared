@@ -1,5 +1,5 @@
 import { useMount } from 'react-use';
-import { Dialog, Button } from '@cool/cool-ui';
+import { Dialog, Button, DialogProps } from '@cool/cool-ui';
 import React, { PropsWithChildren, ReactElement, useRef } from 'react';
 
 import styles from './index.module.scss';
@@ -24,6 +24,7 @@ function SelectorDialog({
   asideTop,
   children,
   headerRight,
+  dialogProps,
   onSubmit,
   onCancel,
 }: PropsWithChildren<{
@@ -32,6 +33,7 @@ function SelectorDialog({
   aside?: ReactElement;
   footerRight?: ReactElement;
   headerRight?: ReactElement;
+  dialogProps?: DialogProps;
   onSubmit?: () => void;
   onCancel?: () => void;
 }>) {
@@ -67,6 +69,7 @@ function SelectorDialog({
       visible
       isFullScreen
       shouldUpdatePosition
+      {...dialogProps}
     >
       <div className={styles.Selector} ref={dialogSelector}>
         <div className={styles.Aside}>
