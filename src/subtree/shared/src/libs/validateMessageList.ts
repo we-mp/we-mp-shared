@@ -32,6 +32,15 @@ const ValidatorRules = {
 };
 
 export default function validateMessageList(list: Wechat.Message.IMessageItem[]) {
+  if (list.length <= 0) {
+    return [
+      {
+        pass: false,
+        message: '请至少设置一条回复消息',
+      },
+    ];
+  }
+  
   const validatorResultList: Array<{ pass: boolean; message: string }> = [];
   for (let i = 0, len = list.length; i < len; i += 1) {
     const item = list[i];
