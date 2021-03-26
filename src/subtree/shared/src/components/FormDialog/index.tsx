@@ -10,12 +10,14 @@ function FormDialog({
   children,
   cancelProps,
   footerRight,
+  onClose
 }: PropsWithChildren<{
   title?: string;
   desc?: string | ReactElement;
   okProps?: ButtonProps;
   footerRight?: ReactElement;
   cancelProps?: ButtonProps;
+  onClose?: () => void
 }>) {
   return (
     <Dialog
@@ -34,6 +36,7 @@ function FormDialog({
         </footer>
       }
       className="next-dialog-no-padding"
+      onClose={onClose}
       visible
     >
       <div className={styles.Container}>
