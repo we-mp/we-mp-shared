@@ -31,6 +31,12 @@ export default class {
     );
   }
 
+  clearToken() {
+    this.token = '';
+
+    localStorage.removeItem('tokenInfo');
+  }
+
   private getTokenFromSearch() {
     return queryString.parse(location.search.replace('?', '')).token;
   }
