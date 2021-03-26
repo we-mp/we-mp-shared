@@ -17,11 +17,14 @@ export default function FrameworkLayout(props: {
   appEnter: { path: string };
 }) {
   const { pathname, children, appLeave, appEnter } = props;
-  const [hasInitToken, setHasInitToken] = useState(false);
+  // const [hasInitToken, setHasInitToken] = useState(false);
   const Layout = pathname === '/login' ? UserLayout : BasicLayout;
   const [loginApi, loginApiPlaceholder] = useComponentApi(LoginPopup, {});
 
   const handleUnauthorized = usePersistFn(() => {
+    // STEP: 清除本地token
+    tokenHelper.clearToken();
+
     loginApi.show({
       onSuccess: () => {
         // STEP: 暂时直接刷新页面
@@ -52,7 +55,7 @@ export default function FrameworkLayout(props: {
 
   useMount(() => {
     tokenHelper.initToken();
-    setHasInitToken(true);
+    // setHasInitToken(true);
   });
 
   return (
