@@ -41,6 +41,7 @@ export default ({ item, itemIdx }: { itemIdx: number; item: IMessageItem }) => {
         value={item.data.content}
         placeholder="请输入文本内容"
         isPreview={isPreview}
+        renderPreview={(val) => <p style={{ whiteSpace: 'pre-wrap' }}>{val}</p>}
         autoHeight={{ minRows: 10, maxRows: 20 }}
         className="mt2n"
         style={{

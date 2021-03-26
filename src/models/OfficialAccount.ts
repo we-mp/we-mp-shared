@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/indent */
 /** 公众号类型 */
 enum OfficeAccountServiceType {
   /** 订阅号 */
@@ -97,4 +98,47 @@ export interface IOfficeAccountUpdateTimeList {
     id: number;
     time: number;
   }>;
+}
+
+const VERIFY_INFO: Record<
+  OfficeAccountVerifyType,
+  {
+    text: string;
+    color: number[];
+  }
+> = {
+  [OfficeAccountVerifyType.UN_VERIFY]: {
+    text: '未认证',
+    color: [],
+  },
+  [OfficeAccountVerifyType.VERIFY_WECHAT]: {
+    text: '已认证',
+    color: [87, 189, 106],
+  },
+  [OfficeAccountVerifyType.VERIFY_SINA_WEIBO]: {
+    text: '已认证', // 新浪微博认证
+    color: [87, 189, 106],
+  },
+  [OfficeAccountVerifyType.VERIFY_TX_WEIBO]: {
+    text: '已认证', // 腾讯微博认证
+    color: [87, 189, 106],
+  },
+  [OfficeAccountVerifyType.NAME_VERIFY_WECHAT]: {
+    text: '已认证', // 待认证微信名称
+    color: [87, 189, 106],
+  },
+  [OfficeAccountVerifyType.NAME_VERIFY_SINA_WEIBO]: {
+    text: '已认证', // 待认证新浪微博名称
+    color: [87, 189, 106],
+  },
+  [OfficeAccountVerifyType.NAME_VERIFY_TX_WEIBO]: {
+    text: '已认证', // 待认证腾讯微博名称
+    color: [87, 189, 106],
+  },
+};
+
+export default class OfficialAccountModel {
+  static getVerifyTypeInfo(type: OfficeAccountVerifyType) {
+    return VERIFY_INFO[type];
+  }
 }
