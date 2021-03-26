@@ -204,6 +204,11 @@ function OfficialAccountSelector({
   return (
     <SelectorDialog
       title={title}
+      dialogProps={{
+        style: {
+          minWidth: '1040px',
+        },
+      }}
       headerRight={messageProps && <Message {...messageProps} />}
       aside={
         <ul className={styles.MenuList}>
