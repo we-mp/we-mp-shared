@@ -6,6 +6,7 @@ import Article from './comps/Article';
 
 import formStyles from '../../assets/css/form.module.scss';
 import { IImageManagerProps } from '../ImageManager';
+import { IOfficialAccountCommonMiniProgramItem } from '../../models/OfficialAccount';
 
 type IMessageItem = Wechat.Message.IMessageItem;
 
@@ -19,6 +20,8 @@ interface IStoreState {
   isPreview: boolean;
   /** 可选择的消息类型 */
   typeOptions: Array<{ label: string; value: Wechat.Message.IMessageItem['msgType'] }>;
+  /** 快速选择小程序列表 */
+  miniProgramList: IOfficialAccountCommonMiniProgramItem[];
 }
 
 interface IStoreDispatcher {
@@ -34,6 +37,7 @@ interface IStoreDispatcher {
 export const messageFormStoreState = createContext<IStoreState>({
   isPreview: false,
   typeOptions: [],
+  miniProgramList: [],
 });
 export const messageFormStoreDispatcher = createContext<IStoreDispatcher>({
   onPutItem: () => {},
@@ -50,6 +54,7 @@ export default ({
   messageList = [],
   radioProps,
   typeOptions,
+  miniProgramList,
   onAddItem,
   onPutItem,
   onDeleteItem,
@@ -62,8 +67,9 @@ export default ({
     return {
       isPreview,
       typeOptions,
+      miniProgramList,
     };
-  }, [isPreview, typeOptions]);
+  }, [isPreview, typeOptions, miniProgramList]);
 
   const storeDispatcher = useMemo<IStoreDispatcher>(() => {
     return {
