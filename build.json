@@ -1,4 +1,5 @@
 {
+  "hash": "contenthash",
   "proxy": {
     "/api": {
       "enable": true,

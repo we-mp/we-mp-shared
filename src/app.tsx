@@ -5,6 +5,7 @@ import FrameworkLayout from '@/layouts/FrameworkLayout';
 
 const isDev = process.env.NODE_ENV === 'development';
 const isUseDevUrl = true;
+const version = '2021032901';
 
 // const baseUrl = 'http://dev.isairdrop.top';
 const baseUrl = '';
@@ -22,7 +23,7 @@ const apps = [
             ? ['http://localhost:3031/js/index.js', 'http://localhost:3031/css/index.css']
             : ['http://localhost:3031/js/index.js', 'http://localhost:3031/css/index.css']),
         ]
-      : [`${baseUrl}/we_mp/js/index.js`, `${baseUrl}/we_mp/css/index.css`],
+      : [`${baseUrl}/we_mp/js/index.js?ver=${version}`, `${baseUrl}/we_mp/css/index.css?ver=${version}`],
   },
   {
     path: '/reply/keyword',
@@ -32,7 +33,10 @@ const apps = [
     umd: true,
     url: isDev
       ? ['http://localhost:3011/js/index.js', 'http://localhost:3011/css/index.css']
-      : [`${baseUrl}/we_mp_keyword/js/index.js`, `${baseUrl}/we_mp_keyword/css/index.css`],
+      : [
+          `${baseUrl}/we_mp_keyword/js/index.js?ver=${version}`,
+          `${baseUrl}/we_mp_keyword/css/index.css?ver=${version}`,
+        ],
   },
   {
     path: '/reply/subscribe',
@@ -42,7 +46,10 @@ const apps = [
     umd: true,
     url: isDev
       ? ['http://localhost:3012/js/index.js', 'http://localhost:3012/css/index.css']
-      : [`${baseUrl}/we_mp_subscribe/js/index.js`, `${baseUrl}/we_mp_subscribe/css/index.css`],
+      : [
+          `${baseUrl}/we_mp_subscribe/js/index.js?ver=${version}`,
+          `${baseUrl}/we_mp_subscribe/css/index.css?ver=${version}`,
+        ],
   },
   {
     path: '/menu/setting',
@@ -52,7 +59,7 @@ const apps = [
     umd: true,
     url: isDev
       ? ['http://localhost:3021/js/index.js', 'http://localhost:3021/css/index.css']
-      : [`${baseUrl}/we_mp_menu/js/index.js`, `${baseUrl}/we_mp_menu/css/index.css`],
+      : [`${baseUrl}/we_mp_menu/js/index.js?ver=${version}`, `${baseUrl}/we_mp_menu/css/index.css?ver=${version}`],
   },
   {
     path: '/official_account/list',
@@ -62,7 +69,10 @@ const apps = [
     umd: true,
     url: isDev
       ? ['http://localhost:3212/js/index.js', 'http://localhost:3212/css/index.css']
-      : [`${baseUrl}/we_mp_official_account_list/js/index.js`, `${baseUrl}/we_mp_official_account_list/css/index.css`],
+      : [
+          `${baseUrl}/we_mp_official_account_list/js/index.js?ver=${version}`,
+          `${baseUrl}/we_mp_official_account_list/css/index.css?ver=${version}`,
+        ],
   },
 ];
 
