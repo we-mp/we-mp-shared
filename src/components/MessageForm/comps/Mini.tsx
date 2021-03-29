@@ -92,6 +92,7 @@ export default ({
         <Select
           {...inputBaseProps}
           showSearch
+          value={item.data.appid}
           placeholder="请选择小程序appId，需先关联小程序"
           onChange={(val) => {
             handleChange('appid', val);
