@@ -47,4 +47,12 @@ export default class {
     });
     return res.data;
   }
+
+  async checkOfficialImage(targetOfficialAccountIds: number[], messageList: Wechat.Message.IMessageItem[]) {
+    const res = await request.put('/api/material/permanent/beforehand', {
+      officialIds: targetOfficialAccountIds,
+      msgList: messageList,
+    });
+    return res.data;
+  }
 }
