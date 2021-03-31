@@ -1,3 +1,4 @@
+import { Select } from '@alifd/next';
 import { Button, form } from '@cool/cool-ui';
 import Img from '@icedesign/img';
 import React, { PropsWithChildren, useContext, useMemo } from 'react';
@@ -17,7 +18,7 @@ export default ({
   item: IMessageItem;
   onChooseImage: () => void;
 }>) => {
-  const { isPreview } = useContext(messageFormStoreState);
+  const { isPreview, miniProgramList } = useContext(messageFormStoreState);
   const { onPutItem } = useContext(messageFormStoreDispatcher);
 
   const inputBaseProps = useMemo(() => {
@@ -77,7 +78,7 @@ export default ({
       </form.Article>
 
       <form.Article label="小程序appId">
-        <Input
+        {/* <Input
           {...inputBaseProps}
           name="miniAppid"
           value={item.data.appid}
@@ -87,7 +88,24 @@ export default ({
           onChange={(val) => {
             handleChange('appid', val);
           }}
-        />
+        /> */}
+        <Select
+          {...inputBaseProps}
+          showSearch
+          value={item.data.appid}
+          placeholder="请选择小程序appId，需先关联小程序"
+          onChange={(val) => {
+            handleChange('appid', val);
+          }}
+        >
+          {miniProgramList.map((miniProgramItem) => {
+            return (
+              <Select.Option key={miniProgramItem.appid} value={miniProgramItem.appid}>
+                {miniProgramItem.nickname}（{miniProgramItem.appid}）
+              </Select.Option>
+            );
+          })}
+        </Select>
       </form.Article>
 
       <form.Article label="小程序路径">

@@ -102,4 +102,9 @@ export default class {
     });
     return res.data;
   }
+
+  async checkDelete(id: number) {
+    const res = await request.get(`/api/keyword/del/check/${id}`);
+    return res.data;
+  }
 }
