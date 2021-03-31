@@ -23,10 +23,10 @@
     "react-router": "^5.2.0"
   },
   "devDependencies": {
-    "@ice/stark": "^2.2.1",
+    "@ice/stark": "^2.3.0",
     "@iceworks/spec": "^1.2.0",
-    "build-plugin-icestark": "^2.0.6",
-    "eslint": "^7.21.0",
+    "build-plugin-icestark": "^2.0.7",
+    "eslint": "^7.23.0",
     "ice.js": "^1.16.0",
     "stylelint": "^13.11.0"
   },
