@@ -25,7 +25,7 @@ const NavList: INavItem[] = [
         name: '数据总览',
         path: '/data/overview',
         desc: '查看公众号粉丝数据',
-        icon: 'ai',
+        icon: 'data-overview',
       },
     ],
   },
@@ -99,21 +99,6 @@ const NavList: INavItem[] = [
   },
 ];
 
-// function getNavInfo(pathname: string) {
-//   const pathnameSplit = pathname.split('/');
-//   const parentPath = `/${pathnameSplit[1]}`;
-//   const lastPath = `/${pathnameSplit.slice(2).join('/')}`;
-//   const parentIdx = NavList.findIndex((item) => item.path === parentPath);
-//   const parentItem = NavList.find((item) => item.path === parentPath);
-
-//   return {
-//     parentIdx,
-//     parentItem,
-//     item: parentItem?.child?.find((item) => lastPath.indexOf(item.path) > -1),
-//     itemIdx: parentItem?.child?.findIndex((item) => lastPath.indexOf(item.path) > -1),
-//   };
-// }
-
 function findNavIdx(pathname: string, list: INavItem[]) {
   let parentIdx = -1;
   for (let i = 0; i < list.length; i += 1) {
@@ -129,8 +114,6 @@ function findNavIdx(pathname: string, list: INavItem[]) {
       }
     }
   }
-
-  console.log(pathname, list, parentIdx);
 
   return parentIdx;
 }
