@@ -24,7 +24,7 @@ const SubNavItem = ({ item }: { item: INavItem }) => {
           }}
         />
       </i>
-      <p>
+      <p style={{ margin: '0' }}>
         <b className={style.SubNavItemName}>{item.name}</b>
         <span className={style.SubNavItemDesc}>{item.desc}</span>
       </p>

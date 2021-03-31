@@ -2,6 +2,7 @@
 import { runApp, IAppConfig } from 'ice';
 import PageLoading from '@/components/PageLoading';
 import FrameworkLayout from '@/layouts/FrameworkLayout';
+// import { start } from '@ice/stark';
 
 const isDev = process.env.NODE_ENV === 'development';
 const isUseDevUrl = true;
@@ -12,11 +13,22 @@ const baseUrl = '';
 
 const apps = [
   {
+    path: '/data/overview',
+    title: '数据总览',
+    sandbox: true,
+    umd: true,
+    url: isDev
+      ? ['http://localhost:3061/js/index.js', 'http://localhost:3061/css/index.css']
+      : [
+          `${baseUrl}/we_mp_data_overview/js/index.js?ver=${version}`,
+          `${baseUrl}/we_mp_data_overview/css/index.css?ver=${version}`,
+        ],
+  },
+  {
     path: '/message_push/push',
     title: '智能推送',
     sandbox: true,
     umd: true,
-    cache: false,
     url: isDev
       ? [
           ...(isUseDevUrl
@@ -29,7 +41,6 @@ const apps = [
     path: '/reply/keyword',
     title: '关键词回复',
     sandbox: true,
-    cache: false,
     umd: true,
     url: isDev
       ? ['http://localhost:3011/js/index.js', 'http://localhost:3011/css/index.css']
@@ -42,7 +53,6 @@ const apps = [
     path: '/reply/subscribe',
     title: '关注回复',
     sandbox: true,
-    cache: false,
     umd: true,
     url: isDev
       ? ['http://localhost:3012/js/index.js', 'http://localhost:3012/css/index.css']
@@ -55,7 +65,6 @@ const apps = [
     path: '/menu/setting',
     title: '配置自定义菜单',
     sandbox: true,
-    cache: false,
     umd: true,
     url: isDev
       ? ['http://localhost:3021/js/index.js', 'http://localhost:3021/css/index.css']
@@ -65,7 +74,6 @@ const apps = [
     path: '/official_account/list',
     title: '公众号列表',
     sandbox: true,
-    cache: false,
     umd: true,
     url: isDev
       ? ['http://localhost:3212/js/index.js', 'http://localhost:3212/css/index.css']
@@ -75,6 +83,10 @@ const apps = [
         ],
   },
 ];
+
+// start({
+//   prefetch: true,
+// });
 
 const appConfig: IAppConfig = {
   app: {
