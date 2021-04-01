@@ -1,6 +1,9 @@
 import request from '@/libs/request';
-import { IOfficeAccountList, IOfficeAccountUpdateTimeList } from '../models/OfficialAccount';
-
+import {
+  IOfficeAccountList,
+  IOfficeAccountUpdateTimeList,
+  IOfficialAccountCommonMiniProgramItem,
+} from '../models/OfficialAccount';
 export default class {
   async getList() {
     const res = await request.get<IResponse<IOfficeAccountList>>('/api/official_account/find?page=0&page_size=100');
@@ -24,6 +27,13 @@ export default class {
   async getKeywordUpdateTime(ids: number[]) {
     const res = await request.post<IResponse<IOfficeAccountUpdateTimeList>>('/api/keyword/find_by_official', {
       ids,
+    });
+    return res.data;
+  }
+
+  async getCommonMiniProgram(targetOfficialAccountIds: number[]) {
+    const res = await request.put<IResponse<IOfficialAccountCommonMiniProgramItem[]>>('/api/mini_program/common', {
+      targetOfficialIds: targetOfficialAccountIds,
     });
     return res.data;
   }
