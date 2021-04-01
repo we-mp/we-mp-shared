@@ -12,6 +12,9 @@ body {
   flex-direction: column;
   height: 100vh;
   overflow: hidden;
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
 }
 
 // .ice-stark-loading {
