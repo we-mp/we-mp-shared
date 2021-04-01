@@ -67,6 +67,19 @@ const NavList: INavItem[] = [
           },
         ],
       },
+      {
+        name: '粉丝管理',
+        path: '/tags/list',
+        desc: '',
+        child: [
+          {
+            name: '标签管理',
+            path: '/tags/list',
+            desc: '管理粉丝标签',
+            icon: 'tag',
+          },
+        ],
+      },
     ],
   },
   {

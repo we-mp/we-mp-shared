@@ -25,6 +25,42 @@ const apps = [
         ],
   },
   {
+    path: '/fans/list',
+    title: '粉丝列表',
+    sandbox: true,
+    umd: true,
+    url: isDev
+      ? ['http://localhost:3042/js/index.js', 'http://localhost:3042/css/index.css']
+      : [
+          `${baseUrl}/we_mp_fans_list/js/index.js?ver=${version}`,
+          `${baseUrl}/we_mp_fans_list/css/index.css?ver=${version}`,
+        ],
+  },
+  {
+    path: '/tags/list',
+    title: '标签列表',
+    sandbox: true,
+    umd: true,
+    url: isDev
+      ? ['http://localhost:3041/js/index.js', 'http://localhost:3041/css/index.css']
+      : [
+          `${baseUrl}/we_mp_fans_list/js/index.js?ver=${version}`,
+          `${baseUrl}/we_mp_fans_list/css/index.css?ver=${version}`,
+        ],
+  },
+  {
+    path: '/fans/message',
+    title: '粉丝消息',
+    sandbox: true,
+    umd: true,
+    url: isDev
+      ? ['http://localhost:3043/js/index.js', 'http://localhost:3043/css/index.css']
+      : [
+          `${baseUrl}/we_mp_fans_list/js/index.js?ver=${version}`,
+          `${baseUrl}/we_mp_fans_list/css/index.css?ver=${version}`,
+        ],
+  },
+  {
     path: '/message_push/push',
     title: '智能推送',
     sandbox: true,
