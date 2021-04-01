@@ -91,6 +91,13 @@
   color: $color-text1-5;
 }
 
+// Input
+.next-textarea-no-padding.next-input-textarea {
+  textarea {
+    padding: 0 !important;
+  }
+}
+
 // TimePicker
 .next-time-picker2-menu:not(:last-child) {
   border-right: 1px solid $color-line1-1 !important;
