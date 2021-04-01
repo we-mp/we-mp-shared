@@ -67,8 +67,9 @@ export default (props: PropsWithChildren<{}>) => {
   }, []);
 
   useMount(() => {
-    tokenHelper.initToken();
-    setHasInitToken(true);
+    tokenHelper.initToken().then(() => {
+      setHasInitToken(true);
+    });
   });
 
   return (
