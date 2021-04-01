@@ -78,6 +78,12 @@ const NavList: INavItem[] = [
             desc: '管理粉丝标签',
             icon: 'tag',
           },
+          {
+            name: '粉丝列表',
+            path: '/fans/list',
+            desc: '查找粉丝和打标签',
+            icon: 'fan',
+          },
         ],
       },
     ],
