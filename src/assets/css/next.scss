@@ -91,6 +91,13 @@
   color: $color-text1-5;
 }
 
+// Input
+.next-textarea-no-padding.next-input-textarea {
+  textarea {
+    padding: 0 !important;
+  }
+}
+
 // TimePicker
 .next-time-picker2-menu:not(:last-child) {
   border-right: 1px solid $color-line1-1 !important;
@@ -279,15 +286,40 @@
   background-color: unset;
 }
 
+.next-tabs-no-border {
+  // .next-tabs-pure
+  & > .next-tabs-bar {
+    border-bottom: none;
+  }
+}
+
+.next-tabs-pretty {
+  & > .next-tabs-bar .next-tabs-nav-container .next-tabs-tab {
+    color: $color-text1-6;
+  }
+
+  & > .next-tabs-bar .next-tabs-nav-container .next-tabs-tab.active {
+    font-weight: 500;
+    &:before {
+      border-radius: 100px;
+      border-bottom: 2px solid #2254f4;
+      left: 0;
+      right: 0;
+      margin: 0 auto;
+      width: calc(100% - 24px);
+    }
+  }
+}
+
 // Icon
 @font-face {
   font-family: 'next'; /* project id 2413764 */
-  src: url('//at.alicdn.com/t/font_2413764_8pfkdih2s19.eot');
-  src: url('//at.alicdn.com/t/font_2413764_8pfkdih2s19.eot?#iefix') format('embedded-opentype'),
-    url('//at.alicdn.com/t/font_2413764_8pfkdih2s19.woff2') format('woff2'),
-    url('//at.alicdn.com/t/font_2413764_8pfkdih2s19.woff') format('woff'),
-    url('//at.alicdn.com/t/font_2413764_8pfkdih2s19.ttf') format('truetype'),
-    url('//at.alicdn.com/t/font_2413764_8pfkdih2s19.svg#next') format('svg');
+  src: url('//at.alicdn.com/t/font_2413764_lpzaboint0l.eot');
+  src: url('//at.alicdn.com/t/font_2413764_lpzaboint0l.eot?#iefix') format('embedded-opentype'),
+    url('//at.alicdn.com/t/font_2413764_lpzaboint0l.woff2') format('woff2'),
+    url('//at.alicdn.com/t/font_2413764_lpzaboint0l.woff') format('woff'),
+    url('//at.alicdn.com/t/font_2413764_lpzaboint0l.ttf') format('truetype'),
+    url('//at.alicdn.com/t/font_2413764_lpzaboint0l.svg#next') format('svg');
 }
 
 .next-icon-move-up {
@@ -364,5 +396,26 @@
   &:before {
     font-family: 'next';
     content: '\e626';
+  }
+}
+
+.next-icon-tag {
+  &:before {
+    font-family: 'next';
+    content: '\e635';
+  }
+}
+
+.next-icon-fan {
+  &:before {
+    font-family: 'next';
+    content: '\e641';
+  }
+}
+
+.next-icon-message {
+  &:before {
+    font-family: 'next';
+    content: '\e6ad';
   }
 }
