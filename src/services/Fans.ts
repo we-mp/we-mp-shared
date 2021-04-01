@@ -1,5 +1,5 @@
 import request from '@/libs/request';
-import { IFansTagItem } from '../models/Fans';
+import { IFansItem, IFansTagItem } from '../models/Fans';
 
 export default class {
   async getTagList(officialAccountId: number, page = 0, extraOptions: { pageSize?: number } = {}) {
@@ -34,13 +34,14 @@ export default class {
     return res.data;
   }
 
-  async getList(page = 0, extraOptions: { pageSize?: number } = {}) {
+  async getList(officialAccountId: number, page = 0, extraOptions: { pageSize?: number } = {}) {
     const nextPage = page;
     const nextPageSize = extraOptions.pageSize ?? 10;
-    const res = await request.get('', {
+    const res = await request.get<IResponse<IFansItem>>('/api/fans/page', {
       params: {
         page: nextPage,
-        pageSize: nextPageSize,
+        page_size: nextPageSize,
+        official_id: officialAccountId,
       },
     });
     return res.data;
