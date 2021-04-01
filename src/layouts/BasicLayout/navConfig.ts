@@ -84,6 +84,12 @@ const NavList: INavItem[] = [
             desc: '查找粉丝和打标签',
             icon: 'fan',
           },
+          {
+            name: '粉丝消息',
+            path: '/fans/message',
+            desc: '与粉丝进行互动',
+            icon: 'message',
+          },
         ],
       },
     ],

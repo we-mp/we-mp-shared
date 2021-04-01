@@ -1,3 +1,4 @@
+/* eslint-disable @iceworks/best-practices/no-http-url */
 /* eslint-disable @typescript-eslint/indent */
 import { runApp, IAppConfig } from 'ice';
 import PageLoading from '@/components/PageLoading';
