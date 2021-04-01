@@ -6,7 +6,7 @@ import FrameworkLayout from '@/layouts/FrameworkLayout';
 
 const isDev = process.env.NODE_ENV === 'development';
 const isUseDevUrl = true;
-const version = '2021032901';
+const version = '2021040101';
 
 // const baseUrl = 'http://dev.isairdrop.top';
 const baseUrl = '';
