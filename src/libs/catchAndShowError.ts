@@ -5,6 +5,7 @@ const DEFAULT_MESSAGE = '服务升级中，请稍后尝试';
 const STATUS_CODE_TO_MESSAGE = {
   500: `${DEFAULT_MESSAGE}(500)`,
   502: `${DEFAULT_MESSAGE}(502)`,
+  504: `${DEFAULT_MESSAGE}(504)`,
 };
 
 export default function catchAndShowError(err: any) {
