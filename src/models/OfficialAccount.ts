@@ -142,3 +142,26 @@ export default class OfficialAccountModel {
     return VERIFY_INFO[type];
   }
 }
+
+
+export interface IOfficialAccountCommonMiniProgramFuncItem {
+  id: number;
+  status: number;
+  name: string;
+}
+export interface IOfficialAccountCommonMiniProgramItem {
+  id: number;
+  officialId: number;
+  nickname: string;
+  headImgUrl: string;
+  status: number;
+  appid: string;
+  source: string;
+  funcInfos: IOfficialAccountCommonMiniProgramFuncItem[];
+  selected: number;
+  username: string;
+  email: string;
+  nearbyDisplayStatus: number;
+  copyverifyStatus: number;
+  released: number;
+}
