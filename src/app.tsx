@@ -32,8 +32,8 @@ const apps = [
     url: isDev
       ? ['http://localhost:3042/js/index.js', 'http://localhost:3042/css/index.css']
       : [
-          `${baseUrl}/we_mp_fans_list/js/index.js?ver=${version}`,
-          `${baseUrl}/we_mp_fans_list/css/index.css?ver=${version}`,
+          `${baseUrl}/we_mp_tags_list/js/index.js?ver=${version}`,
+          `${baseUrl}/we_mp_tags_list/css/index.css?ver=${version}`,
         ],
   },
   {
@@ -56,8 +56,8 @@ const apps = [
     url: isDev
       ? ['http://localhost:3043/js/index.js', 'http://localhost:3043/css/index.css']
       : [
-          `${baseUrl}/we_mp_fans_list/js/index.js?ver=${version}`,
-          `${baseUrl}/we_mp_fans_list/css/index.css?ver=${version}`,
+          `${baseUrl}/we_mp_fans_message/js/index.js?ver=${version}`,
+          `${baseUrl}/we_mp_fans_message/css/index.css?ver=${version}`,
         ],
   },
   {
