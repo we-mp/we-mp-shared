@@ -41,3 +41,58 @@ $HeaderHeight: 48px;
   height: 32px;
   border-radius: 100px;
 }
+
+.PopTrigger {
+  position: relative;
+  padding-right: 16px;
+  cursor: pointer;
+}
+.TriggerDown {
+  position: absolute;
+  z-index: 0;
+  top: 50%;
+  right: 0;
+  width: 0;
+  height: 0;
+  border: 3px solid transparent;
+  border-top: 4px solid #8c8c8c;
+  transform: translate3d(0, -50%, 0);
+}
+.PopMenuList {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  border: none;
+  box-shadow: none;
+  border-radius: 4px;
+  box-shadow: 0 3px 6px -4px rgb(0 0 0 / 12%), 0 6px 16px 0 rgb(0 0 0 / 8%), 0 9px 28px 8px rgb(0 0 0 / 5%);
+}
+.PopMenuItem {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  margin-bottom: 0;
+  width: 100%;
+  padding: 0 16px;
+  height: 40px;
+  line-height: 40px;
+  cursor: pointer;
+  box-sizing: border-box;
+  &:hover {
+    background: rgba(#d2d2d2, 0.3);
+  }
+}
+.PopMenuItemIcon {
+  width: 16px;
+  height: 16px;
+  line-height: 1;
+}
+.PopMenuItemText {
+  margin-left: 11px;
+  font-size: 14px;
+  color: #595959;
+  font-weight: normal;
+  line-height: 1.5;
+  white-space: nowrap;
+}
