@@ -1,15 +1,10 @@
-export interface IFansTagItem {
-  fansNum: number;
-  id: number;
-  name: string;
-  wxID: number;
-}
+import { ITagItem } from './Tags';
 
 export interface IFansItem {
   city: string;
   country: string;
   groupId: number;
-  headImgurl: string;
+  headImgUrl: string;
   id: number;
   nickname: string;
   openid: string;
@@ -21,7 +16,7 @@ export interface IFansItem {
   subscribe: number;
   subscribeScene: string;
   subscribeTime: number;
-  tagList: IFansTagItem[];
+  tagList: ITagItem[];
   tagIdList: number[];
   unionid: string;
 }

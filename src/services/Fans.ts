@@ -1,48 +1,38 @@
 import request from '@/libs/request';
-import { IFansItem, IFansTagItem } from '../models/Fans';
+import { IFansItem } from '../models/Fans';
 
 export default class {
-  async getTagList(officialAccountId: number, page = 0, extraOptions: { pageSize?: number } = {}) {
+  async getList(officialId: number, page = 0, extraOptions: { pageSize?: number } = {}) {
     const nextPage = page;
     const nextPageSize = extraOptions.pageSize ?? 10;
-    const res = await request.get<IResponse<IFansTagItem[]>>('/api/tag/page', {
-      params: {
-        page: nextPage,
-        page_size: nextPageSize,
-        official_id: officialAccountId,
-      },
+    const res = await request.post<IResponse<IFansItem>>('/api/fans/page', {
+      page: nextPage,
+      pageSize: nextPageSize,
+      officialId,
     });
     return res.data;
   }
 
-  async putTag(id: number, officialAccountId: number, name: string) {
-    const res = await request.put('/api/tag/update', {
-      id,
-      officialId: officialAccountId,
-      newName: name,
+  async addTag(officialId: number, targetIds: number[], tagIds: number[]) {
+    const res = await request.post('/api/fans/batch/add_tag', {
+      officialId,
+      targetIds,
+      tagIds,
     });
     return res.data;
   }
 
-  async deleteTag(id: number, officialAccountId: number) {
-    const res = await request.delete('/api/tag/delete', {
-      data: {
-        id,
-        officialId: officialAccountId,
-      },
-    });
-    return res.data;
-  }
-
-  async getList(officialAccountId: number, page = 0, extraOptions: { pageSize?: number } = {}) {
-    const nextPage = page;
-    const nextPageSize = extraOptions.pageSize ?? 10;
-    const res = await request.get<IResponse<IFansItem>>('/api/fans/page', {
-      params: {
-        page: nextPage,
-        page_size: nextPageSize,
-        official_id: officialAccountId,
-      },
+  async updateTag(
+    officialId: number,
+    infoList: Array<{
+      newTagId: number[];
+      oldTagId: number[];
+      fansId: number;
+    }>,
+  ) {
+    const res = await request.put('/api/fans/batch/update_tag', {
+      officialId,
+      infoList,
     });
     return res.data;
   }
