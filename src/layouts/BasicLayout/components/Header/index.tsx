@@ -1,4 +1,4 @@
-import { Balloon, Icon, Message } from '@alifd/next';
+import { Balloon, Icon, Menu, Message } from '@alifd/next';
 import { history } from 'ice';
 import React, { PropsWithChildren } from 'react';
 
@@ -42,12 +42,12 @@ export default ({
             }
             popupStyle={{ padding: 0 }}
           >
-            <ul className={style.PopMenuList}>
-              <li className={style.PopMenuItem} onClick={handleSignOut}>
+            <Menu>
+              <Menu.Item>
                 <Icon size="small" type="exit" className={style.PopMenuItemIcon} />
                 <span className={style.PopMenuItemText}>退出登录</span>
-              </li>
-            </ul>
+              </Menu.Item>
+            </Menu>
           </Balloon>
         </div>
       </header>
