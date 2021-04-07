@@ -1,4 +1,5 @@
 import { Balloon, Icon, Menu, Message } from '@alifd/next';
+import { usePersistFn } from 'ahooks';
 import { history } from 'ice';
 import React, { PropsWithChildren } from 'react';
 
@@ -11,7 +12,7 @@ export default ({
 }: PropsWithChildren<{
   activeIdx: number;
 }>) => {
-  function handleSignOut() {
+  const handleSignOut = usePersistFn(() => {
     localStorage.removeItem('tokenInfo');
     history.replace('/');
     Message.success({
@@ -19,7 +20,7 @@ export default ({
       className: 'message-filled',
       duration: 1200,
     });
-  }
+  });
 
   return (
     <>
@@ -43,7 +44,7 @@ export default ({
             popupStyle={{ padding: 0 }}
           >
             <Menu style={{ border: 'none' }}>
-              <Menu.Item>
+              <Menu.Item onClick={handleSignOut}>
                 <Icon size="small" type="exit" className={style.PopMenuItemIcon} />
                 <span className={style.PopMenuItemText}>退出登录</span>
               </Menu.Item>
