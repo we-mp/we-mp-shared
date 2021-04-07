@@ -1,6 +1,9 @@
 import { Dialog, Button, ButtonProps } from '@cool/cool-ui';
 import React, { PropsWithChildren, ReactElement } from 'react';
 
+// Comps
+import OneInputForm from './OneInputForm';
+
 import styles from './index.module.scss';
 
 function FormDialog({
@@ -10,14 +13,14 @@ function FormDialog({
   children,
   cancelProps,
   footerRight,
-  onClose
+  onClose,
 }: PropsWithChildren<{
   title?: string;
   desc?: string | ReactElement;
   okProps?: ButtonProps;
   footerRight?: ReactElement;
   cancelProps?: ButtonProps;
-  onClose?: () => void
+  onClose?: () => void;
 }>) {
   return (
     <Dialog
@@ -49,5 +52,7 @@ function FormDialog({
     </Dialog>
   );
 }
+
+FormDialog.OneInputForm = OneInputForm;
 
 export default FormDialog;

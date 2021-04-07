@@ -1,0 +1,44 @@
+import request from '@/libs/request';
+import { ITagItem } from '../models/Tags';
+
+export default class {
+  async add(officialId: number, tagName: string) {
+    const res = await request.post('/api/tag/insert', {
+      officialId,
+      name: tagName,
+    });
+    return res.data;
+  }
+
+  async update(id: number, officialAccountId: number, name: string) {
+    const res = await request.put('/api/tag/update', {
+      id,
+      officialId: officialAccountId,
+      newName: name,
+    });
+    return res.data;
+  }
+
+  async delete(id: number, officialAccountId: number) {
+    const res = await request.delete('/api/tag/delete', {
+      data: {
+        id,
+        officialId: officialAccountId,
+      },
+    });
+    return res.data;
+  }
+
+  async getList(officialAccountId: number, page = 0, extraOptions: { pageSize?: number } = {}) {
+    const nextPage = page;
+    const nextPageSize = extraOptions.pageSize ?? 10;
+    const res = await request.get<IResponse<IPage<ITagItem>>>('/api/tag/page', {
+      params: {
+        page: nextPage,
+        page_size: nextPageSize,
+        official_id: officialAccountId,
+      },
+    });
+    return res.data;
+  }
+}
