@@ -20,3 +20,31 @@ export interface IFansItem {
   tagIdList: number[];
   unionid: string;
 }
+
+export interface IFansMessageItem {
+  headImgUrl: string;
+  id: number;
+  lastTime: number;
+  data: {
+    content: string;
+  };
+  lastMsgType: string;
+  name: string;
+  unreadNum: number;
+}
+
+const FANS_MESSAGE_ITEM_DEFAULT = {
+  headImgUrl: '',
+  id: -1,
+  lastTime: 0,
+  lastContent: '',
+  lastMsgType: 'text',
+  name: '',
+  unreadNum: 0,
+};
+
+export default class FansModel {
+  static get FansModelMessageItemDefault() {
+    return FANS_MESSAGE_ITEM_DEFAULT;
+  }
+}
