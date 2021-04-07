@@ -32,32 +32,34 @@ $HeaderHeight: 48px;
 }
 
 .UserInfo {
-  margin: 0 24px 0 0;
+  margin: 0 16px 0 0;
 }
-.Avatar {
-  display: block;
 
+.Avatar {
+  position: relative;
+  padding-right: 16px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.AvatarPic {
+  display: block;
   width: 32px;
   height: 32px;
   border-radius: 100px;
 }
 
-.PopTrigger {
-  position: relative;
-  padding-right: 16px;
-  cursor: pointer;
+.AvatarMenuIcon {
+  margin: 0 -8px 0 4px;
+  color: $color-secondary;
+  opacity: 0.8;
+  transform: scale(0.8);
+  &::before {
+    font-weight: bold;
+  }
 }
-.TriggerDown {
-  position: absolute;
-  z-index: 0;
-  top: 50%;
-  right: 0;
-  width: 0;
-  height: 0;
-  border: 3px solid transparent;
-  border-top: 4px solid #8c8c8c;
-  transform: translate3d(0, -50%, 0);
-}
+
 .PopMenuList {
   display: flex;
   flex-direction: column;

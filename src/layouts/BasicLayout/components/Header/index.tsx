@@ -32,17 +32,17 @@ export default ({
             closable={false}
             align="bl"
             trigger={
-              <div className={style.PopTrigger}>
+              <div className={style.Avatar}>
                 <img
-                  className={style.Avatar}
+                  className={style.AvatarPic}
                   src="https://pig-imgs.inairdrop.top/monayCat/static/image/com/avatar_bg.svg"
                 />
-                <i className={style.TriggerDown} />
+                <Icon type="arrow-down" className={style.AvatarMenuIcon} size={12} />
               </div>
             }
             popupStyle={{ padding: 0 }}
           >
-            <Menu>
+            <Menu style={{ border: 'none' }}>
               <Menu.Item>
                 <Icon size="small" type="exit" className={style.PopMenuItemIcon} />
                 <span className={style.PopMenuItemText}>退出登录</span>
