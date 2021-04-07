@@ -25,7 +25,9 @@ export interface IFansMessageItem {
   headImgUrl: string;
   id: number;
   lastTime: number;
-  lastContent: string;
+  data: {
+    content: string;
+  };
   lastMsgType: string;
   name: string;
   unreadNum: number;
