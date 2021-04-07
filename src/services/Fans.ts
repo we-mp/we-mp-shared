@@ -79,4 +79,14 @@ export default class {
     });
     return res.data;
   }
+
+
+  async replyMessageChat(officialAccountId: number, fansId: number, message: Wechat.Message.IMessageItem) {
+    const res = await request.put('/api/fans_message/reply', {
+      fansId,
+      officialId: officialAccountId,
+      ...message,
+    });
+    return res.data;
+  }
 }
