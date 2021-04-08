@@ -100,9 +100,14 @@
 }
 
 // Input
-.next-textarea-no-padding.next-input-textarea {
+.next-input-textarea.next-textarea-no-padding {
   textarea {
     padding: 0 !important;
+  }
+}
+.next-input-textarea.next-textarea-fs-14 {
+  textarea {
+    font-size: 14px !important;
   }
 }
 
