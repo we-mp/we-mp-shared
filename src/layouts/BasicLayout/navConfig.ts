@@ -1,5 +1,5 @@
 import { ComponentType } from 'react';
-import OfficialAccountHelperLayout from '../OfficialAccountHelperLayout';
+import OfficialAccountHelperLayout from '@/subtree/shared/src/layouts/OfficialAccountHelperLayout';
 import PageLayout from '../PageLayout';
 
 export interface INavItem {
