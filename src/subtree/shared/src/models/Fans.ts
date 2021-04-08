@@ -19,15 +19,15 @@ export interface IFansItem {
   tagList: ITagItem[];
   tagIdList: number[];
   unionid: string;
+  /** 上次活跃时间 */
+  lastTime: number;
 }
 
 export interface IFansMessageItem {
   headImgUrl: string;
   id: number;
   lastTime: number;
-  data: {
-    content: string;
-  };
+  lastContent: string;
   lastMsgType: string;
   name: string;
   unreadNum: number;
