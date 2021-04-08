@@ -131,6 +131,12 @@
   }
 }
 
+.next-range-picker2-panel:not(.next-range-picker2-panel-single)
+  .next-calendar2-cell-current:not(.next-calendar2-cell-disabled).next-calendar2-cell-selected
+  .next-calendar2-cell-inner {
+  color: #fff;
+}
+
 // Table
 .next-table {
   border: none !important;
