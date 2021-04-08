@@ -52,7 +52,7 @@ const Aside = ({ navList, activeId }: { navList: INavItem[]; activeId: number })
                   });
                 }}
               >
-                <Icon type={childItem.icon} className={styles.MenuItemIcon} size={16} />
+                <Icon type={childItem.icon} className={styles.MenuItemIcon} size={14} />
                 <span className={styles.MenuItemName}>{childItem.name}</span>
               </li>
             ))}

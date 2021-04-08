@@ -12,9 +12,11 @@
 
 .Aside {
   flex-shrink: 0;
-  width: 200px;
+  width: 180px;
   height: calc(100% - 16px);
+  max-height: 390px;
   margin: 8px 0 8px 16px;
+  padding: 8px 0 0 0;
   border: 1px solid $color-fill1-3;
   background: #fff;
   border-radius: 8px;
@@ -24,16 +26,18 @@
 }
 
 .MenuArticle {
-  padding: 24px 0 0 16px;
+  padding: 8px 0 8px 16px;
 }
 
 .MenuArticleName {
-  font-size: 15px;
+  font-size: 14px;
   color: $color-text1-4;
+  font-weight: 500;
 }
 
 .MenuItem {
-  padding: 4px 0;
+  // padding: 4px 0;
+  padding: 0;
   margin: 16px 0;
   cursor: pointer;
   &:hover {
