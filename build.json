@@ -15,6 +15,6 @@
     ]
   ],
   "sassLoaderOptions": {
-    "additionalData": "@import '~@/assets/css/com.scss';"
+    "additionalData": "@import '~@/subtree/shared/src/assets/css/com.scss';"
   }
 }
