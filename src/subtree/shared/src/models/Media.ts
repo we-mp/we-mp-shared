@@ -16,3 +16,23 @@ export interface IMediaImageResData {
   last: boolean;
   list: IMediaImageItem[];
 }
+
+/** 图文素材 */
+export interface IMaterialGraphicItem {
+  articleIndex: number;
+  author: string;
+  content: string;
+  contentSourceUrl: string;
+  digest: string;
+  id: number;
+  showCoverPic: number;
+  thumbMediaId: string;
+  thumbMediaUrl: string;
+  title: string;
+  updateTime: number;
+}
+
+export interface IMaterialGraphicInfo {
+  mediaId: string;
+  items: IMaterialGraphicItem[];
+}
