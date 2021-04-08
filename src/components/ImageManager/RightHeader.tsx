@@ -34,7 +34,10 @@ function RightHeader({ onUpload }: { onUpload?: (file: File) => Promise<void> })
           style={{ display: uploadStatus === 'uploading' ? 'none' : 'block' }}
           onChange={(e: ChangeEvent<HTMLInputElement>) => {
             if (!e.target.files?.length) return;
+
             uploadPhoto(e.target.files[0]);
+            // eslint-disable-next-line no-param-reassign
+            e.target.value = '';
           }}
         />
         {uploadStatus === 'default' ? '上传图片' : '上传中'}
