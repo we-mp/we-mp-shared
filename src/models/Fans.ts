@@ -22,3 +22,29 @@ export interface IFansItem {
   /** 上次活跃时间 */
   lastTime: number;
 }
+
+export interface IFansMessageItem {
+  headImgUrl: string;
+  id: number;
+  lastTime: number;
+  lastContent: string;
+  lastMsgType: string;
+  name: string;
+  unreadNum: number;
+}
+
+const FANS_MESSAGE_ITEM_DEFAULT = {
+  headImgUrl: '',
+  id: -1,
+  lastTime: 0,
+  lastContent: '',
+  lastMsgType: 'text',
+  name: '',
+  unreadNum: 0,
+};
+
+export default class FansModel {
+  static get FansModelMessageItemDefault() {
+    return FANS_MESSAGE_ITEM_DEFAULT;
+  }
+}
