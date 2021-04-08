@@ -29,6 +29,19 @@ export default class {
     return res.data;
   }
 
+  async batchDelete(ids: number[], officialAccountId: number) {
+    await Promise.all(
+      ids.map((id) => {
+        return request.delete('/api/tag/delete', {
+          data: {
+            id,
+            officialId: officialAccountId,
+          },
+        });
+      }),
+    );
+  }
+
   async getList(officialAccountId: number, page = 0, extraOptions: { pageSize?: number } = {}) {
     const nextPage = page;
     const nextPageSize = extraOptions.pageSize ?? 10;
