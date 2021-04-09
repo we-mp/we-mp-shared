@@ -142,10 +142,33 @@
   position: absolute;
   right: 0;
   top: 0;
-  padding: 0 8px 0 54px;
+  padding: 0 8px 0 0;
   height: calc(100% - 1px);
   display: flex;
   align-items: center;
+
+  // background-image: linear-gradient(
+  //   90deg,
+  //   rgba(255, 255, 255, 0) 0%,
+  //   rgba(255, 255, 255, 0.04) 1%,
+  //   rgba(255, 255, 255, 0.13) 4%,
+  //   rgba(255, 255, 255, 0.26) 8%,
+  //   rgba(255, 255, 255, 0.42) 16%,
+  //   rgba(255, 255, 255, 0.58) 26%,
+  //   rgba(255, 255, 255, 0.74) 39%,
+  //   rgba(255, 255, 255, 0.87) 55%,
+  //   rgba(255, 255, 255, 0.96) 76%,
+  //   #ffffff 100%
+  // );
+  display: none;
+}
+.TabNavControllerPlaceholder {
+  position: absolute;
+  z-index: 0;
+  right: 0;
+  top: 0;
+  width: calc(100% + 54px);
+  height: calc(100% - 1px);
   background-image: linear-gradient(
     90deg,
     rgba(255, 255, 255, 0) 0%,
@@ -159,7 +182,7 @@
     rgba(255, 255, 255, 0.96) 76%,
     #ffffff 100%
   );
-  display: none;
+  pointer-events: none;
 }
 
 .TabNavControllerBtn {
