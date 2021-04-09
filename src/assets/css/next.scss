@@ -2,6 +2,14 @@
 .next-btn {
   font-weight: 500;
 }
+.next-btn.next-btn-normal.next-button-primary-text {
+  color: $color-brand1-6;
+  border-color: $color-brand1-6;
+  &:hover {
+    color: #fff !important;
+    background-color: $color-brand1-6 !important;
+  }
+}
 
 // Loading
 .next-loading-fixed {
@@ -92,9 +100,14 @@
 }
 
 // Input
-.next-textarea-no-padding.next-input-textarea {
+.next-input-textarea.next-textarea-no-padding {
   textarea {
     padding: 0 !important;
+  }
+}
+.next-input-textarea.next-textarea-fs-14 {
+  textarea {
+    font-size: 14px !important;
   }
 }
 
@@ -123,6 +136,12 @@
   }
 }
 
+.next-range-picker2-panel:not(.next-range-picker2-panel-single)
+  .next-calendar2-cell-current:not(.next-calendar2-cell-disabled).next-calendar2-cell-selected
+  .next-calendar2-cell-inner {
+  color: #fff;
+}
+
 // Table
 .next-table {
   border: none !important;
@@ -137,14 +156,12 @@
 
 .next-table th .next-table-cell-wrapper {
   padding: 14px;
-  font-size: 13px;
+  font-size: 12px;
+  white-space: nowrap;
 }
 
 .next-table-body {
   font-size: 13px;
-}
-.next-table th .next-table-cell-wrapper {
-  white-space: nowrap;
 }
 
 .next-table-sort .next-icon {
@@ -245,6 +262,28 @@
 }
 
 // Tabs
+
+.next-tabs-theme2 {
+  .next-tabs-bar {
+    border-color: $color-fill1-3;
+  }
+  .next-tabs-nav {
+    .next-tabs-tab {
+      margin-right: 24px;
+      &.active {
+        &::before {
+          width: 100% !important;
+          left: 0 !important;
+        }
+      }
+    }
+    .next-tabs-tab-inner {
+      padding-left: 0;
+      padding-right: 0;
+    }
+  }
+}
+
 .next-tabs-capsule.next-tab-capsule {
   .next-tabs-nav {
     padding: 4px;
