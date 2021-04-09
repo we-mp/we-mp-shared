@@ -18,6 +18,13 @@
   transition: transform 0.3s ease;
 }
 
+.TabBox {
+  overflow-x: auto;
+  &::-webkit-scrollbar {
+    display: none !important;
+  }
+}
+
 .TabNavItem {
   position: relative;
   top: 1px;
