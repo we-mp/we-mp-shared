@@ -23,6 +23,7 @@ const Controller = ({
 }) => {
   return (
     <div className={styles.TabNavController}>
+      <div className={styles.TabNavControllerPlaceholder} />
       <Button
         disabled={isReachLeft}
         style={{ border: 'none', background: 'transparent' }}

@@ -1,5 +1,6 @@
+/* eslint-disable @typescript-eslint/indent */
 import request from '@/libs/request';
-import { IFansItem , IFansMessageItem} from '../models/Fans';
+import { IFansItem, IFansMessageItem } from '../models/Fans';
 
 export enum EGetFansListSearchCode {
   ID = 1,
@@ -9,6 +10,7 @@ export enum EGetFansListSearchCode {
   City = 6,
   Province = 7,
   Country = 8,
+  SubscribeTime = 10,
 }
 
 export enum EGetFansListSortCode {
@@ -33,7 +35,10 @@ export enum EGetFansListSortCode {
   State,
 }
 
-export type IGetFansListSearchInfos = Array<{ msg: string; code: EGetFansListSearchCode }>;
+export type IGetFansListSearchInfos = Array<
+  | { msg: string; code: EGetFansListSearchCode }
+  | { code: EGetFansListSearchCode.SubscribeTime; startTime: number; endTime: number; msg: string }
+>;
 
 const sortKeyToSortCode = (sortKey: string) => {
   return {
@@ -55,8 +60,8 @@ export default class {
     page = 0,
     {
       pageSize,
-      searchInfos,
       sort,
+      filter,
       ...extraOptions
     }: {
       pageSize?: number;
@@ -64,15 +69,33 @@ export default class {
       sortCode?: EGetFansListSortCode;
       isAsc?: boolean;
       sort?: { [key: string]: 'asc' | 'desc' };
+      filter?: {
+        followTime: {
+          start: number;
+          end: number;
+        };
+      };
     } = {},
   ) {
     let sortCode = extraOptions.sortCode ?? EGetFansListSortCode.SubscribeTime;
     let isAsc = extraOptions.isAsc ?? false;
+    const searchInfos = [...(extraOptions.searchInfos ?? [])];
 
     if (sort) {
       const key = Object.keys(sort)[0];
       isAsc = sort[key] === 'asc';
       sortCode = sortKeyToSortCode(key) ?? sortCode;
+    }
+
+    if (filter) {
+      if (filter.followTime.start) {
+        searchInfos.push({
+          code: EGetFansListSearchCode.SubscribeTime,
+          startTime: filter.followTime.start / 1000,
+          endTime: filter.followTime.end / 1000,
+          msg: '',
+        });
+      }
     }
 
     const res = await request.post<IResponse<IFansItem>>('/api/fans/page', {
@@ -137,8 +160,6 @@ export default class {
     return res.data;
   }
 
-
-  
   async getMessageList(officialAccountId: number, page = 0, extraOptions: { pageSize?: number } = {}) {
     const nextPage = page;
     const nextPageSize = extraOptions.pageSize ?? 30;
@@ -180,7 +201,6 @@ export default class {
     });
     return res.data;
   }
-
 
   async replyMessageChat(officialAccountId: number, fansId: number, message: Wechat.Message.IMessageItem) {
     const res = await request.put('/api/fans_message/reply', {

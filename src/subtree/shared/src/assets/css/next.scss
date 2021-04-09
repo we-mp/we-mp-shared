@@ -100,9 +100,14 @@
 }
 
 // Input
-.next-textarea-no-padding.next-input-textarea {
+.next-input-textarea.next-textarea-no-padding {
   textarea {
     padding: 0 !important;
+  }
+}
+.next-input-textarea.next-textarea-fs-14 {
+  textarea {
+    font-size: 14px !important;
   }
 }
 
@@ -129,6 +134,12 @@
   .next-input {
     background: transparent !important;
   }
+}
+
+.next-range-picker2-panel:not(.next-range-picker2-panel-single)
+  .next-calendar2-cell-current:not(.next-calendar2-cell-disabled).next-calendar2-cell-selected
+  .next-calendar2-cell-inner {
+  color: #fff;
 }
 
 // Table
