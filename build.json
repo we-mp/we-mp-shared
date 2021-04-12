@@ -3,7 +3,7 @@
   "proxy": {
     "/api": {
       "enable": true,
-      "target": "http://dev.isairdrop.top"
+      "target": "https://dev.isairdrop.top"
     }
   },
   "plugins": [

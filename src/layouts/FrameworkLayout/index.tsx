@@ -10,6 +10,7 @@ import BasicLayout from '../BasicLayout';
 import UserLayout from '../UserLayout';
 import LoginPopup from '@/subtree/shared/src/components/LoginPopup';
 import services from '@/services';
+import UserStore from '@/subtree/shared/src/store/UserStore';
 
 export default function FrameworkLayout(props: {
   children: React.ReactNode;
@@ -20,7 +21,7 @@ export default function FrameworkLayout(props: {
   const { pathname, children, appLeave, appEnter } = props;
   const Layout = pathname === '/login' ? UserLayout : BasicLayout;
   const [loginApi, loginApiPlaceholder] = useComponentApi(LoginPopup, {});
-
+  const userStoreDispatcher = UserStore.useDispatcher();
   /**
    * @name 未授权处理
    */
@@ -69,6 +70,8 @@ export default function FrameworkLayout(props: {
     tokenHelper.initToken().then(() => {
       // STEP: 同步所有小程序
       handleSyncOfficialAccountsLinkMiniProgram();
+      // STEP: 初始化用户信息
+      userStoreDispatcher.initUserInfo();
     });
   });
 

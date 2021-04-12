@@ -3,6 +3,7 @@
 import { runApp, IAppConfig } from 'ice';
 import PageLoading from '@/components/PageLoading';
 import FrameworkLayout from '@/layouts/FrameworkLayout';
+import TopLayout from './layouts/TopLayout';
 // import { start } from '@ice/stark';
 
 const isDev = process.env.NODE_ENV === 'development';
@@ -134,7 +135,7 @@ const appConfig: IAppConfig = {
   },
   icestark: {
     type: 'framework',
-    Layout: FrameworkLayout,
+    Layout: TopLayout,
     getApps: async () => apps,
     appRouter: {
       LoadingComponent: PageLoading,
