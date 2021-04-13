@@ -64,7 +64,7 @@ export default ({ item, itemIdx }: { itemIdx: number; item: IMessageItem }) => {
           if (!activeTextarea) return;
           activeTextarea.addEventListener(
             'mouseup',
-            (e) => {
+            () => {
               const textareaDom = document.activeElement as HTMLTextAreaElement;
               setCursorIdx(textareaDom.selectionStart);
             },

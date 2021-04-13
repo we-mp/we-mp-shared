@@ -5,6 +5,7 @@ import { messageFormStoreState, messageFormStoreDispatcher } from '../../store';
 import type { RadioProps } from '@alifd/next/types/radio';
 
 // Comps
+import News from '../News';
 import MiniForm from '../Mini';
 import TextForm from '../Text';
 import ImageForm from '../Image';
@@ -33,13 +34,13 @@ const Article: FC<{
 
     switch (item.msgType) {
       case 'text':
-        return <TextForm {...baseProps} item={item as Wechat.Message.IMessageTextItem} />;
+        return <TextForm {...baseProps} item={item} />;
 
       case 'miniProgramPage':
         return (
           <MiniForm
             {...baseProps}
-            item={item as Wechat.Message.IMessageMiniItem}
+            item={item}
             onChooseImage={() => {
               onChooseImage((e, type) => {
                 onPutItem<IMessageItem>(itemIdx, {
@@ -60,7 +61,7 @@ const Article: FC<{
         return (
           <ImageForm
             {...baseProps}
-            item={item as Wechat.Message.IMessageImageItem}
+            item={item}
             onChooseImage={() => {
               onChooseImage((e, type) => {
                 onPutItem<IMessageItem>(itemIdx, {
@@ -76,6 +77,31 @@ const Article: FC<{
             }}
           />
         );
+
+      case 'news': {
+        return (
+          <News
+            {...baseProps}
+            item={item}
+            isPreview={isPreview}
+            onChooseImage={() => {
+              onChooseImage((e, type) => {
+                onPutItem<Wechat.Message.IMessageNewsItem>(itemIdx, {
+                  msgType: item.msgType,
+                  data: {
+                    articles: [
+                      {
+                        ...item.data.articles[0],
+                        picUrl: e.url,
+                      },
+                    ],
+                  },
+                });
+              });
+            }}
+          />
+        );
+      }
 
       default:
         return null;
