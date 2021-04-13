@@ -1,12 +1,11 @@
 import Img from '@icedesign/img';
+import { usePersistFn } from 'cool-hooks';
 import { Button, form } from '@cool/cool-ui';
 import React, { useContext, useMemo } from 'react';
 
 import { messageFormStoreDispatcher } from '../store';
 
 // Comps
-import { usePersistFn } from 'ahooks';
-
 type IMessageItem = Wechat.Message.IMessageNewsItem;
 type IMessageItemArticlesItem = IMessageItem['data']['articles'][0];
 
@@ -49,7 +48,7 @@ export default ({
             <div
               style={{
                 background: '#f7f8f9',
-                margin: '10px 0',
+                margin: '10px 0 0',
                 width: '100%',
                 height: '200px',
                 textAlign: 'center',
@@ -86,7 +85,6 @@ export default ({
           value={data.description}
           defaultValue={data.description}
           placeholder="请输入图文描述"
-          autoHeight={{ minRows: 10, maxRows: 20 }}
           className="mt2n"
           style={{
             display: 'block',
