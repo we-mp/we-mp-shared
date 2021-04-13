@@ -49,7 +49,7 @@ export default class {
   }
 
   async deletePlan(planId: number, OAId: number) {
-    const res = await request.delete('/api/keyword', {
+    const res = await request.delete('/api/keyword/delete', {
       data: {
         planId,
         officialId: OAId,
