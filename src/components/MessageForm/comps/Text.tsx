@@ -1,6 +1,9 @@
-import React, { useCallback, useContext, useEffect, useState } from 'react';
 import { Button, form } from '@cool/cool-ui';
-import { messageFormStoreDispatcher, messageFormStoreState } from '..';
+import React, { useCallback, useContext, useEffect, useState } from 'react';
+
+import { messageFormStoreState, messageFormStoreDispatcher } from '../store';
+
+// Comps
 import PopInsert from './PopInsert';
 
 type IMessageItem = Wechat.Message.IMessageTextItem;

@@ -1,14 +1,15 @@
 import { Button, form, Icon } from '@cool/cool-ui';
 import React, { FC, useContext, useMemo } from 'react';
+
+import { messageFormStoreState, messageFormStoreDispatcher } from '../../store';
 import type { RadioProps } from '@alifd/next/types/radio';
 
 // Comps
-import ImageForm from '../Image';
 import MiniForm from '../Mini';
 import TextForm from '../Text';
+import ImageForm from '../Image';
 
 import formStyles from '../../../../assets/css/form.module.scss';
-import { messageFormStoreDispatcher, messageFormStoreState } from '../..';
 
 type IMessageItem = Wechat.Message.IMessageItem;
 const { Radio } = form;
@@ -90,8 +91,8 @@ const Article: FC<{
         dataSource={typeOptions}
         isPreview={isPreview}
         className="next-radio-group-full mt0n mb2n"
-        onChange={(newVal) => {
-          onTypeChange(itemIdx, String(newVal));
+        onChange={(newVal: typeof item.msgType) => {
+          onTypeChange(itemIdx, newVal);
         }}
         {...radioProps}
       />
