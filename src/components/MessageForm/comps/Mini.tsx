@@ -1,8 +1,9 @@
+import Img from '@icedesign/img';
 import { Select } from '@alifd/next';
 import { Button, form } from '@cool/cool-ui';
-import Img from '@icedesign/img';
 import React, { PropsWithChildren, useContext, useMemo } from 'react';
-import { messageFormStoreState, messageFormStoreDispatcher } from '..';
+
+import { messageFormStoreState, messageFormStoreDispatcher } from '../store';
 
 type IMessageItem = Wechat.Message.IMessageMiniItem;
 
