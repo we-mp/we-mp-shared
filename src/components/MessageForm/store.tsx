@@ -28,6 +28,7 @@ interface IStoreDispatcher {
 export interface IMessageFormProps extends IStoreDispatcher, IStoreState {
   messageList: Wechat.Message.IMessageItem[];
   radioProps?: GroupProps;
+  canAdd?: boolean;
 }
 
 export const messageFormStoreState = createContext<IStoreState>({
