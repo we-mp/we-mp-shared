@@ -1,11 +1,13 @@
 import React, { useEffect } from 'react';
 import { useHistory } from 'ice';
-import { usePersistFn, useSearchQuery } from 'cool-hooks';
-import { Button, SplitButton } from '@cool/cool-ui';
+import { useComponentApi, usePersistFn, useSearchQuery } from 'cool-hooks';
+import { Button, Message, SplitButton } from '@cool/cool-ui';
 
-import usePreview from './usePreview';
 import { IAddPushPlanBody } from '@/models/Plan';
 import planCheck from '@/libs/planCheck';
+import PreviewSend from '../PreviewSend';
+import services from '@/services';
+import catchAndShowError from '@/subtree/shared/src/libs/catchAndShowError';
 
 const { Item, Divider } = SplitButton;
 
@@ -27,7 +29,7 @@ export default ({
     type: 'plan',
     mode: 'preview',
   });
-  const { placeholder: PreviewPlaceholder, show: showPreviewGuide, hasScan, initScanStatus } = usePreview();
+  const [CreatePreviewSendApi, PreviewSendPlaceholder] = useComponentApi(PreviewSend, {});
 
   function handleEdit() {
     setQuery(
@@ -56,32 +58,44 @@ export default ({
     );
   }
 
+  async function submitPreview(payload) {
+    try {
+      await services.plan.previewMessage(payload);
+      Message.success({
+        duration: 1200,
+        title: '已推送预览',
+        className: 'message-filled',
+      });
+    } catch (err) {
+      catchAndShowError(err);
+    }
+  }
+
   const handleSplitButtonTap = usePersistFn((key: string) => {
     switch (key) {
       case 'preview':
         planCheck(postState, () => {
-          showPreviewGuide(officialAccountId, postState.messageList);
-        });
-        break;
-
-      case 'rePreview':
-        planCheck(postState, () => {
-          showPreviewGuide(officialAccountId, postState.messageList, {
-            reload: true,
+          CreatePreviewSendApi.show({
+            onCancel: () => {
+              CreatePreviewSendApi.hide();
+            },
+            onSubmit: (name: string) => {
+              submitPreview({
+                oid: officialAccountId,
+                message: postState.message,
+                isName: true,
+                toUser: name,
+              });
+              CreatePreviewSendApi.hide();
+            },
           });
         });
-
         break;
 
       default:
         break;
     }
   });
-
-  useEffect(() => {
-    if (query.mode !== 'edit') return;
-    initScanStatus(officialAccountId);
-  }, [initScanStatus, officialAccountId, query.mode]);
 
   return (
     <div className="flex " style={{ flexShrink: 0 }}>
@@ -105,16 +119,8 @@ export default ({
             popupProps={{ offset: [0, 40] }}
           >
             <Item key="preview">手机预览</Item>
-
-            <Divider
-              style={{
-                display: hasScan ? 'block' : 'none',
-              }}
-            />
-            {hasScan && <Item key="rePreview">换台手机预览</Item>}
           </SplitButton>
-
-          {PreviewPlaceholder}
+          {PreviewSendPlaceholder}
         </>
       ) : (
         <>

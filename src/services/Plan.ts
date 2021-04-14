@@ -48,4 +48,9 @@ export default class {
     const res = await request.get<IResponse<IPushPlanDetail>>(`/api/mass/task/get/${planId}`);
     return res.data;
   }
+
+  async previewMessage(payload) {
+    const res = await request.post('/api/mass/preview', payload);
+    return res.data;
+  }
 }
