@@ -1,0 +1,7 @@
+@import './subtree/shared/src/assets/css/global.scss';
+
+a {
+  &:active {
+    text-decoration: none;
+  }
+}

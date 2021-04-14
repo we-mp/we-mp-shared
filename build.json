@@ -1,0 +1,21 @@
+{
+  "store": false,
+  "sassLoaderOptions": {
+    "additionalData": "@import '~@/subtree/shared/src/assets/css/com.scss';"
+  },
+  "proxy": {
+    "/api": {
+      "enable": true,
+      "target": "https://dev.isairdrop.top"
+    }
+  },
+  "plugins": [
+    "./build.plugin.js",
+    [
+      "build-plugin-icestark",
+      {
+        "umd": true
+      }
+    ]
+  ]
+}

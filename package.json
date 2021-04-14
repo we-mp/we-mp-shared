@@ -1,0 +1,62 @@
+{
+  "name": "@icedesign/stark-child-scaffold",
+  "version": "0.1.0",
+  "description": "微前端方案 icestark 的子应用模板，用于快速初始化微应用",
+  "dependencies": {
+    "@alifd/next": "^1.22.18",
+    "@alifd/theme-design-pro": "^0.x",
+    "@alifd/theme-white": "^0.5.8",
+    "@cool/cool-ui": "git+https://e.coding.net/frontend-git/cool-ui/Cool-UI.git",
+    "@ice/stark-data": "^0.1.2",
+    "@icedesign/container": "^1.0.4",
+    "@icedesign/img": "^1.0.4",
+    "@types/react": "^17.0.3",
+    "@types/react-dom": "^17.0.3",
+    "axios": "0.21.1",
+    "cool-common-css": "git+https://e.coding.net/frontend-git/frontend/common-css.git",
+    "cool-hooks": "git+https://e.coding.net/frontend-git/frontend/hooks.git",
+    "dayjs": "^1.10.4",
+    "history": "5.0.0",
+    "immer": "^9.0.1",
+    "moment": "^2.24.0",
+    "react": "^17.0.2",
+    "react-dom": "^17.0.2",
+    "react-router": "^5.2.0",
+    "url-parse": "1.5.1",
+    "we-chat-mp-ui": "git+https://e.coding.net/frontend-git/wechat/WeChat-MP-UI.git"
+  },
+  "devDependencies": {
+    "@iceworks/spec": "^1.2.0",
+    "build-plugin-fusion": "^0.1.14",
+    "build-plugin-icestark": "^2.0.7",
+    "eslint": "^7.24.0",
+    "human-object-diff": "^2.0.2",
+    "ice.js": "^1.17.3",
+    "stylelint": "^13.12.0",
+    "wechat-mp-specs": "git+https://e.coding.net/frontend-git/wechat/wechat-mp-specs.git"
+  },
+  "scripts": {
+    "start": "icejs start --port 3032",
+    "build": "icejs build",
+    "lint": "npm run eslint && npm run stylelint",
+    "eslint": "eslint --cache --ext .js,.jsx,.ts,.tsx ./",
+    "eslint:fix": "npm run eslint -- --fix",
+    "stylelint": "stylelint \"**/*.{css,scss,less}\""
+  },
+  "engines": {
+    "node": ">=8.0.0"
+  },
+  "iceworks": {
+    "type": "react",
+    "adapter": "adapter-react-v3"
+  },
+  "ideMode": {
+    "name": "ice-react"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/alibaba-fusion/materials/tree/master/scaffolds/ice-stark-child"
+  },
+  "private": true,
+  "originTemplate": "@icedesign/stark-child-scaffold"
+}
