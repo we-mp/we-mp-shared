@@ -1,0 +1,150 @@
+import { Button, form, Icon } from '@cool/cool-ui';
+import React, { FC, useContext, useMemo } from 'react';
+
+import { messageFormStoreState, messageFormStoreDispatcher } from '../../store';
+import type { RadioProps } from '@alifd/next/types/radio';
+
+// Comps
+import News from '../News';
+import MiniForm from '../Mini';
+import TextForm from '../Text';
+import ImageForm from '../Image';
+
+import formStyles from '../../../../assets/css/form.module.scss';
+
+type IMessageItem = Wechat.Message.IMessageItem;
+const { Radio } = form;
+
+const Article: FC<{
+  itemIdx: number;
+  item: Wechat.Message.IMessageItem;
+  radioProps?: RadioProps;
+}> = ({ item, itemIdx, radioProps = {} }) => {
+  const { isPreview, typeOptions } = useContext(messageFormStoreState);
+  const { onPutItem, onDeleteItem, onChooseImage, onTypeChange, onMoveUpItem, onMoveDownItem } = useContext(
+    messageFormStoreDispatcher,
+  );
+
+  const Form = useMemo(() => {
+    const baseProps = {
+      itemIdx,
+      isPreview,
+      onPutItem,
+    };
+
+    switch (item.msgType) {
+      case 'text':
+        return <TextForm {...baseProps} item={item} />;
+
+      case 'miniProgramPage':
+        return (
+          <MiniForm
+            {...baseProps}
+            item={item}
+            onChooseImage={() => {
+              onChooseImage((e, type) => {
+                onPutItem<IMessageItem>(itemIdx, {
+                  ...item,
+                  data: {
+                    ...item.data,
+                    thumbMediaId: e.id,
+                    thumbUrl: e.url,
+                    type,
+                  },
+                });
+              });
+            }}
+          />
+        );
+
+      case 'image':
+        return (
+          <ImageForm
+            {...baseProps}
+            item={item}
+            onChooseImage={() => {
+              onChooseImage((e, type) => {
+                onPutItem<IMessageItem>(itemIdx, {
+                  msgType: item.msgType,
+                  data: {
+                    ...item.data,
+                    imageUrl: e.url,
+                    mediaId: e.id,
+                    type,
+                  },
+                });
+              });
+            }}
+          />
+        );
+
+      case 'news': {
+        return (
+          <News
+            {...baseProps}
+            item={item}
+            isPreview={isPreview}
+            onChooseImage={() => {
+              onChooseImage((e, type) => {
+                onPutItem<Wechat.Message.IMessageNewsItem>(itemIdx, {
+                  msgType: item.msgType,
+                  data: {
+                    articles: [
+                      {
+                        ...item.data.articles[0],
+                        picUrl: e.url,
+                      },
+                    ],
+                  },
+                });
+              });
+            }}
+          />
+        );
+      }
+
+      default:
+        return null;
+    }
+  }, [isPreview, item, itemIdx, onChooseImage, onPutItem]);
+
+  return (
+    <article className={formStyles.Article}>
+      <Radio.Group
+        shape="button"
+        size="large"
+        value={item.msgType}
+        dataSource={typeOptions}
+        isPreview={isPreview}
+        className="next-radio-group-full mt0n mb2n"
+        onChange={(newVal: typeof item.msgType) => {
+          onTypeChange(itemIdx, newVal);
+        }}
+        {...radioProps}
+      />
+
+      {Form}
+
+      <footer className={formStyles.ArticleFooter} style={{ display: isPreview ? 'none' : 'flex' }}>
+        <Button.Group className="mt2n" size="medium">
+          <Button type="secondary" onClick={() => onMoveUpItem(itemIdx)}>
+            上移
+          </Button>
+          <Button type="secondary" onClick={() => onMoveDownItem(itemIdx)}>
+            下移
+          </Button>
+          <Button
+            onClick={() => {
+              onDeleteItem(itemIdx);
+            }}
+            type="secondary"
+          >
+            <Icon type="ashbin" />
+          </Button>
+        </Button.Group>
+      </footer>
+    </article>
+  );
+};
+
+export default Article;

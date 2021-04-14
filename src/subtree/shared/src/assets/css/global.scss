@@ -1,0 +1,98 @@
+@function rgb($r, $g: null, $b: null) {
+  @if ($g == null) {
+    @return unquote('rgb(#{$r})');
+  }
+
+  @if ($g and $b) {
+    @return unquote('rgb(#{$r}, #{$g}, #{$b})');
+  }
+
+  @error "wrong number of arguments";
+}
+
+@import '~cool-common-css/src/normalize.scss';
+@import '~cool-common-css/src/atom.scss';
+@import '~cool-common-css/src/responsive.scss';
+@import '~cool-common-css/src/fonts/Roboto.scss';
+@import '~@alifd/theme-white/dist/next.css';
+@import './next.scss';
+
+body {
+  font-family: Roboto, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, 'Noto Sans', 'sans-serif',
+    'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji' !important;
+}
+
+.icestark-child-app {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  ul,
+  ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    margin-left: 0;
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+.scroll-bar-pretty {
+  &::-webkit-scrollbar {
+    width: 14px;
+  }
+
+  &::-webkit-scrollbar-track {
+    box-shadow: inset 0 0 14px 14px transparent;
+    border: solid 4px transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    box-shadow: inset 0 0 14px 14px #e0dfe4;
+    border: solid 4px transparent;
+    border-radius: 12px;
+  }
+
+  &::-webkit-scrollbar-button {
+    display: none;
+  }
+}
+
+.scroll-bar-pretty-small {
+  &::-webkit-scrollbar {
+    width: 10px;
+  }
+
+  &::-webkit-scrollbar-track {
+    box-shadow: inset 0 0 10px 10px transparent;
+    border: solid 6px transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    box-shadow: inset 0 0 10px 10px rgba(#000, 0.05);
+    border: solid 6px transparent;
+    border-radius: 12px;
+  }
+
+  &::-webkit-scrollbar-button {
+    display: none;
+  }
+}
+
+.scroll-bar-none {
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.c-sec {
+  color: $color-text1-2;
+}

@@ -1,0 +1,47 @@
+.Container {
+  width: 520px;
+}
+
+.Header {
+  padding: 24px;
+}
+
+.HeaderTitle {
+  display: block;
+  font-weight: bold;
+  font-size: 20px;
+  color: $color-text1-4;
+}
+
+.HeaderDesc {
+  font-size: 13px;
+  color: $color-text1-3;
+  line-height: 1.5;
+  margin: 8px 0 0 0;
+}
+
+.Footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #f7f8fa;
+  padding: 12px 24px;
+}
+
+.FooterBtn {
+  margin: 0 0 0 12px;
+}
+
+.Form {
+  margin: 0 24px 24px;
+  padding: 16px;
+  border: 1px solid #ebeced;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgb(0 0 0 / 3%);
+}
+
+.FormLabel {
+  display: block;
+  font-size: 12px;
+  color: $color-secondary;
+}

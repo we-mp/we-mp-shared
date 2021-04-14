@@ -1,0 +1,28 @@
+.Gallery {
+  overflow: scroll;
+  overflow-x: hidden;
+  height: 50vh;
+  margin: 0 auto;
+  ul {
+    padding: 12px 0;
+    margin: 0;
+  }
+}
+.GalleryList {
+  padding: 0;
+  margin: 0;
+}
+.GalleryItem {
+  display: inline-block;
+  width: 156px;
+  padding: 0;
+  height: 156px;
+  margin: 8px;
+  border: 1px solid #eee;
+  background: no-repeat center;
+  background-size: contain;
+  cursor: pointer;
+  &:hover {
+    border-color: #c7c8c9;
+  }
+}
