@@ -42,7 +42,10 @@ export default ({
                 <div className={style.Avatar}>
                   <img
                     className={style.AvatarPic}
-                    src="https://pig-imgs.inairdrop.top/monayCat/static/image/com/avatar_bg.svg"
+                    src={
+                      userState.userInfo.headImgUrl ||
+                      'https://pig-imgs.inairdrop.top/monayCat/static/image/com/avatar_bg.svg'
+                    }
                   />
                   <Icon type="arrow-down" className={style.AvatarMenuIcon} size={12} />
                 </div>
@@ -57,7 +60,7 @@ export default ({
               </Menu>
             </Balloon>
           ) : (
-            <Button type="primary" size="large" onClick={handleLoginIn}>
+            <Button type="primary" onClick={handleLoginIn}>
               注册登录
             </Button>
           )}
