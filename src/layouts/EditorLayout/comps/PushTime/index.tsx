@@ -1,21 +1,22 @@
 import dayjs from 'dayjs';
 import { form } from '@cool/cool-ui';
-import React, { PropsWithChildren, useEffect, useMemo, useState } from 'react';
+import React, { PropsWithChildren, useEffect } from 'react';
 // import relativeTime from 'dayjs/plugin/relativeTime';
 
 import { IPushSchedule } from '@/models/Schedule';
 
 import styles from './index.module.scss';
 import getPrevOrNextDateText from '@/subtree/shared/src/libs/getPrevOrNextDateText';
-import { Checkbox } from '@alifd/next';
 import { useImmerState, usePersistFn } from 'cool-hooks';
+import { IPushPlanItemType } from '@/models/Plan';
 
 // dayjs.extend(relativeTime);
-const { DatePicker, Radio, TimePicker } = form;
+const { DatePicker, Radio } = form;
 interface Props {
-  pushSchedule: IPushSchedule;
+  pushTime: number;
+  pushType: IPushPlanItemType;
   isEditing: boolean;
-  onChange: (payload: IPushSchedule) => void;
+  onChange: (pushTime: number, pushType: IPushPlanItemType) => void;
 }
 
 const currentDate = dayjs();
@@ -50,49 +51,9 @@ const RADIO_OPTIONS = [
     label: '定时',
     value: 'once',
   },
-  {
-    label: '每天',
-    value: 'everyday',
-  },
-  {
-    label: '每周',
-    value: 'week',
-  },
 ];
 
-const CHECK_WEEK_OPTIONS = [
-  {
-    label: '周一',
-    value: 1,
-  },
-  {
-    label: '周二',
-    value: 2,
-  },
-  {
-    label: '周三',
-    value: 3,
-  },
-  {
-    label: '周四',
-    value: 4,
-  },
-  {
-    label: '周五',
-    value: 5,
-  },
-  {
-    label: '周六',
-    value: 6,
-  },
-  {
-    label: '周日',
-    value: 0,
-  },
-];
-
-const today = dayjs(dayjs().format('YYYY-MM-DD'));
-export default ({ pushSchedule, isEditing, onChange }: PropsWithChildren<Props>) => {
+export default ({ pushTime, pushType, isEditing, onChange }: PropsWithChildren<Props>) => {
   // STEP: 如果原来没有值就设置一个默认的
 
   const [pushTimeState, setPushTimeState] = useImmerState<{
@@ -100,30 +61,24 @@ export default ({ pushSchedule, isEditing, onChange }: PropsWithChildren<Props>)
   }>({
     immediately: -1,
     once: -1,
-    everyday: -1,
-    week: -1,
   });
 
-  const currentTime = useMemo(() => today.add(pushSchedule.data, 'second').format('HH:mm:ss'), [pushSchedule.data]);
-
-  const changeType = usePersistFn((type: IPushSchedule['type']) => {
+  const changeType = usePersistFn((type: IPushPlanItemType) => {
     const typeTime = {
       once: +new Date(),
-      everyday: dayjs(new Date()).diff(today.format('YYYY-MM-DD'), 'second'),
-      week: dayjs(new Date()).diff(today.format('YYYY-MM-DD'), 'second'),
     };
 
-    onChange({
-      type,
-      data: pushTimeState[type] === -1 ? typeTime[type] : pushTimeState[type],
-    });
+    const data = pushTimeState[type] === -1 ? typeTime[type] : pushTimeState[type];
+
+    onChange(data, type);
   });
 
   useEffect(() => {
+    if (pushTimeState[pushType] !== -1) return;
     setPushTimeState((draft) => {
-      draft[`${pushSchedule.type}`] = pushSchedule.data;
+      draft[`${pushType}`] = pushTime;
     });
-  }, [pushSchedule, pushTimeState, setPushTimeState]);
+  }, [pushTime, pushTimeState, pushType, setPushTimeState]);
 
   return (
     <>
@@ -131,45 +86,21 @@ export default ({ pushSchedule, isEditing, onChange }: PropsWithChildren<Props>)
         shape="button"
         dataSource={RADIO_OPTIONS}
         size="large"
-        value={pushSchedule.type}
+        value={pushType}
         isPreview={!isEditing}
         className="next-radio-group-full mt2n mb2n"
         onChange={changeType}
       />
 
-      {pushSchedule.type === 'everyday' && (
-        <TimePicker
-          size="large"
-          isPreview={!isEditing}
-          format="HH:mm"
-          value={dayjs(currentTime, 'HH:mm:ss')}
-          renderTimeMenuItems={renderTimeMenuItems}
-          style={{
-            display: 'block',
-            width: '100%',
-          }}
-          // value={today.add(pushSchedule.data, 'second').format('HH:mm:ss')}
-          onChange={(e) => {
-            onChange({
-              ...pushSchedule,
-              data: e.diff(today.format('YYYY-MM-DD'), 'second'),
-            });
-          }}
-        />
-      )}
-
-      {pushSchedule.type === 'once' && (
+      {pushType === 'once' && (
         <div className={styles.DatePicker}>
           <DatePicker
             type="date"
             size="large"
             preset={datePreset}
-            value={pushSchedule.data}
+            value={pushTime}
             onChange={(e) => {
-              onChange({
-                ...pushSchedule,
-                data: +e,
-              });
+              onChange(+e, pushType);
             }}
             timePanelProps={{
               renderTimeMenuItems,
@@ -186,41 +117,7 @@ export default ({ pushSchedule, isEditing, onChange }: PropsWithChildren<Props>)
           />
 
           <div className={styles.DateText}>
-            <DateText date={pushSchedule.data} />
-          </div>
-        </div>
-      )}
-
-      {pushSchedule.type === 'week' && (
-        <div>
-          <div className={styles.CheckGroup}>
-            <Checkbox.Group
-              value={pushSchedule.weekList}
-              dataSource={CHECK_WEEK_OPTIONS}
-              isPreview={!isEditing}
-              onChange={(value) => {
-                onChange({
-                  ...pushSchedule,
-                  weekList: value.map((item) => Number(item)),
-                });
-              }}
-            />
-          </div>
-          <div style={{ marginTop: 16 }}>
-            <TimePicker
-              placeholder="选择推送时间"
-              size="large"
-              format="HH:mm"
-              value={dayjs(currentTime, 'HH:mm:ss')}
-              isPreview={!isEditing}
-              renderTimeMenuItems={renderTimeMenuItems}
-              onChange={(e) => {
-                onChange({
-                  ...pushSchedule,
-                  data: e.diff(today.format('YYYY-MM-DD'), 'second'),
-                });
-              }}
-            />
+            <DateText date={pushTime} />
           </div>
         </div>
       )}

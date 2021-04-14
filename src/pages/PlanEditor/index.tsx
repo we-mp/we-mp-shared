@@ -46,17 +46,9 @@ export function EditorContainer() {
       if (storeState.mode === 'preview') return;
       storeDispatcher.reloadAccruedNumInfo({
         targetOfficialAccountIds: storeState.postState.targetOfficialAccountIds,
-        targetType: storeState.postState.targetType,
-        targetFilters: storeState.postState.targetFilters,
       });
     },
-    [
-      storeDispatcher,
-      storeState.postState.targetOfficialAccountIds,
-      storeState.postState.targetType,
-      storeState.postState.targetFilters,
-      storeState.mode,
-    ],
+    [storeDispatcher, storeState.postState.targetOfficialAccountIds, storeState.mode],
     {
       wait: 200,
     },
@@ -70,6 +62,7 @@ export function EditorContainer() {
         result.push(item);
       }
     });
+
     storeDispatcher.setTargetOfficialAccountState(result);
   }, [storeDispatcher, storeState.postState.targetOfficialAccountIds, officialAccountState.list]);
 
@@ -104,36 +97,17 @@ export function EditorContainer() {
     }
   });
 
-  async function checkSaveImage() {
-    storeDispatcher.setIsSavingPostState(true);
-    try {
-      const result = await services.media.checkOfficialImage(
-        storeState.targetOfficialAccountState.map((item) => item.id),
-        storeState.postState.messageList,
-      );
-      submitSave();
-    } catch (err) {
-      Dialog.confirm({
-        title: err.response.data.message,
-        content: '请确认是否重新尝试提交？',
-        onOk: () => checkSaveImage(),
-      });
-    } finally {
-      storeDispatcher.setIsSavingPostState(false);
-    }
-  }
-
   const handleSave = usePersistFn(async () => {
     const { postState } = storeState;
-    const { pushSchedule } = postState;
+    const { pushTime, pushType } = postState;
     planCheck(postState, () => {
-      if (pushSchedule.type === 'once' && pushSchedule.data <= new Date().getTime()) {
+      if (pushType === 'once' && pushTime <= new Date().getTime()) {
         Dialog.confirm({
           title: '确认是否立即推送?',
           content: '定时时间设置小于当前时间将会立即推送',
           onOk: () => submitSave(),
         });
-      } else if (pushSchedule.type === 'immediately') {
+      } else if (pushType === 'immediately') {
         Dialog.confirm({
           title: '确认是否立即推送?',
           onOk: () => submitSave(),
@@ -183,6 +157,7 @@ export function EditorContainer() {
           Object.assign(draft.postState, infoRes);
           Object.assign(draft.targetOfficialAccountState, infoRes.officialAccountList);
         }
+
         draft.hasInit = true;
       });
     },
@@ -224,7 +199,7 @@ export function EditorContainer() {
             />
           </FixedFooter>
         }
-        preview={<Preview messageList={storeState.postState.messageList} />}
+        preview={<Preview messageList={[storeState.postState.message]} />}
       >
         <Form />
       </EditorLayout>

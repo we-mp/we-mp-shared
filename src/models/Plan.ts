@@ -1,6 +1,4 @@
 import { IOfficeAccountItem } from '@/subtree/shared/src/models/OfficialAccount';
-import { IPushSchedule } from './Schedule';
-import { IPushTargetFilterItem, IPushTargetType } from './Target';
 
 /** 推送计划状态 */
 export type IPushPlanItemStatus =
@@ -13,12 +11,10 @@ export type IPushPlanItemStatus =
 
 /** 推送计划类型 */
 export type IPushPlanItemType =
-  | 'regular' // 定期
-  | 'loop'; // 周期
+  | 'immediately' // 立即推送
+  | 'once'; // 定时推送
 
 export type IPushPlanItemTypeWithAll = IPushPlanItemType | 'all'; // 全部
-
-export type IPushPlanPushScheduleType = IPushSchedule['type'];
 
 /** 推送计划Item */
 export interface IPushPlanItem {
@@ -30,10 +26,6 @@ export interface IPushPlanItem {
   createTime: number;
   /** 推送时间  */
   pushTime: number;
-  /** 下次推送时间 */
-  nextTime: number;
-  /** 推送对象类型 */
-  targetType: IPushTargetType;
   /** 预估推送人数  */
   accruedNum: number;
   /** 实际推送人数  */
@@ -42,35 +34,23 @@ export interface IPushPlanItem {
   officialAccountList: IOfficeAccountItem[];
   /** 推送状态  */
   status: IPushPlanItemStatus;
-  /** 推送类型 */
-  type: IPushPlanItemType;
-  pushSchedule: IPushSchedule;
   totalAccruedNum: number;
   totalActualNum: number;
   totalFailNum: number;
   totalPushNum: number;
-  pushDescription: string;
-}
-
-/** 推送计划列表响应 */
-export interface IPushPlanList {
-  page: number;
-  pageSize: number;
-  total: number;
-  last: boolean;
-  list: IPushPlanItem[];
+  pushType: IPushPlanItemType;
 }
 
 /** 推送计划详细信息 */
 export interface IPushPlanDetail extends IPushPlanItem {
   /** 推送内容列表 */
-  messageList: Wechat.Message.IMessageItem[];
+  message: Wechat.Message.IMessageItem;
   /** 推送公众号ids */
   targetOfficialAccountIds: number[];
-  /** 推送对象筛选条件 */
-  targetFilters: IPushTargetFilterItem[];
-  /** 推送时间安排 */
-  pushSchedule: IPushSchedule;
+  /** 转载是否继续推送 */
+  sendIgnoreReprint: boolean;
+  /** 是否出现在历史记录 */
+  isToAll: boolean;
 }
 
 /** 新增推送计划主体 */
@@ -80,13 +60,13 @@ export interface IAddPushPlanBody {
   /** 方案名称 */
   name: string;
   /** 推送内容 */
-  messageList: Wechat.Message.IMessageItem[];
-  /** 推送对象类型 */
-  targetType: IPushTargetType;
-  /** 推送对象筛选条件 */
-  targetFilters: IPushTargetFilterItem[];
-  /** 推送时间安排 */
-  pushSchedule: IPushSchedule;
+  message: Wechat.Message.IMessageItem;
+  /** 转载是否继续推送 */
+  sendIgnoreReprint: boolean;
+  /** 是否出现在历史记录 */
+  isToAll: boolean;
+  pushTime: number;
+  pushType: IPushPlanItemType;
 }
 
 /** 新增推送计划返回 */
@@ -102,10 +82,6 @@ export type IPutPushPlanBody = IAddPushPlanBody;
 export interface IGetPushPlanAccruedNumInfoBody {
   /** 推送公众号ids */
   targetOfficialAccountIds: number[];
-  /** 推送对象类型 */
-  targetType: IPushTargetType;
-  /** 推送对象筛选条件 */
-  targetFilters: IPushTargetFilterItem[];
 }
 
 /** 获取预计推送人数信息 */
@@ -214,46 +190,14 @@ const PUSH_TARGET_STATUS_INFO: Record<IPushPlanItemStatus, PushTargetStatusInfoI
   },
 };
 
-const PUSH_SCHEDULE_TYPE_INFO: Record<IPushPlanPushScheduleType, PushTargetStatusInfoItem> = {
-  immediately: {
-    text: '立即',
-    color: '#349BB8',
-    // backgroundColor: '#E0F8FF',
-    backgroundColor: '',
-  },
-  once: {
-    text: '定时',
-    color: '#3D6BDB',
-    backgroundColor: '#E0E9FF',
-    icon: 'ellipsis',
-  },
-  everyday: {
-    text: '每日',
-    color: '#16AD5E',
-    backgroundColor: '#E0FCEE',
-    icon: 'success',
-  },
-  week: {
-    text: '每周',
-    color: '#EC7424',
-    backgroundColor: '#FFF5F0',
-    icon: 'warning',
-  },
-};
-
 export default class PlanModel {
   static getTargetStatusInfo(type: IPushPlanItemStatus) {
     return PUSH_TARGET_STATUS_INFO[type];
   }
 
-  static getPushScheduleTypeInfo(type: IPushPlanPushScheduleType) {
-    return PUSH_SCHEDULE_TYPE_INFO[type];
-  }
-
   static getDefaultDetail(): IPushPlanDetail {
     return {
       name: '',
-      targetType: 'all',
       pushTime: 0,
       createTime: 0,
       id: -1,
@@ -261,34 +205,37 @@ export default class PlanModel {
       actualNum: 0,
       officialAccountList: [],
       status: 'planning',
-      messageList: [],
-      targetOfficialAccountIds: [],
-      targetFilters: [],
-      pushSchedule: {
-        type: 'once',
-        data: 0,
+      message: {
+        msgType: 'text',
+        data: {
+          content: '',
+        },
       },
-      nextTime: 0,
-      type: 'regular',
+      targetOfficialAccountIds: [],
+      pushType: 'once',
       totalAccruedNum: 0,
       totalActualNum: 0,
       totalFailNum: 0,
       totalPushNum: 0,
-      pushDescription: '',
+      sendIgnoreReprint: false,
+      isToAll: false,
     };
   }
 
   static getDefaultAddBody(): IAddPushPlanBody {
     return {
       name: '',
-      targetType: 'all',
-      messageList: [],
-      targetOfficialAccountIds: [],
-      targetFilters: [],
-      pushSchedule: {
-        type: 'once',
-        data: +new Date() + 1000,
+      message: {
+        msgType: 'text',
+        data: {
+          content: '',
+        },
       },
+      targetOfficialAccountIds: [],
+      pushType: 'once',
+      pushTime: +new Date() + 1000,
+      sendIgnoreReprint: false,
+      isToAll: true,
     };
   }
 }

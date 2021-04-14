@@ -12,7 +12,6 @@ import Dashboard from './comps/Dashboard';
 import { EditorContainer } from '../PlanEditor';
 import TargetStatus from '@/components/TargetStatus';
 import getPrevOrNextDateText from '@/subtree/shared/src/libs/getPrevOrNextDateText';
-import PushScheduleType from '@/components/PushScheduleType';
 import catchAndShowError from '@/subtree/shared/src/libs/catchAndShowError';
 
 function PageHeaderRight() {
@@ -21,13 +20,11 @@ function PageHeaderRight() {
   const storeDispatcher = editorStore.useDispatcher();
   const canPause = useMemo(() => {
     let result = false;
-    const { status, type, nextTime } = storeState.planInfo;
+    const { status, pushType, pushTime } = storeState.planInfo;
 
     if (status === 'pause') {
       result = true;
-    } else if (type === 'regular' && nextTime > +new Date()) {
-      result = true;
-    } else if (type === 'loop') {
+    } else if (pushType === 'once' && pushTime > +new Date()) {
       result = true;
     }
 
@@ -152,41 +149,19 @@ function PageHeaderRight() {
 
 function Title() {
   const storeState = editorStore.useState();
-  const { pushSchedule } = storeState.postState;
   return (
     <div className="flex flex-y-center">
       {`推送计划 / ${storeState.postState.name}`}
-      {pushSchedule.type !== 'once' && pushSchedule.type !== 'immediately' && (
-        <PushScheduleType scheduleType={pushSchedule.type} size="medium" className="ml2n -mr1n" />
-      )}
 
       {storeState.planInfo.status === 'planning' ? (
         <TargetStatus
           type={storeState.planInfo.status}
           className="ml2n"
-          text={`待推送 | ${getPrevOrNextDateText(storeState.planInfo.nextTime).text}`}
+          text={`待推送 | ${getPrevOrNextDateText(storeState.planInfo.pushTime).text}`}
           bordered
         />
       ) : (
-        <TargetStatus
-          type={storeState.planInfo.status}
-          className="ml2n"
-          onClick={() => {
-            if (storeState.planInfo.status === 'fail') {
-              Dialog.alert({
-                title: '错误信息',
-                overlayProps: {
-                  style: {
-                    maxWidth: '600px',
-                  },
-                },
-                closeMode: ['mask'],
-                content: storeState.planInfo.pushDescription,
-              });
-            }
-          }}
-          bordered
-        />
+        <TargetStatus type={storeState.planInfo.status} className="ml2n" bordered />
       )}
     </div>
   );

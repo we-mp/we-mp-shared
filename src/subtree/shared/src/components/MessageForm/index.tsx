@@ -24,7 +24,7 @@ export default (props: IMessageFormProps) => {
         <button
           className={formStyles.AddArticleBtn}
           style={{
-            display: props.isPreview ? 'none' : 'block',
+            display: props.isPreview || !(props.canAdd ?? true) ? 'none' : 'block',
           }}
           onClick={props.onAddItem}
         >
