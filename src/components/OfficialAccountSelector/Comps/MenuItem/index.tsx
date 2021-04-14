@@ -9,12 +9,15 @@ export default ({
   item,
   choseIds,
   isChose,
+
   onItemTap,
 }: {
   item: IGroupOfficeAccountItem;
   choseIds: number[];
   isChose: boolean;
   onItemTap: () => void;
+  // eslint-disable-next-line react/no-unused-prop-types
+  key?: string | number;
 }) => {
   return (
     <li

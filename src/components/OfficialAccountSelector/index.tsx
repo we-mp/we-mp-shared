@@ -211,7 +211,12 @@ function OfficialAccountSelector({
       }}
       headerRight={messageProps && <Message {...messageProps} />}
       aside={
-        <ul className={styles.MenuList}>
+        <ul
+          className={styles.MenuList}
+          style={{
+            marginTop: '24px',
+          }}
+        >
           {list.map((item, itemIdx) => (
             <MenuItem
               key={item.id}
