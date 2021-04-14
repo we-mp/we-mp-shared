@@ -1,14 +1,16 @@
 import { Button, form, Icon } from '@cool/cool-ui';
 import React, { FC, useContext, useMemo } from 'react';
+
+import { messageFormStoreState, messageFormStoreDispatcher } from '../../store';
 import type { RadioProps } from '@alifd/next/types/radio';
 
 // Comps
-import ImageForm from '../Image';
+import News from '../News';
 import MiniForm from '../Mini';
 import TextForm from '../Text';
+import ImageForm from '../Image';
 
 import formStyles from '../../../../assets/css/form.module.scss';
-import { messageFormStoreDispatcher, messageFormStoreState } from '../..';
 
 type IMessageItem = Wechat.Message.IMessageItem;
 const { Radio } = form;
@@ -32,13 +34,13 @@ const Article: FC<{
 
     switch (item.msgType) {
       case 'text':
-        return <TextForm {...baseProps} item={item as Wechat.Message.IMessageTextItem} />;
+        return <TextForm {...baseProps} item={item} />;
 
       case 'miniProgramPage':
         return (
           <MiniForm
             {...baseProps}
-            item={item as Wechat.Message.IMessageMiniItem}
+            item={item}
             onChooseImage={() => {
               onChooseImage((e, type) => {
                 onPutItem<IMessageItem>(itemIdx, {
@@ -59,7 +61,7 @@ const Article: FC<{
         return (
           <ImageForm
             {...baseProps}
-            item={item as Wechat.Message.IMessageImageItem}
+            item={item}
             onChooseImage={() => {
               onChooseImage((e, type) => {
                 onPutItem<IMessageItem>(itemIdx, {
@@ -76,6 +78,31 @@ const Article: FC<{
           />
         );
 
+      case 'news': {
+        return (
+          <News
+            {...baseProps}
+            item={item}
+            isPreview={isPreview}
+            onChooseImage={() => {
+              onChooseImage((e, type) => {
+                onPutItem<Wechat.Message.IMessageNewsItem>(itemIdx, {
+                  msgType: item.msgType,
+                  data: {
+                    articles: [
+                      {
+                        ...item.data.articles[0],
+                        picUrl: e.url,
+                      },
+                    ],
+                  },
+                });
+              });
+            }}
+          />
+        );
+      }
+
       default:
         return null;
     }
@@ -90,8 +117,8 @@ const Article: FC<{
         dataSource={typeOptions}
         isPreview={isPreview}
         className="next-radio-group-full mt0n mb2n"
-        onChange={(newVal) => {
-          onTypeChange(itemIdx, String(newVal));
+        onChange={(newVal: typeof item.msgType) => {
+          onTypeChange(itemIdx, newVal);
         }}
         {...radioProps}
       />

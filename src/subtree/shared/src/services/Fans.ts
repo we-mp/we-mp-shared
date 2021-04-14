@@ -161,18 +161,58 @@ export default class {
   }
 
   async getMessageList(officialAccountId: number, page = 0, extraOptions: { pageSize?: number } = {}) {
+    const currentTime = +new Date();
     const nextPage = page;
     const nextPageSize = extraOptions.pageSize ?? 30;
-    const res = await request.get<IResponse<IPage<IFansMessageItem>>>(
-      `/api/fans_message/page/info/${officialAccountId}`,
-      {
-        params: {
-          page: nextPage,
-          page_size: nextPageSize,
-        },
+    const res = await request.get<
+      IResponse<
+        IPage<{
+          id: number;
+          name: string;
+          lastTime: number;
+          unreadNum: number;
+          headImgUrl: string;
+          msg: Wechat.Message.IMessageItem;
+        }>
+      >
+    >(`/api/fans_message/page/info/${officialAccountId}`, {
+      params: {
+        page: nextPage,
+        page_size: nextPageSize,
       },
-    );
-    return res.data;
+    });
+
+    const result: IResponse<IPage<IFansMessageItem>> = {
+      ...res.data,
+      data: {
+        ...res.data.data,
+        list: [],
+      },
+    };
+
+    // TODO 让后端同学处理
+
+    // STEP: 转成合适的格式
+    res.data.data.list.forEach((item) => {
+      result.data.list.push({
+        id: item.id,
+        key: item.id + currentTime, // 避免相同key
+        name: item.name,
+        lastTime: item.lastTime,
+        unreadNum: item.unreadNum,
+        headImgUrl: item.headImgUrl,
+        lastMsg: {
+          avatar: '',
+          nickname: '',
+          id: '-1',
+          isMine: false,
+          msgType: item.msg ? item.msg.msgType : 'text',
+          data: item.msg ? item.msg.data : {},
+        },
+      });
+    });
+
+    return result;
   }
 
   async getMessageChatList(
@@ -183,7 +223,14 @@ export default class {
   ) {
     const nextPage = page;
     const nextPageSize = extraOptions.pageSize ?? 50;
-    const res = await request.get<IResponse<IPage<Wechat.Message.IMessageItem>>>('/api/fans_message/page/chat', {
+    const res = await request.get<
+      IResponse<
+        IPage<{
+          createTime: number;
+          msg: Wechat.Message.IMessageItem;
+        }>
+      >
+    >('/api/fans_message/page/chat', {
       params: {
         oid: officialAccountId,
         fans_id: fansId,
@@ -191,6 +238,7 @@ export default class {
         page_size: nextPageSize,
       },
     });
+
     return res.data;
   }
 
@@ -206,7 +254,7 @@ export default class {
     const res = await request.put('/api/fans_message/reply', {
       fansId,
       officialId: officialAccountId,
-      ...message,
+      msg: message,
     });
     return res.data;
   }

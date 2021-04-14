@@ -20,11 +20,9 @@ export default class {
   }
 
   async delete(id: number, officialAccountId: number) {
-    const res = await request.delete('/api/tag/delete', {
-      data: {
-        id,
-        officialId: officialAccountId,
-      },
+    const res = await request.put('/api/tag/delete', {
+      id,
+      officialId: officialAccountId,
     });
     return res.data;
   }
@@ -32,11 +30,9 @@ export default class {
   async batchDelete(ids: number[], officialAccountId: number) {
     await Promise.all(
       ids.map((id) => {
-        return request.delete('/api/tag/delete', {
-          data: {
-            id,
-            officialId: officialAccountId,
-          },
+        return request.put('/api/tag/delete', {
+          id,
+          officialId: officialAccountId,
         });
       }),
     );

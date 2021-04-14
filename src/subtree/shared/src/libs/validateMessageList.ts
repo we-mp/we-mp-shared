@@ -40,7 +40,7 @@ export default function validateMessageList(list: Wechat.Message.IMessageItem[])
       },
     ];
   }
-  
+
   const validatorResultList: Array<{ pass: boolean; message: string }> = [];
   for (let i = 0, len = list.length; i < len; i += 1) {
     const item = list[i];
@@ -48,6 +48,11 @@ export default function validateMessageList(list: Wechat.Message.IMessageItem[])
       pass: true,
       message: '',
     };
+
+    // TODO: 兼容news.data的情况
+    if (!ValidatorRules[item.msgType]) {
+      return validatorResultList;
+    }
 
     Object.keys(ValidatorRules[item.msgType]).forEach((resKeys) => {
       if (ValidatorRules[item.msgType][resKeys].required && !item.data[resKeys]) {

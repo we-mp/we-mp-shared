@@ -1,6 +1,9 @@
-import React, { useCallback, useContext, useEffect, useState } from 'react';
 import { Button, form } from '@cool/cool-ui';
-import { messageFormStoreDispatcher, messageFormStoreState } from '..';
+import React, { useCallback, useContext, useEffect, useState } from 'react';
+
+import { messageFormStoreState, messageFormStoreDispatcher } from '../store';
+
+// Comps
 import PopInsert from './PopInsert';
 
 type IMessageItem = Wechat.Message.IMessageTextItem;
@@ -61,7 +64,7 @@ export default ({ item, itemIdx }: { itemIdx: number; item: IMessageItem }) => {
           if (!activeTextarea) return;
           activeTextarea.addEventListener(
             'mouseup',
-            (e) => {
+            () => {
               const textareaDom = document.activeElement as HTMLTextAreaElement;
               setCursorIdx(textareaDom.selectionStart);
             },
@@ -73,6 +76,7 @@ export default ({ item, itemIdx }: { itemIdx: number; item: IMessageItem }) => {
       <div style={{ display: isPreview ? 'none' : 'flex', alignItems: 'center', paddingTop: '12px' }}>
         <div style={{ fontSize: '12px', color: '#A2A6AD', marginRight: '12px' }}>点击插入</div>
         <Button.Group size="small">
+          <Button onClick={() => handleInsert('{{.DateTime}}')}>日期</Button>
           <Button>
             <PopInsert onInsert={handleInsert}>链接</PopInsert>
           </Button>
