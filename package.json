@@ -3,7 +3,8 @@
   "version": "0.1.0",
   "description": "微前端方案 icestark 的框架应用模板，用于快速初始化框架应用",
   "dependencies": {
-    "@alifd/theme-white": "^0.5.5",
+    "@alifd/next": "^1.22.19",
+    "@alifd/theme-white": "^0.5.8",
     "@cool/cool-ui": "git+https://e.coding.net/frontend-git/cool-ui/Cool-UI.git",
     "@ice/stark-app": "^1.4.0",
     "@ice/stark-data": "^0.1.2",
@@ -11,6 +12,7 @@
     "@types/react": "^17.0.2",
     "@types/react-dom": "^17.0.3",
     "axios": "^0.21.1",
+    "build-plugin-fusion": "^0.1.14",
     "classnames": "^2.3.1",
     "cool-common-css": "git+https://e.coding.net/frontend-git/frontend/common-css.git",
     "cool-hooks": "git+https://e.coding.net/frontend-git/frontend/hooks.git",
@@ -26,8 +28,8 @@
     "@ice/stark": "^2.3.0",
     "@iceworks/spec": "^1.2.0",
     "build-plugin-icestark": "^2.0.7",
-    "eslint": "^7.23.0",
-    "ice.js": "^1.16.0",
+    "eslint": "^7.24.0",
+    "ice.js": "^1.17.3",
     "stylelint": "^13.11.0"
   },
   "scripts": {
