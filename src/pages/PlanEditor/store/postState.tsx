@@ -54,6 +54,21 @@ const store: CoolStore.Store<State, Dispatcher> = {
             }
             break;
 
+          case 'mpNews':
+            item = draft.postState.message as Wechat.Message.IMessageMpNewsItem;
+
+            if (!item.data.articles || item.data.articles.length === 0) {
+              (draft.postState.message as Wechat.Message.IMessageNewsItem).data.articles = [
+                {
+                  title: '',
+                  url: '',
+                  picUrl: '',
+                  description: '',
+                },
+              ];
+            }
+            break;
+
           default:
             break;
         }

@@ -1,5 +1,5 @@
 import { form } from '@cool/cool-ui';
-import React, { useMemo } from 'react';
+import React, { useCallback, useMemo } from 'react';
 
 import editorStore from '../../editorStore';
 
@@ -10,6 +10,8 @@ import PushTime from '@/layouts/EditorLayout/comps/PushTime';
 import MessageForm from '@/subtree/shared/src/components/MessageForm';
 import { Radio } from '@alifd/next';
 import './index.scss';
+import { IMpNewsManagerApi, IMpNewsManagerProps } from '@/subtree/shared/src/components/MpNewsManager';
+import OfficialAccountStore from '@/subtree/shared/src/store/OfficialAccount';
 
 const { Input } = form;
 
@@ -30,6 +32,7 @@ const MESSAGE_FORM_TYPE_OPTIONS: Array<{
 export default () => {
   const storeState = editorStore.useState();
   const storeDispatcher = editorStore.useDispatcher();
+  const officialAccountState = OfficialAccountStore.useState();
 
   const inputBaseProps = useMemo(() => {
     return {
@@ -38,6 +41,19 @@ export default () => {
       isPreview: !storeState.isEditing,
     };
   }, [storeState.isEditing]);
+
+  const handleChooseMpNews = useCallback(
+    (callback: IMpNewsManagerProps['onItemTap']) => {
+      const { close } = IMpNewsManagerApi({
+        officialAccountList: officialAccountState.list,
+        onItemTap(e) {
+          callback?.(e);
+          close();
+        },
+      });
+    },
+    [officialAccountState.list],
+  );
 
   return (
     <>
@@ -61,11 +77,12 @@ export default () => {
       <form.Section title="推送内容" desc={storeState.isEditing ? '管理推送给用户的内容，支持多条及多种内容类型' : ''}>
         <MessageForm
           isPreview={!storeState.isEditing}
-          canAdd={false}
+          limitCount={1}
           typeOptions={MESSAGE_FORM_TYPE_OPTIONS}
           miniProgramList={[]}
           messageList={[storeState.postState.message]}
           onChooseImage={() => {}}
+          onChooseMpNews={handleChooseMpNews}
           onAddItem={() => {}}
           onPutItem={storeDispatcher.putMessage}
           onDeleteItem={() => {}}
