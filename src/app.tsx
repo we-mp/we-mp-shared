@@ -76,6 +76,18 @@ const apps = [
       : [`${baseUrl}/we_mp/js/index.js?ver=${version}`, `${baseUrl}/we_mp/css/index.css?ver=${version}`],
   },
   {
+    path: '/message_push/mass',
+    title: '群发推送',
+    sandbox: true,
+    umd: true,
+    url: isDev
+      ? ['http://localhost:3032/js/index.js', 'http://localhost:3032/css/index.css']
+      : [
+          `${baseUrl}/we_mp_mass_push/js/index.js?ver=${version}`,
+          `${baseUrl}/we_mp_mass_push/css/index.css?ver=${version}`,
+        ],
+  },
+  {
     path: '/reply/keyword',
     title: '关键词回复',
     sandbox: true,

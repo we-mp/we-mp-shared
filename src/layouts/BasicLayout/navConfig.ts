@@ -106,6 +106,12 @@ const NavList: INavItem[] = [
         desc: '不限次数及推送内容',
         icon: 'ai',
       },
+      {
+        name: '群发推送',
+        path: '/message_push/mass',
+        desc: '微信默认推送方式',
+        icon: 'push',
+      },
     ],
   },
   {
