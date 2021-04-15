@@ -1,10 +1,11 @@
 import queryString from 'querystring';
 import { event } from '@ice/stark-data';
 import { Balloon, Button, Icon } from '@cool/cool-ui';
-import React, { useEffect, useRef, useState } from 'react';
 import { useMount, usePersistFn, useUnmount } from 'cool-hooks';
+import React, { useEffect, useRef, useState, MouseEventHandler } from 'react';
 
 import services from '@/services';
+import OfficialHelperLayoutEvent from '../../event';
 import { NavList } from '@/layouts/BasicLayout/navConfig';
 import { IGroupOfficeAccountList, IOfficeAccountItem } from '@/subtree/shared/src/models/OfficialAccount';
 
@@ -53,7 +54,7 @@ const TabArticle = ({
 }: {
   item: IOfficeAccountItem;
   activeId: number;
-  onItemTap: (e) => void;
+  onItemTap: MouseEventHandler<HTMLDivElement>;
 }) => {
   return (
     <Balloon.Tooltip
@@ -127,30 +128,87 @@ const Tab = ({ activeId }: { activeId: number }) => {
     initData();
   });
 
+  const handleScroll = usePersistFn((e: React.UIEvent<HTMLElement>) => {
+    const { clientWidth, scrollLeft, scrollWidth } = e.currentTarget;
+
+    setIsReachRight(clientWidth + scrollLeft >= scrollWidth);
+    setIsReachLeft(scrollLeft === 0);
+  });
+
+  const handleScrollNext = usePersistFn(() => {
+    if (!listScrollRef.current) return;
+    const { clientWidth, scrollLeft, scrollWidth } = listScrollRef.current;
+
+    const diffValue = scrollWidth - clientWidth;
+    const left = scrollLeft + (diffValue >= 100 ? 100 : diffValue);
+
+    listScrollRef.current.scroll({
+      top: 0,
+      left,
+      behavior: 'smooth',
+    });
+  });
+
+  const handleScrollBack = usePersistFn(() => {
+    if (!listScrollRef.current) return;
+
+    const { scrollLeft } = listScrollRef.current;
+    const left = scrollLeft - (scrollLeft >= 100 ? 100 : scrollLeft);
+
+    listScrollRef.current.scroll({
+      top: 0,
+      left,
+      behavior: 'smooth',
+    });
+  });
+
+  const handleScrollSome = usePersistFn((clickX: number) => {
+    if (!listScrollRef.current) return;
+    const { clientWidth, scrollLeft, scrollWidth } = listScrollRef.current;
+    let left = 0;
+
+    if (clickX < clientWidth / 2) {
+      const diffValue = scrollLeft - (clientWidth / 2 - clickX);
+      left = diffValue < 0 ? 0 : diffValue;
+    } else {
+      const diffValue = scrollLeft + clickX - clientWidth / 2;
+      left = diffValue >= scrollWidth ? scrollWidth - clientWidth : diffValue;
+    }
+
+    listScrollRef.current.scroll({
+      top: 0,
+      left,
+      behavior: 'smooth',
+    });
+  });
+
   // CANDO: 暂时没想到什么好方法
   useEffect(() => {
-    if (!getCurrentQueryId()) {
-      const pathnameArray: string[] = [];
-      NavList.find((item) => item.name === '公众号助手')?.child?.forEach((item) => {
-        item.child?.forEach((childItem) => pathnameArray.push(childItem.path));
-      });
+    if (getCurrentQueryId()) return;
 
-      if (!pathnameArray.some((item) => location.pathname.indexOf(item) === 0)) return;
+    const pathnameArray: string[] = [];
+    NavList.find((item) => item.name === '公众号助手')?.child?.forEach((item) => {
+      item.child?.forEach((childItem) => pathnameArray.push(childItem.path));
+    });
 
-      const id = state.list[0]?.officialInfoList[0]?.id;
-      if (id) {
-        setInitialQueryId(id);
-      }
+    if (!pathnameArray.some((item) => location.pathname.indexOf(item) === 0)) return;
+
+    const id = state.list[0]?.officialInfoList[0]?.id;
+    if (id) {
+      setInitialQueryId(id);
     }
-  }, [location.search]);
+  }, [location.search, state.list]);
 
   useMount(() => {
     initData();
-    event.on('officialAccountHelperLayout/reloadTab', handleReloadTab);
   });
 
-  useUnmount(() => {
-    event.off('officialAccountHelperLayout/reloadTab', handleReloadTab);
+  useEffect(() => {
+    event.on(OfficialHelperLayoutEvent.reloadTab, handleReloadTab);
+
+    return () => {
+      event.off(OfficialHelperLayoutEvent.reloadTab, handleReloadTab);
+    };
   });
 
   useEffect(() => {
@@ -163,53 +221,6 @@ const Tab = ({ activeId }: { activeId: number }) => {
     // @ts-ignore ref.Current
     listWrapperRef.current = null;
   });
-
-  function handleScroll(e) {
-    const { clientWidth, scrollLeft, scrollWidth } = e.target;
-    setIsReachRight(Number(clientWidth) + Number(scrollLeft) >= Number(scrollWidth));
-    setIsReachLeft(Number(scrollLeft) === 0);
-  }
-
-  function handleScrollNext() {
-    const { clientWidth, scrollLeft, scrollWidth } = listScrollRef.current!;
-
-    const diffValue = scrollWidth - clientWidth;
-    listScrollRef.current!.scroll({
-      top: 0,
-      left: Number(scrollLeft) + (diffValue >= 100 ? 100 : diffValue),
-      behavior: 'smooth',
-    });
-  }
-
-  function handleScrollBack() {
-    const { scrollLeft } = listScrollRef.current!;
-
-    listScrollRef.current!.scroll({
-      top: 0,
-      left: Number(scrollLeft) - (scrollLeft >= 100 ? 100 : scrollLeft),
-      behavior: 'smooth',
-    });
-  }
-
-  function handleScrollSome(clickX) {
-    const { clientWidth, scrollLeft, scrollWidth } = listScrollRef.current!;
-
-    if (clickX < clientWidth / 2) {
-      const diffValue = scrollLeft - (clientWidth / 2 - clickX);
-      listScrollRef.current!.scroll({
-        top: 0,
-        left: diffValue < 0 ? 0 : diffValue,
-        behavior: 'smooth',
-      });
-    } else {
-      const diffValue = Number(scrollLeft) + Number(clickX - clientWidth / 2);
-      listScrollRef.current!.scroll({
-        top: 0,
-        left: diffValue >= scrollWidth ? scrollWidth - clientWidth : diffValue,
-        behavior: 'smooth',
-      });
-    }
-  }
 
   return (
     <>
