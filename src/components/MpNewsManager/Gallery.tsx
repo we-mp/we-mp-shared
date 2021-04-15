@@ -36,7 +36,7 @@ export default forwardRef(
       async (page = 0, pageSize = 20) => {
         let res = LIST_DEFAULT;
         try {
-          res = await services.media.getGraphicList(officialAccountId, page, {
+          res = await services.media.getMpNewsList(officialAccountId, page, {
             pageSize,
           });
         } catch (err) {
@@ -90,7 +90,7 @@ export default forwardRef(
         <ul className={style.GalleryList}>
           {state.list.map((item) => (
             <li
-              key={item.id}
+              key={item.data.mediaId}
               className={style.GalleryItem}
               onClick={() => {
                 onItemTap && onItemTap(item);

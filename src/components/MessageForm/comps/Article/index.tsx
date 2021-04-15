@@ -1,11 +1,12 @@
 import { Button, form, Icon } from '@cool/cool-ui';
-import React, { FC, useContext, useMemo } from 'react';
+import React, { FC, useContext, useEffect, useMemo } from 'react';
 
 import { messageFormStoreState, messageFormStoreDispatcher } from '../../store';
 import type { RadioProps } from '@alifd/next/types/radio';
 
 // Comps
 import News from '../News';
+import MpNews from '../MpNews';
 import MiniForm from '../Mini';
 import TextForm from '../Text';
 import ImageForm from '../Image';
@@ -21,9 +22,15 @@ const Article: FC<{
   radioProps?: RadioProps;
 }> = ({ item, itemIdx, radioProps = {} }) => {
   const { isPreview, typeOptions } = useContext(messageFormStoreState);
-  const { onPutItem, onDeleteItem, onChooseImage, onTypeChange, onMoveUpItem, onMoveDownItem } = useContext(
-    messageFormStoreDispatcher,
-  );
+  const {
+    onPutItem,
+    onDeleteItem,
+    onChooseImage,
+    onChooseMpNews,
+    onTypeChange,
+    onMoveUpItem,
+    onMoveDownItem,
+  } = useContext(messageFormStoreDispatcher);
 
   const Form = useMemo(() => {
     const baseProps = {
@@ -103,10 +110,23 @@ const Article: FC<{
         );
       }
 
+      case 'mpNews':
+        return (
+          <MpNews
+            {...baseProps}
+            item={item}
+            onChooseMpNews={() => {
+              onChooseMpNews((e) => {
+                onPutItem(itemIdx, e);
+              });
+            }}
+          />
+        );
+
       default:
         return null;
     }
-  }, [isPreview, item, itemIdx, onChooseImage, onPutItem]);
+  }, [isPreview, item, itemIdx, onChooseImage, onChooseMpNews, onPutItem]);
 
   return (
     <article className={formStyles.Article}>

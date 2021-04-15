@@ -5,13 +5,13 @@ import { IOfficeAccountItem } from '../../models/OfficialAccount';
 import styles from './index.module.scss';
 import MpListView from './MpListView';
 
-export interface IGraphicManagerProps {
+export interface IMpNewsManagerProps {
   officialAccountList: IOfficeAccountItem[];
   onItemTap?: (item: Wechat.Message.IMessageMpNewsItem) => void;
-  onClose: () => void;
+  onClose?: () => void;
 }
 
-const GraphicManager = forwardRef<{ close: () => void }, PropsWithChildren<IGraphicManagerProps>>(
+const MpNewsManager = forwardRef<{ close: () => void }, PropsWithChildren<IMpNewsManagerProps>>(
   ({ officialAccountList, onItemTap, onClose }, ref) => {
     const [visible, setVisible] = useState(false);
 
@@ -59,6 +59,6 @@ const GraphicManager = forwardRef<{ close: () => void }, PropsWithChildren<IGrap
   },
 );
 
-export default GraphicManager;
+export default MpNewsManager;
 
-export const GraphicManagerApi = createComponentApi(GraphicManager);
+export const IMpNewsManagerApi = createComponentApi(MpNewsManager);
