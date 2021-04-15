@@ -204,10 +204,10 @@ const Tab = ({ activeId }: { activeId: number }) => {
   });
 
   useEffect(() => {
-    event.on(OfficialHelperLayoutEvent.reloadTab, handleReloadTab);
+    event.on(OfficialHelperLayoutEvent.RELOAD_TAB, handleReloadTab);
 
     return () => {
-      event.off(OfficialHelperLayoutEvent.reloadTab, handleReloadTab);
+      event.off(OfficialHelperLayoutEvent.RELOAD_TAB, handleReloadTab);
     };
   });
 
