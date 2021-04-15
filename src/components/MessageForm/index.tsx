@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 
 import StoreProvider, { IMessageFormProps } from './store';
 
@@ -8,6 +8,20 @@ import Article from './comps/Article';
 import formStyles from '../../assets/css/form.module.scss';
 
 export default (props: IMessageFormProps) => {
+  const AddArticleBtnVisible = useMemo(() => {
+    let visible = true;
+
+    if (props.isPreview) {
+      visible = false;
+    }
+
+    if (props.limitCount && props.messageList.length >= props.limitCount) {
+      visible = false;
+    }
+
+    return visible;
+  }, [props.isPreview, props.limitCount, props.messageList.length]);
+
   return (
     <div className="mt2n">
       <StoreProvider {...props}>
@@ -24,7 +38,7 @@ export default (props: IMessageFormProps) => {
         <button
           className={formStyles.AddArticleBtn}
           style={{
-            display: props.isPreview || !(props.canAdd ?? true) ? 'none' : 'block',
+            display: AddArticleBtnVisible ? 'block' : 'none',
           }}
           onClick={props.onAddItem}
         >
