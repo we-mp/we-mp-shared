@@ -91,6 +91,13 @@ export default class {
     };
   }
 
+  async syncMpNews(officialAccountId: number) {
+    const res = await request.post('/api/material/news/sync_wx', {
+      officialId: officialAccountId,
+    });
+    return res.data;
+  }
+
   async previewGraphic({
     officialAccountId,
     mediaId,
