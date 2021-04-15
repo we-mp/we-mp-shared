@@ -102,6 +102,7 @@ export default ({ pushTime, pushType, isEditing, onChange }: PropsWithChildren<P
             onChange={(e) => {
               onChange(+e, pushType);
             }}
+            format="YYYY-MM-DD HH:mm"
             timePanelProps={{
               renderTimeMenuItems,
               format: 'HH:mm',
