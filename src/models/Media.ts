@@ -17,8 +17,15 @@ export interface IMediaImageResData {
   list: IMediaImageItem[];
 }
 
+export interface IMediaMpNewsInfo {
+  fileKey: string;
+  items: IMediaMpNewsItem[];
+  mediaId: string;
+  updateTime: number;
+}
+
 /** 图文素材 */
-export interface IMaterialGraphicItem {
+export interface IMediaMpNewsItem {
   articleIndex: number;
   author: string;
   content: string;
@@ -30,9 +37,4 @@ export interface IMaterialGraphicItem {
   thumbMediaUrl: string;
   title: string;
   updateTime: number;
-}
-
-export interface IMaterialGraphicInfo {
-  mediaId: string;
-  items: IMaterialGraphicItem[];
 }

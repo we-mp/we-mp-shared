@@ -90,7 +90,7 @@ export default forwardRef(
         <ul className={style.GalleryList}>
           {state.list.map((item) => (
             <li
-              key={item.id}
+              key={item.data.mediaId}
               className={style.GalleryItem}
               onClick={() => {
                 onItemTap && onItemTap(item);
