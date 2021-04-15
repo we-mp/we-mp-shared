@@ -3,6 +3,7 @@ import React, { createContext, PropsWithChildren, useMemo } from 'react';
 
 import { IImageManagerProps } from '../ImageManager';
 import { IOfficialAccountCommonMiniProgramItem } from '../../models/OfficialAccount';
+import { IMpNewsManagerProps } from '../MpNewsManager';
 
 type IMessageItem = Wechat.Message.IMessageItem;
 
@@ -19,6 +20,7 @@ interface IStoreDispatcher {
   onAddItem: () => void;
   onPutItem: <T extends IMessageItem>(itemIdx: number, item: T) => void;
   onDeleteItem: (itemIdx: number) => void;
+  onChooseMpNews: (callback: IMpNewsManagerProps['onItemTap']) => void;
   onChooseImage: (callback: IImageManagerProps['onItemTap']) => void;
   onTypeChange: (itemIdx: number, value: Wechat.Message.IMessageItem['msgType']) => void;
   onMoveUpItem: (itemIdx: number) => void;
@@ -28,7 +30,7 @@ interface IStoreDispatcher {
 export interface IMessageFormProps extends IStoreDispatcher, IStoreState {
   messageList: Wechat.Message.IMessageItem[];
   radioProps?: GroupProps;
-  canAdd?: boolean;
+  limitCount?: number;
 }
 
 export const messageFormStoreState = createContext<IStoreState>({
@@ -41,6 +43,7 @@ export const messageFormStoreDispatcher = createContext<IStoreDispatcher>({
   onPutItem: () => {},
   onDeleteItem: () => {},
   onChooseImage: () => {},
+  onChooseMpNews: () => {},
   onTypeChange: () => {},
   onAddItem: () => {},
   onMoveUpItem: () => {},
@@ -57,6 +60,7 @@ export default ({
   onDeleteItem,
   onTypeChange,
   onChooseImage,
+  onChooseMpNews,
   onMoveUpItem,
   onMoveDownItem,
 }: PropsWithChildren<IMessageFormProps>) => {
@@ -73,12 +77,13 @@ export default ({
       onPutItem,
       onDeleteItem,
       onChooseImage,
+      onChooseMpNews,
       onTypeChange,
       onAddItem,
       onMoveUpItem,
       onMoveDownItem,
     };
-  }, [onPutItem, onDeleteItem, onChooseImage, onTypeChange, onAddItem, onMoveUpItem, onMoveDownItem]);
+  }, [onPutItem, onDeleteItem, onChooseImage, onChooseMpNews, onTypeChange, onAddItem, onMoveUpItem, onMoveDownItem]);
 
   return (
     <messageFormStoreState.Provider value={storeState}>
