@@ -109,14 +109,21 @@ export interface IGetPushPlanOfficialAccountRecordItem {
 
 /** 推送记录 */
 export interface IGetPushPlanRecordInfo {
-  id: number;
   accruedNum: number;
   actualNum: number;
-  name: string;
-  officialList: IGetPushPlanOfficialAccountRecordItem[];
-  pushTime: number;
+  articleUrl: string;
+  errors: string;
+  failNum: number;
+  officialInfo: {
+    headImg: string;
+    id: number;
+    nickname: string;
+    num: number;
+  };
+  useTime: number;
+  id: number;
   status: IPushPlanItemStatus;
-  executeTime: number;
+  pushTime: number;
 }
 interface PushTargetStatusInfoItem {
   text: string;

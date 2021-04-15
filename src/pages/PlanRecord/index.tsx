@@ -17,7 +17,7 @@ import getThousandText from '@/libs/getThousandText';
 
 dayjs.extend(dayjsDuration);
 
-const RecordStatus = (val: IPushPlanItem['status'], itemIdx: number, item: IPushPlanItem) => (
+const RecordStatus = (val: IPushPlanItem['status'], itemIdx: number, item: IGetPushPlanRecordInfo) => (
   <TargetStatus
     className="mr3n"
     type={val}
@@ -34,16 +34,14 @@ const RecordStatus = (val: IPushPlanItem['status'], itemIdx: number, item: IPush
             },
           },
           closeMode: ['mask'],
-          content: item.pushDescription,
+          content: item.errors,
         });
       }
     }}
   />
 );
 
-const RecordPushTime = (val, itemIdx, item: { type: 'children' | 'parent' }) => {
-  if (item.type === 'children') return '-';
-
+const RecordPushTime = (val: number, itemIdx: number, item: IGetPushPlanRecordInfo) => {
   const dateText = getPrevOrNextDateText(item.pushTime);
 
   return (
@@ -54,8 +52,8 @@ const RecordPushTime = (val, itemIdx, item: { type: 'children' | 'parent' }) => 
       }}
     >
       <>
-        {item.pushTime !== '' ? dayjs(val).format('YYYY/MM/DD HH:mm') : '-'}
-        {dateText.isPrev && item.pushTime !== '' && (
+        {dayjs(val).format('YYYY/MM/DD HH:mm')}
+        {dateText.isPrev && (
           <p style={{ opacity: 0.5, margin: '2px 0 -2px', transform: 'scale(0.95)', transformOrigin: '0 50%' }}>
             {dateText.text}
           </p>
@@ -65,7 +63,7 @@ const RecordPushTime = (val, itemIdx, item: { type: 'children' | 'parent' }) => 
   );
 };
 
-const RecordPeopleNum = (val: number, itemIdx: number, item: { type: 'children' | 'parent' }) => (
+const RecordPeopleNum = (val: number, itemIdx: number, item: IGetPushPlanRecordInfo) => (
   <div
     className="c-st"
     style={{
@@ -76,46 +74,7 @@ const RecordPeopleNum = (val: number, itemIdx: number, item: { type: 'children' 
   </div>
 );
 
-const RecordOfficialAccount = (val, itemIdx, currentItem: { type: 'children' | 'parent' }) => {
-  if (currentItem.type === 'children') {
-    return (
-      <div
-        style={{
-          display: 'flex',
-        }}
-      >
-        {val.slice(0, 1).map((item) => {
-          return (
-            <div
-              className="flex"
-              style={{
-                alignItems: 'center',
-                marginLeft: '4px',
-              }}
-              key={item.id}
-            >
-              <div
-                style={{
-                  backgroundImage: `url(${item.headImg})`,
-                  backgroundColor: '#f7f8f9',
-                }}
-                className={'avatar3n mr1n'}
-              />
-              <span
-                style={{
-                  opacity: 0.8,
-                  fontSize: '12px',
-                }}
-              >
-                {item.nickname}
-              </span>
-            </div>
-          );
-        })}
-      </div>
-    );
-  }
-
+const RecordOfficialAccount = (val, itemIdx: number, item: IGetPushPlanRecordInfo) => {
   return (
     <Balloon.Tooltip
       className="next-tooltip-black"
@@ -126,33 +85,24 @@ const RecordOfficialAccount = (val, itemIdx, currentItem: { type: 'children' | '
             display: 'flex',
           }}
         >
-          {val.slice(0, 5).map((item) => {
-            return (
-              <div
-                key={item.id}
-                style={{
-                  backgroundImage: `url(${item.headImg})`,
-                  backgroundColor: '#f7f8f9',
-                  border: '2px solid #fff',
-                }}
-                className={'avatar4n -mr2n'}
-              />
-            );
-          })}
+          <div
+            style={{
+              backgroundImage: `url(${val.headImg})`,
+              backgroundColor: '#f7f8f9',
+              border: '2px solid #fff',
+            }}
+            className={'avatar4n -mr2n'}
+          />
         </div>
       }
     >
-      <>
-        {val.map((item) => {
-          return <div key={item.id}> • {item.nickname}</div>;
-        })}
-      </>
+      <div key={val.id}> • {val.nickname}</div>
     </Balloon.Tooltip>
   );
 };
 
-const RecordExecutedTime = (val, itemIdx, item) => {
-  const duration = dayjs.duration(val);
+const RecordExecutedTime = (val: number, itemIdx: number, item: IGetPushPlanRecordInfo) => {
+  const duration = dayjs.duration(val < 1000 ? 1000 : val);
 
   return val ? (
     <div
@@ -168,8 +118,8 @@ const RecordExecutedTime = (val, itemIdx, item) => {
   );
 };
 
-const RecordId = (val, itemIdx, item) => (
-  <div style={{ display: 'inline-block' }}>{item.type === 'parent' ? val : ''}</div>
+const RecordId = (val: number, itemIdx: number, item: IGetPushPlanRecordInfo) => (
+  <div style={{ display: 'inline-block' }}>{val}</div>
 );
 
 function PlanRecord() {
@@ -183,75 +133,15 @@ function PlanRecord() {
     pageSize: 10,
   });
 
-  const [openRowKey, setOpenRowKey] = useImmerState(-1);
-
-  // TODO: 缺失类型 且 不适合用Memo做
-  const dataSource = useMemo(() => {
-    const list = listInfo.list.map((item) => {
-      const children = item.officialList.map((officialItem, officialIndex) => ({
-        id: Number(`${item.id}${officialIndex}`),
-        officialAccountList: [
-          {
-            id: officialItem.id,
-            nickname: officialItem.officialName,
-            headImg: officialItem.headImageUrl,
-          },
-        ],
-        accruedNum: '',
-        actualNum: officialItem.actualNum,
-        pushTime: item.pushTime,
-        executedTime: officialItem.executeTime,
-        status: officialItem.status,
-        type: 'children',
-      }));
-
-      return {
-        id: item.id,
-        officialAccountList: item.officialList.map((oaItem, oaIdx) => ({
-          id: oaIdx,
-          nickname: oaItem.officialName,
-          headImg: oaItem.headImageUrl,
-        })),
-        accruedNum: item.accruedNum,
-        actualNum: item.actualNum,
-        pushTime: item.pushTime,
-        executedTime: item.executeTime,
-        status: item.status,
-        children,
-        type: 'parent',
-      };
-    });
-    return list;
-  }, [listInfo.list]);
-
   const initData = usePersistFn(async () => {
     const nextPage = listInfo.page + 1;
     try {
-      const { data: result } = await services.plan.getRecordList(Number(params.id), nextPage);
+      const { data: result } = await services.plan.getRecordList(nextPage, Number(params.id));
       setListInfo(() => result);
     } catch (err) {
       catchAndShowError(err);
     }
   });
-
-  function handleRowOpen(
-    openRowKeys: Array<number | string>,
-    currentRowKey: String,
-    expanded: Boolean,
-    currentRecord: Object,
-  ) {
-    if (expanded) {
-      setOpenRowKey(() => currentRowKey);
-      return;
-    }
-
-    setOpenRowKey(() => -1);
-  }
-
-  useEffect(() => {
-    if (dataSource.length <= 0) return;
-    setOpenRowKey(() => dataSource[0].id);
-  }, [dataSource, setOpenRowKey]);
 
   useMount(() => {
     initData();
@@ -262,20 +152,13 @@ function PlanRecord() {
       <div className="mt1n" />
       <div className={styles.Title}>推送记录</div>
       <div className={TableStyles.Table}>
-        <Table
-          primaryKey="id"
-          dataSource={dataSource}
-          isTree
-          loading={false}
-          openRowKeys={[openRowKey]}
-          onRowOpen={handleRowOpen}
-        >
+        <Table primaryKey="id" dataSource={listInfo.list} loading={false}>
           <Table.Column title="记录ID" dataIndex="id" width={80} cell={RecordId} />
-          <Table.Column title="公众号" dataIndex="officialAccountList" width={150} cell={RecordOfficialAccount} />
+          <Table.Column title="公众号" dataIndex="officialInfo" width={150} cell={RecordOfficialAccount} />
           <Table.Column title="预估推送人数" dataIndex="accruedNum" cell={RecordPeopleNum} />
           <Table.Column title="实际推送人数" dataIndex="actualNum" cell={RecordPeopleNum} />
           <Table.Column title="推送时间" dataIndex="pushTime" cell={RecordPushTime} />
-          <Table.Column title="推送耗时" dataIndex="executedTime" cell={RecordExecutedTime} />
+          <Table.Column title="推送耗时" dataIndex="useTime" cell={RecordExecutedTime} />
           <Table.Column title="推送状态" dataIndex="status" align="center" cell={RecordStatus} />
         </Table>
       </div>

@@ -1,5 +1,11 @@
 import request from '@/libs/request';
-import { IAddPushPlanBody, IGetPushPlanAccruedNumInfoBody, IPushPlanDetail, IPushPlanItem } from '@/models/Plan';
+import {
+  IAddPushPlanBody,
+  IGetPushPlanAccruedNumInfoBody,
+  IGetPushPlanRecordInfo,
+  IPushPlanDetail,
+  IPushPlanItem,
+} from '@/models/Plan';
 
 export default class {
   async getList(page = 0, extraOptions: { pageSize?: number } = {}) {
@@ -51,6 +57,19 @@ export default class {
 
   async previewMessage(payload) {
     const res = await request.post('/api/mass/preview', payload);
+    return res.data;
+  }
+
+  async getRecordList(page = 0, planId: number, extraOptions: { pageSize?: number } = {}) {
+    const nextPage = page;
+    const nextPageSize = extraOptions.pageSize ?? 10;
+
+    const res = await request.get<IResponse<IGetPushPlanRecordInfo>>(`/api/mass/task/records/${planId}`, {
+      params: {
+        page: nextPage,
+        page_size: nextPageSize,
+      },
+    });
     return res.data;
   }
 }

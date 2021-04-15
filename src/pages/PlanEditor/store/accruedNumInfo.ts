@@ -21,18 +21,18 @@ const store: CoolStore.Store<State, Dispatcher> = {
       });
     },
     async reloadAccruedNumInfo(setState, payload) {
-      // setState((draft) => {
-      //   draft.accruedNumInfoLoading = true;
-      // });
-      // try {
-      //   const { data: res } = await services.plan.getAccruedNum(payload);
-      //   setState((draft) => {
-      //     draft.accruedNumInfo = res;
-      //     draft.accruedNumInfoLoading = false;
-      //   });
-      // } catch (err) {
-      //   catchAndShowError(err);
-      // }
+      setState((draft) => {
+        draft.accruedNumInfoLoading = true;
+      });
+      try {
+        const { data: res } = await services.plan.getAccruedNum(payload);
+        setState((draft) => {
+          draft.accruedNumInfo = res;
+          draft.accruedNumInfoLoading = false;
+        });
+      } catch (err) {
+        catchAndShowError(err);
+      }
     },
   },
 };

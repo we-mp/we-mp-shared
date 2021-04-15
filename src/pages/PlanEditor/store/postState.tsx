@@ -58,12 +58,14 @@ const store: CoolStore.Store<State, Dispatcher> = {
             item = draft.postState.message as Wechat.Message.IMessageMpNewsItem;
 
             if (!item.data.articles || item.data.articles.length === 0) {
-              (draft.postState.message as Wechat.Message.IMessageNewsItem).data.articles = [
+              (draft.postState.message as Wechat.Message.IMessageMpNewsItem).data.mediaId = '';
+              (draft.postState.message as Wechat.Message.IMessageMpNewsItem).data.articles = [
                 {
                   title: '',
-                  url: '',
+                  type: 'official',
                   picUrl: '',
                   description: '',
+                  mediaId: 0,
                 },
               ];
             }
