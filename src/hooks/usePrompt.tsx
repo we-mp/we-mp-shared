@@ -1,45 +1,59 @@
 import { useHistory } from 'ice';
 import { Dialog } from '@cool/cool-ui';
 import { usePersistFn } from 'cool-hooks';
-import { useEffect, useRef } from 'react';
+import React, { useEffect, useRef } from 'react';
+import { Action, History, Location } from 'history';
 
-export default () => {
-  const history = useHistory();
+type Blocker = (location: Location, action: Action) => void;
+
+export default (blockCallback?: Blocker) => {
+  const history = useHistory() as History;
   const canLeave = useRef(true);
-  const retry = usePersistFn((location, action) => {
-    if (action === 'PUSH') {
-      history.push(location);
-    } else if (action === 'POP') {
-      history.push(location);
-    } else if (action === 'REPLACE') {
-      history.replace(location);
+  const retry = usePersistFn<Blocker>((location, action) => {
+    switch (action) {
+      case Action.Push:
+        history.push(location);
+        break;
+
+      case Action.Replace:
+        history.replace(location);
+        break;
+
+      case Action.Pop:
+        history.push(location);
+        break;
+
+      default:
+        break;
     }
   });
 
-  useEffect(() => {
-    const unblock = history.block((location, action) => {
-      if (canLeave.current) return;
+  const initialBlockCallback: Blocker = usePersistFn((location, action) => {
+    if (canLeave.current) return;
 
-      Dialog.show({
-        title: '确定要离开吗？',
-        content: <div style={{ width: '240px' }}>离开后将不会保存当前内容</div>,
-        cancelProps: {
-          type: 'secondary',
-        },
-        closeMode: ['mask'],
-        onOk() {
-          canLeave.current = true;
-          retry(location, action);
-        },
-      });
-
-      return false;
+    Dialog.show({
+      title: '确定要离开吗？',
+      content: <div style={{ width: '240px' }}>离开后将不会保存当前内容</div>,
+      cancelProps: {
+        type: 'secondary',
+      },
+      closeMode: ['mask'],
+      onOk() {
+        canLeave.current = true;
+        retry(location, action);
+      },
     });
+
+    return false;
+  });
+
+  useEffect(() => {
+    const unblock = history.block(blockCallback ?? initialBlockCallback);
 
     return () => {
       unblock();
     };
-  }, [history, retry, canLeave]);
+  }, [history, blockCallback, initialBlockCallback]);
 
   useEffect(() => {
     const listener = (ev) => {
@@ -54,5 +68,5 @@ export default () => {
     };
   }, [canLeave]);
 
-  return [canLeave] as const;
+  return [canLeave, retry] as const;
 };
