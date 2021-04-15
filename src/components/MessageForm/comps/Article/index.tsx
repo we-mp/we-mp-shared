@@ -114,9 +114,10 @@ const Article: FC<{
         return (
           <MpNews
             {...baseProps}
+            item={item}
             onChooseMpNews={() => {
               onChooseMpNews((e) => {
-                console.log(e);
+                onPutItem(itemIdx, e);
               });
             }}
           />
