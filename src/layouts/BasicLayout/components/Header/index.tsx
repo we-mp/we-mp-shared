@@ -1,12 +1,27 @@
-import LoginPopup from '@/subtree/shared/src/components/LoginPopup';
-import UserStore from '@/subtree/shared/src/store/UserStore';
-import { Balloon, Button, Icon, Menu } from '@alifd/next';
-import { useComponentApi, usePersistFn } from 'cool-hooks';
 import React, { PropsWithChildren } from 'react';
+import { useComponentApi, usePersistFn } from 'cool-hooks';
+import { Balloon, Button, Icon, Menu } from '@cool/cool-ui';
 
+import UserStore from '@/subtree/shared/src/store/UserStore';
+
+// Comps
 import Nav from '../Nav';
+import LoginPopup from '@/subtree/shared/src/components/LoginPopup';
 
 import style from './index.module.scss';
+
+const Avatar = () => {
+  const userState = UserStore.useState();
+  return (
+    <div className={style.Avatar}>
+      <img
+        className={style.AvatarPic}
+        src={userState.userInfo.headImgUrl || 'https://pig-imgs.inairdrop.top/monayCat/static/image/com/avatar_bg.svg'}
+      />
+      <Icon type="arrow-down" className={style.AvatarMenuIcon} size={12} />
+    </div>
+  );
+};
 
 export default ({
   activeIdx,
@@ -39,23 +54,17 @@ export default ({
               closable={false}
               align="bl"
               trigger={
-                <div className={style.Avatar}>
-                  <img
-                    className={style.AvatarPic}
-                    src={
-                      userState.userInfo.headImgUrl ||
-                      'https://pig-imgs.inairdrop.top/monayCat/static/image/com/avatar_bg.svg'
-                    }
-                  />
-                  <Icon type="arrow-down" className={style.AvatarMenuIcon} size={12} />
+                <div>
+                  <Avatar />
                 </div>
               }
-              popupStyle={{ padding: 0 }}
+              popupClassName={style.MorePopup}
+              offset={[-10, 0]}
             >
-              <Menu style={{ border: 'none' }}>
+              <Menu style={{ border: 'none', padding: '4px 0' }}>
                 <Menu.Item onClick={userDispatcher.loginOut}>
-                  <Icon size="small" type="exit" className={style.PopMenuItemIcon} />
-                  <span className={style.PopMenuItemText}>退出登录</span>
+                  <Icon type="exit" size={14} style={{ marginRight: '8px' }} />
+                  退出登录
                 </Menu.Item>
               </Menu>
             </Balloon>
