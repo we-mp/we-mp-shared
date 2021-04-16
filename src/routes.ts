@@ -1,10 +1,10 @@
 import { renderNotFound, isInIcestark } from '@ice/stark-app';
 import Home from '@/pages/Home';
 import NotFound from '@/components/NotFound';
-import Plan from './pages/Plan';
 import PlanDetail from './pages/PlanDetail';
 import BasicLayout from './layouts/BasicLayout';
 import PlanCreate from './pages/PlanCreate';
+import Plan from './subtree/shared/src/pages/Plan';
 
 const routerConfig = [
   {

@@ -1,9 +1,9 @@
 import { useHistory } from 'ice';
 import { layout, Button } from '@cool/cool-ui';
 import React from 'react';
+import Plan from '@/subtree/shared/src/pages/Plan';
 
 // Comps
-import Plan from '../Plan';
 
 function HeaderRight() {
   const history = useHistory();

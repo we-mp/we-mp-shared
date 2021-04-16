@@ -4,20 +4,49 @@ import {
   IGetPushPlanAccruedNumInfoBody,
   IGetPushPlanRecordInfo,
   IPushPlanDetail,
-  IPushPlanItem,
+  IPushPlanItem as IMassPushListResItem,
 } from '@/models/Plan';
+import { IPushPlanList, IPushPlanItem } from '@/subtree/shared/src/models/PushPlan';
 
 export default class {
   async getList(page = 0, extraOptions: { pageSize?: number } = {}) {
     const nextPage = page;
     const nextPageSize = extraOptions.pageSize ?? 10;
-    const res = await request.get<IResponse<IPage<IPushPlanItem>>>('/api/mass/task/list', {
+    const res = await request.get<IResponse<IPage<IMassPushListResItem>>>('/api/mass/task/list', {
       params: {
         page: nextPage,
         page_size: nextPageSize,
       },
     });
-    return res.data;
+    const { data: resData, ...restResData } = res.data;
+    const { list: oldList, ...data } = resData;
+
+    const result: IResponse<IPushPlanList> = {
+      ...restResData,
+      data: {
+        list: [],
+        ...data,
+      },
+    };
+
+    result.data.list = oldList.map((oldItem) => {
+      const { ...restOldItem } = oldItem;
+      const newItem: IPushPlanItem = {
+        ...restOldItem,
+        nextTime: 0,
+        targetType: 'all',
+        type: 'regular',
+        pushSchedule: {
+          type: restOldItem.pushType,
+          data: restOldItem.pushTime,
+        },
+        pushDescription: '',
+      };
+
+      return newItem;
+    });
+
+    return result;
   }
 
   async getAccruedNum(data: IGetPushPlanAccruedNumInfoBody) {
