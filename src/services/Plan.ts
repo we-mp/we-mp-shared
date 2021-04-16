@@ -2,11 +2,11 @@ import request from '@/libs/request';
 import {
   IAddPushPlanBody,
   IGetPushPlanAccruedNumInfoBody,
-  IGetPushPlanRecordInfo,
+  IGetPushPlanRecordInfo as IMassGetPushPlanRecordInfo,
   IPushPlanDetail,
   IPushPlanItem as IMassPushListResItem,
 } from '@/models/Plan';
-import { IPushPlanList, IPushPlanItem } from '@/subtree/shared/src/models/PushPlan';
+import { IPushPlanList, IPushPlanItem, IGetPushPlanRecordInfo } from '@/subtree/shared/src/models/PushPlan';
 
 export default class {
   async getList(page = 0, extraOptions: { pageSize?: number } = {}) {
@@ -49,6 +49,57 @@ export default class {
     return result;
   }
 
+  async getRecordList(planId: number, page = 0, extraOptions: { pageSize?: number } = {}) {
+    const nextPage = page;
+    const nextPageSize = extraOptions.pageSize ?? 10;
+
+    const res = await request.get<IResponse<IPage<IMassGetPushPlanRecordInfo>>>(`/api/mass/task/records/${planId}`, {
+      params: {
+        page: nextPage,
+        page_size: nextPageSize,
+      },
+    });
+
+    const { data: resData, ...restResData } = res.data;
+    const { list: oldList, ...data } = resData;
+
+    const result: IResponse<IPage<IGetPushPlanRecordInfo>> = {
+      ...restResData,
+      data: {
+        ...data,
+        list: [
+          {
+            id: 1,
+            accruedNum: 0,
+            actualNum: oldList
+              .map((item) => item.actualNum)
+              .reduce((preValue, currentValue) => preValue + currentValue),
+            name: '',
+            officialList: oldList.map((oldItem, oldIndex) => {
+              const item = {
+                actualNum: oldItem.actualNum,
+                accruedNum: oldItem.accruedNum,
+                appid: '',
+                executeTime: oldItem.useTime,
+                headImageUrl: oldItem.officialInfo.headImg,
+                id: oldIndex,
+                officialName: oldItem.officialInfo.nickname,
+                status: oldItem.status,
+              };
+
+              return item;
+            }),
+            pushTime: 0,
+            status: oldList[0].status,
+            executeTime: Math.max(...oldList.map((item) => item.useTime)),
+          },
+        ],
+      },
+    };
+
+    return result;
+  }
+
   async getAccruedNum(data: IGetPushPlanAccruedNumInfoBody) {
     const res = await request.post('/api/mass/task/predict_people', data);
     return res.data;
@@ -86,19 +137,6 @@ export default class {
 
   async previewMessage(payload) {
     const res = await request.post('/api/mass/preview', payload);
-    return res.data;
-  }
-
-  async getRecordList(page = 0, planId: number, extraOptions: { pageSize?: number } = {}) {
-    const nextPage = page;
-    const nextPageSize = extraOptions.pageSize ?? 10;
-
-    const res = await request.get<IResponse<IGetPushPlanRecordInfo>>(`/api/mass/task/records/${planId}`, {
-      params: {
-        page: nextPage,
-        page_size: nextPageSize,
-      },
-    });
     return res.data;
   }
 }

@@ -6,7 +6,7 @@ import DataItem from '../DataItem';
 import styles from './index.module.scss';
 import editorStore from '@/pages/PlanEditor/editorStore';
 import PushingInfo from '../PushingInfo';
-import PlanRecord from '@/pages/PlanRecord';
+import PlanRecord from '@/subtree/shared/src/pages/PlanRecord';
 
 const { Row, Col } = Grid;
 
