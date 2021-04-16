@@ -1,5 +1,5 @@
 export enum Sex {
   UNKNOWN,
-  MALE,
-  FEMALE,
+  BOY,
+  GIRL,
 }
