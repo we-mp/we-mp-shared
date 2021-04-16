@@ -99,15 +99,9 @@ export function EditorContainer() {
 
   const handleSave = usePersistFn(async () => {
     const { postState } = storeState;
-    const { pushTime, pushType } = postState;
+    const { pushType } = postState;
     planCheck(postState, () => {
-      if (pushType === 'once' && pushTime <= new Date().getTime()) {
-        Dialog.confirm({
-          title: '确认是否立即推送?',
-          content: '定时时间设置小于当前时间将会立即推送',
-          onOk: () => submitSave(),
-        });
-      } else if (pushType === 'immediately') {
+      if (pushType === 'immediately') {
         Dialog.confirm({
           title: '确认是否立即推送?',
           onOk: () => submitSave(),

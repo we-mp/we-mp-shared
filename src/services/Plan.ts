@@ -63,37 +63,43 @@ export default class {
     const { data: resData, ...restResData } = res.data;
     const { list: oldList, ...data } = resData;
 
+    const totalActualNum =
+      oldList.length <= 0
+        ? 0
+        : oldList.map((item) => item.actualNum).reduce((preValue, currentValue) => preValue + currentValue);
+
+    const list = [];
+    if (oldList.length > 0) {
+      list.push({
+        id: 1,
+        accruedNum: 0,
+        actualNum: totalActualNum,
+        name: '',
+        officialList: oldList.map((oldItem, oldIndex) => {
+          const item = {
+            actualNum: oldItem.actualNum,
+            accruedNum: oldItem.accruedNum,
+            appid: '',
+            executeTime: oldItem.useTime,
+            headImageUrl: oldItem.officialInfo.headImg,
+            id: oldIndex,
+            officialName: oldItem.officialInfo.nickname,
+            status: oldItem.status,
+          };
+
+          return item;
+        }),
+        pushTime: 0,
+        status: oldList.length <= 0 ? 'success' : oldList[0].status,
+        executeTime: Math.max(...oldList.map((item) => item.useTime)),
+      });
+    }
+
     const result: IResponse<IPage<IGetPushPlanRecordInfo>> = {
       ...restResData,
       data: {
         ...data,
-        list: [
-          {
-            id: 1,
-            accruedNum: 0,
-            actualNum: oldList
-              .map((item) => item.actualNum)
-              .reduce((preValue, currentValue) => preValue + currentValue),
-            name: '',
-            officialList: oldList.map((oldItem, oldIndex) => {
-              const item = {
-                actualNum: oldItem.actualNum,
-                accruedNum: oldItem.accruedNum,
-                appid: '',
-                executeTime: oldItem.useTime,
-                headImageUrl: oldItem.officialInfo.headImg,
-                id: oldIndex,
-                officialName: oldItem.officialInfo.nickname,
-                status: oldItem.status,
-              };
-
-              return item;
-            }),
-            pushTime: 0,
-            status: oldList[0].status,
-            executeTime: Math.max(...oldList.map((item) => item.useTime)),
-          },
-        ],
+        list,
       },
     };
 
@@ -111,7 +117,7 @@ export default class {
   }
 
   async put(payload: IAddPushPlanBody & { id: number }) {
-    const res = await request.put('/api/mass/update', payload);
+    const res = await request.post('/api/mass/task/update', payload);
     return res.data;
   }
 
