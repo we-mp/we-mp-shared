@@ -1,4 +1,4 @@
-import { useImmerState, useMount, useLatest, useScroll, useUpdateEffect } from 'cool-hooks';
+import { useImmerState, useMount, useLatest, useScroll, useUpdateEffect, usePersistFn } from 'cool-hooks';
 import React, { forwardRef, PropsWithChildren, RefObject, useImperativeHandle, useCallback } from 'react';
 
 import services from '@/services';
@@ -36,7 +36,7 @@ export default forwardRef(
       async (page = 0, pageSize = 20) => {
         let res = LIST_DEFAULT;
         try {
-          res = await services.media.getGraphicList(officialAccountId, page, {
+          res = await services.media.getMpNewsList(officialAccountId, page, {
             pageSize,
           });
         } catch (err) {
@@ -81,8 +81,18 @@ export default forwardRef(
       };
     });
 
+    const syncData = usePersistFn(async () => {
+      try {
+        await services.media.syncMpNews(officialAccountId);
+        loadMoreData(0);
+      } catch (err) {
+        catchAndShowError(err);
+      }
+    });
+
     useMount(() => {
       loadMoreData(0);
+      syncData();
     });
 
     return (
@@ -90,7 +100,7 @@ export default forwardRef(
         <ul className={style.GalleryList}>
           {state.list.map((item) => (
             <li
-              key={item.id}
+              key={item.data.mediaId}
               className={style.GalleryItem}
               onClick={() => {
                 onItemTap && onItemTap(item);

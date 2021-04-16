@@ -1,5 +1,5 @@
 import request from '@/libs/request';
-import { IMaterialGraphicInfo, IMediaImageItem, IMediaImageResData } from '../models/Media';
+import { IMediaMpNewsInfo, IMediaImageItem, IMediaImageResData } from '../models/Media';
 
 export default class {
   async getLocalImageList(
@@ -56,35 +56,30 @@ export default class {
     return res.data;
   }
 
-  async getGraphicList(officialAccountId: number, page = 0, extraOptions: { pageSize?: number } = {}) {
+  async getMpNewsList(officialAccountId: number, page = 0, extraOptions: { pageSize?: number } = {}) {
     const nextPage = page;
     const nextPageSize = extraOptions.pageSize ?? 12;
-    const res = await request.get<IResponse<IPage<IMaterialGraphicInfo>>>(
-      `/api/material/page/news/${officialAccountId}`,
-      {
-        params: {
-          page: nextPage,
-          page_size: nextPageSize,
-        },
-      },
-    );
+    const res = await request.post<IResponse<IPage<IMediaMpNewsInfo>>>(`/api/material/news/list/${officialAccountId}`, {
+      page: nextPage,
+      page_size: nextPageSize,
+    });
 
     const list: Wechat.Message.IMessageMpNewsItem[] = res.data.data.list.map((item) => {
-      const articles = item.items.map((itemItem) => ({
+      const { updateTime, fileKey, items } = item;
+
+      const articles = items.map((mpNewsItem) => ({
         type: 'official',
-        mediaId: itemItem.id,
-        title: itemItem.title,
-        description: itemItem.digest,
-        picUrl: itemItem.thumbMediaUrl,
+        mediaId: mpNewsItem.id,
+        title: mpNewsItem.title,
+        description: mpNewsItem.digest,
+        picUrl: mpNewsItem.thumbMediaUrl,
       }));
+
       return {
-        avatar: '',
-        nickname: '',
-        isMine: true,
-        id: item.mediaId,
         msgType: 'mpNews',
-        updateTime: item.items[0].updateTime,
+        updateTime,
         data: {
+          mediaId: fileKey,
           articles,
         },
       };
@@ -94,6 +89,13 @@ export default class {
       ...res.data.data,
       list,
     };
+  }
+
+  async syncMpNews(officialAccountId: number) {
+    const res = await request.post('/api/material/news/sync_wx', {
+      officialId: officialAccountId,
+    });
+    return res.data;
   }
 
   async previewGraphic({
