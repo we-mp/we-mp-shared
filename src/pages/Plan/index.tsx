@@ -122,9 +122,11 @@ const PlanPushTime = ({ val, item, type }: { val: number; item: IPushPlanItem; t
       }}
     >
       {dayjs(val).format('YYYY/MM/DD HH:mm')}
-      <p style={{ opacity: 0.5, margin: '2px 0 -2px', transform: 'scale(0.95)', transformOrigin: '0 50%' }}>
-        {dateText.text}
-      </p>
+      {item.status !== 'pause' && (
+        <p style={{ opacity: 0.5, margin: '2px 0 -2px', transform: 'scale(0.95)', transformOrigin: '0 50%' }}>
+          {dateText.text}
+        </p>
+      )}
     </div>
   );
 };
