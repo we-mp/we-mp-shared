@@ -4,6 +4,8 @@ import React, { PropsWithChildren, useEffect } from 'react';
 
 import styles from './index.module.scss';
 import useLinkCover from './useLinkCover';
+import useOfficialId from '../../hooks/useOfficialId';
+import OfficialHelperLayoutEvent from '../../layouts/OfficialAccountHelperLayout/event';
 
 const Container = ({ goSetting, onCancelLink }: { goSetting?: () => void; onCancelLink?: () => void }) => {
   return (
@@ -31,6 +33,32 @@ const Container = ({ goSetting, onCancelLink }: { goSetting?: () => void; onCanc
         </Button>
       </footer>
     </div>
+  );
+};
+
+const AutoFurther = ({ children, reloadData }: PropsWithChildren<{ reloadData?: () => void }>) => {
+  const [officialId, setOfficialId] = useOfficialId();
+  const { linkState, initLinkState, cancelLink } = useLinkCover();
+
+  const handleCancelLink = usePersistFn(() => {
+    cancelLink(officialId, () => {
+      reloadData?.();
+      OfficialHelperLayoutEvent.reloadTab();
+    });
+  });
+
+  const handleGoLinkMaster = usePersistFn(() => {
+    setOfficialId(linkState.masterInfo.id);
+  });
+
+  useEffect(() => {
+    initLinkState(officialId);
+  }, [officialId, initLinkState]);
+
+  return (
+    <LinkCover visible={linkState.coverVisible} onCancelLink={handleCancelLink} goSetting={handleGoLinkMaster}>
+      {children}
+    </LinkCover>
   );
 };
 
@@ -84,5 +112,6 @@ const LinkCoverAuto = ({
 };
 
 LinkCover.Auto = LinkCoverAuto;
+LinkCover.AutoFurther = AutoFurther;
 
 export default LinkCover;
