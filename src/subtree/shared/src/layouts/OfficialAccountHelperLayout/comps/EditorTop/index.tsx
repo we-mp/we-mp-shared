@@ -1,0 +1,79 @@
+/* eslint-disable @typescript-eslint/indent */
+import React, { PropsWithChildren } from 'react';
+import { ItemProps } from '@alifd/next/types/menu';
+import { Balloon, BalloonProps, Icon, Menu } from '@cool/cool-ui';
+
+import styles from './index.module.scss';
+
+const LeftTooltipBase: BalloonProps = {
+  align: 'b',
+  className: 'next-tooltip-black',
+};
+
+function EditorTop({
+  children,
+  editorHistory = {},
+  moreMenu = [],
+}: PropsWithChildren<{
+  moreMenu?: Array<
+    ItemProps & {
+      key?: string | number;
+      icon?: string;
+    }
+  >;
+  editorHistory?: {
+    canUndo?: boolean;
+    canRedo?: boolean;
+    onUndo?: () => void;
+    unRedo?: () => void;
+  };
+}>) {
+  const { canRedo, canUndo, onUndo, unRedo } = editorHistory;
+  return (
+    <div className={styles.EditorTop}>
+      <div className={styles.Left}>
+        <Balloon.Tooltip
+          trigger={
+            <div className={`${styles.LeftBtn} ${canUndo ? '' : styles.LeftBtnDisabled}`} onClick={onUndo}>
+              <Icon type="undo" size={18} className={styles.LeftBtnIcon} />
+            </div>
+          }
+          {...LeftTooltipBase}
+        >
+          撤销
+        </Balloon.Tooltip>
+
+        <Balloon.Tooltip
+          trigger={
+            <div className={`${styles.LeftBtn} ${canRedo ? '' : styles.LeftBtnDisabled}`} onClick={unRedo}>
+              <Icon type="redo" size={18} className={styles.LeftBtnIcon} />
+            </div>
+          }
+          {...LeftTooltipBase}
+        >
+          重做
+        </Balloon.Tooltip>
+      </div>
+      <div className={styles.Right}>
+        <Balloon
+          triggerType="hover"
+          closable={false}
+          align="bl"
+          trigger={<Icon type="ellipsis" className={styles.MoreBtn} size={14} />}
+          popupClassName={styles.MorePopup}
+        >
+          <Menu style={{ border: 'none', padding: '4px 0' }}>
+            {moreMenu.map((item) => (
+              <Menu.Item key={item.key} {...item}>
+                <Icon type={item.icon} size={14} style={{ marginRight: '8px' }} />{item.children}
+              </Menu.Item>
+            ))}
+          </Menu>
+        </Balloon>
+        {children}
+      </div>
+    </div>
+  );
+}
+
+export default EditorTop;
