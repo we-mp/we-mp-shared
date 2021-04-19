@@ -8,7 +8,7 @@ import TopLayout from './layouts/TopLayout';
 
 const isDev = process.env.NODE_ENV === 'development';
 const isUseDevUrl = true;
-const version = '2021040102';
+const version = '2021041901';
 
 // const baseUrl = 'http://dev.isairdrop.top';
 const baseUrl = '';
