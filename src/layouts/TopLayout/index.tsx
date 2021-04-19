@@ -1,5 +1,9 @@
-import UserStore from '@/subtree/shared/src/store/UserStore';
 import React from 'react';
+
+import UserStore from '@/subtree/shared/src/store/UserStore';
+import officialAccountStore from '@/subtree/shared/src/store/OfficialAccount';
+
+// Comps
 import FrameworkLayout from '../FrameworkLayout';
 
 const TopLayout = (props: {
@@ -10,7 +14,9 @@ const TopLayout = (props: {
 }) => {
   return (
     <UserStore.Provider>
-      <FrameworkLayout {...props} />
+      <officialAccountStore.Provider>
+        <FrameworkLayout {...props}>{props.children}</FrameworkLayout>
+      </officialAccountStore.Provider>
     </UserStore.Provider>
   );
 };

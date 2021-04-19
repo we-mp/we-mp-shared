@@ -1,16 +1,18 @@
-import { usePersistFn } from 'ahooks';
 import { event } from '@ice/stark-data';
-import React, { useEffect } from 'react';
-import { useComponentApi, useMount } from 'cool-hooks';
+import React, { useEffect, useState } from 'react';
+import { useComponentApi, useMount, usePersistFn } from 'cool-hooks';
+import { Dialog } from '@cool/cool-ui';
 
+import services from '@/services';
 import tokenHelper from '@/libs/token';
 
 // Comps
-import BasicLayout from '../BasicLayout';
 import UserLayout from '../UserLayout';
-import LoginPopup from '@/subtree/shared/src/components/LoginPopup';
-import services from '@/services';
+import BasicLayout from '../BasicLayout';
 import UserStore from '@/subtree/shared/src/store/UserStore';
+import LoginPopup from '@/subtree/shared/src/components/LoginPopup';
+import officialAccountStore from '@/subtree/shared/src/store/OfficialAccount';
+import { appHistory } from '@ice/stark';
 
 export default function FrameworkLayout(props: {
   children: React.ReactNode;
@@ -19,9 +21,13 @@ export default function FrameworkLayout(props: {
   appEnter: { path: string };
 }) {
   const { pathname, children, appLeave, appEnter } = props;
+  const [hasInit, setHasInit] = useState(false);
   const Layout = pathname === '/login' ? UserLayout : BasicLayout;
   const [loginApi, loginApiPlaceholder] = useComponentApi(LoginPopup, {});
   const userStoreDispatcher = UserStore.useDispatcher();
+  const officialAccountDispatcher = officialAccountStore.useDispatcher();
+  const officialAccountState = officialAccountStore.useState();
+
   /**
    * @name 未授权处理
    */
@@ -41,6 +47,39 @@ export default function FrameworkLayout(props: {
   const handleSyncOfficialAccountsLinkMiniProgram = usePersistFn(() => {
     services.miniProgram.syncAll();
   });
+
+  const initData = usePersistFn(async () => {
+    // STEP: 初始化token
+    await tokenHelper.initToken();
+
+    await Promise.all([
+      // STEP: 同步所有小程序
+      handleSyncOfficialAccountsLinkMiniProgram(),
+      // STEP: 初始化用户信息
+      userStoreDispatcher.initUserInfo(),
+      // STEP: 初始化公众号信息
+      officialAccountDispatcher.initData(),
+    ]);
+
+    setHasInit(true);
+  });
+
+  useEffect(() => {
+    if (!hasInit || pathname.indexOf('/official_account/list') === 0) return;
+    if (!officialAccountState.list.length) {
+      Dialog.alert({
+        title: '无已接入公众号',
+        content: '赶紧去接入吧~',
+        okProps: {
+          children: '去接入',
+        },
+        onOk: () => {
+          appHistory.replace('/official_account/list');
+        },
+        closeMode: [],
+      });
+    }
+  }, [pathname, hasInit, officialAccountState.list]);
 
   useEffect(() => {
     //  console.log('== app leave ==');
@@ -66,13 +105,7 @@ export default function FrameworkLayout(props: {
   }, [handleUnauthorized]);
 
   useMount(() => {
-    // STEP: 初始化token
-    tokenHelper.initToken().then(() => {
-      // STEP: 同步所有小程序
-      handleSyncOfficialAccountsLinkMiniProgram();
-      // STEP: 初始化用户信息
-      userStoreDispatcher.initUserInfo();
-    });
+    initData();
   });
 
   return (
