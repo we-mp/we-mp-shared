@@ -74,9 +74,6 @@ function OfficialAccountHelper({ children, navList }: PropsWithChildren<Props>) 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [location.search]);
 
-  useMount(() => {
-    officialAccountDispatcher.initData();
-  });
 
   return (
     <div className={styles.Layout}>
