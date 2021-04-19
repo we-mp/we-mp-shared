@@ -1,15 +1,19 @@
+import { useImmerState } from 'cool-hooks';
+import React, { createContext, PropsWithChildren, useContext, useMemo } from 'react';
+
 import services from '@/services';
 import { IOfficialAccountExtraItem } from '../models/OfficialAccount';
-import { useImmerState, useMount } from 'cool-hooks';
-import React, { createContext, PropsWithChildren, useContext, useMemo } from 'react';
-import getPrevOrNextDateText from '../libs/getPrevOrNextDateText';
+
+// Libs
 import catchAndShowError from '../libs/catchAndShowError';
+import getPrevOrNextDateText from '../libs/getPrevOrNextDateText';
 
 interface IStoreState {
   list: IOfficialAccountExtraItem[];
 }
 
 interface IStoreDispatcher {
+  initData: () => void;
   setList: (list: IOfficialAccountExtraItem[]) => void;
   setTime: (list: Array<{ id: number; time: number }>) => void;
 }
@@ -18,9 +22,10 @@ const initialState: IStoreState = {
   list: [],
 };
 
-const initialDispatcher = {
+const initialDispatcher: IStoreDispatcher = {
   setList: () => {},
   setTime: () => {},
+  initData: () => {},
 };
 
 const stateCtx = createContext<IStoreState>(initialState);
@@ -32,6 +37,15 @@ const Provider = ({ children }: PropsWithChildren<{}>) => {
       setState((draft) => {
         draft.list = list;
       });
+    }
+
+    async function initData() {
+      try {
+        const { data: res } = await services.officialAccount.getList();
+        setList(res.list);
+      } catch (err) {
+        catchAndShowError(err);
+      }
     }
 
     function setTime(timeList) {
@@ -57,21 +71,9 @@ const Provider = ({ children }: PropsWithChildren<{}>) => {
     return {
       setList,
       setTime,
+      initData,
     };
   }, [setState]);
-
-  useMount(() => {
-    const initData = async () => {
-      try {
-        const { data: res } = await services.officialAccount.getList();
-        dispatcher.setList(res.list);
-      } catch (err) {
-        catchAndShowError(err);
-      }
-    };
-
-    initData();
-  });
 
   return (
     <stateCtx.Provider value={state}>

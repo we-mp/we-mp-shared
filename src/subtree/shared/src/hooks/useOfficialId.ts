@@ -1,11 +1,17 @@
-import { useMemo } from 'react';
 import { useSearchQuery } from 'cool-hooks';
+import { useCallback, useMemo } from 'react';
 
 export default () => {
-  const [query] = useSearchQuery({
+  const [query, setQuery] = useSearchQuery({
     id: -1,
   });
   const officialId = useMemo(() => Number(query.id), [query.id]);
+  const setOfficialId = useCallback(
+    (id: number) => {
+      setQuery({ id: String(id) });
+    },
+    [setQuery],
+  );
 
-  return [officialId] as const;
+  return [officialId, setOfficialId] as const;
 };

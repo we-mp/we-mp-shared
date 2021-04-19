@@ -120,7 +120,9 @@ const Tab = ({ activeId }: { activeId: number }) => {
 
   const initData = usePersistFn(async () => {
     const res = await services.groupOfficial.getList({ hideEmptyGroup: true });
-    setInitialQueryId(res.list[0]?.officialInfoList[0]?.id);
+    if (res.list[0]?.officialInfoList[0]?.id) {
+      setInitialQueryId(res.list[0]?.officialInfoList[0]?.id);
+    }
     setState(res);
   });
 
