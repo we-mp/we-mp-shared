@@ -32,11 +32,9 @@ function Container() {
 
 function PlanCreate() {
   return (
-    <officialAccountStore.Provider>
-      <editorStore.Provider>
-        <Container />
-      </editorStore.Provider>
-    </officialAccountStore.Provider>
+    <editorStore.Provider>
+      <Container />
+    </editorStore.Provider>
   );
 }
 

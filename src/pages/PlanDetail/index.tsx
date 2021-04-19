@@ -217,10 +217,8 @@ function Container() {
 
 export default function PlanDetail() {
   return (
-    <officialAccountStore.Provider>
-      <editorStore.Provider>
-        <Container />
-      </editorStore.Provider>
-    </officialAccountStore.Provider>
+    <editorStore.Provider>
+      <Container />
+    </editorStore.Provider>
   );
 }
