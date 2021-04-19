@@ -6,10 +6,15 @@ function Jump() {
   const history = useHistory();
 
   useEffect(() => {
-    event.emit('appHistory', history.location.state.payload);
-  }, []);
+    if (!history.location.state || !history.location.state.payload) {
+      history.go(-2);
 
-  return <div>Jump</div>;
+      return;
+    }
+    event.emit('appHistory', history.location.state.payload);
+  }, [history]);
+
+  return <div>...</div>;
 }
 
 export default Jump;
