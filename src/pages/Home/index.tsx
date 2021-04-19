@@ -28,7 +28,7 @@ export default function Home() {
     >
       <layout.PageHeader
         title="群发推送"
-        desc="推送给48小时内交互过的用户，不限制推送次数和消息内容，支持多种智能推送方案"
+        desc="使用微信默认群发接口推送，服务号限制1个月4次，订阅号限制1天1次"
         navList={[
           {
             name: '全部计划',
