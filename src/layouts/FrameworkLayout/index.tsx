@@ -25,6 +25,7 @@ export default function FrameworkLayout(props: {
   const Layout = pathname === '/login' ? UserLayout : BasicLayout;
   const [loginApi, loginApiPlaceholder] = useComponentApi(LoginPopup, {});
   const userStoreDispatcher = UserStore.useDispatcher();
+  const userState = UserStore.useState();
   const officialAccountDispatcher = officialAccountStore.useDispatcher();
   const officialAccountState = officialAccountStore.useState();
 
@@ -65,7 +66,8 @@ export default function FrameworkLayout(props: {
   });
 
   useEffect(() => {
-    if (!hasInit || pathname.indexOf('/official_account/list') === 0) return;
+    if (!hasInit || pathname.indexOf('/official_account/list') === 0 || !userState.isLogin) return;
+
     if (!officialAccountState.list.length) {
       Dialog.alert({
         title: '无已接入公众号',
@@ -79,7 +81,7 @@ export default function FrameworkLayout(props: {
         closeMode: [],
       });
     }
-  }, [pathname, hasInit, officialAccountState.list]);
+  }, [pathname, hasInit, officialAccountState.list, userState.isLogin]);
 
   useEffect(() => {
     //  console.log('== app leave ==');
