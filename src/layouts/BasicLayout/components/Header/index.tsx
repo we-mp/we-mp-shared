@@ -15,6 +15,7 @@ const Avatar = () => {
   return (
     <div className={style.Avatar}>
       <img
+        referrerPolicy="no-referrer"
         className={style.AvatarPic}
         src={userState.userInfo.headImgUrl || 'https://pig-imgs.inairdrop.top/monayCat/static/image/com/avatar_bg.svg'}
       />
