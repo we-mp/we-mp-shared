@@ -101,7 +101,7 @@ export default forwardRef(
           {state.list.map((item) => (
             <li
               key={item.data.mediaId}
-              style={{ display: 'inline-block', verticalAlign: 'top' }}
+              style={{ display: 'inline-block', verticalAlign: 'top', transform: 'scale(0.96)' }}
               onClick={() => {
                 onItemTap && onItemTap(item);
               }}

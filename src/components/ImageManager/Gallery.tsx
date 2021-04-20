@@ -5,7 +5,6 @@ import services from '@/services';
 import { IMediaImageItem, IMediaImageResData } from '../../models/Media';
 
 import style from './Gallery.module.scss';
-import { Message } from '@cool/cool-ui';
 import catchAndShowError from '../../libs/catchAndShowError';
 
 interface IGalleryProps {
