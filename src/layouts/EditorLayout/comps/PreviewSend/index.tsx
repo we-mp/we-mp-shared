@@ -27,15 +27,16 @@ function PreviewSend({
         <b className={styles.Title}>预览用户</b>
         <Input
           value={name}
-          placeholder="请输入个人微信号"
+          name="previewWechatAccount"
           size="large"
-          style={{ width: '100%' }}
-          className="mt1n mb1n"
-          autoFocus
           autoComplete="on"
+          className="mt1n mb1n"
+          style={{ width: '100%' }}
+          placeholder="请输入个人微信号"
           onChange={(e) => {
             setName(e);
           }}
+          autoFocus
         />
       </div>
     </FormDialog>
