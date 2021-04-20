@@ -101,12 +101,12 @@ export default forwardRef(
           {state.list.map((item) => (
             <li
               key={item.data.mediaId}
-              className={style.GalleryItem}
+              style={{ display: 'inline-block', verticalAlign: 'top', transform: 'scale(0.96)' }}
               onClick={() => {
                 onItemTap && onItemTap(item);
               }}
             >
-              <message.Dispatcher item={item} />
+              <message.MpNews list={item.data.articles} className={style.GalleryItem} />
             </li>
           ))}
         </ul>
