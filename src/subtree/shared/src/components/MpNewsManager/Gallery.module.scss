@@ -11,11 +11,13 @@
 .GalleryList {
   padding: 0;
   margin: 0;
+  column-count: 2;
+  column-gap: 0;
 }
 .GalleryItem {
   display: inline-block;
   padding: 0;
-  margin: 4px;
+  margin: 0px;
   border: 1px solid $color-fill1-3;
   background: no-repeat center;
   background-size: contain;

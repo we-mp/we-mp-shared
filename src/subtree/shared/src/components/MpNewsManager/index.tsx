@@ -37,13 +37,15 @@ const MpNewsManager = forwardRef<{ close: () => void }, PropsWithChildren<IMpNew
         leftChildren={Nav}
         rightHeaderChildren={RightHeader}
         rightListViewChildren={
-          <Tab>
-            {officialAccountList.map((item) => (
-              <Tab.Item title={item.nickname} key={item.id}>
-                <Gallery officialAccountId={item.id} onItemTap={onItemTap} />
-              </Tab.Item>
-            ))}
-          </Tab>
+          <div style={{ width: '712px' }}>
+            <Tab excessMode="slide">
+              {officialAccountList.map((item) => (
+                <Tab.Item title={item.nickname} key={item.id}>
+                  <Gallery officialAccountId={item.id} onItemTap={onItemTap} />
+                </Tab.Item>
+              ))}
+            </Tab>
+          </div>
         }
       />
     );
