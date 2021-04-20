@@ -59,10 +59,16 @@ export default class {
   async getMpNewsList(officialAccountId: number, page = 0, extraOptions: { pageSize?: number } = {}) {
     const nextPage = page;
     const nextPageSize = extraOptions.pageSize ?? 12;
-    const res = await request.post<IResponse<IPage<IMediaMpNewsInfo>>>(`/api/material/news/list/${officialAccountId}`, {
-      page: nextPage,
-      page_size: nextPageSize,
-    });
+    const res = await request.post<IResponse<IPage<IMediaMpNewsInfo>>>(
+      `/api/material/news/list/${officialAccountId}`,
+      {},
+      {
+        params: {
+          page: nextPage,
+          page_size: nextPageSize,
+        },
+      },
+    );
 
     const list: Wechat.Message.IMessageMpNewsItem[] = res.data.data.list.map((item) => {
       const { updateTime, fileKey, items } = item;
