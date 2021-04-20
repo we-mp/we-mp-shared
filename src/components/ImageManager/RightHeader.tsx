@@ -24,9 +24,7 @@ function RightHeader({ onUpload }: { onUpload?: (file: File) => Promise<void> })
   }
 
   return (
-    <div className={style.RightHeader}>
-      <b className={style.RightTitle}>图片管理器</b>
-
+    <div>
       <Button size="large" type="primary" className={style.BtnUpload}>
         <input
           type="file"
