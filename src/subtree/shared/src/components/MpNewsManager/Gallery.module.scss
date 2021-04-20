@@ -11,16 +11,18 @@
 .GalleryList {
   padding: 0;
   margin: 0;
+  column-count: 2;
+  column-gap: 0;
 }
 .GalleryItem {
   display: inline-block;
   padding: 0;
-  margin: 4px;
-  border: 1px solid #eee;
+  margin: 0px;
+  border: 1px solid $color-fill1-3;
   background: no-repeat center;
   background-size: contain;
   cursor: pointer;
   &:hover {
-    border-color: #c7c8c9;
+    border-color: $color-line1-2;
   }
 }
