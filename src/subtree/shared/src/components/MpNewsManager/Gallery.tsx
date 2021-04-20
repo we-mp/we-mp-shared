@@ -1,4 +1,4 @@
-import { useImmerState, useMount, useLatest, useScroll, useUpdateEffect, usePersistFn } from 'cool-hooks';
+import { useImmerState, useMount, useLatest, useScroll, useUpdateEffect, usePersistFn, useUnmount } from 'cool-hooks';
 import React, { forwardRef, PropsWithChildren, RefObject, useImperativeHandle, useCallback } from 'react';
 
 import services from '@/services';
@@ -83,7 +83,7 @@ export default forwardRef(
 
     const syncData = usePersistFn(async () => {
       try {
-        await services.media.syncMpNews(officialAccountId);
+        await services.media.syncMpNews(Number(officialAccountId));
         loadMoreData(0);
       } catch (err) {
         catchAndShowError(err);

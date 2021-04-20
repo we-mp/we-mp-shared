@@ -4,7 +4,6 @@ import { layout } from '@cool/cool-ui';
 import { useMount } from 'cool-hooks';
 
 import editorStore from '@/pages/PlanEditor/editorStore';
-import officialAccountStore from '@/subtree/shared/src/store/OfficialAccount';
 
 // Comps
 import { EditorContainer } from '../PlanEditor';
