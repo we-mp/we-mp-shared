@@ -16,11 +16,11 @@
   display: inline-block;
   padding: 0;
   margin: 4px;
-  border: 1px solid $color-fill1-3;
+  border: 1px solid #eee;
   background: no-repeat center;
   background-size: contain;
   cursor: pointer;
   &:hover {
-    border-color: $color-line1-2;
+    border-color: #c7c8c9;
   }
 }

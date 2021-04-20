@@ -1,4 +1,4 @@
-import { useImmerState, useMount, useLatest, useScroll, useUpdateEffect, usePersistFn } from 'cool-hooks';
+import { useImmerState, useMount, useLatest, useScroll, useUpdateEffect, usePersistFn, useUnmount } from 'cool-hooks';
 import React, { forwardRef, PropsWithChildren, RefObject, useImperativeHandle, useCallback } from 'react';
 
 import services from '@/services';
@@ -83,7 +83,7 @@ export default forwardRef(
 
     const syncData = usePersistFn(async () => {
       try {
-        await services.media.syncMpNews(officialAccountId);
+        await services.media.syncMpNews(Number(officialAccountId));
         loadMoreData(0);
       } catch (err) {
         catchAndShowError(err);
@@ -101,12 +101,12 @@ export default forwardRef(
           {state.list.map((item) => (
             <li
               key={item.data.mediaId}
-              style={{ display: 'inline-block', verticalAlign: 'top' }}
+              className={style.GalleryItem}
               onClick={() => {
                 onItemTap && onItemTap(item);
               }}
             >
-              <message.MpNews list={item.data.articles} className={style.GalleryItem} />
+              <message.Dispatcher item={item} />
             </li>
           ))}
         </ul>
