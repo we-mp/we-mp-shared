@@ -11,7 +11,8 @@
 .GalleryList {
   padding: 0;
   margin: 0;
-  column-count: 2;
+  column-count: auto;
+  column-width: 350px;
   column-gap: 0;
 }
 .GalleryItem {
