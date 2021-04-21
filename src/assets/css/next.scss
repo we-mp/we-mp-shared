@@ -189,7 +189,9 @@
   .next-icon {
     flex-shrink: 0;
 
-    display: block;
+    display: flex;
+    align-items: center;
+
     margin-right: 8px;
 
     width: 22px;
@@ -220,6 +222,27 @@
     background-color: #ff9800 !important;
     .next-icon {
       background-image: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjIiIGhlaWdodD0iMTkiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHBhdGggZD0iTTExIDMuOTlMMTguNTMgMTdIMy40N0wxMSAzLjk5TTExIDBMMCAxOWgyMkwxMSAwem0xIDE0aC0ydjJoMnYtMnptMC02aC0ydjRoMlY4eiIgZmlsbD0iI0ZGRiIgZmlsbC1ydWxlPSJub256ZXJvIi8+PC9zdmc+');
+    }
+  }
+
+  &.next-message-loading {
+    // background-color: #2196f3 !important;
+    // color: $color-brand1-6;
+    .next-message-title {
+      color: $color-text1-5 !important;
+    }
+    .next-icon {
+      // color: #fff;
+      width: 20px;
+      height: 20px;
+
+      &::before {
+        width: 20px;
+        height: 20px;
+        line-height: 1;
+        font-size: 20px;
+        opacity: 1;
+      }
     }
   }
 }

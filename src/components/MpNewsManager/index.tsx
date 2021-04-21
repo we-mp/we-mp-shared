@@ -1,9 +1,13 @@
-import { Overlay } from '@cool/cool-ui';
-import { createComponentApi, useMount, useUnmount } from 'cool-hooks';
-import React, { forwardRef, PropsWithChildren, useImperativeHandle, useState } from 'react';
+import { Tab } from '@cool/cool-ui';
+import { createComponentApi } from 'cool-hooks';
+import { Wechat } from 'wechat-mp-specs/typings/message';
+import React, { forwardRef, PropsWithChildren, useImperativeHandle } from 'react';
+
 import { IOfficeAccountItem } from '../../models/OfficialAccount';
-import styles from './index.module.scss';
-import MpListView from './MpListView';
+
+// Comps
+import Gallery from './Gallery';
+import Manager from '../Manager';
 
 export interface IMpNewsManagerProps {
   officialAccountList: IOfficeAccountItem[];
@@ -13,48 +17,36 @@ export interface IMpNewsManagerProps {
 
 const MpNewsManager = forwardRef<{ close: () => void }, PropsWithChildren<IMpNewsManagerProps>>(
   ({ officialAccountList, onItemTap, onClose }, ref) => {
-    const [visible, setVisible] = useState(false);
-
     useImperativeHandle(ref, () => ({
       close: () => {
         onClose?.();
       },
     }));
 
-    useMount(() => {
-      setVisible(true);
-    });
-
-    useUnmount(() => {
-      console.log('卸载');
-    });
-
     return (
-      <Overlay
-        align="cc cc"
-        visible={visible}
-        animation={{ in: 'zoomIn', out: 'zoomOut' }}
-        onRequestClose={(type) => {
-          if (type === 'maskClick') {
-            setVisible(false);
-          }
-        }}
-        disableScroll
-        hasMask
-      >
-        <div className={styles.GraphicManager}>
-          <div className={styles.Left}>
-            <nav className={styles.Nav}>
-              <a className={`${styles.NavItem} ${styles.NavItemActive}`}>公众号素材</a>
-            </nav>
+      <Manager
+        title="图文管理器"
+        navList={[
+          { value: 'mpNews', label: '公众号素材' },
+          { label: '第二个', value: 'secondary' },
+        ]}
+        currentNav="mpNews"
+        listView={
+          <div
+            style={{
+              padding: '0 24px',
+            }}
+          >
+            <Tab className="next-tabs-pretty next-tabs-theme2" excessMode="slide">
+              {officialAccountList.map((item) => (
+                <Tab.Item title={item.nickname} key={item.id}>
+                  <Gallery officialAccountId={item.id} onItemTap={onItemTap} />
+                </Tab.Item>
+              ))}
+            </Tab>
           </div>
-          <div className={styles.Right}>
-            <div>
-              <MpListView officialAccountList={officialAccountList} onItemTap={onItemTap} />
-            </div>
-          </div>
-        </div>
-      </Overlay>
+        }
+      />
     );
   },
 );
