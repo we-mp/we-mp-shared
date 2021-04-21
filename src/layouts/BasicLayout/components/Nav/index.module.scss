@@ -23,6 +23,11 @@ $HeaderHeight: 48px;
       left: (100px * 3 + 36px);
     }
   }
+  &:nth-of-type(5) {
+    .SubNav {
+      left: (100px * 4 + 36px);
+    }
+  }
 
   &:hover {
     .SubNav {

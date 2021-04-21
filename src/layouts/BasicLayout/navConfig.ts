@@ -128,6 +128,20 @@ const NavList: INavItem[] = [
       },
     ],
   },
+  {
+    name: '应用中心',
+    desc: '',
+    path: '/application/list',
+    layout: PageLayout,
+    child: [
+      {
+        name: '应用市场',
+        path: '/application/list',
+        desc: '支持分组和自动同步',
+        icon: 'app',
+      },
+    ],
+  },
 ];
 
 function findNavIdx(pathname: string, list: INavItem[]) {

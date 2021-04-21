@@ -130,6 +130,15 @@ const apps = [
           `${baseUrl}/we_mp_official_account_list/css/index.css?ver=${version}`,
         ],
   },
+  {
+    path: '/application/list',
+    title: '应用市场',
+    sandbox: true,
+    umd: true,
+    url: isDev
+      ? ['http://localhost:3081/js/index.js', 'http://localhost:3081/css/index.css']
+      : [`${baseUrl}/we_mp_app/js/index.js?ver=${version}`, `${baseUrl}/we_mp_app/css/index.css?ver=${version}`],
+  },
 ];
 
 const appConfig: IAppConfig = {
