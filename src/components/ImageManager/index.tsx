@@ -1,16 +1,19 @@
 import { Tab } from '@cool/cool-ui';
 import { createComponentApi } from 'cool-hooks';
+import { Wechat } from 'wechat-mp-specs/typings/message';
 import React, { PropsWithChildren, useState, forwardRef, useImperativeHandle, useRef } from 'react';
 
+import services from '@/services';
 import { IMediaImageItem } from '../../models/Media';
 import { IOfficeAccountItem } from '../../models/OfficialAccount';
 
-import style from './index.module.scss';
-import Manager from '../Manager';
-import services from '@/services';
+// Libs
 import catchAndShowError from '../../libs/catchAndShowError';
-import RightHeader from './RightHeader';
+
+// Comps
 import Gallery from './Gallery';
+import Manager from '../Manager';
+import RightHeader from './RightHeader';
 
 type IType = Wechat.Message.IMessageImageItem['data']['type'];
 
@@ -28,10 +31,10 @@ const navList: Array<{
     value: 'localhost',
     label: '本地素材',
   },
-  {
-    value: 'official',
-    label: '公众号素材',
-  },
+  // {
+  //   value: 'official',
+  //   label: '公众号素材',
+  // },
 ];
 
 const ImageManager = forwardRef<{ close: () => void }, PropsWithChildren<IImageManagerProps>>(
@@ -63,16 +66,20 @@ const ImageManager = forwardRef<{ close: () => void }, PropsWithChildren<IImageM
         onNavItemTap={(itemIdx) => setCurrentNav(navList[itemIdx].value)}
         rightHeader={<RightHeader onUpload={uploadPhoto} />}
         listView={
-          <>
+          <div
+            style={{
+              padding: '0 24px',
+            }}
+          >
             {currentNav === 'localhost' && (
-              <Tab>
+              <Tab className="next-tabs-pretty next-tabs-theme2">
                 <Tab.Item title="所有图片" key="local">
                   <Gallery type="local" ref={GalleryRef} onItemTap={(payload) => onItemTap?.(payload, 'localhost')} />
                 </Tab.Item>
               </Tab>
             )}
             {currentNav === 'official' && (
-              <Tab>
+              <Tab className="next-tabs-pretty next-tabs-theme2">
                 {officialAccountList.map((item) => (
                   <Tab.Item title={item.nickname} key={item.id}>
                     <Gallery type="mp" mpId={item.id} onItemTap={(payload) => onItemTap?.(payload, 'official')} />
@@ -80,7 +87,7 @@ const ImageManager = forwardRef<{ close: () => void }, PropsWithChildren<IImageM
                 ))}
               </Tab>
             )}
-          </>
+          </div>
         }
       />
     );
