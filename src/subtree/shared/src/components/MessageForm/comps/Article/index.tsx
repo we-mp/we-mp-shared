@@ -1,8 +1,9 @@
 import { Button, form, Icon } from '@cool/cool-ui';
-import React, { FC, useContext, useEffect, useMemo } from 'react';
-
-import { messageFormStoreState, messageFormStoreDispatcher } from '../../store';
+import React, { FC, useContext, useMemo } from 'react';
+import { Wechat } from 'wechat-mp-specs/typings/message';
 import type { RadioProps } from '@alifd/next/types/radio';
+
+import { messageFormStoreState, messageFormStoreDispatcher, InsertMode } from '../../store';
 
 // Comps
 import News from '../News';
@@ -20,7 +21,8 @@ const Article: FC<{
   itemIdx: number;
   item: Wechat.Message.IMessageItem;
   radioProps?: RadioProps;
-}> = ({ item, itemIdx, radioProps = {} }) => {
+  insertMode?: InsertMode;
+}> = ({ item, itemIdx, radioProps = {}, insertMode = ['nickname', 'date', 'link', 'miniprogram'] }) => {
   const { isPreview, typeOptions } = useContext(messageFormStoreState);
   const {
     onPutItem,
@@ -36,6 +38,7 @@ const Article: FC<{
     const baseProps = {
       itemIdx,
       isPreview,
+      insertMode,
       onPutItem,
     };
 
@@ -126,7 +129,7 @@ const Article: FC<{
       default:
         return null;
     }
-  }, [isPreview, item, itemIdx, onChooseImage, onChooseMpNews, onPutItem]);
+  }, [insertMode, isPreview, item, itemIdx, onChooseImage, onChooseMpNews, onPutItem]);
 
   return (
     <article className={formStyles.Article}>

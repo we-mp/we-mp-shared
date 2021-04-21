@@ -1,11 +1,15 @@
-import { useImmerState, useMount, useLatest, useScroll, useUpdateEffect, usePersistFn, useUnmount } from 'cool-hooks';
-import React, { forwardRef, PropsWithChildren, RefObject, useImperativeHandle, useCallback } from 'react';
+import { message } from 'we-chat-mp-ui';
+
+import { Wechat } from 'wechat-mp-specs/typings/message';
+import { useImmerState, useMount, useLatest, useScroll, useUpdateEffect, usePersistFn } from 'cool-hooks';
+import React, { forwardRef, PropsWithChildren, RefObject, useImperativeHandle, useCallback, useState } from 'react';
 
 import services from '@/services';
 
-import style from './Gallery.module.scss';
+// Libs
 import catchAndShowError from '../../libs/catchAndShowError';
-import { message } from 'we-chat-mp-ui';
+
+import style from './Gallery.module.scss';
 
 interface IGalleryProps {
   officialAccountId: number;
@@ -20,6 +24,21 @@ const LIST_DEFAULT: IPage<Wechat.Message.IMessageMpNewsItem> = {
   total: 0,
 };
 
+const SyncBtn = ({ isSync, onClick }: { isSync: boolean; onClick: () => void }) => {
+  return (
+    <div
+      className={`${style.SyncBtn} ${isSync ? style.SyncBtnLoading : undefined}`}
+      title="同步微信素材"
+      onClick={() => {
+        if (isSync) return;
+        onClick();
+      }}
+    >
+      <i className={style.SyncBtnIcon} />
+    </div>
+  );
+};
+
 export default forwardRef(
   (
     { officialAccountId, onItemTap }: PropsWithChildren<IGalleryProps>,
@@ -27,6 +46,7 @@ export default forwardRef(
       reloadData: () => void;
     }>,
   ) => {
+    const [isSync, setIsSync] = useState(false);
     const [state, setState] = useImmerState<IPage<Wechat.Message.IMessageMpNewsItem>>(LIST_DEFAULT);
     const stateRef = useLatest(state);
     const scrollRef = React.useRef(null);
@@ -69,6 +89,18 @@ export default forwardRef(
       loadMoreData(0);
     }
 
+    const syncData = usePersistFn(async () => {
+      setIsSync(true);
+      try {
+        await services.media.syncMpNews(Number(officialAccountId));
+        loadMoreData(0);
+      } catch (err) {
+        catchAndShowError(err);
+      } finally {
+        setIsSync(false);
+      }
+    });
+
     useUpdateEffect(() => {
       if (isReachBottom && !stateRef.current.last) {
         loadMoreData(Number(stateRef.current.page) + 1);
@@ -81,35 +113,30 @@ export default forwardRef(
       };
     });
 
-    const syncData = usePersistFn(async () => {
-      try {
-        await services.media.syncMpNews(Number(officialAccountId));
-        loadMoreData(0);
-      } catch (err) {
-        catchAndShowError(err);
-      }
-    });
-
     useMount(() => {
       loadMoreData(0);
       syncData();
     });
 
     return (
-      <div className={style.Gallery} ref={scrollRef}>
-        <ul className={style.GalleryList}>
-          {state.list.map((item) => (
-            <li
-              key={item.data.mediaId}
-              style={{ display: 'inline-block', verticalAlign: 'top', transform: 'scale(0.96)' }}
-              onClick={() => {
-                onItemTap && onItemTap(item);
-              }}
-            >
-              <message.MpNews list={item.data.articles} className={style.GalleryItem} />
-            </li>
-          ))}
-        </ul>
+      <div className={`${style.Gallery}`}>
+        <div className={`${style.GalleryScroll} scroll-bar-pretty`} ref={scrollRef}>
+          <ul className={style.GalleryList} style={{ columnGap: state.list.length > 2 ? '0px' : 'normal' }}>
+            {state.list.map((item) => (
+              <li
+                key={item.data.mediaId}
+                style={{ display: 'inline-block', verticalAlign: 'top', transform: 'scale(0.96)' }}
+                onClick={() => {
+                  onItemTap && onItemTap(item);
+                }}
+              >
+                <message.MpNews list={item.data.articles} className={style.GalleryItem} />
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <SyncBtn onClick={syncData} isSync={isSync} />
       </div>
     );
   },

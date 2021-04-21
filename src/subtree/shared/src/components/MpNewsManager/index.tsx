@@ -1,28 +1,19 @@
+import { Tab } from '@cool/cool-ui';
 import { createComponentApi } from 'cool-hooks';
+import { Wechat } from 'wechat-mp-specs/typings/message';
 import React, { forwardRef, PropsWithChildren, useImperativeHandle } from 'react';
+
 import { IOfficeAccountItem } from '../../models/OfficialAccount';
+
+// Comps
 import Gallery from './Gallery';
 import Manager from '../Manager';
-import styles from './index.module.scss';
-import { Tab } from '@cool/cool-ui';
 
 export interface IMpNewsManagerProps {
   officialAccountList: IOfficeAccountItem[];
   onItemTap?: (item: Wechat.Message.IMessageMpNewsItem) => void;
   onClose?: () => void;
 }
-
-const Nav = (
-  <nav className={styles.Nav}>
-    <a className={`${styles.NavItem} ${styles.NavItemActive}`}>公众号素材</a>
-  </nav>
-);
-
-const RightHeader = (
-  <div className={styles.RightHeader}>
-    <b className={styles.RightTitle}>图文管理器</b>
-  </div>
-);
 
 const MpNewsManager = forwardRef<{ close: () => void }, PropsWithChildren<IMpNewsManagerProps>>(
   ({ officialAccountList, onItemTap, onClose }, ref) => {
@@ -34,16 +25,23 @@ const MpNewsManager = forwardRef<{ close: () => void }, PropsWithChildren<IMpNew
 
     return (
       <Manager
-        leftChildren={Nav}
-        rightHeaderChildren={RightHeader}
-        rightListViewChildren={
-          <Tab>
-            {officialAccountList.map((item) => (
-              <Tab.Item title={item.nickname} key={item.id}>
-                <Gallery officialAccountId={item.id} onItemTap={onItemTap} />
-              </Tab.Item>
-            ))}
-          </Tab>
+        title="图文管理器"
+        navList={[{ value: 'mpNews', label: '公众号素材' }]}
+        currentNav="mpNews"
+        listView={
+          <div
+            style={{
+              padding: '0 24px',
+            }}
+          >
+            <Tab className="next-tabs-pretty next-tabs-theme2" animation={false}>
+              {officialAccountList.map((item) => (
+                <Tab.Item title={item.nickname} key={item.id}>
+                  <Gallery officialAccountId={item.id} onItemTap={onItemTap} />
+                </Tab.Item>
+              ))}
+            </Tab>
+          </div>
         }
       />
     );

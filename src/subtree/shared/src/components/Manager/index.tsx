@@ -4,17 +4,27 @@ import React, { PropsWithChildren, useState } from 'react';
 import styles from './index.module.scss';
 
 export interface IManagerNavItem {
-  id: number;
+  value: string;
   label: string;
 }
 
 export interface IManagerProps {
-  leftChildren?: React.ReactNode;
-  rightHeaderChildren?: React.ReactNode;
-  rightListViewChildren?: React.ReactNode;
+  title?: string;
+  navList: IManagerNavItem[];
+  currentNav: string;
+  rightHeader?: React.ReactNode;
+  listView?: React.ReactNode;
+  onNavItemTap?: (itemIdx: number) => void;
 }
 
-const Manager = ({ leftChildren, rightHeaderChildren, rightListViewChildren }: PropsWithChildren<IManagerProps>) => {
+const Manager = ({
+  title,
+  navList,
+  currentNav,
+  rightHeader,
+  listView,
+  onNavItemTap,
+}: PropsWithChildren<IManagerProps>) => {
   const [visible, setVisible] = useState(false);
 
   useMount(() => {
@@ -35,10 +45,29 @@ const Manager = ({ leftChildren, rightHeaderChildren, rightListViewChildren }: P
       }}
     >
       <div className={styles.Manager}>
-        <div className={styles.Left}>{leftChildren}</div>
+        <div className={styles.Left}>
+          <nav className={styles.Nav}>
+            {navList.map((navItem, navIndex) => {
+              return (
+                <a
+                  key={navItem.value}
+                  className={`${styles.NavItem} ${currentNav === navItem.value ? styles.NavItemActive : ''}`}
+                  onClick={() => {
+                    onNavItemTap && onNavItemTap(navIndex);
+                  }}
+                >
+                  {navItem.label}
+                </a>
+              );
+            })}
+          </nav>
+        </div>
         <div className={styles.Right}>
-          <div className={styles.RightHeader}>{rightHeaderChildren}</div>
-          <div className={styles.RightListView}>{rightListViewChildren}</div>
+          <div className={styles.RightHeader}>
+            <b className={styles.RightTitle}>{title ?? '管理器'}</b>
+            {rightHeader}
+          </div>
+          <div className={styles.RightListView}>{listView}</div>
         </div>
       </div>
     </Overlay>
