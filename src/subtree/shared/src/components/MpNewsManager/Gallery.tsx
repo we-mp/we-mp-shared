@@ -1,8 +1,8 @@
 import { message } from 'we-chat-mp-ui';
 
 import { Wechat } from 'wechat-mp-specs/typings/message';
-import { useImmerState, useMount, useLatest, useScroll, useUpdateEffect, usePersistFn } from 'cool-hooks';
-import React, { forwardRef, PropsWithChildren, RefObject, useImperativeHandle, useCallback, useState } from 'react';
+import { useImmerState, useMount, useLatest, useScroll, useUpdateEffect } from 'cool-hooks';
+import React, { forwardRef, PropsWithChildren, RefObject, useImperativeHandle, useCallback } from 'react';
 
 import services from '@/services';
 
@@ -24,21 +24,6 @@ const LIST_DEFAULT: IPage<Wechat.Message.IMessageMpNewsItem> = {
   total: 0,
 };
 
-const SyncBtn = ({ isSync, onClick }: { isSync: boolean; onClick: () => void }) => {
-  return (
-    <div
-      className={`${style.SyncBtn} ${isSync ? style.SyncBtnLoading : undefined}`}
-      title="同步微信素材"
-      onClick={() => {
-        if (isSync) return;
-        onClick();
-      }}
-    >
-      <i className={style.SyncBtnIcon} />
-    </div>
-  );
-};
-
 export default forwardRef(
   (
     { officialAccountId, onItemTap }: PropsWithChildren<IGalleryProps>,
@@ -46,7 +31,6 @@ export default forwardRef(
       reloadData: () => void;
     }>,
   ) => {
-    const [isSync, setIsSync] = useState(false);
     const [state, setState] = useImmerState<IPage<Wechat.Message.IMessageMpNewsItem>>(LIST_DEFAULT);
     const stateRef = useLatest(state);
     const scrollRef = React.useRef(null);
@@ -89,18 +73,6 @@ export default forwardRef(
       loadMoreData(0);
     }
 
-    const syncData = usePersistFn(async () => {
-      setIsSync(true);
-      try {
-        await services.media.syncMpNews(Number(officialAccountId));
-        loadMoreData(0);
-      } catch (err) {
-        catchAndShowError(err);
-      } finally {
-        setIsSync(false);
-      }
-    });
-
     useUpdateEffect(() => {
       if (isReachBottom && !stateRef.current.last) {
         loadMoreData(Number(stateRef.current.page) + 1);
@@ -115,7 +87,6 @@ export default forwardRef(
 
     useMount(() => {
       loadMoreData(0);
-      syncData();
     });
 
     return (
@@ -135,8 +106,6 @@ export default forwardRef(
             ))}
           </ul>
         </div>
-
-        <SyncBtn onClick={syncData} isSync={isSync} />
       </div>
     );
   },
