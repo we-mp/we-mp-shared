@@ -1,4 +1,5 @@
 import { IOfficeAccountItem } from '@/subtree/shared/src/models/OfficialAccount';
+import { Wechat } from 'wechat-mp-specs/typings/message';
 
 /** 推送计划状态 */
 export type IPushPlanItemStatus =
@@ -158,6 +159,13 @@ export interface IPushPlanExecuteInfo {
   lastTime: number;
   /** 计划状态[前] */
   status: IPushPlanItemStatus;
+}
+
+export interface IMassPushPreviewInfo {
+  oid: number;
+  message: Wechat.Message.IMessageItem;
+  isName: boolean;
+  toUser: string;
 }
 
 const PUSH_TARGET_STATUS_INFO: Record<IPushPlanItemStatus, PushTargetStatusInfoItem> = {

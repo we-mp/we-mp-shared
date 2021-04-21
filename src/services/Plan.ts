@@ -3,6 +3,7 @@ import {
   IAddPushPlanBody,
   IGetPushPlanAccruedNumInfoBody,
   IGetPushPlanRecordInfo as IMassGetPushPlanRecordInfo,
+  IMassPushPreviewInfo,
   IPushPlanDetail,
   IPushPlanItem as IMassPushListResItem,
 } from '@/models/Plan';
@@ -141,7 +142,7 @@ export default class {
     return res.data;
   }
 
-  async previewMessage(payload) {
+  async previewMessage(payload: IMassPushPreviewInfo) {
     const res = await request.post('/api/mass/preview', payload);
     return res.data;
   }

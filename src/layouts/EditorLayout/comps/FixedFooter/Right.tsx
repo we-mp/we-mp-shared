@@ -3,7 +3,7 @@ import { useHistory } from 'ice';
 import { useComponentApi, usePersistFn, useSearchQuery } from 'cool-hooks';
 import { Button, Message, SplitButton } from '@cool/cool-ui';
 
-import { IAddPushPlanBody } from '@/models/Plan';
+import { IAddPushPlanBody, IMassPushPreviewInfo } from '@/models/Plan';
 import planCheck from '@/libs/planCheck';
 import PreviewSend from '../PreviewSend';
 import services from '@/services';
@@ -58,7 +58,7 @@ export default ({
     );
   }
 
-  async function submitPreview(payload) {
+  async function submitPreview(payload: IMassPushPreviewInfo) {
     Message.loading({
       title: '推送中',
       hasMask: true,
