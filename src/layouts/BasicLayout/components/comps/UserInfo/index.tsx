@@ -1,0 +1,74 @@
+import React from 'react';
+import { useComponentApi, usePersistFn } from 'cool-hooks';
+import { Balloon, Button, Icon, Menu } from '@cool/cool-ui';
+
+import UserStore from '@/subtree/shared/src/store/UserStore';
+
+// Comps
+import LoginPopup from '@/subtree/shared/src/components/LoginPopup';
+
+import styles from './index.module.scss';
+
+const Avatar = () => {
+  const userState = UserStore.useState();
+  return (
+    <div className={styles.Avatar}>
+      <img
+        referrerPolicy="no-referrer"
+        className={styles.AvatarPic}
+        src={userState.userInfo.headImgUrl || 'https://pig-imgs.inairdrop.top/monayCat/static/image/com/avatar_bg.svg'}
+      />
+      <Icon type="arrow-down" className={styles.AvatarMenuIcon} size={12} />
+    </div>
+  );
+};
+
+export default () => {
+  const userState = UserStore.useState();
+  const userDispatcher = UserStore.useDispatcher();
+
+  const [loginApi, loginApiPlaceholder] = useComponentApi(LoginPopup, {});
+
+  const handleLoginIn = usePersistFn(() => {
+    loginApi.show({
+      onSuccess: () => {
+        // STEP: 暂时直接刷新页面
+        location.reload();
+      },
+    });
+  });
+
+  return (
+    <>
+      <div className={styles.UserInfo}>
+        {userState.isLogin ? (
+          <Balloon
+            triggerType="hover"
+            closable={false}
+            align="bl"
+            trigger={
+              <div>
+                <Avatar />
+              </div>
+            }
+            popupClassName={styles.MorePopup}
+            offset={[-10, 0]}
+          >
+            <Menu style={{ border: 'none', padding: '4px 0' }}>
+              <Menu.Item onClick={userDispatcher.loginOut}>
+                <Icon type="exit" size={14} style={{ marginRight: '8px' }} />
+                退出登录
+              </Menu.Item>
+            </Menu>
+          </Balloon>
+        ) : (
+          <Button type="primary" onClick={handleLoginIn}>
+            注册登录
+          </Button>
+        )}
+      </div>
+      );
+      {loginApiPlaceholder}
+    </>
+  );
+};

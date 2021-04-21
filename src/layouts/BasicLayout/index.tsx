@@ -18,24 +18,18 @@ export default function BasicLayout({ children, pathname }: { children: React.Re
   const PageLayout = useMemo(() => {
     return activeIdx !== -1 && NavList[activeIdx].layout ? NavList[activeIdx].layout! : DefaultLayout;
   }, [activeIdx]);
-  useEffect(() => {
-    const parentIdx = findNavIdx(pathname, NavList);
-    setActiveIdx(parentIdx);
-  }, [pathname]);
   useAppHistory();
+
+  useEffect(() => {
+    setActiveIdx(findNavIdx(pathname, NavList));
+  }, [pathname]);
 
   return (
     <div className={style.BasicLayout}>
       <Header activeIdx={activeIdx} />
-      {
-        <PageLayout
-          nav={NavList[activeIdx]}
-          navList={activeIdx > -1 ? NavList[activeIdx].child : []}
-          pathname={pathname}
-        >
-          {children}
-        </PageLayout>
-      }
+      <PageLayout nav={NavList[activeIdx]} navList={activeIdx > -1 ? NavList[activeIdx].child : []} pathname={pathname}>
+        {children}
+      </PageLayout>
     </div>
   );
 }
