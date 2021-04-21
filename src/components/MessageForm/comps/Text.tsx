@@ -95,7 +95,7 @@ export default ({ item, itemIdx, insertMode }: { itemIdx: number; item: IMessage
               case 'nickname':
                 return (
                   <Button key={insertItem} onClick={() => handleInsert('{{.Nickname}}')}>
-                    日期
+                    昵称
                   </Button>
                 );
 
