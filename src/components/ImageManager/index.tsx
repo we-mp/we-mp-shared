@@ -72,14 +72,14 @@ const ImageManager = forwardRef<{ close: () => void }, PropsWithChildren<IImageM
             }}
           >
             {currentNav === 'localhost' && (
-              <Tab className="next-tabs-pretty next-tabs-theme2">
+              <Tab className="next-tabs-pretty next-tabs-theme2" animation={false}>
                 <Tab.Item title="所有图片" key="local">
                   <Gallery type="local" ref={GalleryRef} onItemTap={(payload) => onItemTap?.(payload, 'localhost')} />
                 </Tab.Item>
               </Tab>
             )}
             {currentNav === 'official' && (
-              <Tab className="next-tabs-pretty next-tabs-theme2">
+              <Tab className="next-tabs-pretty next-tabs-theme2" animation={false}>
                 {officialAccountList.map((item) => (
                   <Tab.Item title={item.nickname} key={item.id}>
                     <Gallery type="mp" mpId={item.id} onItemTap={(payload) => onItemTap?.(payload, 'official')} />
