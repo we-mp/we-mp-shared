@@ -103,7 +103,7 @@ export default forwardRef(
     });
 
     return (
-      <div className={style.Gallery} ref={scrollRef}>
+      <div className={`${style.Gallery} scroll-bar-pretty`} ref={scrollRef}>
         <ul className={style.GalleryList}>
           {state.list.map((item) => (
             <li
