@@ -1,16 +1,14 @@
-/* eslint-disable @iceworks/best-practices/no-http-url */
 /* eslint-disable @typescript-eslint/indent */
 import { runApp, IAppConfig } from 'ice';
-import PageLoading from '@/components/PageLoading';
-import FrameworkLayout from '@/layouts/FrameworkLayout';
+
+// Comps
 import TopLayout from './layouts/TopLayout';
-// import { start } from '@ice/stark';
+import PageLoading from '@/components/PageLoading';
 
 const isDev = process.env.NODE_ENV === 'development';
 const isUseDevUrl = true;
 const version = '2021041901';
 
-// const baseUrl = 'http://dev.isairdrop.top';
 const baseUrl = '';
 
 const apps = [
@@ -133,10 +131,6 @@ const apps = [
         ],
   },
 ];
-
-// start({
-//   prefetch: true,
-// });
 
 const appConfig: IAppConfig = {
   app: {
