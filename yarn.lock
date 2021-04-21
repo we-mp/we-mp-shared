@@ -13512,7 +13512,7 @@ wbuf@^1.1.0, wbuf@^1.7.3:
 
 "we-chat-mp-ui@git+https://e.coding.net/frontend-git/wechat/WeChat-MP-UI.git":
   version "0.1.0"
-  resolved "git+https://e.coding.net/frontend-git/wechat/WeChat-MP-UI.git#2b9588875abe2efcc017b716519848802d230a18"
+  resolved "git+https://e.coding.net/frontend-git/wechat/WeChat-MP-UI.git#17ff1bd63889d77991d45e4a9cfc2fd245993ddb"
   dependencies:
     cool-hooks "git+https://e.coding.net/frontend-git/frontend/hooks.git"
 
