@@ -26,10 +26,7 @@ const MpNewsManager = forwardRef<{ close: () => void }, PropsWithChildren<IMpNew
     return (
       <Manager
         title="图文管理器"
-        navList={[
-          { value: 'mpNews', label: '公众号素材' },
-          { label: '第二个', value: 'secondary' },
-        ]}
+        navList={[{ value: 'mpNews', label: '公众号素材' }]}
         currentNav="mpNews"
         listView={
           <div
