@@ -20,6 +20,20 @@ export interface IImageManagerProps {
   onItemTap?: (item: IMediaImageItem, type: IType) => void;
 }
 
+const navList: Array<{
+  value: IType;
+  label: string;
+}> = [
+  {
+    value: 'localhost',
+    label: '本地素材',
+  },
+  {
+    value: 'official',
+    label: '公众号素材',
+  },
+];
+
 const ImageManager = forwardRef<{ close: () => void }, PropsWithChildren<IImageManagerProps>>(
   ({ onClose, officialAccountList, onItemTap }, ref) => {
     const [currentNav, setCurrentNav] = useState<IType>('localhost');
@@ -43,28 +57,12 @@ const ImageManager = forwardRef<{ close: () => void }, PropsWithChildren<IImageM
 
     return (
       <Manager
-        leftChildren={
-          <nav className={style.Nav}>
-            <a
-              className={`${style.NavItem} ${currentNav === 'localhost' && style.NavItemActive}`}
-              onClick={() => {
-                setCurrentNav('localhost');
-              }}
-            >
-              本地素材
-            </a>
-            <a
-              className={`${style.NavItem} ${currentNav === 'official' && style.NavItemActive}`}
-              onClick={() => {
-                setCurrentNav('official');
-              }}
-            >
-              公众号素材
-            </a>
-          </nav>
-        }
-        rightHeaderChildren={<RightHeader onUpload={uploadPhoto} />}
-        rightListViewChildren={
+        title="图片管理器"
+        navList={navList}
+        currentNav={currentNav}
+        onNavItemTap={(itemIdx) => setCurrentNav(navList[itemIdx].value)}
+        rightHeader={<RightHeader onUpload={uploadPhoto} />}
+        listView={
           <>
             {currentNav === 'localhost' && (
               <Tab>
