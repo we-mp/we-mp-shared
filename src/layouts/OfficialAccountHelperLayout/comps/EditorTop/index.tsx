@@ -12,6 +12,7 @@ const LeftTooltipBase: BalloonProps = {
 
 function EditorTop({
   children,
+  showBack,
   editorHistory = {},
   moreMenu = [],
 }: PropsWithChildren<{
@@ -21,6 +22,7 @@ function EditorTop({
       icon?: string;
     }
   >;
+  showBack?: boolean;
   editorHistory?: {
     canUndo?: boolean;
     canRedo?: boolean;
@@ -32,6 +34,20 @@ function EditorTop({
   return (
     <div className={styles.EditorTop}>
       <div className={styles.Left}>
+        {showBack && (
+          <>
+            <div
+              className={styles.LeftBtn}
+              onClick={() => {
+                history.go(-1);
+              }}
+            >
+              <Icon type="back-arrow" size={18} className={styles.LeftBtnIcon} />
+            </div>
+            <i className={styles.TopSpilt} />
+          </>
+        )}
+
         <Balloon.Tooltip
           trigger={
             <div className={`${styles.LeftBtn} ${canUndo ? '' : styles.LeftBtnDisabled}`} onClick={onUndo}>
@@ -55,21 +71,23 @@ function EditorTop({
         </Balloon.Tooltip>
       </div>
       <div className={styles.Right}>
-        <Balloon
-          triggerType="hover"
-          closable={false}
-          align="bl"
-          trigger={<Icon type="ellipsis" className={styles.MoreBtn} size={14} />}
-          popupClassName={styles.MorePopup}
-        >
-          <Menu style={{ border: 'none', padding: '4px 0' }}>
-            {moreMenu.map((item) => (
-              <Menu.Item key={item.key} {...item}>
-                <Icon type={item.icon} size={14} style={{ marginRight: '8px' }} />{item.children}
-              </Menu.Item>
-            ))}
-          </Menu>
-        </Balloon>
+        {moreMenu.length > 0 && (
+          <Balloon
+            triggerType="hover"
+            closable={false}
+            align="bl"
+            trigger={<Icon type="ellipsis" className={styles.MoreBtn} size={14} />}
+            popupClassName={styles.MorePopup}
+          >
+            <Menu style={{ border: 'none', padding: '4px 0' }}>
+              {moreMenu.map((item) => (
+                <Menu.Item key={item.key} {...item}>
+                  <Icon type={item.icon} size={14} style={{ marginRight: '8px' }} />{item.children}
+                </Menu.Item>
+              ))}
+            </Menu>
+          </Balloon>
+        )}
         {children}
       </div>
     </div>
