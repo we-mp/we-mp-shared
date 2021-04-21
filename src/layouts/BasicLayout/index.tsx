@@ -9,12 +9,14 @@ import Header from './components/Header';
 
 import style from './index.module.scss';
 
+const DefaultLayout = ({ children }: PropsWithChildren<any>) => {
+  return <>{children}</>;
+};
+
 export default function BasicLayout({ children, pathname }: { children: React.ReactNode; pathname: string }) {
   const [activeIdx, setActiveIdx] = useState(-1);
   const PageLayout = useMemo(() => {
-    return activeIdx !== -1 && NavList[activeIdx].layout
-      ? NavList[activeIdx].layout!
-      : (props: PropsWithChildren<{}>) => props.children;
+    return activeIdx !== -1 && NavList[activeIdx].layout ? NavList[activeIdx].layout! : DefaultLayout;
   }, [activeIdx]);
   useEffect(() => {
     const parentIdx = findNavIdx(pathname, NavList);

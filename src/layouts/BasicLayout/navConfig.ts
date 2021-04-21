@@ -6,7 +6,7 @@ export interface INavItem {
   name: string;
   path: string;
   desc: string;
-  layout?: ComponentType;
+  layout?: ComponentType<any>;
   nav?: {
     visible?: boolean;
   };
@@ -22,7 +22,7 @@ const NavList: INavItem[] = [
     layout: PageLayout,
     child: [
       {
-        name: '数据总览',
+        name: '数据总览1',
         path: '/data/overview',
         desc: '查看公众号粉丝数据',
         icon: 'data-overview',
