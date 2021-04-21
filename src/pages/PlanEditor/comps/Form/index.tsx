@@ -12,6 +12,7 @@ import { Radio } from '@alifd/next';
 import './index.scss';
 import { IMpNewsManagerApi, IMpNewsManagerProps } from '@/subtree/shared/src/components/MpNewsManager';
 import OfficialAccountStore from '@/subtree/shared/src/store/OfficialAccount';
+import { IOfficialAccountExtraItem } from '@/subtree/shared/src/models/OfficialAccount';
 
 const { Input } = form;
 
@@ -44,15 +45,20 @@ export default () => {
 
   const handleChooseMpNews = useCallback(
     (callback: IMpNewsManagerProps['onItemTap']) => {
+      let officialAccountList: IOfficialAccountExtraItem[] = JSON.parse(JSON.stringify(officialAccountState.list));
+      const targetOfficialAccountIds = storeState.targetOfficialAccountState.map((item) => item.id);
+      if (storeState.targetOfficialAccountState.length > 0) {
+        officialAccountList = officialAccountList.filter((item) => targetOfficialAccountIds.indexOf(item.id) >= 0);
+      }
       const { close } = IMpNewsManagerApi({
-        officialAccountList: officialAccountState.list,
+        officialAccountList,
         onItemTap(e) {
           callback?.(e);
           close();
         },
       });
     },
-    [officialAccountState.list],
+    [officialAccountState.list, storeState.targetOfficialAccountState],
   );
 
   return (
