@@ -1,12 +1,15 @@
-import { useImmerState, useMount, useLatest, useScroll, useUpdateEffect, usePersistFn, useUnmount } from 'cool-hooks';
+import { message } from 'we-chat-mp-ui';
+
+import { Wechat } from 'wechat-mp-specs/typings/message';
+import { useImmerState, useMount, useLatest, useScroll, useUpdateEffect, usePersistFn } from 'cool-hooks';
 import React, { forwardRef, PropsWithChildren, RefObject, useImperativeHandle, useCallback, useState } from 'react';
 
 import services from '@/services';
 
-import style from './Gallery.module.scss';
+// Libs
 import catchAndShowError from '../../libs/catchAndShowError';
-import { message } from 'we-chat-mp-ui';
-import { Icon } from '@cool/cool-ui';
+
+import style from './Gallery.module.scss';
 
 interface IGalleryProps {
   officialAccountId: number;
@@ -19,6 +22,21 @@ const LIST_DEFAULT: IPage<Wechat.Message.IMessageMpNewsItem> = {
   page: 0,
   pageSize: 10,
   total: 0,
+};
+
+const SyncBtn = ({ isSync, onClick }: { isSync: boolean; onClick: () => void }) => {
+  return (
+    <div
+      className={`${style.SyncBtn} ${isSync ? style.SyncBtnLoading : undefined}`}
+      title="同步微信素材"
+      onClick={() => {
+        if (isSync) return;
+        onClick();
+      }}
+    >
+      <i className={style.SyncBtnIcon} />
+    </div>
+  );
 };
 
 export default forwardRef(
@@ -71,18 +89,6 @@ export default forwardRef(
       loadMoreData(0);
     }
 
-    useUpdateEffect(() => {
-      if (isReachBottom && !stateRef.current.last) {
-        loadMoreData(Number(stateRef.current.page) + 1);
-      }
-    }, [isReachBottom, loadMoreData, stateRef]);
-
-    useImperativeHandle(ref, () => {
-      return {
-        reloadData,
-      };
-    });
-
     const syncData = usePersistFn(async () => {
       setIsSync(true);
       try {
@@ -93,6 +99,18 @@ export default forwardRef(
       } finally {
         setIsSync(false);
       }
+    });
+
+    useUpdateEffect(() => {
+      if (isReachBottom && !stateRef.current.last) {
+        loadMoreData(Number(stateRef.current.page) + 1);
+      }
+    }, [isReachBottom, loadMoreData, stateRef]);
+
+    useImperativeHandle(ref, () => {
+      return {
+        reloadData,
+      };
     });
 
     useMount(() => {
@@ -118,19 +136,7 @@ export default forwardRef(
           </ul>
         </div>
 
-        <div
-          className={style.SyncBtn}
-          style={{
-            cursor: isSync ? 'not-allowed' : 'pointer',
-          }}
-          onClick={() => {
-            if (isSync) return;
-            syncData();
-          }}
-        >
-          <Icon type="loading" size="small" style={{ color: '#fff', display: isSync ? 'block' : 'none' }} />
-          <div className={style.SyncBtnText}>同步{isSync ? '中' : ''}</div>
-        </div>
+        <SyncBtn onClick={syncData} isSync={isSync} />
       </div>
     );
   },
