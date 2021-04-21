@@ -7,6 +7,9 @@ import { IMpNewsManagerProps } from '../MpNewsManager';
 
 type IMessageItem = Wechat.Message.IMessageItem;
 
+type InsertModeType = 'nickname' | 'date' | 'link' | 'miniprogram';
+export type InsertMode = InsertModeType[];
+
 interface IStoreState {
   /** 是否可预览状态 */
   isPreview: boolean;
@@ -31,6 +34,7 @@ export interface IMessageFormProps extends IStoreDispatcher, IStoreState {
   messageList: Wechat.Message.IMessageItem[];
   radioProps?: GroupProps;
   limitCount?: number;
+  insertMode?: InsertMode;
 }
 
 export const messageFormStoreState = createContext<IStoreState>({

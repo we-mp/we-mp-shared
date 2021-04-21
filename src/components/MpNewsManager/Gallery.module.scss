@@ -1,4 +1,7 @@
 .Gallery {
+  position: relative;
+}
+.GalleryScroll {
   overflow: scroll;
   overflow-x: hidden;
   height: 50vh;
@@ -8,11 +11,32 @@
     margin: 0;
   }
 }
+.SyncBtn {
+  position: absolute;
+  z-index: 0;
+  right: 32px;
+  bottom: 32px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: #2254f4;
+  box-shadow: 0 2px 4px 0 rgb(0 0 0 / 4%);
+}
+.SyncBtnText {
+  font-size: 13px;
+  color: #fff;
+  font-weight: normal;
+  line-height: 1.5;
+  white-space: nowrap;
+}
 .GalleryList {
   padding: 0;
   margin: 0;
-  column-count: 2;
-  column-gap: 0;
+  column-count: auto;
+  column-width: 350px;
 }
 .GalleryItem {
   display: inline-block;
@@ -22,6 +46,7 @@
   background: no-repeat center;
   background-size: contain;
   cursor: pointer;
+  -webkit-column-break-inside: avoid;
   &:hover {
     border-color: $color-line1-2;
   }

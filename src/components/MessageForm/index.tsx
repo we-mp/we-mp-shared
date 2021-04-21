@@ -31,6 +31,7 @@ export default (props: IMessageFormProps) => {
             // eslint-disable-next-line react/no-array-index-key
             key={itemIdx}
             itemIdx={itemIdx}
+            insertMode={props.insertMode}
             radioProps={props.radioProps}
           />
         ))}
