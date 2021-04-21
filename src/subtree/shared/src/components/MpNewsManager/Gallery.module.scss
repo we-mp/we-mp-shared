@@ -13,7 +13,6 @@
   margin: 0;
   column-count: auto;
   column-width: 350px;
-  column-gap: 0;
 }
 .GalleryItem {
   display: inline-block;
@@ -23,6 +22,7 @@
   background: no-repeat center;
   background-size: contain;
   cursor: pointer;
+  -webkit-column-break-inside: avoid;
   &:hover {
     border-color: $color-line1-2;
   }

@@ -97,7 +97,7 @@ export default forwardRef(
 
     return (
       <div className={style.Gallery} ref={scrollRef}>
-        <ul className={style.GalleryList}>
+        <ul className={style.GalleryList} style={{ columnGap: state.list.length > 2 ? '0px' : 'normal' }}>
           {state.list.map((item) => (
             <li
               key={item.data.mediaId}
