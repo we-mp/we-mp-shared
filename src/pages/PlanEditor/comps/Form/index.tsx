@@ -84,6 +84,7 @@ export default () => {
         <MessageForm
           isPreview={!storeState.isEditing}
           limitCount={1}
+          insertMode={['date', 'link', 'miniprogram']}
           typeOptions={MESSAGE_FORM_TYPE_OPTIONS}
           miniProgramList={[]}
           messageList={[storeState.postState.message]}
