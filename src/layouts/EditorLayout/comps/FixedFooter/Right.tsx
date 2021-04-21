@@ -61,8 +61,8 @@ export default ({
   async function submitPreview(payload: IMassPushPreviewInfo) {
     Message.loading({
       title: '推送中',
-      hasMask: true,
       duration: 0,
+      className: 'message-filled',
     });
     try {
       await services.plan.previewMessage(payload);
