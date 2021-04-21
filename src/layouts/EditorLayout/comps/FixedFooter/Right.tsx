@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { useHistory } from 'ice';
 import { useComponentApi, usePersistFn, useSearchQuery } from 'cool-hooks';
 import { Button, Message, SplitButton } from '@cool/cool-ui';
@@ -9,7 +9,7 @@ import PreviewSend from '../PreviewSend';
 import services from '@/services';
 import catchAndShowError from '@/subtree/shared/src/libs/catchAndShowError';
 
-const { Item, Divider } = SplitButton;
+const { Item } = SplitButton;
 
 export default ({
   isEditing,
@@ -59,6 +59,11 @@ export default ({
   }
 
   async function submitPreview(payload) {
+    Message.loading({
+      title: '推送中',
+      hasMask: true,
+      duration: 0,
+    });
     try {
       await services.plan.previewMessage(payload);
       Message.success({
