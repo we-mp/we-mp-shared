@@ -1,29 +1,13 @@
-import { event } from '@ice/stark-data';
-import { appHistory } from '@ice/stark-app';
 import React, { PropsWithChildren, useEffect, useMemo, useState } from 'react';
 
+// Libs
+import useAppHistory from './hooks/useAppHistory';
+import { findNavIdx, NavList } from './navConfig';
+
+// Comps
 import Header from './components/Header';
 
 import style from './index.module.scss';
-import { findNavIdx, NavList } from './navConfig';
-
-declare global {
-  interface Window {
-    webpackJsonp: any[];
-  }
-}
-
-function onAppHistoryRequestChange({
-  method,
-  path,
-  jumpOutside,
-}: {
-  method: 'push';
-  path: string;
-  jumpOutside: boolean;
-}) {
-  appHistory[method](path);
-}
 
 export default function BasicLayout({ children, pathname }: { children: React.ReactNode; pathname: string }) {
   const [activeIdx, setActiveIdx] = useState(-1);
@@ -32,19 +16,11 @@ export default function BasicLayout({ children, pathname }: { children: React.Re
       ? NavList[activeIdx].layout!
       : (props: PropsWithChildren<{}>) => props.children;
   }, [activeIdx]);
-
   useEffect(() => {
     const parentIdx = findNavIdx(pathname, NavList);
-
     setActiveIdx(parentIdx);
   }, [pathname]);
-
-  useEffect(() => {
-    event.on('appHistory', onAppHistoryRequestChange);
-    return () => {
-      event.off('appHistory', onAppHistoryRequestChange);
-    };
-  }, []);
+  useAppHistory();
 
   return (
     <div className={style.BasicLayout}>
