@@ -119,8 +119,8 @@ export default forwardRef(
     });
 
     return (
-      <div className={style.Gallery}>
-        <div className={style.GalleryScroll} ref={scrollRef}>
+      <div className={`${style.Gallery}`}>
+        <div className={`${style.GalleryScroll} scroll-bar-pretty`} ref={scrollRef}>
           <ul className={style.GalleryList} style={{ columnGap: state.list.length > 2 ? '0px' : 'normal' }}>
             {state.list.map((item) => (
               <li
