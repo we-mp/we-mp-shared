@@ -1,7 +1,7 @@
 import dayjs from 'dayjs';
 import React, { useEffect, useMemo } from 'react';
 import TableStyles from '@/subtree/shared/src/assets/css/table.module.scss';
-import { Balloon, Dialog, Table } from '@cool/cool-ui';
+import { Balloon, Dialog, Pagination, Table } from '@cool/cool-ui';
 import { IGetPushPlanRecordInfo, IPushPlanItem } from '@/subtree/shared/src/models/PushPlan';
 import { useMount, usePersistFn } from 'ahooks';
 import services from '@/services';
@@ -234,19 +234,23 @@ function PlanRecord() {
     }
   });
 
-  function handleRowOpen(
-    openRowKeys: Array<number | string>,
-    currentRowKey: String,
-    expanded: Boolean,
-    currentRecord: Object,
-  ) {
-    if (expanded) {
-      setOpenRowKey(() => currentRowKey);
-      return;
-    }
+  const handleOnPaginationChange = usePersistFn(() => {
+    if (listInfo.last) return;
+    setListInfo((draft) => {
+      draft.page += 1;
+    });
+  });
 
-    setOpenRowKey(() => -1);
-  }
+  const handleRowOpen = usePersistFn(
+    (openRowKeys: Array<number | string>, currentRowKey: String, expanded: Boolean, currentRecord: Object) => {
+      if (expanded) {
+        setOpenRowKey(() => currentRowKey);
+        return;
+      }
+
+      setOpenRowKey(() => -1);
+    },
+  );
 
   useEffect(() => {
     if (dataSource.length <= 0) return;
@@ -278,6 +282,21 @@ function PlanRecord() {
           <Table.Column title="推送耗时" dataIndex="executedTime" cell={RecordExecutedTime} />
           <Table.Column title="推送状态" dataIndex="status" align="center" cell={RecordStatus} />
         </Table>
+      </div>
+      <div
+        className="flex mt2n"
+        style={{
+          justifyContent: 'flex-end',
+          paddingBottom: 32,
+        }}
+      >
+        <Pagination
+          type="pretty"
+          current={listInfo.page + 1}
+          total={listInfo.total}
+          pageSize={listInfo.pageSize}
+          onChange={handleOnPaginationChange}
+        />
       </div>
     </>
   );
