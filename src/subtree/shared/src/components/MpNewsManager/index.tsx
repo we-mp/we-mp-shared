@@ -34,7 +34,7 @@ const MpNewsManager = forwardRef<{ close: () => void }, PropsWithChildren<IMpNew
               padding: '0 24px',
             }}
           >
-            <Tab className="next-tabs-pretty next-tabs-theme2" animation={false}>
+            <Tab className="next-tabs-pretty next-tabs-theme2" animation={false} excessMode="slide">
               {officialAccountList.map((item) => (
                 <Tab.Item title={item.nickname} key={item.id}>
                   <Gallery officialAccountId={item.id} onItemTap={onItemTap} />
