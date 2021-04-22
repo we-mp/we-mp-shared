@@ -376,12 +376,19 @@
 // Icon
 @font-face {
   font-family: 'next'; /* project id 2413764 */
-  src: url('//at.alicdn.com/t/font_2413764_mqi1j5zs4p.eot');
-  src: url('//at.alicdn.com/t/font_2413764_mqi1j5zs4p.eot?#iefix') format('embedded-opentype'),
-    url('//at.alicdn.com/t/font_2413764_mqi1j5zs4p.woff2') format('woff2'),
-    url('//at.alicdn.com/t/font_2413764_mqi1j5zs4p.woff') format('woff'),
-    url('//at.alicdn.com/t/font_2413764_mqi1j5zs4p.ttf') format('truetype'),
-    url('//at.alicdn.com/t/font_2413764_mqi1j5zs4p.svg#next') format('svg');
+  src: url('//at.alicdn.com/t/font_2413764_kx6aewu3ocp.eot');
+  src: url('//at.alicdn.com/t/font_2413764_kx6aewu3ocp.eot?#iefix') format('embedded-opentype'),
+    url('//at.alicdn.com/t/font_2413764_kx6aewu3ocp.woff2') format('woff2'),
+    url('//at.alicdn.com/t/font_2413764_kx6aewu3ocp.woff') format('woff'),
+    url('//at.alicdn.com/t/font_2413764_kx6aewu3ocp.ttf') format('truetype'),
+    url('//at.alicdn.com/t/font_2413764_kx6aewu3ocp.svg#next') format('svg');
+}
+
+.next-icon-app {
+  &:before {
+    font-family: 'next';
+    content: '\e619';
+  }
 }
 
 .next-icon-move-up {
