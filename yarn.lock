@@ -1218,9 +1218,9 @@
     "@babel/preset-typescript" "^7.3.3"
 
 "@builder/mpa-config@^3.0.0":
-  version "3.2.3"
-  resolved "https://registry.nlark.com/@builder/mpa-config/download/@builder/mpa-config-3.2.3.tgz?cache=0&sync_timestamp=1618992766394&other_urls=https%3A%2F%2Fregistry.nlark.com%2F%40builder%2Fmpa-config%2Fdownload%2F%40builder%2Fmpa-config-3.2.3.tgz#53ebdba0d13010bdeeafc623386fcb5503d4ca0f"
-  integrity sha1-U+vboNEwEL3ur8YjOG/LVQPUyg8=
+  version "3.2.4"
+  resolved "https://registry.nlark.com/@builder/mpa-config/download/@builder/mpa-config-3.2.4.tgz#248c8245e12917b6bb18381f64f26306431d9dfa"
+  integrity sha1-JIyCReEpF7a7GDgfZPJjBkMdnfo=
   dependencies:
     "@builder/app-helpers" "^2.0.0"
     fs-extra "^8.1.0"
@@ -1267,7 +1267,7 @@
 
 "@cool/cool-ui@git+https://e.coding.net/frontend-git/cool-ui/Cool-UI.git":
   version "1.0.0"
-  resolved "git+https://e.coding.net/frontend-git/cool-ui/Cool-UI.git#3029f5d01ac75b22665e50f9f6d7918f443575a3"
+  resolved "git+https://e.coding.net/frontend-git/cool-ui/Cool-UI.git#2796f30e343b3a30ce58d41eb9d1fadb39089bd9"
   dependencies:
     prop-types "^15.5.8"
 
@@ -1358,9 +1358,9 @@
     typescript "^3.8.3"
 
 "@iceworks/eslint-plugin-best-practices@^0.2.0":
-  version "0.2.7"
-  resolved "https://registry.npm.taobao.org/@iceworks/eslint-plugin-best-practices/download/@iceworks/eslint-plugin-best-practices-0.2.7.tgz#0ba385ee37a900e9358f0fc105bb8f10df95b0f4"
-  integrity sha1-C6OF7jepAOk1jw/BBbuPEN+VsPQ=
+  version "0.2.8"
+  resolved "https://registry.nlark.com/@iceworks/eslint-plugin-best-practices/download/@iceworks/eslint-plugin-best-practices-0.2.8.tgz?cache=0&sync_timestamp=1619062466372&other_urls=https%3A%2F%2Fregistry.nlark.com%2F%40iceworks%2Feslint-plugin-best-practices%2Fdownload%2F%40iceworks%2Feslint-plugin-best-practices-0.2.8.tgz#883824acafb2e88de88700514918e053f8377698"
+  integrity sha1-iDgkrK+y6I3ohwBRSRjgU/g3dpg=
   dependencies:
     "@iceworks/spec" "^1.0.0"
     "@mdn/browser-compat-data" "^2.0.3"
@@ -1371,21 +1371,21 @@
     require-all "^3.0.0"
     semver "^7.3.2"
 
-"@iceworks/spec@^1.0.0", "@iceworks/spec@^1.2.0":
-  version "1.2.0"
-  resolved "https://registry.npm.taobao.org/@iceworks/spec/download/@iceworks/spec-1.2.0.tgz#ea7469a0a7317894258feaaea80966784ae430f2"
-  integrity sha1-6nRpoKcxeJQlj+quqAlmeErkMPI=
+"@iceworks/spec@^1.0.0", "@iceworks/spec@^1.3.0":
+  version "1.3.0"
+  resolved "https://registry.nlark.com/@iceworks/spec/download/@iceworks/spec-1.3.0.tgz#5a9a7709c383f877a54318625923b3e31b50e83e"
+  integrity sha1-Wpp3CcOD+HelQxhiWSOz4xtQ6D4=
   dependencies:
     "@iceworks/eslint-plugin-best-practices" "^0.2.0"
     "@typescript-eslint/eslint-plugin" "^4.5.0"
     "@typescript-eslint/parser" "^4.5.0"
     babel-eslint "^10.1.0"
     commitlint-config-ali "^0.1.0"
-    eslint-config-ali "^11.1.0"
+    eslint-config-ali "^12.0.1"
     eslint-plugin-import "^2.22.1"
     eslint-plugin-react "^7.21.5"
     eslint-plugin-react-hooks "^4.2.0"
-    eslint-plugin-vue "^6.2.2"
+    eslint-plugin-vue "^7.3.0"
     require-all "^3.0.0"
     stylelint-config-ali "^0.3.4"
     stylelint-scss "^3.18.0"
@@ -3285,10 +3285,10 @@ build-plugin-ice-request@1.7.6:
     axios "^0.19.2"
     fs-extra "^8.1.0"
 
-build-plugin-ice-router@1.9.4:
-  version "1.9.4"
-  resolved "https://registry.nlark.com/build-plugin-ice-router/download/build-plugin-ice-router-1.9.4.tgz#1d317737ae64113b02d5344730aaa2a02cf69153"
-  integrity sha1-HTF3N65kETsC1TRHMKqioCz2kVM=
+build-plugin-ice-router@1.9.5:
+  version "1.9.5"
+  resolved "https://registry.nlark.com/build-plugin-ice-router/download/build-plugin-ice-router-1.9.5.tgz#29e6ca7c8e71fb555bf1d73c9754a4e3041567c0"
+  integrity sha1-KebKfI5x+1Vb8dc8l1Sk4wQVZ8A=
   dependencies:
     "@builder/app-helpers" "^2.0.2"
     "@types/react-router-dom" "^5.1.4"
@@ -4239,11 +4239,10 @@ create-app-container@^0.1.2, create-app-container@^0.1.3:
     universal-env "^3.0.0"
 
 create-app-shared@^0.2.0:
-  version "0.2.3"
-  resolved "https://registry.nlark.com/create-app-shared/download/create-app-shared-0.2.3.tgz#0e7590539aaed9dd6265dd9598c9f0ecff846f0c"
-  integrity sha1-DnWQU5qu2d1iZd2VmMnw7P+Ebww=
+  version "0.2.4"
+  resolved "https://registry.nlark.com/create-app-shared/download/create-app-shared-0.2.4.tgz#b68446909a0e2e7e5d35cbbce6d4b5a1d0e74e79"
+  integrity sha1-toRGkJoOLn5dNcu85tS1odDnTnk=
   dependencies:
-    deepmerge "^4.2.2"
     history "^4.9.0"
     miniapp-history "^0.1.0"
     query-string "^6.13.1"
@@ -5254,10 +5253,10 @@ escodegen@^2.0.0:
   optionalDependencies:
     source-map "~0.6.1"
 
-eslint-config-ali@^11.1.0:
-  version "11.4.1"
-  resolved "https://registry.npm.taobao.org/eslint-config-ali/download/eslint-config-ali-11.4.1.tgz#675900fec949d113d4378e407112d6287bede4f7"
-  integrity sha1-Z1kA/slJ0RPUN45AcRLWKHvt5Pc=
+eslint-config-ali@^12.0.1:
+  version "12.0.1"
+  resolved "https://registry.npm.taobao.org/eslint-config-ali/download/eslint-config-ali-12.0.1.tgz#5502d227a6c132f5d52ad803fe828be083d723a7"
+  integrity sha1-VQLSJ6bBMvXVKtgD/oKL4IPXI6c=
 
 eslint-import-resolver-node@^0.3.4:
   version "0.3.4"
@@ -5328,14 +5327,15 @@ eslint-plugin-react@^7.21.5:
     resolve "^2.0.0-next.3"
     string.prototype.matchall "^4.0.4"
 
-eslint-plugin-vue@^6.2.2:
-  version "6.2.2"
-  resolved "https://registry.npm.taobao.org/eslint-plugin-vue/download/eslint-plugin-vue-6.2.2.tgz?cache=0&sync_timestamp=1618213545245&other_urls=https%3A%2F%2Fregistry.npm.taobao.org%2Feslint-plugin-vue%2Fdownload%2Feslint-plugin-vue-6.2.2.tgz#27fecd9a3a24789b0f111ecdd540a9e56198e0fe"
-  integrity sha1-J/7NmjokeJsPER7N1UCp5WGY4P4=
+eslint-plugin-vue@^7.3.0:
+  version "7.9.0"
+  resolved "https://registry.npm.taobao.org/eslint-plugin-vue/download/eslint-plugin-vue-7.9.0.tgz?cache=0&sync_timestamp=1618213545245&other_urls=https%3A%2F%2Fregistry.npm.taobao.org%2Feslint-plugin-vue%2Fdownload%2Feslint-plugin-vue-7.9.0.tgz#f8e83a2a908f4c43fc8304f5401d4ff671f3d560"
+  integrity sha1-+Og6KpCPTEP8gwT1QB1P9nHz1WA=
   dependencies:
+    eslint-utils "^2.1.0"
     natural-compare "^1.4.0"
-    semver "^5.6.0"
-    vue-eslint-parser "^7.0.0"
+    semver "^7.3.2"
+    vue-eslint-parser "^7.6.0"
 
 eslint-reporting-webpack-plugin@^0.1.0:
   version "0.1.3"
@@ -6819,10 +6819,10 @@ ice-skin-loader@^0.3.0:
     loader-utils "^2.0.0"
     tinycolor2 "^1.4.1"
 
-ice.js@^1.17.3:
-  version "1.17.4"
-  resolved "https://registry.nlark.com/ice.js/download/ice.js-1.17.4.tgz#3f718de7190ba814e8171ec62707f1a092c80a53"
-  integrity sha1-P3GN5xkLqBToFx7GJwfxoJLIClM=
+ice.js@^1.17.5:
+  version "1.17.5"
+  resolved "https://registry.nlark.com/ice.js/download/ice.js-1.17.5.tgz#603b645131771787b947271074bb193106cd5e45"
+  integrity sha1-YDtkUTF3F4e5RycQdLsZMQbNXkU=
   dependencies:
     "@alib/build-scripts" "^0.1.13"
     build-plugin-app-core "1.4.3"
@@ -6833,7 +6833,7 @@ ice.js@^1.17.3:
     build-plugin-ice-logger "1.7.4"
     build-plugin-ice-mpa "1.8.6"
     build-plugin-ice-request "1.7.6"
-    build-plugin-ice-router "1.9.4"
+    build-plugin-ice-router "1.9.5"
     build-plugin-ice-ssr "2.1.2"
     build-plugin-ice-store "1.9.7"
     build-plugin-miniapp "0.1.7"
@@ -8826,13 +8826,13 @@ miniapp-history@^0.1.0:
 
 miniapp-render@^1.2.2:
   version "1.3.2"
-  resolved "https://registry.npm.taobao.org/miniapp-render/download/miniapp-render-1.3.2.tgz#5059df6ebc16ec3651946e3487a98fd0770ec0aa"
+  resolved "https://registry.nlark.com/miniapp-render/download/miniapp-render-1.3.2.tgz#5059df6ebc16ec3651946e3487a98fd0770ec0aa"
   integrity sha1-UFnfbrwW7DZRlG40h6mP0HcOwKo=
 
 miniapp-renderer@^0.1.4:
-  version "0.1.9"
-  resolved "https://registry.nlark.com/miniapp-renderer/download/miniapp-renderer-0.1.9.tgz?cache=0&sync_timestamp=1618998159376&other_urls=https%3A%2F%2Fregistry.nlark.com%2Fminiapp-renderer%2Fdownload%2Fminiapp-renderer-0.1.9.tgz#ee1b54ac80a113d1f056cccdf06e0ea35991a42c"
-  integrity sha1-7htUrIChE9HwVszN8G4Oo1mRpCw=
+  version "0.1.11"
+  resolved "https://registry.nlark.com/miniapp-renderer/download/miniapp-renderer-0.1.11.tgz#446c550c2994884d22e5e4a5b9e631af0bb96c96"
+  integrity sha1-RGxVDCmUiE0i5eSlueYxrwu5bJY=
   dependencies:
     universal-env "^3.0.0"
 
@@ -10869,7 +10869,7 @@ rax-miniapp-config-webpack-plugin@^1.2.3:
 
 rax-miniapp-runtime-webpack-plugin@^1.2.2:
   version "1.3.3"
-  resolved "https://registry.npm.taobao.org/rax-miniapp-runtime-webpack-plugin/download/rax-miniapp-runtime-webpack-plugin-1.3.3.tgz#32c8a1d54b48beb6fcce28e82c20690898a05867"
+  resolved "https://registry.nlark.com/rax-miniapp-runtime-webpack-plugin/download/rax-miniapp-runtime-webpack-plugin-1.3.3.tgz?cache=0&sync_timestamp=1619074372035&other_urls=https%3A%2F%2Fregistry.nlark.com%2Frax-miniapp-runtime-webpack-plugin%2Fdownload%2Frax-miniapp-runtime-webpack-plugin-1.3.3.tgz#32c8a1d54b48beb6fcce28e82c20690898a05867"
   integrity sha1-Msih1UtIvrb8zijoLCBpCJigWGc=
   dependencies:
     chalk "^3.0.0"
@@ -12877,7 +12877,7 @@ tinycolor2@^1.4.1:
 
 titleize@^2.1.0:
   version "2.1.0"
-  resolved "https://registry.npm.taobao.org/titleize/download/titleize-2.1.0.tgz#5530de07c22147a0488887172b5bd94f5b30a48f"
+  resolved "https://registry.nlark.com/titleize/download/titleize-2.1.0.tgz?cache=0&sync_timestamp=1619072829347&other_urls=https%3A%2F%2Fregistry.nlark.com%2Ftitleize%2Fdownload%2Ftitleize-2.1.0.tgz#5530de07c22147a0488887172b5bd94f5b30a48f"
   integrity sha1-VTDeB8IhR6BIiIcXK1vZT1swpI8=
 
 tmp@^0.0.33:
@@ -12990,7 +12990,7 @@ ts-easing@^0.2.0:
 
 ts-loader@^6.1.2:
   version "6.2.2"
-  resolved "https://registry.nlark.com/ts-loader/download/ts-loader-6.2.2.tgz?cache=0&sync_timestamp=1618938910841&other_urls=https%3A%2F%2Fregistry.nlark.com%2Fts-loader%2Fdownload%2Fts-loader-6.2.2.tgz#dffa3879b01a1a1e0a4b85e2b8421dc0dfff1c58"
+  resolved "https://registry.nlark.com/ts-loader/download/ts-loader-6.2.2.tgz?cache=0&sync_timestamp=1619070518979&other_urls=https%3A%2F%2Fregistry.nlark.com%2Fts-loader%2Fdownload%2Fts-loader-6.2.2.tgz#dffa3879b01a1a1e0a4b85e2b8421dc0dfff1c58"
   integrity sha1-3/o4ebAaGh4KS4XiuEIdwN//HFg=
   dependencies:
     chalk "^2.3.0"
@@ -13114,12 +13114,12 @@ typedarray@^0.0.6:
 
 typescript@^3.8.3:
   version "3.9.9"
-  resolved "https://registry.nlark.com/typescript/download/typescript-3.9.9.tgz#e69905c54bc0681d0518bd4d587cc6f2d0b1a674"
+  resolved "https://registry.nlark.com/typescript/download/typescript-3.9.9.tgz?cache=0&sync_timestamp=1619076185379&other_urls=https%3A%2F%2Fregistry.nlark.com%2Ftypescript%2Fdownload%2Ftypescript-3.9.9.tgz#e69905c54bc0681d0518bd4d587cc6f2d0b1a674"
   integrity sha1-5pkFxUvAaB0FGL1NWHzG8tCxpnQ=
 
 typescript@^4.0.0:
   version "4.2.4"
-  resolved "https://registry.nlark.com/typescript/download/typescript-4.2.4.tgz#8610b59747de028fda898a8aef0e103f156d0961"
+  resolved "https://registry.nlark.com/typescript/download/typescript-4.2.4.tgz?cache=0&sync_timestamp=1619076185379&other_urls=https%3A%2F%2Fregistry.nlark.com%2Ftypescript%2Fdownload%2Ftypescript-4.2.4.tgz#8610b59747de028fda898a8aef0e103f156d0961"
   integrity sha1-hhC1l0feAo/aiYqK7w4QPxVtCWE=
 
 uglify-js@^3.5.1:
@@ -13270,7 +13270,7 @@ upper-case@^1.1.1:
 
 uri-js@^4.2.2:
   version "4.4.1"
-  resolved "https://registry.npm.taobao.org/uri-js/download/uri-js-4.4.1.tgz#9b1a52595225859e55f669d928f88c6c57f2a77e"
+  resolved "https://registry.npm.taobao.org/uri-js/download/uri-js-4.4.1.tgz?cache=0&sync_timestamp=1610237624359&other_urls=https%3A%2F%2Fregistry.npm.taobao.org%2Furi-js%2Fdownload%2Furi-js-4.4.1.tgz#9b1a52595225859e55f669d928f88c6c57f2a77e"
   integrity sha1-mxpSWVIlhZ5V9mnZKPiMbFfyp34=
   dependencies:
     punycode "^2.1.0"
@@ -13452,7 +13452,7 @@ vm-browserify@^1.0.1:
   resolved "https://registry.nlark.com/vm-browserify/download/vm-browserify-1.1.2.tgz#78641c488b8e6ca91a75f511e7a3b32a86e5dda0"
   integrity sha1-eGQcSIuObKkadfUR56OzKobl3aA=
 
-vue-eslint-parser@^7.0.0, vue-eslint-parser@^7.2.0:
+vue-eslint-parser@^7.2.0, vue-eslint-parser@^7.6.0:
   version "7.6.0"
   resolved "https://registry.nlark.com/vue-eslint-parser/download/vue-eslint-parser-7.6.0.tgz#01ea1a2932f581ff244336565d712801f8f72561"
   integrity sha1-AeoaKTL1gf8kQzZWXXEoAfj3JWE=
@@ -13512,7 +13512,7 @@ wbuf@^1.1.0, wbuf@^1.7.3:
 
 "we-chat-mp-ui@git+https://e.coding.net/frontend-git/wechat/WeChat-MP-UI.git":
   version "0.1.0"
-  resolved "git+https://e.coding.net/frontend-git/wechat/WeChat-MP-UI.git#17ff1bd63889d77991d45e4a9cfc2fd245993ddb"
+  resolved "git+https://e.coding.net/frontend-git/wechat/WeChat-MP-UI.git#2236032ca3424d5c900d89562391c49a757e6874"
   dependencies:
     cool-hooks "git+https://e.coding.net/frontend-git/frontend/hooks.git"
 
