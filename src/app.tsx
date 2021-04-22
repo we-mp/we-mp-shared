@@ -7,7 +7,7 @@ import PageLoading from '@/components/PageLoading';
 
 const isDev = process.env.NODE_ENV === 'development';
 const isUseDevUrl = true;
-const version = '2021042101';
+const version = '2021042201';
 
 const baseUrl = '';
 
