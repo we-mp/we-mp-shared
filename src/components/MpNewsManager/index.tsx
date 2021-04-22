@@ -32,6 +32,7 @@ const MpNewsManager = forwardRef<{ close: () => void }, PropsWithChildren<IMpNew
           <div
             style={{
               padding: '0 24px',
+               width: 717,
             }}
           >
             <Tab className="next-tabs-pretty next-tabs-theme2" animation={false} excessMode="slide">
