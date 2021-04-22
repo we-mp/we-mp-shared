@@ -4,6 +4,7 @@ import {
   IOfficeAccountUpdateTimeList,
   IOfficialAccountCommonMiniProgramItem,
 } from '../models/OfficialAccount';
+
 export default class {
   async getList() {
     const res = await request.get<IResponse<IOfficeAccountList>>('/api/official_account/find?page=0&page_size=100');
