@@ -137,7 +137,7 @@ const NavList: INavItem[] = [
       {
         name: '应用市场',
         path: '/application/list',
-        desc: '支持分组和自动同步',
+        desc: '满足多样运营活动需求',
         icon: 'app',
       },
     ],
