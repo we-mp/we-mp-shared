@@ -10,6 +10,7 @@ import { NavList } from '@/layouts/BasicLayout/navConfig';
 import { IGroupOfficeAccountList, IOfficeAccountItem } from '@/subtree/shared/src/models/OfficialAccount';
 
 import styles from './index.module.scss';
+import useDrag from '@/subtree/shared/src/hooks/useDrag';
 
 const Controller = ({
   isReachLeft,
@@ -104,6 +105,7 @@ function setInitialQueryId(id: number, retryTimes = 0) {
 }
 
 const Tab = ({ activeId }: { activeId: number }) => {
+  const { setPosition } = useDrag();
   const [showController, setShowController] = useState(false);
   const listRef = useRef<HTMLDivElement>(null);
   const listWrapperRef = useRef<HTMLDivElement>(null);
@@ -123,7 +125,7 @@ const Tab = ({ activeId }: { activeId: number }) => {
     if (res.list[0]?.officialInfoList[0]?.id) {
       setInitialQueryId(res.list[0]?.officialInfoList[0]?.id);
     }
-    setState(res);
+    setState(setPosition(res));
   });
 
   const handleReloadTab = usePersistFn(() => {
