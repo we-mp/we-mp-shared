@@ -16,3 +16,25 @@ export interface IMediaImageResData {
   last: boolean;
   list: IMediaImageItem[];
 }
+
+export interface IMediaMpNewsInfo {
+  fileKey: string;
+  items: IMediaMpNewsItem[];
+  mediaId: string;
+  updateTime: number;
+}
+
+/** 图文素材 */
+export interface IMediaMpNewsItem {
+  articleIndex: number;
+  author: string;
+  content: string;
+  contentSourceUrl: string;
+  digest: string;
+  id: number;
+  showCoverPic: number;
+  thumbMediaId: string;
+  thumbMediaUrl: string;
+  title: string;
+  updateTime: number;
+}

@@ -2,6 +2,14 @@
 .next-btn {
   font-weight: 500;
 }
+.next-btn.next-btn-normal.next-button-primary-text {
+  color: $color-brand1-6;
+  border-color: $color-brand1-6;
+  &:hover {
+    color: #fff !important;
+    background-color: $color-brand1-6 !important;
+  }
+}
 
 // Loading
 .next-loading-fixed {
@@ -91,6 +99,18 @@
   color: $color-text1-5;
 }
 
+// Input
+.next-input-textarea.next-textarea-no-padding {
+  textarea {
+    padding: 0 !important;
+  }
+}
+.next-input-textarea.next-textarea-fs-14 {
+  textarea {
+    font-size: 14px !important;
+  }
+}
+
 // TimePicker
 .next-time-picker2-menu:not(:last-child) {
   border-right: 1px solid $color-line1-1 !important;
@@ -116,6 +136,12 @@
   }
 }
 
+.next-range-picker2-panel:not(.next-range-picker2-panel-single)
+  .next-calendar2-cell-current:not(.next-calendar2-cell-disabled).next-calendar2-cell-selected
+  .next-calendar2-cell-inner {
+  color: #fff;
+}
+
 // Table
 .next-table {
   border: none !important;
@@ -130,14 +156,12 @@
 
 .next-table th .next-table-cell-wrapper {
   padding: 14px;
-  font-size: 13px;
+  font-size: 12px;
+  white-space: nowrap;
 }
 
 .next-table-body {
   font-size: 13px;
-}
-.next-table th .next-table-cell-wrapper {
-  white-space: nowrap;
 }
 
 .next-table-sort .next-icon {
@@ -165,7 +189,9 @@
   .next-icon {
     flex-shrink: 0;
 
-    display: block;
+    display: flex;
+    align-items: center;
+
     margin-right: 8px;
 
     width: 22px;
@@ -196,6 +222,27 @@
     background-color: #ff9800 !important;
     .next-icon {
       background-image: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjIiIGhlaWdodD0iMTkiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHBhdGggZD0iTTExIDMuOTlMMTguNTMgMTdIMy40N0wxMSAzLjk5TTExIDBMMCAxOWgyMkwxMSAwem0xIDE0aC0ydjJoMnYtMnptMC02aC0ydjRoMlY4eiIgZmlsbD0iI0ZGRiIgZmlsbC1ydWxlPSJub256ZXJvIi8+PC9zdmc+');
+    }
+  }
+
+  &.next-message-loading {
+    // background-color: #2196f3 !important;
+    // color: $color-brand1-6;
+    .next-message-title {
+      color: $color-text1-5 !important;
+    }
+    .next-icon {
+      // color: #fff;
+      width: 20px;
+      height: 20px;
+
+      &::before {
+        width: 20px;
+        height: 20px;
+        line-height: 1;
+        font-size: 20px;
+        opacity: 1;
+      }
     }
   }
 }
@@ -238,6 +285,28 @@
 }
 
 // Tabs
+
+.next-tabs-theme2 {
+  .next-tabs-bar {
+    border-color: $color-fill1-3;
+  }
+  .next-tabs-nav {
+    .next-tabs-tab {
+      margin-right: 24px;
+      &.active {
+        &::before {
+          width: 100% !important;
+          left: 0 !important;
+        }
+      }
+    }
+    .next-tabs-tab-inner {
+      padding-left: 0;
+      padding-right: 0;
+    }
+  }
+}
+
 .next-tabs-capsule.next-tab-capsule {
   .next-tabs-nav {
     padding: 4px;
@@ -279,15 +348,61 @@
   background-color: unset;
 }
 
+.next-tabs-no-border {
+  // .next-tabs-pure
+  & > .next-tabs-bar {
+    border-bottom: none;
+  }
+}
+
+.next-tabs-pretty {
+  & > .next-tabs-bar .next-tabs-nav-container .next-tabs-tab {
+    color: $color-text1-6;
+  }
+
+  & > .next-tabs-bar .next-tabs-nav-container .next-tabs-tab.active {
+    font-weight: 500;
+    &:before {
+      border-radius: 100px;
+      border-bottom: 2px solid #2254f4;
+      left: 0;
+      right: 0;
+      margin: 0 auto;
+      width: calc(100% - 24px);
+    }
+  }
+}
+
 // Icon
 @font-face {
   font-family: 'next'; /* project id 2413764 */
-  src: url('//at.alicdn.com/t/font_2413764_8pfkdih2s19.eot');
-  src: url('//at.alicdn.com/t/font_2413764_8pfkdih2s19.eot?#iefix') format('embedded-opentype'),
-    url('//at.alicdn.com/t/font_2413764_8pfkdih2s19.woff2') format('woff2'),
-    url('//at.alicdn.com/t/font_2413764_8pfkdih2s19.woff') format('woff'),
-    url('//at.alicdn.com/t/font_2413764_8pfkdih2s19.ttf') format('truetype'),
-    url('//at.alicdn.com/t/font_2413764_8pfkdih2s19.svg#next') format('svg');
+  src: url('//at.alicdn.com/t/font_2413764_dv1d9v90yie.eot');
+  src: url('//at.alicdn.com/t/font_2413764_dv1d9v90yie.eot?#iefix') format('embedded-opentype'),
+    url('//at.alicdn.com/t/font_2413764_dv1d9v90yie.woff2') format('woff2'),
+    url('//at.alicdn.com/t/font_2413764_dv1d9v90yie.woff') format('woff'),
+    url('//at.alicdn.com/t/font_2413764_dv1d9v90yie.ttf') format('truetype'),
+    url('//at.alicdn.com/t/font_2413764_dv1d9v90yie.svg#next') format('svg');
+}
+
+.next-icon-copy-to {
+  &:before {
+    font-family: 'next';
+    content: '\e731';
+  }
+}
+
+.next-icon-copy-create {
+  &:before {
+    font-family: 'next';
+    content: '\e71b';
+  }
+}
+
+.next-icon-app {
+  &:before {
+    font-family: 'next';
+    content: '\e619';
+  }
 }
 
 .next-icon-move-up {
@@ -364,5 +479,40 @@
   &:before {
     font-family: 'next';
     content: '\e626';
+  }
+}
+
+.next-icon-tag {
+  &:before {
+    font-family: 'next';
+    content: '\e635';
+  }
+}
+
+.next-icon-fan {
+  &:before {
+    font-family: 'next';
+    content: '\e641';
+  }
+}
+
+.next-icon-message {
+  &:before {
+    font-family: 'next';
+    content: '\e6ad';
+  }
+}
+
+.next-icon-boy {
+  &:before {
+    font-family: 'next';
+    content: '\e616';
+  }
+}
+
+.next-icon-girl {
+  &:before {
+    font-family: 'next';
+    content: '\e7a2';
   }
 }

@@ -40,6 +40,11 @@ function Container(props) {
 
 const WaitForInit = ({ children }: PropsWithChildren<{}>) => {
   const officialAccountState = OfficialAccountStore.useState();
+  const officialAccountDispatcher = OfficialAccountStore.useDispatcher();
+
+  useMount(() => {
+    officialAccountDispatcher.initData();
+  });
   return <>{officialAccountState.list.length ? <Container>{children}</Container> : null}</>;
 };
 

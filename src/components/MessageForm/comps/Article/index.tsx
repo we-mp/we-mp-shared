@@ -1,14 +1,18 @@
 import { Button, form, Icon } from '@cool/cool-ui';
 import React, { FC, useContext, useMemo } from 'react';
+import { Wechat } from 'wechat-mp-specs/typings/message';
 import type { RadioProps } from '@alifd/next/types/radio';
 
+import { messageFormStoreState, messageFormStoreDispatcher, InsertMode } from '../../store';
+
 // Comps
-import ImageForm from '../Image';
+import News from '../News';
+import MpNews from '../MpNews';
 import MiniForm from '../Mini';
 import TextForm from '../Text';
+import ImageForm from '../Image';
 
 import formStyles from '../../../../assets/css/form.module.scss';
-import { messageFormStoreDispatcher, messageFormStoreState } from '../..';
 
 type IMessageItem = Wechat.Message.IMessageItem;
 const { Radio } = form;
@@ -17,28 +21,36 @@ const Article: FC<{
   itemIdx: number;
   item: Wechat.Message.IMessageItem;
   radioProps?: RadioProps;
-}> = ({ item, itemIdx, radioProps = {} }) => {
+  insertMode?: InsertMode;
+}> = ({ item, itemIdx, radioProps = {}, insertMode = ['nickname', 'date', 'link', 'miniprogram'] }) => {
   const { isPreview, typeOptions } = useContext(messageFormStoreState);
-  const { onPutItem, onDeleteItem, onChooseImage, onTypeChange, onMoveUpItem, onMoveDownItem } = useContext(
-    messageFormStoreDispatcher,
-  );
+  const {
+    onPutItem,
+    onDeleteItem,
+    onChooseImage,
+    onChooseMpNews,
+    onTypeChange,
+    onMoveUpItem,
+    onMoveDownItem,
+  } = useContext(messageFormStoreDispatcher);
 
   const Form = useMemo(() => {
     const baseProps = {
       itemIdx,
       isPreview,
+      insertMode,
       onPutItem,
     };
 
     switch (item.msgType) {
       case 'text':
-        return <TextForm {...baseProps} item={item as Wechat.Message.IMessageTextItem} />;
+        return <TextForm {...baseProps} item={item} />;
 
       case 'miniProgramPage':
         return (
           <MiniForm
             {...baseProps}
-            item={item as Wechat.Message.IMessageMiniItem}
+            item={item}
             onChooseImage={() => {
               onChooseImage((e, type) => {
                 onPutItem<IMessageItem>(itemIdx, {
@@ -59,7 +71,7 @@ const Article: FC<{
         return (
           <ImageForm
             {...baseProps}
-            item={item as Wechat.Message.IMessageImageItem}
+            item={item}
             onChooseImage={() => {
               onChooseImage((e, type) => {
                 onPutItem<IMessageItem>(itemIdx, {
@@ -76,10 +88,48 @@ const Article: FC<{
           />
         );
 
+      case 'news': {
+        return (
+          <News
+            {...baseProps}
+            item={item}
+            isPreview={isPreview}
+            onChooseImage={() => {
+              onChooseImage((e, type) => {
+                onPutItem<Wechat.Message.IMessageNewsItem>(itemIdx, {
+                  msgType: item.msgType,
+                  data: {
+                    articles: [
+                      {
+                        ...item.data.articles[0],
+                        picUrl: e.url,
+                      },
+                    ],
+                  },
+                });
+              });
+            }}
+          />
+        );
+      }
+
+      case 'mpNews':
+        return (
+          <MpNews
+            {...baseProps}
+            item={item}
+            onChooseMpNews={() => {
+              onChooseMpNews((e) => {
+                onPutItem(itemIdx, e);
+              });
+            }}
+          />
+        );
+
       default:
         return null;
     }
-  }, [isPreview, item, itemIdx, onChooseImage, onPutItem]);
+  }, [insertMode, isPreview, item, itemIdx, onChooseImage, onChooseMpNews, onPutItem]);
 
   return (
     <article className={formStyles.Article}>
@@ -90,8 +140,8 @@ const Article: FC<{
         dataSource={typeOptions}
         isPreview={isPreview}
         className="next-radio-group-full mt0n mb2n"
-        onChange={(newVal) => {
-          onTypeChange(itemIdx, String(newVal));
+        onChange={(newVal: typeof item.msgType) => {
+          onTypeChange(itemIdx, newVal);
         }}
         {...radioProps}
       />

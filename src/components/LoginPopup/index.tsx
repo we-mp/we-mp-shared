@@ -45,7 +45,10 @@ export default ({ onClose, onSuccess }: PropsWithChildren<{ onClose?: () => void
   const initQRCode = usePersistFn(async () => {
     try {
       const res = await services.login.getQRCode();
-      setQRCodeInfo(res.data);
+      setQRCodeInfo({
+        ...res.data,
+        callback: `/api/login/callback?code=${res.data.key}`,
+      });
       setInterval(2000);
       setWaitTimes(0);
     } catch (err) {

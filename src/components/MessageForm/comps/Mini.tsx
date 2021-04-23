@@ -1,8 +1,9 @@
+import Img from '@icedesign/img';
 import { Select } from '@alifd/next';
 import { Button, form } from '@cool/cool-ui';
-import Img from '@icedesign/img';
 import React, { PropsWithChildren, useContext, useMemo } from 'react';
-import { messageFormStoreState, messageFormStoreDispatcher } from '..';
+
+import { messageFormStoreState, messageFormStoreDispatcher } from '../store';
 
 type IMessageItem = Wechat.Message.IMessageMiniItem;
 
@@ -28,6 +29,19 @@ export default ({
       isPreview,
     };
   }, [isPreview]);
+
+  const miniPagePathTipsVisible = useMemo(() => {
+    let visible = false;
+
+    if (item.msgType === 'miniProgramPage' && item.data.pagePath) {
+      const len = item.data.pagePath.length;
+      if (len > 0 && item.data.pagePath.substring(len - 5) === '.html') {
+        visible = true;
+      }
+    }
+
+    return visible;
+  }, [item.data.pagePath, item.msgType]);
 
   function handleChange(key: keyof IMessageItem['data'], val: string) {
     onPutItem<IMessageItem>(itemIdx, {
@@ -120,6 +134,11 @@ export default ({
             handleChange('pagePath', val);
           }}
         />
+        {miniPagePathTipsVisible && (
+          <div className="mt1n" style={{ fontSize: 12, color: '#fa5151' }}>
+            格式有误，请删除后缀.html
+          </div>
+        )}
       </form.Article>
     </div>
   );
