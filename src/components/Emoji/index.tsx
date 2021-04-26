@@ -7,6 +7,8 @@ import { BaseEmoji, Picker as EmojiPicker } from 'emoji-mart';
 
 import { Balloon, Icon } from '@cool/cool-ui';
 
+type IAlign = 'bl' | 't' | 'r' | 'b' | 'l' | 'tl' | 'tr' | 'br' | 'lt' | 'lb' | 'rt' | 'rb';
+
 const I18n = {
   search: '查找',
   notfound: '找不到你要的emoji',
@@ -26,16 +28,24 @@ const I18n = {
   },
 };
 
-export default ({ onSelect }: { onSelect?: (native: string) => void }) => {
+export default ({
+  trigger,
+  align,
+  onSelect,
+}: {
+  trigger?: any;
+  align?: IAlign;
+  onSelect?: (native: string) => void;
+}) => {
   const [visible, setVisible] = useState(false);
 
   return (
     <Balloon
-      trigger={<Icon type="smile" className={styles.Emoji} />}
+      trigger={trigger ?? <Icon type="smile" className={styles.Emoji} />}
       triggerType="click"
       closable={false}
       needAdjust
-      align="bl"
+      align={align ?? 'bl'}
       visible={visible}
       popupClassName={styles.EmojiPop}
       onVisibleChange={(v) => {
