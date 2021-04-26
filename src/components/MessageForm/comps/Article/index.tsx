@@ -22,7 +22,7 @@ const Article: FC<{
   item: Wechat.Message.IMessageItem;
   radioProps?: RadioProps;
   insertMode?: InsertMode;
-}> = ({ item, itemIdx, radioProps = {}, insertMode = ['nickname', 'date', 'link', 'miniprogram'] }) => {
+}> = ({ item, itemIdx, radioProps = {}, insertMode = ['emoji', 'nickname', 'date', 'link', 'miniprogram'] }) => {
   const { isPreview, typeOptions } = useContext(messageFormStoreState);
   const {
     onPutItem,

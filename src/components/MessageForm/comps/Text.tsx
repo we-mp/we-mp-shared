@@ -1,5 +1,6 @@
 import { Button, form } from '@cool/cool-ui';
 import React, { useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import Emoji from '../../Emoji';
 
 import { messageFormStoreState, messageFormStoreDispatcher, InsertMode } from '../store';
 
@@ -92,6 +93,16 @@ export default ({ item, itemIdx, insertMode }: { itemIdx: number; item: IMessage
         <Button.Group size="small">
           {insertMode.map((insertItem) => {
             switch (insertItem) {
+              case 'emoji':
+                return (
+                  <Emoji
+                    key={insertItem}
+                    onSelect={(native) => handleInsert(native)}
+                    trigger={<Button size="small">表情</Button>}
+                    align="t"
+                  />
+                );
+
               case 'nickname':
                 return (
                   <Button key={insertItem} onClick={() => handleInsert('{{.Nickname}}')}>

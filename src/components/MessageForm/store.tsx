@@ -7,7 +7,7 @@ import { IMpNewsManagerProps } from '../MpNewsManager';
 
 type IMessageItem = Wechat.Message.IMessageItem;
 
-type InsertModeType = 'nickname' | 'date' | 'link' | 'miniprogram';
+type InsertModeType = 'emoji' | 'nickname' | 'date' | 'link' | 'miniprogram';
 export type InsertMode = InsertModeType[];
 
 interface IStoreState {
