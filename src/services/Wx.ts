@@ -1,10 +1,10 @@
 import request from '@/libs/request';
 
 export default class {
-  async authOfficial(code: string) {
+  async authOfficial(authCode: string) {
     const res = await request.get('/api/wx/auth/callback', {
       params: {
-        code,
+        authCode,
       },
     });
 
