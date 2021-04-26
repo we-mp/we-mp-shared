@@ -1,13 +1,10 @@
 import React, { useState } from 'react';
-import styles from './index.module.scss';
-import './index.scss';
-
-import 'emoji-mart/css/emoji-mart.css';
+import { Balloon, BalloonProps, Icon } from '@cool/cool-ui';
 import { BaseEmoji, Picker as EmojiPicker } from 'emoji-mart';
 
-import { Balloon, Icon } from '@cool/cool-ui';
-
-type IAlign = 'bl' | 't' | 'r' | 'b' | 'l' | 'tl' | 'tr' | 'br' | 'lt' | 'lb' | 'rt' | 'rb';
+import './index.scss';
+import 'emoji-mart/css/emoji-mart.css';
+import styles from './index.module.scss';
 
 const I18n = {
   search: '查找',
@@ -34,14 +31,14 @@ export default ({
   onSelect,
 }: {
   trigger?: any;
-  align?: IAlign;
+  align?: BalloonProps['align'];
   onSelect?: (native: string) => void;
 }) => {
   const [visible, setVisible] = useState(false);
 
   return (
     <Balloon
-      trigger={trigger ?? <Icon type="smile" className={styles.Emoji} />}
+      trigger={trigger ?? <Icon type="smile" className={styles.Emoji} size={15} />}
       triggerType="click"
       closable={false}
       needAdjust
