@@ -236,9 +236,7 @@ function PlanRecord() {
 
   const handleOnPaginationChange = usePersistFn(() => {
     if (listInfo.last) return;
-    setListInfo((draft) => {
-      draft.page += 1;
-    });
+    initData();
   });
 
   const handleRowOpen = usePersistFn(
