@@ -15,7 +15,7 @@ export interface IMiniProgramCheckResult {
 }
 
 export enum IMiniProgramUseOriginal {
-  SUBSCRIBE = 'subscribe',
+  SUBSCRIBE = 'subscription',
   KEYWORD = 'keyword',
   MENU = 'menu',
 }
