@@ -35,4 +35,8 @@ export default function catchAndShowError(err: any) {
     className: 'message-filled',
     duration: 1200,
   });
+
+  return {
+    message,
+  };
 }
