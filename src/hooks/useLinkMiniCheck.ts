@@ -43,10 +43,10 @@ export default () => {
       canContinues = false;
     }
 
-    return {
+    return [
       canContinues,
       appIds,
-    };
+    ] as const;
   }
 
   async function checkOfficialCopy(checkOfficialIds: number[], appidList: string[], onOk?: () => void) {
@@ -56,6 +56,7 @@ export default () => {
     const { data: result } = await services.miniProgram.checkCopy(checkOfficialIds, appidList);
     const { appids: appIds } = result;
 
+
     if (result.list.length) {
       LinkMiniPopApi.show({
         list: result.list,
@@ -64,10 +65,10 @@ export default () => {
       canContinues = false;
     }
 
-    return {
+    return [
       canContinues,
       appIds,
-    };
+    ] as const;
   }
 
   return {
