@@ -33,6 +33,7 @@ export default () => {
 
     // STEP: 先进行关联小程序逻辑
     const { data: result } = await services.miniProgram.checkMessage(checkOfficialIds, list);
+    const { appids: appIds } = result;
 
     if (result.list.length) {
       LinkMiniPopApi.show({
@@ -42,7 +43,10 @@ export default () => {
       canContinues = false;
     }
 
-    return canContinues;
+    return {
+      canContinues,
+      appIds,
+    };
   }
 
   async function checkOfficialCopy(checkOfficialIds: number[], appidList: string[], onOk?: () => void) {
@@ -50,6 +54,7 @@ export default () => {
 
     // STEP: 先进行关联小程序逻辑
     const { data: result } = await services.miniProgram.checkCopy(checkOfficialIds, appidList);
+    const { appids: appIds } = result;
 
     if (result.list.length) {
       LinkMiniPopApi.show({
@@ -59,7 +64,10 @@ export default () => {
       canContinues = false;
     }
 
-    return canContinues;
+    return {
+      canContinues,
+      appIds,
+    };
   }
 
   return {
