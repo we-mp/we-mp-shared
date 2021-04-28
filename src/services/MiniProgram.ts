@@ -32,7 +32,11 @@ export default class {
   }
 
   async getUseList(officialId: number, original: IMiniProgramUseOriginal, planIds: number[]) {
-    const res = await request.post('/api/mini_program/using/list/official', {
+    const res = await request.post<
+      IResponse<{
+        appids: string[];
+      }>
+    >('/api/mini_program/using/list/official', {
       officialId,
       original,
       ids: planIds,
