@@ -1,5 +1,5 @@
 import dayjs from 'dayjs';
-import React, { useEffect, useMemo } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import TableStyles from '@/subtree/shared/src/assets/css/table.module.scss';
 import { Balloon, Dialog, Pagination, Table } from '@cool/cool-ui';
 import { IGetPushPlanRecordInfo, IPushPlanItem } from '@/subtree/shared/src/models/PushPlan';
@@ -174,6 +174,7 @@ const RecordId = (val, itemIdx, item) => (
 
 function PlanRecord() {
   const params = useParams();
+  const [page, setPage] = useState(-1);
 
   const [listInfo, setListInfo] = useImmerState<IPage<IGetPushPlanRecordInfo>>({
     list: [],
@@ -225,7 +226,11 @@ function PlanRecord() {
   }, [listInfo.list]);
 
   const initData = usePersistFn(async () => {
-    const nextPage = listInfo.page + 1;
+    let nextPage = page;
+    nextPage -= 1;
+    if (nextPage <= 0) {
+      nextPage = 0;
+    }
     try {
       const { data: result } = await services.plan.getRecordList(Number(params.id), nextPage);
       setListInfo(() => result);
@@ -234,11 +239,8 @@ function PlanRecord() {
     }
   });
 
-  const handleOnPaginationChange = usePersistFn(() => {
-    if (listInfo.last) return;
-    setListInfo((draft) => {
-      draft.page += 1;
-    });
+  const handleOnPaginationChange = usePersistFn((currentPage: number) => {
+    setPage(currentPage);
   });
 
   const handleRowOpen = usePersistFn(
@@ -257,8 +259,12 @@ function PlanRecord() {
     setOpenRowKey(() => dataSource[0].id);
   }, [dataSource, setOpenRowKey]);
 
-  useMount(() => {
+  useEffect(() => {
     initData();
+  }, [initData, page]);
+
+  useMount(() => {
+    setPage(0);
   });
 
   return (
