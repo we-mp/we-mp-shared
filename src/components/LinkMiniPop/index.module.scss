@@ -1,6 +1,7 @@
 .Container {
   margin: 0 24px;
   padding: 16px;
+  padding-bottom: 56px;
   max-height: 320px;
   border: 1px solid #ebeced;
   border-radius: 8px;
@@ -68,15 +69,17 @@
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: #fff no-repeat center;
+  background: #f8f7fb no-repeat center;
   background-size: cover;
+  border: 2px solid #fff;
+  box-shadow: 0 2px 3px rgba(#000, 0.04);
 }
 .MiniStatus {
   display: flex;
   justify-content: center;
   align-items: center;
   flex-shrink: 0;
-  width: 106px;
+  width: 80px;
 }
 .MiniInfo {
   display: flex;
@@ -88,7 +91,7 @@
 }
 .MiniName {
   font-size: 14px;
-  color: #33323b;
+  color: $color-text1-5;
   font-weight: normal;
   line-height: 1.5;
 }
@@ -113,4 +116,12 @@
   color: #5584ff;
   font-weight: normal;
   line-height: 1.5;
+}
+
+.MiniLinkBtnError {
+  border: none !important;
+  &:hover {
+    background: transparent !important;
+    color: #ff3000 !important;
+  }
 }

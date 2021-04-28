@@ -1,6 +1,6 @@
 import React, { PropsWithChildren, useEffect, useMemo } from 'react';
 import FormDialog from '../FormDialog';
-import { Button, Icon } from '@cool/cool-ui';
+import { Balloon, Button, Icon } from '@cool/cool-ui';
 
 import styles from './index.module.scss';
 import { IMiniProgramCheckItem, IMiniProgramCheckResult } from '../../models/MiniProgram';
@@ -15,6 +15,7 @@ interface IMiniProgramExtraItem {
   nickname: string;
   headImgUrl: string;
   status: IMiniProgramStatus;
+  errMessage: string;
 }
 
 const MiniList = ({
@@ -46,10 +47,11 @@ const MiniList = ({
         draft[itemIdx].status = 'success';
       });
     } catch (err) {
+      const { message } = catchAndShowError(err);
       setMiniExtraList((draft) => {
         draft[itemIdx].status = 'fail';
+        draft[itemIdx].errMessage = message;
       });
-      catchAndShowError(err);
     }
   });
 
@@ -64,25 +66,33 @@ const MiniList = ({
               <div className={styles.MiniAppid}>{item.appid}</div>
             </div>
             <div className={styles.MiniStatus}>
-              <Button
-                type="primary"
-                size="medium"
-                className={styles.MiniLinkBtn}
-                style={{ display: item.status === 'prepare' ? 'block' : 'none' }}
-                onClick={() => submitLink(item.appid, index)}
-              >
-                点击关联
-              </Button>
+              {item.status === 'prepare' && (
+                <Button type="primary" className={styles.MiniLinkBtn} onClick={() => submitLink(item.appid, index)}>
+                  点击关联
+                </Button>
+              )}
 
-              <div className={styles.MiniLinkResult} style={{ display: item.status === 'success' ? 'flex' : 'none' }}>
-                <Icon type="select" size="xs" className={styles.MiniLinkIcon} />
-                <div className={styles.MiniLinkSuccessText}>已关联</div>
-              </div>
+              {item.status === 'success' && (
+                <Button text type="primary" className={styles.MiniLinkResult}>
+                  <Icon type="select" />
+                  <div>已关联</div>
+                </Button>
+              )}
 
-              <div className={styles.MiniLinkResult} style={{ display: item.status === 'fail' ? 'flex' : 'none' }}>
-                <Icon type="prompt" size="xs" className={styles.MiniLinkResultIcon} />
-                <div className={styles.MiniLinkResultText}>关联失败</div>
-              </div>
+              {item.status === 'fail' && (
+                <Balloon.Tooltip
+                  className="next-tooltip-black"
+                  align="t"
+                  trigger={
+                    <Button warning className={`${styles.MiniLinkBtn} ${styles.MiniLinkBtnError}`}>
+                      <Icon type="prompt" />
+                      关联失败
+                    </Button>
+                  }
+                >
+                  {item.errMessage}
+                </Balloon.Tooltip>
+              )}
             </div>
           </div>
         );
