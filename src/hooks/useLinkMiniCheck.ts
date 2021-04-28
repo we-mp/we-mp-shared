@@ -14,8 +14,8 @@ export default () => {
     return Promise.resolve(res);
   }
 
-  async function getUseMiniAppidList(officialId: number, original: IMiniProgramUseOriginal, planIds?: number[]) {
-    const res = await services.miniProgram.getUseList(officialId, original, planIds ?? []);
+  async function getUseMiniAppidList(officialId: number, original?: IMiniProgramUseOriginal, planIds?: number[]) {
+    const res = await services.miniProgram.getUseList(officialId, original, planIds);
     const { appids: appidList } = res.data;
     return Promise.resolve(appidList);
   }
