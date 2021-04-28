@@ -53,7 +53,7 @@ export default class {
   }
 
   async link(officialId: number, appid: string) {
-    const res = await request.post('', {
+    const res = await request.post('/api/mini_program/bind', {
       officialId,
       appid,
     });

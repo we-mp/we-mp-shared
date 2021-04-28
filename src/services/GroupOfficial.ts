@@ -1,5 +1,5 @@
 import request from '@/libs/request';
-import { IGroupOfficeAccountList } from '../models/OfficialAccount';
+import { IGroupOfficeAccountList, IOfficialRelationCheckResult } from '../models/OfficialAccount';
 
 export default class {
   async getList({ hideEmptyGroup }: { hideEmptyGroup?: boolean } = {}) {
@@ -60,5 +60,23 @@ export default class {
       groupId,
       targetId,
     });
+  }
+
+  async check(id: number) {
+    return (await request.put<IResponse<IOfficialRelationCheckResult>>(`/api/official_account/relation/check/${id}`))
+      .data;
+  }
+
+  async getGroupOfficialIds(officialId: number) {
+    const res = await this.check(officialId);
+    const { isMaster, slaveIds } = res.data;
+
+    let officialIds: number[] = [officialId];
+
+    if (isMaster) {
+      officialIds = officialIds.concat(slaveIds);
+    }
+
+    return officialIds;
   }
 }
