@@ -13,3 +13,9 @@ export interface IMiniProgramCheckResult {
   list: IMiniProgramCheckItem[];
   appids: string[];
 }
+
+export enum IMiniProgramUseOriginal {
+  SUBSCRIBE = 'subscribe',
+  KEYWORD = 'keyword',
+  MENU = 'menu',
+}

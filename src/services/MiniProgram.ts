@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/indent */
 import request from '@/libs/request';
 import { Wechat } from 'wechat-mp-specs/typings/message';
-import { IMiniProgramCheckResult } from '../models/MiniProgram';
+import { IMiniProgramCheckResult, IMiniProgramUseOriginal } from '../models/MiniProgram';
 import { IOfficeAccountList } from '../models/OfficialAccount';
 
 export default class {
@@ -27,6 +27,23 @@ export default class {
     const res = await request.post<IResponse<IMiniProgramCheckResult>>('/api/mini_program/check_msg', {
       officialIds,
       items: messageList,
+    });
+    return res.data;
+  }
+
+  async getUseList(officialId: number, original: IMiniProgramUseOriginal, planIds: number[]) {
+    const res = await request.post('/api/mini_program/using/list/official', {
+      officialId,
+      original,
+      ids: planIds,
+    });
+    return res.data;
+  }
+
+  async checkCopy(officialIds: number[], appids: string[]) {
+    const res = await request.post<IResponse<IMiniProgramCheckResult>>('/api/mini_program/check', {
+      officialIds,
+      appids,
     });
     return res.data;
   }
