@@ -31,7 +31,7 @@ export default class {
     return res.data;
   }
 
-  async getUseList(officialId: number, original: IMiniProgramUseOriginal, planIds: number[]) {
+  async getUseList(officialId: number, original?: IMiniProgramUseOriginal, planIds?: number[]) {
     const res = await request.post<
       IResponse<{
         appids: string[];
