@@ -41,24 +41,18 @@ export default class {
   }
 
   async addNewPlan(plan: IGetReplyKeywordsPlan, id: number) {
-    const checkResult = await this.checkMessage([id], plan.replyList);
-
     const res = await request.post('/api/keyword/insert', {
       ...plan,
       targetOfficialAccountId: Number(id),
-      appids: checkResult.data.appids,
     });
 
     return res.data;
   }
 
   async putPlan(plan: IGetReplyKeywordsPlan, id: number) {
-    const checkResult = await this.checkMessage([id], plan.replyList);
-
     const res = await request.put('/api/keyword/update', {
       ...plan,
       targetOfficialAccountId: Number(id),
-      appids: checkResult.data.appids,
     });
 
     return res.data;
