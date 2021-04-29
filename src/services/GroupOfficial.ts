@@ -1,5 +1,9 @@
 import request from '@/libs/request';
-import { IGroupOfficeAccountList } from '../models/OfficialAccount';
+import {
+  IGroupOfficeAccountItem,
+  IGroupOfficeAccountList,
+  IOfficialRelationCheckResult,
+} from '../models/OfficialAccount';
 
 export default class {
   async getList({ hideEmptyGroup }: { hideEmptyGroup?: boolean } = {}) {
@@ -29,6 +33,29 @@ export default class {
 
     return result;
   }
+
+  async getGroupInfoById(id: number) {
+    const res = await this.getList();
+    const { list } = res;
+    let result: IGroupOfficeAccountItem = {
+      id: -1,
+      masterId: -1,
+      name: '',
+      officialInfoList: [],
+    };
+
+    for (let i = 0; i < list.length; i += 1) {
+      const item = list[i];
+
+      if (item.officialInfoList.find((childItem) => childItem.id === id)) {
+        result = item;
+        break;
+      }
+    }
+
+    return result;
+  }
+
   async create(name: string) {
     const res = await request.post<IResponse<IGroupOfficeAccountList>>('/api/group_official/insert', {
       name,
@@ -60,5 +87,23 @@ export default class {
       groupId,
       targetId,
     });
+  }
+
+  async check(id: number) {
+    return (await request.put<IResponse<IOfficialRelationCheckResult>>(`/api/official_account/relation/check/${id}`))
+      .data;
+  }
+
+  async getGroupOfficialIds(officialId: number) {
+    const res = await this.check(officialId);
+    const { isMaster, slaveIds } = res.data;
+
+    let officialIds: number[] = [officialId];
+
+    if (isMaster) {
+      officialIds = officialIds.concat(slaveIds);
+    }
+
+    return officialIds;
   }
 }

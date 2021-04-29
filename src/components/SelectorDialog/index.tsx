@@ -25,9 +25,12 @@ function SelectorDialog({
   children,
   headerRight,
   dialogProps,
+  visible = true,
   onSubmit,
   onCancel,
+  afterClose,
 }: PropsWithChildren<{
+  visible?: boolean;
   title?: string;
   asideTop?: ReactElement;
   aside?: ReactElement;
@@ -36,17 +39,13 @@ function SelectorDialog({
   dialogProps?: DialogProps;
   onSubmit?: () => void;
   onCancel?: () => void;
+  afterClose?: () => void;
 }>) {
   const dialogSelector = useRef<null | HTMLDivElement>(null);
 
   useMount(() => {
     initHeight(dialogSelector.current!);
   });
-
-  // useEffect(() => {
-  //   console.log(dialogSelector.current?.parentNode?.style.maxHeight);
-  //   dialogSelector.current?.parentNode?.style.height = dialogSelector.current?.parentNode?.style.maxHeight;
-  // }, [dialogSelector.current]);
 
   return (
     <Dialog
@@ -66,9 +65,11 @@ function SelectorDialog({
       }
       className="next-dialog-no-padding"
       onClose={onCancel}
-      visible
+      visible={visible}
       isFullScreen
       shouldUpdatePosition
+      afterClose={afterClose}
+      animation={{ in: 'zoomIn', out: 'zoomOut' }}
       {...dialogProps}
     >
       <div className={styles.Selector} ref={dialogSelector}>

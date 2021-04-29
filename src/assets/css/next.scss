@@ -198,7 +198,7 @@
     height: 22px;
 
     background: no-repeat center;
-    background-size: cover;
+    background-size: contain;
 
     &::before {
       opacity: 0;

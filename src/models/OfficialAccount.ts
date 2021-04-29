@@ -100,6 +100,13 @@ export interface IOfficeAccountUpdateTimeList {
   }>;
 }
 
+export interface IOfficialRelationCheckResult {
+  haveRelation: boolean;
+  isMaster: boolean;
+  masterInfo: { id: number; nickname: string; headImg: string };
+  slaveIds: number[];
+}
+
 const VERIFY_INFO: Record<
   OfficeAccountVerifyType,
   {
@@ -142,7 +149,6 @@ export default class OfficialAccountModel {
     return VERIFY_INFO[type];
   }
 }
-
 
 export interface IOfficialAccountCommonMiniProgramFuncItem {
   id: number;

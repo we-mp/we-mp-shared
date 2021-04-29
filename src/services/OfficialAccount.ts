@@ -32,6 +32,13 @@ export default class {
     return res.data;
   }
 
+  async getOwnMiniProgram(officialId: number) {
+    const res = await request.put<IResponse<IOfficialAccountCommonMiniProgramItem[]>>('/api/mini_program/common', {
+      targetOfficialIds: [officialId],
+    });
+    return res.data;
+  }
+
   async getCommonMiniProgram(targetOfficialAccountIds: number[]) {
     const res = await request.put<IResponse<IOfficialAccountCommonMiniProgramItem[]>>('/api/mini_program/common', {
       targetOfficialIds: targetOfficialAccountIds,
