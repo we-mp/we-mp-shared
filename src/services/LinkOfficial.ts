@@ -1,5 +1,5 @@
 import request from '@/libs/request';
-import {  IOfficialRelationCheckResult } from '../models/OfficialAccount';
+import { IOfficialRelationCheckResult } from '../models/OfficialAccount';
 
 export default class {
   /** @deprecated 已废弃 */
