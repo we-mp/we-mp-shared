@@ -1,3 +1,5 @@
+// 同步设置中，如果用到关键词计划，需要在保存时提交用到的id
+
 import services from '@/services';
 import { useComponentApi, usePersistFn } from 'cool-hooks';
 import { Wechat } from 'wechat-mp-specs/typings/message';
