@@ -20,6 +20,7 @@ function OfficialAccountSelector({
   initialChoseIds = [],
   onSubmit,
   onCancel,
+  onClose,
 }: PropsWithChildren<{
   title?: string;
   initialChoseIds?: number[];
@@ -28,6 +29,7 @@ function OfficialAccountSelector({
   disableLinkChildChoose?: boolean;
   onSubmit?: (choseIds: number[]) => void;
   onCancel?: () => void;
+  onClose?: () => void;
 }>) {
   const [menuChoseIdx, setMenuChoseIdx] = useState(-1);
   const [choseIds, setChoseIds] = useState<number[]>(initialChoseIds);
@@ -268,7 +270,10 @@ function OfficialAccountSelector({
       onSubmit={() => {
         onSubmit?.(choseIds);
       }}
-      onCancel={onCancel}
+      onCancel={() => {
+        onCancel?.();
+        onClose?.();
+      }}
     >
       <div className={styles.Selector}>
         <div className={`${styles.ListWrapper} scroll-bar-pretty`}>
