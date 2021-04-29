@@ -22,7 +22,7 @@ const Article: FC<{
   item: Wechat.Message.IMessageItem;
   radioProps?: RadioProps;
   insertMode?: InsertMode;
-}> = ({ item, itemIdx, radioProps = {}, insertMode = ['nickname', 'date', 'link', 'miniprogram'] }) => {
+}> = ({ item, itemIdx, radioProps = {}, insertMode = ['emoji', 'nickname', 'date', 'link', 'miniprogram'] }) => {
   const { isPreview, typeOptions } = useContext(messageFormStoreState);
   const {
     onPutItem,
@@ -120,7 +120,16 @@ const Article: FC<{
             item={item}
             onChooseMpNews={() => {
               onChooseMpNews((e) => {
-                onPutItem(itemIdx, e);
+                let message: Wechat.Message.IMessageItem = e;
+                if (e.data.articles[0].picUrl === '') {
+                  message = {
+                    msgType: 'text',
+                    data: {
+                      content: e.data.articles[0].title,
+                    },
+                  };
+                }
+                onPutItem(itemIdx, message);
               });
             }}
           />

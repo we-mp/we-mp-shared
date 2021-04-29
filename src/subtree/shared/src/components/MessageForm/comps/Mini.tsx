@@ -108,8 +108,17 @@ export default ({
           showSearch
           value={item.data.appid}
           placeholder="请选择小程序appId，需先关联小程序"
-          onChange={(val) => {
-            handleChange('appid', val);
+          onChange={(miniAppid) => {
+            const miniItem = miniProgramList.find((miniProgramItem) => miniProgramItem.appid === miniAppid);
+            onPutItem<IMessageItem>(itemIdx, {
+              ...item,
+              data: {
+                ...item.data,
+                appid: miniItem?.appid,
+                logo: miniItem?.headImgUrl,
+                name: miniItem?.nickname,
+              },
+            });
           }}
         >
           {miniProgramList.map((miniProgramItem) => {
