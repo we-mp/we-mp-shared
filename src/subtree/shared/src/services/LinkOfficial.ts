@@ -1,5 +1,5 @@
 import request from '@/libs/request';
-import { IOfficeAccountItem } from '../models/OfficialAccount';
+import { IOfficialRelationCheckResult } from '../models/OfficialAccount';
 
 export default class {
   async set(masterId: number, slaveIds: number[]) {
@@ -14,7 +14,8 @@ export default class {
   }
 
   async check(id: number) {
-    return (await request.put<IResponse<IOfficeAccountItem>>(`/api/official_account/relation/check/${id}`)).data;
+    return (await request.put<IResponse<IOfficialRelationCheckResult>>(`/api/official_account/relation/check/${id}`))
+      .data;
   }
 
   async changeMaster(oldMasterId: number, newMasterId: number) {

@@ -1,27 +1,34 @@
 import { Dialog, Button, ButtonProps } from '@cool/cool-ui';
-import React, { PropsWithChildren, ReactElement } from 'react';
+import React, { forwardRef, PropsWithChildren, ReactElement, ReactNode } from 'react';
 
 // Comps
 import OneInputForm from './OneInputForm';
 
 import styles from './index.module.scss';
+import { createComponentApi } from 'cool-hooks';
 
-function FormDialog({
-  desc,
-  title,
-  okProps,
-  children,
-  cancelProps,
-  footerRight,
-  onClose,
-}: PropsWithChildren<{
+interface FormDialogProps {
+  visible?: boolean;
   title?: string;
   desc?: string | ReactElement;
   okProps?: ButtonProps;
   footerRight?: ReactElement;
   cancelProps?: ButtonProps;
+  content?: string | ReactNode;
   onClose?: () => void;
-}>) {
+}
+
+const FormDialog = ({
+  desc,
+  title,
+  visible = true,
+  okProps,
+  children,
+  content,
+  cancelProps,
+  footerRight,
+  onClose,
+}: PropsWithChildren<FormDialogProps>) => {
   return (
     <Dialog
       closeMode={['esc', 'mask']}
@@ -40,19 +47,28 @@ function FormDialog({
       }
       className="next-dialog-no-padding"
       onClose={onClose}
-      visible
+      visible={visible}
     >
       <div className={styles.Container}>
         <header className={styles.Header}>
           <b className={styles.HeaderTitle}>{title}</b>
           {desc && <div className={styles.HeaderDesc}>{desc}</div>}
         </header>
-        <div className={styles.Content}>{children}</div>
+        <div className={styles.Content}>
+          {children}
+          {content}
+        </div>
       </div>
     </Dialog>
   );
-}
+};
+
+const FormDialogRef = forwardRef<{ close: () => void }, PropsWithChildren<FormDialogProps>>((props) => {
+  return <FormDialog {...props} />;
+});
 
 FormDialog.OneInputForm = OneInputForm;
+
+export const FormDialogApi = createComponentApi(FormDialogRef);
 
 export default FormDialog;

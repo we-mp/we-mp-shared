@@ -1,15 +1,18 @@
-import { form, Message, MessageProps } from '@cool/cool-ui';
 import { usePersistFn, useMount } from 'cool-hooks';
+import { form, Message, MessageProps } from '@cool/cool-ui';
 import React, { PropsWithChildren, useEffect, useMemo, useState } from 'react';
 
 import services from '../../../../../services';
-import catchAndShowError from '../../libs/catchAndShowError';
 import { IGroupOfficeAccountItem, IGroupOfficeAccountList, IOfficeAccountItem } from '../../models/OfficialAccount';
 
-import SelectorDialog from '../SelectorDialog';
-import ChoseInfo from './Comps/ChoseInfo';
+// Libs
+import catchAndShowError from '../../libs/catchAndShowError';
+
+// Comps
 import Item from './Comps/Item';
 import MenuItem from './Comps/MenuItem';
+import ChoseInfo from './Comps/ChoseInfo';
+import SelectorDialog from '../SelectorDialog';
 
 import styles from './index.module.scss';
 
@@ -20,6 +23,7 @@ function OfficialAccountSelector({
   initialChoseIds = [],
   onSubmit,
   onCancel,
+  onClose,
 }: PropsWithChildren<{
   title?: string;
   initialChoseIds?: number[];
@@ -28,8 +32,10 @@ function OfficialAccountSelector({
   disableLinkChildChoose?: boolean;
   onSubmit?: (choseIds: number[]) => void;
   onCancel?: () => void;
+  onClose?: () => void;
 }>) {
   const [menuChoseIdx, setMenuChoseIdx] = useState(-1);
+  const [visible, setVisible] = useState(true);
   const [choseIds, setChoseIds] = useState<number[]>(initialChoseIds);
   const [state, setState] = useState<IGroupOfficeAccountList>({
     page: 10,
@@ -193,10 +199,6 @@ function OfficialAccountSelector({
     }
   }, [list.length, menuChoseIdx]);
 
-  // useEffect(() => {
-  //   console.log(searchRef.current?.focus);
-  // }, [searchValue]);
-
   useMount(() => {
     initData();
   });
@@ -204,11 +206,13 @@ function OfficialAccountSelector({
   return (
     <SelectorDialog
       title={title}
+      visible={visible}
       dialogProps={{
         style: {
           minWidth: '1040px',
         },
       }}
+      afterClose={onClose}
       headerRight={messageProps && <Message {...messageProps} />}
       aside={
         <ul
@@ -268,7 +272,10 @@ function OfficialAccountSelector({
       onSubmit={() => {
         onSubmit?.(choseIds);
       }}
-      onCancel={onCancel}
+      onCancel={() => {
+        setVisible(false);
+        onCancel?.();
+      }}
     >
       <div className={styles.Selector}>
         <div className={`${styles.ListWrapper} scroll-bar-pretty`}>
