@@ -69,6 +69,14 @@ export default class {
     return res.data;
   }
 
+  async deletePlanEnsure(planId: number, OAId: number) {
+    const res = await request.post('/api/keyword/compulsory/delete', {
+      kid: planId,
+      officialId: OAId,
+    });
+    return res.data;
+  }
+
   async checkPlanSync(OAId: number, OAIds: number[], type: string, planId?: number) {
     const checkObj: {
       officialAccountId: number;
