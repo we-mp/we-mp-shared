@@ -8,7 +8,7 @@ import { useImmerState, usePersistFn } from 'cool-hooks';
 import services from '@/services';
 import catchAndShowError from '../../libs/catchAndShowError';
 
-type IMiniProgramStatus = 'prepare' | 'success' | 'fail';
+type IMiniProgramStatus = 'prepare' | 'success' | 'fail' | 'loading';
 
 interface IMiniProgramExtraItem {
   appid: string;
@@ -42,15 +42,13 @@ const MiniList = ({
 
   const submitLink = usePersistFn(async (appid: string, itemIdx: number) => {
     try {
-      Message.loading({
-        title: '关联小程序中',
-        duration: 0,
+      setMiniExtraList((draft) => {
+        draft[itemIdx].status = 'loading';
       });
       await services.miniProgram.link(officialId, appid);
       setMiniExtraList((draft) => {
         draft[itemIdx].status = 'success';
       });
-      Message.hide();
     } catch (err) {
       const { message } = catchAndShowError(err);
       setMiniExtraList((draft) => {
@@ -74,6 +72,12 @@ const MiniList = ({
               {item.status === 'prepare' && (
                 <Button type="primary" className={styles.MiniLinkBtn} onClick={() => submitLink(item.appid, index)}>
                   点击关联
+                </Button>
+              )}
+
+              {item.status === 'loading' && (
+                <Button loading type="primary" className={styles.MiniLinkBtn}>
+                  关联中
                 </Button>
               )}
 
