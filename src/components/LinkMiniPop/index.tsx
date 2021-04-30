@@ -1,6 +1,6 @@
 import React, { PropsWithChildren, useEffect, useMemo } from 'react';
 import FormDialog from '../FormDialog';
-import { Balloon, Button, Icon } from '@cool/cool-ui';
+import { Balloon, Button, Icon, Message } from '@cool/cool-ui';
 
 import styles from './index.module.scss';
 import { IMiniProgramCheckItem, IMiniProgramCheckResult } from '../../models/MiniProgram';
@@ -42,10 +42,15 @@ const MiniList = ({
 
   const submitLink = usePersistFn(async (appid: string, itemIdx: number) => {
     try {
+      Message.loading({
+        title: '关联小程序中',
+        duration: 0,
+      });
       await services.miniProgram.link(officialId, appid);
       setMiniExtraList((draft) => {
         draft[itemIdx].status = 'success';
       });
+      Message.hide();
     } catch (err) {
       const { message } = catchAndShowError(err);
       setMiniExtraList((draft) => {

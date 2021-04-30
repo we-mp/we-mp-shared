@@ -28,7 +28,7 @@ export default () => {
     let canContinue = true;
     if (err.isAxiosError) {
       const requestErr = err as AxiosError<IResponse<IMiniProgramCheckResult>>;
-      if (requestErr.response) {
+      if (requestErr.response && requestErr.response.data.code === 40019) {
         const { list } = requestErr.response.data.data;
         handleGuide({
           ...extraOptions,
