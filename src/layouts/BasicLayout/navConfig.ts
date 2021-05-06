@@ -99,7 +99,7 @@ const NavList: INavItem[] = [
         child: [
           {
             name: '渠道二维码',
-            path: '/qrcode/list',
+            path: '/qrcode/channel',
             desc: '管理渠道二维码',
             icon: 'qrcode',
           },
