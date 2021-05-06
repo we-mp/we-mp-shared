@@ -139,6 +139,18 @@ const apps = [
       ? ['http://localhost:3081/js/index.js', 'http://localhost:3081/css/index.css']
       : [`${baseUrl}/we_mp_app/js/index.js?ver=${version}`, `${baseUrl}/we_mp_app/css/index.css?ver=${version}`],
   },
+  {
+    path: '/qrcode/channel',
+    title: '渠道二维码',
+    sandbox: true,
+    umd: true,
+    url: isDev
+      ? ['http://localhost:3071/js/index.js', 'http://localhost:3071/css/index.css']
+      : [
+          `${baseUrl}/we_mp_channel_qrcode/js/index.js?ver=${version}`,
+          `${baseUrl}/we_mp_channel_qrcode/css/index.css?ver=${version}`,
+        ],
+  },
 ];
 
 const appConfig: IAppConfig = {

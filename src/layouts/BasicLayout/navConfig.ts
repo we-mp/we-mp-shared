@@ -92,6 +92,19 @@ const NavList: INavItem[] = [
           },
         ],
       },
+      {
+        name: '参数二维码',
+        path: '/qrcode/channel',
+        desc: '',
+        child: [
+          {
+            name: '渠道二维码',
+            path: '/qrcode/list',
+            desc: '管理渠道二维码',
+            icon: 'qrcode',
+          },
+        ],
+      },
     ],
   },
   {
