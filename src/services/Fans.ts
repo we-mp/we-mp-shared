@@ -70,6 +70,7 @@ export default class {
       searchInfos?: IGetFansListSearchInfos;
       sortCode?: EGetFansListSortCode;
       isAsc?: boolean;
+      isTag?: boolean;
       sort?: { [key: string]: 'asc' | 'desc' };
       filter?: {
         followTime: {
@@ -81,6 +82,7 @@ export default class {
   ) {
     let sortCode = extraOptions.sortCode ?? EGetFansListSortCode.SubscribeTime;
     let isAsc = extraOptions.isAsc ?? false;
+    const isTag =  extraOptions.isTag ?? false;
     const searchInfos = [...(extraOptions.searchInfos ?? [])];
 
     if (sort) {
@@ -107,6 +109,7 @@ export default class {
       searchInfos,
       sortCode,
       isAsc,
+      isTag,
     });
     return res.data;
   }
