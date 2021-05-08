@@ -19,6 +19,7 @@ const NavList: INavItem[] = [
     name: '数据中心',
     path: '/data/overview',
     desc: '',
+    icon: 'data-overview',
     layout: PageLayout,
     child: [
       {
@@ -30,9 +31,10 @@ const NavList: INavItem[] = [
     ],
   },
   {
-    name: '公众号助手',
+    name: '公众号设置',
     path: '/reply/keyword',
     desc: '',
+    icon: 'menu',
     layout: OfficialAccountHelperLayout,
     child: [
       {
@@ -67,17 +69,20 @@ const NavList: INavItem[] = [
           },
         ],
       },
+    ],
+  },
+  {
+    name: '粉丝运营',
+    path: '/fans/list',
+    desc: '',
+    icon: 'fan',
+    layout: OfficialAccountHelperLayout,
+    child: [
       {
         name: '粉丝管理',
         path: '/tags/list',
         desc: '',
         child: [
-          {
-            name: '标签管理',
-            path: '/tags/list',
-            desc: '管理粉丝标签',
-            icon: 'tag',
-          },
           {
             name: '粉丝列表',
             path: '/fans/list',
@@ -85,15 +90,15 @@ const NavList: INavItem[] = [
             icon: 'fan',
           },
           {
-            name: '粉丝消息',
-            path: '/fans/message',
-            desc: '与粉丝进行互动',
-            icon: 'message',
+            name: '标签管理',
+            path: '/tags/list',
+            desc: '管理粉丝标签',
+            icon: 'tag',
           },
         ],
       },
       {
-        name: '参数二维码',
+        name: '粉丝营销',
         path: '/qrcode/channel',
         desc: '',
         child: [
@@ -105,12 +110,26 @@ const NavList: INavItem[] = [
           },
         ],
       },
+      {
+        name: '粉丝维系',
+        path: '/qrcode/channel',
+        desc: '',
+        child: [
+          {
+            name: '粉丝消息',
+            path: '/fans/message',
+            desc: '与粉丝进行互动',
+            icon: 'message',
+          },
+        ],
+      },
     ],
   },
   {
     name: '消息推送',
     path: '/message_push/push',
     desc: '',
+    icon: 'push',
     layout: PageLayout,
     child: [
       {
@@ -131,6 +150,7 @@ const NavList: INavItem[] = [
     name: '应用中心',
     desc: '',
     path: '/application/list',
+    icon: 'app',
     layout: PageLayout,
     child: [
       {
@@ -144,6 +164,7 @@ const NavList: INavItem[] = [
   {
     name: '公众号管理',
     desc: '',
+    icon: 'wechat',
     path: '/official_account/list',
     layout: PageLayout,
     child: [

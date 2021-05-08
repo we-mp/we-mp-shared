@@ -7,25 +7,30 @@ $HeaderHeight: 48px;
 }
 
 .NavItemWrapper {
-  padding: 0 24px;
+  padding: 0 24px 4px;
   &:nth-of-type(2) {
     .SubNav {
-      left: (100px * 1 + 24px);
+      left: (100px * 1 + 24px + 16px);
     }
   }
   &:nth-of-type(3) {
     .SubNav {
-      left: (100px * 2 + 36px);
+      left: (100px * 2 + 36px + 16px * 2);
     }
   }
   &:nth-of-type(4) {
     .SubNav {
-      left: (100px * 3 + 36px);
+      left: (100px * 3 + 36px + 16px * 3);
     }
   }
   &:nth-of-type(5) {
     .SubNav {
-      left: (100px * 4 + 36px);
+      left: (100px * 4 + 36px + 16px * 4);
+    }
+  }
+  &:nth-of-type(6) {
+    .SubNav {
+      left: (100px * 5 + 36px + 16px * 5);
     }
   }
 
@@ -37,17 +42,17 @@ $HeaderHeight: 48px;
 }
 
 .NavItem {
-  // display: flex;
+  display: flex;
   // flex-direction: column;
-  // align-items: center;
-  // justify-content: center;
+  align-items: center;
+  justify-content: center;
   font-size: 13px;
   // color: $color-title;
   color: $color-text1-3;
   height: $HeaderHeight;
   cursor: pointer;
   // padding: 0 24px;
-  margin: 0 24px;
+  // margin: 0 24px;
 
   &:hover {
     color: $brand-primary;
@@ -60,6 +65,10 @@ $HeaderHeight: 48px;
   }
 }
 
+.NavItemIcon {
+  display: block;
+  margin: 0 6px 0 0;
+}
 .NavItemName {
   position: relative;
   display: block;
@@ -91,7 +100,8 @@ $HeaderHeight: 48px;
   position: absolute;
   z-index: 0;
   left: 24px;
-  top: $HeaderHeight + 24px;
+  // top: $HeaderHeight + 24px;
+  top: $HeaderHeight + 4px;
   background: #fff;
   border-radius: 6px;
   box-shadow: 0 2px 7px rgba(#000, 0.06);

@@ -65,6 +65,7 @@ function Nav({ activeIdx }: { activeIdx: number }) {
               appHistory.push(`${item.path}`);
             }}
           >
+            <Icon type={item.icon} size={12} className={style.NavItemIcon} />
             <span className={style.NavItemName}>{item.name}</span>
             <i />
           </a>
