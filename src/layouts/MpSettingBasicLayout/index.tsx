@@ -11,7 +11,7 @@ import tokenHelper from '@/libs/token';
 import styles from './index.module.scss';
 import { Message } from '@cool/cool-ui';
 
-function Container(props) {
+function Container(props: PropsWithChildren<{}>) {
   const [query] = useSearchQuery({
     id: -1,
   });

@@ -1,4 +1,5 @@
 import request from '@/libs/request';
+import officialPosition from '../libs/officialPosition';
 import {
   IGroupOfficeAccountItem,
   IGroupOfficeAccountList,
@@ -30,6 +31,9 @@ export default class {
         result.list[itemIdx].officialInfoList = [masterItem, ...result.list[itemIdx].officialInfoList];
       }
     });
+
+    // STEP: 应用自定义排序
+    result.list = officialPosition.getCustomSortResult(result.list);
 
     return result;
   }
