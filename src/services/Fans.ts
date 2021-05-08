@@ -11,6 +11,7 @@ export enum EGetFansListSearchCode {
   Province = 7,
   Country = 8,
   SubscribeTime = 10,
+  SubscribeScene = 15,
 }
 
 export enum EGetFansListSortCode {
