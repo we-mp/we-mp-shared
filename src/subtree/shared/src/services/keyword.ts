@@ -41,24 +41,18 @@ export default class {
   }
 
   async addNewPlan(plan: IGetReplyKeywordsPlan, id: number) {
-    const checkResult = await this.checkMessage([id], plan.replyList);
-
     const res = await request.post('/api/keyword/insert', {
       ...plan,
       targetOfficialAccountId: Number(id),
-      appids: checkResult.data.appids,
     });
 
     return res.data;
   }
 
   async putPlan(plan: IGetReplyKeywordsPlan, id: number) {
-    const checkResult = await this.checkMessage([id], plan.replyList);
-
     const res = await request.put('/api/keyword/update', {
       ...plan,
       targetOfficialAccountId: Number(id),
-      appids: checkResult.data.appids,
     });
 
     return res.data;
@@ -72,6 +66,14 @@ export default class {
       },
     });
 
+    return res.data;
+  }
+
+  async deletePlanEnsure(planId: number, OAId: number) {
+    const res = await request.post('/api/keyword/compulsory/delete', {
+      kid: planId,
+      officialId: OAId,
+    });
     return res.data;
   }
 
