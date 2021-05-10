@@ -162,14 +162,14 @@ const NavList: INavItem[] = [
     ],
   },
   {
-    name: '公众号管理',
+    name: '系统管理',
     desc: '',
-    icon: 'wechat',
+    icon: 'material',
     path: '/official_account/list',
     layout: PageLayout,
     child: [
       {
-        name: '公众号列表',
+        name: '公众号管理',
         path: '/official_account/list',
         desc: '支持分组和自动同步',
         icon: 'wechat',

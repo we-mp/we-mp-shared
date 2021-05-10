@@ -7,30 +7,35 @@ $HeaderHeight: 48px;
 }
 
 .NavItemWrapper {
-  padding: 0 24px 4px;
+  padding: 0 16px 4px;
+  &:nth-of-type(1) {
+    .SubNav {
+      left: 16px;
+    }
+  }
   &:nth-of-type(2) {
     .SubNav {
-      left: (100px * 1 + 24px + 16px);
+      left: (74px * 1 + 16px + 32px);
     }
   }
   &:nth-of-type(3) {
     .SubNav {
-      left: (100px * 2 + 36px + 16px * 2);
+      left: (74px * 1 + 88px * 1 + 16px + 32px * 2); // 第一个宽度 + 第二个宽度(比较长) + 左边距 + 前2个左右边距
     }
   }
   &:nth-of-type(4) {
     .SubNav {
-      left: (100px * 3 + 36px + 16px * 3);
+      left: (74px * 2 + 88px * 1 + 16px + 32px * 3);
     }
   }
   &:nth-of-type(5) {
     .SubNav {
-      left: (100px * 4 + 36px + 16px * 4);
+      left: (74px * 3 + 88px * 1 + 16px + 32px * 4);
     }
   }
   &:nth-of-type(6) {
     .SubNav {
-      left: (100px * 5 + 36px + 16px * 5);
+      left: (74px * 4 + 88px * 1 + 16px + 32px * 5);
     }
   }
 
@@ -46,7 +51,7 @@ $HeaderHeight: 48px;
   // flex-direction: column;
   align-items: center;
   justify-content: center;
-  font-size: 13px;
+  font-size: 14px;
   // color: $color-title;
   color: $color-text1-3;
   height: $HeaderHeight;
