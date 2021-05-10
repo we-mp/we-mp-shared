@@ -1,5 +1,6 @@
 import { Button, form } from '@cool/cool-ui';
 import React, { useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { Wechat } from 'wechat-mp-specs/typings/message';
 import Emoji from '../../Emoji';
 
 import { messageFormStoreState, messageFormStoreDispatcher, InsertMode } from '../store';
@@ -128,6 +129,15 @@ export default ({ item, itemIdx, insertMode }: { itemIdx: number; item: IMessage
                   <Button key={insertItem}>
                     <PopInsert insertType="miniProgram" onInsert={handleInsert}>
                       小程序
+                    </PopInsert>
+                  </Button>
+                );
+
+              case 'interactiveLink':
+                return (
+                  <Button key={insertItem}>
+                    <PopInsert insertType="interactiveLink" onInsert={handleInsert}>
+                      互动链
                     </PopInsert>
                   </Button>
                 );
