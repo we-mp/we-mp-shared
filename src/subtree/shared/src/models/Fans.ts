@@ -21,6 +21,10 @@ export interface IFansItem {
   unionid: string;
   /** 上次活跃时间 */
   lastTime: number;
+  /** 总活跃天数 */
+  activityDay: number;
+  /** 近30天活跃天数 */
+  recent30: number;
 }
 
 export interface IFansMessageItem {
