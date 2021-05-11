@@ -10,7 +10,6 @@ import { IGroupOfficeAccountList } from '@/subtree/shared/src/models/OfficialAcc
 import useScroll from './hooks/useScroll';
 import useController from './hooks/useController';
 import useOfficialId from '@/hooks/useAppOfficialId';
-import useDrag from '@/subtree/shared/src/hooks/useDrag';
 
 // Comps
 import Controller from './comps/Controller';
@@ -19,7 +18,6 @@ import GroupSection from './comps/GroupSection';
 import styles from './index.module.scss';
 
 const Tab = ({ activeId }: { activeId: number }) => {
-  const { setPosition } = useDrag();
   const {
     listScrollRef,
     isReachLeft,
@@ -42,7 +40,7 @@ const Tab = ({ activeId }: { activeId: number }) => {
 
   const initData = usePersistFn(async () => {
     const res = await services.groupOfficial.getList({ hideEmptyGroup: true });
-    setState(setPosition(res));
+    setState(res);
   });
 
   const handleReloadTab = usePersistFn(() => {
