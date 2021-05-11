@@ -1,6 +1,5 @@
 import { Icon } from '@cool/cool-ui';
 import queryString from 'querystring';
-import { useMount } from 'cool-hooks';
 import { event } from '@ice/stark-data';
 import React, { PropsWithChildren, useEffect, useState } from 'react';
 
@@ -32,7 +31,7 @@ const Aside = ({ navList, activeId }: { navList: INavItem[]; activeId: number })
   }, [location.pathname, navList]);
 
   return (
-    <div className={styles.Aside}>
+    <div className={`${styles.Aside}`}>
       {navList.map((item, itemIdx) => (
         <div className={styles.MenuArticle} key={item.name}>
           <b className={styles.MenuArticleName}>{item.name}</b>
@@ -66,14 +65,12 @@ const Aside = ({ navList, activeId }: { navList: INavItem[]; activeId: number })
 
 function OfficialAccountHelper({ children, navList }: PropsWithChildren<Props>) {
   const [activeId, setActiveId] = useState(-1);
-  const officialAccountDispatcher = officialAccountStore.useDispatcher();
 
   useEffect(() => {
     const { id } = queryString.parse(location.search.replace('?', ''));
     setActiveId(Number(id));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [location.search]);
-
 
   return (
     <div className={styles.Layout}>
