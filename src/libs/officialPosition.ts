@@ -36,36 +36,47 @@ class OfficialPosition {
 
     const configList: IOfficialAccountPosition[] = JSON.parse(configs);
 
-    // STEP: 根据位置创建
-    result = list.map((item) => {
-      const currentConfig = configList.find((configItem) => configItem.id === item.id);
-      if (!currentConfig) return item;
+    result = configList.map((item) => {
+      const currentItem = list.find((listItem) => listItem.id === item.id) as IGroupOfficeAccountItem;
+      if (!currentItem) return currentItem;
 
       // 根据配置修改位置
       let officialInfoList: IOfficeAccountItem[] = [];
 
       // 存在主号
-      const masterIdx = item.officialInfoList.findIndex((officialItem) => officialItem.isMaster);
+      const masterIdx = currentItem.officialInfoList.findIndex((officialItem) => officialItem.isMaster);
       if (masterIdx >= 0) {
-        officialInfoList.unshift(item.officialInfoList.splice(masterIdx, 1)[0]);
+        officialInfoList.unshift(currentItem.officialInfoList.splice(masterIdx, 1)[0]);
       }
 
       // 遍历配置表
-      currentConfig.list.forEach((configItem) => {
-        const idx = item.officialInfoList.findIndex((officialItem) => officialItem.id === configItem);
+      item.list.forEach((configItem) => {
+        const idx = currentItem.officialInfoList.findIndex((officialItem) => officialItem.id === configItem);
         if (idx < 0) return;
-        officialInfoList.push(item.officialInfoList.splice(idx, 1)[0]);
+        officialInfoList.push(currentItem.officialInfoList.splice(idx, 1)[0]);
       });
 
-      officialInfoList = officialInfoList.concat(item.officialInfoList);
+      officialInfoList = officialInfoList.concat(currentItem.officialInfoList);
 
       return {
-        ...item,
+        ...currentItem,
         officialInfoList,
       };
     });
 
     return result;
+  }
+
+  updateGroupPosition(currentIdx: number, targetIdx: number) {
+    const configs = this.getCurrentConfig;
+    if (!configs) return;
+
+    const configList: IOfficialAccountPosition[] = JSON.parse(configs);
+    const tempConfig = configList[currentIdx];
+    configList[currentIdx] = configList[targetIdx];
+    configList[targetIdx] = tempConfig;
+
+    this.updateLocalStorageConfig(configList);
   }
 
   updatePosition({ currentId, targetId, isLeft }: { currentId: number; targetId: number; isLeft: boolean }) {
@@ -127,8 +138,19 @@ class OfficialPosition {
     if (!configs) return;
 
     const configList: IOfficialAccountPosition[] = JSON.parse(configs);
-    const tempList = JSON.parse(JSON.stringify(list)) as IGroupOfficeAccountItem[];
+    const rawList = JSON.parse(JSON.stringify(list)) as IGroupOfficeAccountItem[];
 
+    // 按照旧组排序更新List
+    let tempList: IGroupOfficeAccountItem[] = [];
+    configList.forEach((item) => {
+      const resultIdx = rawList.findIndex((rawListItem) => rawListItem.id === item.id);
+      if (resultIdx < 0 || item.id === 0) return;
+
+      tempList.push(rawList.splice(resultIdx, 1)[0]);
+    });
+    tempList = tempList.concat(rawList);
+
+    // 根据List修正分组排序
     const newConfigList = tempList.map((item) => {
       const currentConfig = configList.find((configItem) => configItem.id === item.id);
       if (!currentConfig) {
