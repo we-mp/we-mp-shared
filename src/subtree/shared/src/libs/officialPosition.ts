@@ -1,4 +1,6 @@
+import services from '@/services';
 import { IGroupOfficeAccountItem, IOfficeAccountItem } from '../models/OfficialAccount';
+import catchAndShowError from './catchAndShowError';
 
 export interface IOfficialAccountPosition {
   id: number;
@@ -8,11 +10,11 @@ export interface IOfficialAccountPosition {
 const key = 'officialPositionConfig';
 
 class OfficialPosition {
-  getCustomSortResult(list: IGroupOfficeAccountItem[]) {
+  async getCustomSortResult(list: IGroupOfficeAccountItem[]) {
     let result: IGroupOfficeAccountItem[] = JSON.parse(JSON.stringify(list));
 
     // STEP: 获取配置表
-    let configs = this.getCurrentConfig;
+    let configs = await this.getPositionConfig();
 
     // STEP: 没有config => 创建
     if (!configs) {
@@ -76,7 +78,7 @@ class OfficialPosition {
     configList[currentIdx] = configList[targetIdx];
     configList[targetIdx] = tempConfig;
 
-    this.updateLocalStorageConfig(configList);
+    this.setCurrentConfig(configList);
   }
 
   updatePosition({ currentId, targetId, isLeft }: { currentId: number; targetId: number; isLeft: boolean }) {
@@ -95,15 +97,38 @@ class OfficialPosition {
     temp.push(currentId);
     configList[targetGroupIdx].list = temp.concat(tempList);
 
-    this.updateLocalStorageConfig(configList);
+    this.setCurrentConfig(configList);
   }
 
   private get getCurrentConfig() {
     return localStorage.getItem(key);
   }
 
-  private updateLocalStorageConfig(configList: IOfficialAccountPosition[]) {
+  private setCurrentConfig(configList: IOfficialAccountPosition[], extraOptions: { needSave?: boolean } = {}) {
+    const needSave = extraOptions.needSave ?? true;
     localStorage.setItem(key, JSON.stringify(configList));
+
+    if (!needSave) return;
+    this.savePositionConfig(configList);
+  }
+
+  private async getPositionConfig() {
+    try {
+      const { data: result } = await services.groupOfficial.getPositionConfig();
+      this.setCurrentConfig(result.list, { needSave: false });
+      return JSON.stringify(result.list);
+    } catch (err) {
+      catchAndShowError(err);
+      return null;
+    }
+  }
+
+  private async savePositionConfig(configList: IOfficialAccountPosition[]) {
+    try {
+      await services.groupOfficial.savePositionConfig(configList);
+    } catch (err) {
+      catchAndShowError(err);
+    }
   }
 
   private createConfig(list: IGroupOfficeAccountItem[]) {
@@ -111,7 +136,7 @@ class OfficialPosition {
       id: item.id,
       list: item.officialInfoList.map((officialItem) => officialItem.id),
     }));
-    this.updateLocalStorageConfig(configList);
+    this.setCurrentConfig(configList);
   }
 
   private findOfficialIdx(currentId: number) {
@@ -176,7 +201,7 @@ class OfficialPosition {
       };
     });
 
-    this.updateLocalStorageConfig(newConfigList);
+    this.setCurrentConfig(newConfigList);
   }
 }
 
