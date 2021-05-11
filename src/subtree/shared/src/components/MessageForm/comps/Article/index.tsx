@@ -3,7 +3,7 @@ import React, { FC, useContext, useMemo } from 'react';
 import { Wechat } from 'wechat-mp-specs/typings/message';
 import type { RadioProps } from '@alifd/next/types/radio';
 
-import { messageFormStoreState, messageFormStoreDispatcher, InsertMode } from '../../store';
+import { messageFormStoreState, messageFormStoreDispatcher, InsertMode, EInsertModeType } from '../../store';
 
 // Comps
 import News from '../News';
@@ -22,7 +22,19 @@ const Article: FC<{
   item: Wechat.Message.IMessageItem;
   radioProps?: RadioProps;
   insertMode?: InsertMode;
-}> = ({ item, itemIdx, radioProps = {}, insertMode = ['emoji', 'nickname', 'date', 'link', 'miniprogram'] }) => {
+}> = ({
+  item,
+  itemIdx,
+  radioProps = {},
+  insertMode = [
+    EInsertModeType.EMOJI,
+    EInsertModeType.NICKNAME,
+    EInsertModeType.DATE,
+    EInsertModeType.LINK,
+    EInsertModeType.MINIPROGRAM,
+    EInsertModeType.INTERACTIVE_LINK,
+  ],
+}) => {
   const { isPreview, typeOptions } = useContext(messageFormStoreState);
   const {
     onPutItem,

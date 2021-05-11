@@ -4,11 +4,20 @@ import React, { createContext, PropsWithChildren, useMemo } from 'react';
 import { IImageManagerProps } from '../ImageManager';
 import { IOfficialAccountCommonMiniProgramItem } from '../../models/OfficialAccount';
 import { IMpNewsManagerProps } from '../MpNewsManager';
+import { Wechat } from 'wechat-mp-specs/typings/message';
 
 type IMessageItem = Wechat.Message.IMessageItem;
 
-type InsertModeType = 'emoji' | 'nickname' | 'date' | 'link' | 'miniprogram';
-export type InsertMode = InsertModeType[];
+export enum EInsertModeType {
+  EMOJI = 'emoji',
+  NICKNAME = 'nickname',
+  DATE = 'date',
+  LINK = 'link',
+  MINIPROGRAM = 'miniprogram',
+  INTERACTIVE_LINK = 'interactiveLink',
+}
+
+export type InsertMode = EInsertModeType[];
 
 interface IStoreState {
   /** 是否可预览状态 */

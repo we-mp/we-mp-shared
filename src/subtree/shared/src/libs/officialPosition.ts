@@ -1,0 +1,161 @@
+import { IGroupOfficeAccountItem, IOfficeAccountItem } from '../models/OfficialAccount';
+
+export interface IOfficialAccountPosition {
+  id: number;
+  list: number[];
+}
+
+const key = 'officialPositionConfig';
+
+class OfficialPosition {
+  getCustomSortResult(list: IGroupOfficeAccountItem[]) {
+    let result: IGroupOfficeAccountItem[] = JSON.parse(JSON.stringify(list));
+
+    // STEP: 获取配置表
+    let configs = this.getCurrentConfig;
+
+    // STEP: 没有config => 创建
+    if (!configs) {
+      this.createConfig(list);
+    }
+
+    // STEP: 获取配置表
+    configs = this.getCurrentConfig;
+    if (!configs) {
+      return list;
+    }
+
+    // STEP: 同步配置表 当分组变换的时候
+    this.syncConfig(list);
+
+    // STEP: 获取配置表
+    configs = this.getCurrentConfig;
+    if (!configs) {
+      return list;
+    }
+
+    const configList: IOfficialAccountPosition[] = JSON.parse(configs);
+
+    // STEP: 根据位置创建
+    result = list.map((item) => {
+      const currentConfig = configList.find((configItem) => configItem.id === item.id);
+      if (!currentConfig) return item;
+
+      // 根据配置修改位置
+      let officialInfoList: IOfficeAccountItem[] = [];
+
+      // 存在主号
+      const masterIdx = item.officialInfoList.findIndex((officialItem) => officialItem.isMaster);
+      if (masterIdx >= 0) {
+        officialInfoList.unshift(item.officialInfoList.splice(masterIdx, 1)[0]);
+      }
+
+      // 遍历配置表
+      currentConfig.list.forEach((configItem) => {
+        const idx = item.officialInfoList.findIndex((officialItem) => officialItem.id === configItem);
+        if (idx < 0) return;
+        officialInfoList.push(item.officialInfoList.splice(idx, 1)[0]);
+      });
+
+      officialInfoList = officialInfoList.concat(item.officialInfoList);
+
+      return {
+        ...item,
+        officialInfoList,
+      };
+    });
+
+    return result;
+  }
+
+  updatePosition({ currentId, targetId, isLeft }: { currentId: number; targetId: number; isLeft: boolean }) {
+    const configs = this.getCurrentConfig;
+    if (!configs) return;
+    const configList: IOfficialAccountPosition[] = JSON.parse(configs);
+
+    // 删除原来的位置信息
+    const [currentGroupIdx, currentIdx] = this.findOfficialIdx(currentId);
+    configList[currentGroupIdx].list.splice(currentIdx, 1);
+
+    // 填补目标位置信息
+    const [targetGroupIdx, targetIdx] = this.findOfficialIdx(targetId);
+    const tempList = JSON.parse(JSON.stringify(configList[targetGroupIdx])).list;
+    const temp = tempList.splice(0, isLeft ? targetIdx : targetIdx + 1);
+    temp.push(currentId);
+    configList[targetGroupIdx].list = temp.concat(tempList);
+
+    this.updateLocalStorageConfig(configList);
+  }
+
+  private get getCurrentConfig() {
+    return localStorage.getItem(key);
+  }
+
+  private updateLocalStorageConfig(configList: IOfficialAccountPosition[]) {
+    localStorage.setItem(key, JSON.stringify(configList));
+  }
+
+  private createConfig(list: IGroupOfficeAccountItem[]) {
+    const configList = list.map((item) => ({
+      id: item.id,
+      list: item.officialInfoList.map((officialItem) => officialItem.id),
+    }));
+    this.updateLocalStorageConfig(configList);
+  }
+
+  private findOfficialIdx(currentId: number) {
+    const configs = this.getCurrentConfig;
+    let groupIdx = -1;
+    let idx = -1;
+    if (configs) {
+      const configList: IOfficialAccountPosition[] = JSON.parse(configs);
+      for (let i = 0, len = configList.length; i < len; i += 1) {
+        const resultIdx = configList[i].list.findIndex((item) => item === currentId);
+        if (resultIdx > -1) {
+          groupIdx = i;
+          idx = resultIdx;
+          break;
+        }
+      }
+    }
+
+    return [groupIdx, idx];
+  }
+
+  private syncConfig(list: IGroupOfficeAccountItem[]) {
+    const configs = this.getCurrentConfig;
+    if (!configs) return;
+
+    const configList: IOfficialAccountPosition[] = JSON.parse(configs);
+    const tempList = JSON.parse(JSON.stringify(list)) as IGroupOfficeAccountItem[];
+
+    const newConfigList = tempList.map((item) => {
+      const currentConfig = configList.find((configItem) => configItem.id === item.id);
+      if (!currentConfig) {
+        return {
+          id: item.id,
+          list: item.officialInfoList.map((officialItem) => officialItem.id),
+        };
+      }
+
+      let resultList: number[] = [];
+
+      currentConfig.list.forEach((configItem) => {
+        const idx = item.officialInfoList.findIndex((officialItem) => officialItem.id === configItem);
+        if (idx < 0) return;
+        resultList.push(item.officialInfoList.splice(idx, 1)[0].id);
+      });
+
+      resultList = resultList.concat(item.officialInfoList.map((officialItem) => officialItem.id));
+
+      return {
+        id: item.id,
+        list: resultList,
+      };
+    });
+
+    this.updateLocalStorageConfig(newConfigList);
+  }
+}
+
+export default new OfficialPosition();
