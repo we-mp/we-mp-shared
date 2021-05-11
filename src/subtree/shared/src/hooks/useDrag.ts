@@ -23,14 +23,11 @@ export default () => {
     position: '',
   });
 
-  function resetDragStartInfo() {
+  function resetDragInfo() {
     setDragStartInfo({
       groupId: -1,
       id: -1,
     });
-  }
-
-  function resetDragEndInfo() {
     setDragEndInfo({
       groupId: -1,
       id: -1,
@@ -55,37 +52,46 @@ export default () => {
 
   const handleDragEnd = usePersistFn(
     (
-      onMoveTo: (targetGroupId: number, id: number) => void,
-      onMoveOut: (groupId: number, officialIds: number[]) => void,
+      onMoveTo: (groupId: number, id: number) => void,
+      onMoveOut: (groupId: number, ids: number[]) => void,
       onResetConfig: () => void,
     ) => {
-      if (dragEndInfo.position === '') return;
+      const { groupId: currentGroupId, id: currentId } = dragStartInfo;
+      const { groupId: targetGroupId, id: targetId, position: targetPosition } = dragEndInfo;
 
-      if (dragStartInfo.groupId === dragEndInfo.groupId) {
-        officialPosition.updatePosition({
-          currentId: dragStartInfo.id,
-          targetId: dragEndInfo.id,
-          isLeft: dragEndInfo.position === 'left',
-        });
-        resetDragStartInfo();
-        resetDragEndInfo();
+      if (targetPosition === '') {
+        if (targetGroupId > 0 && targetGroupId !== currentGroupId) {
+          onMoveTo(targetGroupId, currentId);
+        } else if (targetGroupId === 0) {
+          onMoveOut(targetGroupId, [currentId]);
+        }
         onResetConfig();
         return;
       }
 
-      if (dragEndInfo.groupId > 0) {
-        onMoveTo(dragEndInfo.groupId, dragStartInfo.id);
+      if (currentGroupId === targetGroupId) {
+        officialPosition.updatePosition({
+          currentId,
+          targetId,
+          isLeft: targetPosition === 'left',
+        });
+        resetDragInfo();
+        onResetConfig();
+        return;
+      }
+
+      if (targetGroupId > 0) {
+        onMoveTo(targetGroupId, currentId);
       } else {
-        onMoveOut(dragStartInfo.groupId, [dragStartInfo.id]);
+        onMoveOut(currentGroupId, [currentId]);
       }
 
       officialPosition.updatePosition({
-        currentId: dragStartInfo.id,
-        targetId: dragEndInfo.id,
-        isLeft: dragEndInfo.position === 'left',
+        currentId,
+        targetId,
+        isLeft: targetPosition === 'left',
       });
-      resetDragStartInfo();
-      resetDragEndInfo();
+      resetDragInfo();
     },
   );
 
