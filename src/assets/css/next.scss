@@ -111,6 +111,23 @@
   }
 }
 
+// Select
+.next-search-with-menu {
+  .next-select {
+    &:nth-of-type(1) {
+      .next-input {
+        border-radius: 4px 0 0 4px;
+      }
+    }
+    &:nth-of-type(2) {
+      .next-input {
+        border-left: none;
+        border-radius: 0 4px 4px 0;
+      }
+    }
+  }
+}
+
 // TimePicker
 .next-time-picker2-menu:not(:last-child) {
   border-right: 1px solid $color-line1-1 !important;
@@ -376,10 +393,18 @@
 // Icon
 @font-face {
   font-family: 'next'; /* Project id 2413764 */
-  src: url('//at.alicdn.com/t/font_2413764_pmn3pyem97.woff2?t=1620293093912') format('woff2'),
-    url('//at.alicdn.com/t/font_2413764_pmn3pyem97.woff?t=1620293093912') format('woff'),
-    url('//at.alicdn.com/t/font_2413764_pmn3pyem97.ttf?t=1620293093912') format('truetype');
+  src: url('//at.alicdn.com/t/font_2413764_tyoc60e70nd.woff2?t=1620632316848') format('woff2'),
+    url('//at.alicdn.com/t/font_2413764_tyoc60e70nd.woff?t=1620632316848') format('woff'),
+    url('//at.alicdn.com/t/font_2413764_tyoc60e70nd.ttf?t=1620632316848') format('truetype');
 }
+
+.next-icon-material {
+  &:before {
+    font-family: 'next';
+    content: '\e674';
+  }
+}
+
 .next-icon-qrcode {
   &:before {
     font-family: 'next';
