@@ -41,7 +41,25 @@
     "@alifd/validate" "^1.2.0"
     prop-types "^15.5.8"
 
-"@alifd/next@^1.22.24", "@alifd/next@^1.x", "@alifd/next@~1.22.x":
+"@alifd/next@^1.22.25":
+  version "1.22.25"
+  resolved "https://registry.nlark.com/@alifd/next/download/@alifd/next-1.22.25.tgz#65a5a510564d008633098124d94924f9c1216698"
+  integrity sha1-ZaWlEFZNAIYzCYEk2Ukk+cEhZpg=
+  dependencies:
+    "@alifd/field" "~1.4.1"
+    "@alifd/validate" "~1.2.0"
+    babel-runtime "^6.26.0"
+    classnames "^2.2.3"
+    dayjs "^1.9.6"
+    hoist-non-react-statics "^2.1.0"
+    lodash.clonedeep "^4.5.0"
+    prop-types "^15.6.0"
+    react-lifecycles-compat "^3.0.4"
+    react-transition-group "^2.2.1"
+    resize-observer-polyfill "^1.5.1"
+    shallow-element-equals "^1.0.1"
+
+"@alifd/next@^1.x", "@alifd/next@~1.22.x":
   version "1.22.24"
   resolved "https://registry.nlark.com/@alifd/next/download/@alifd/next-1.22.24.tgz#53a830321f08f756d38e9deb709add915ed22de4"
   integrity sha1-U6gwMh8I91bTjp3rcJrdkV7SLeQ=
@@ -1922,10 +1940,10 @@
   resolved "https://registry.nlark.com/@types/q/download/@types/q-1.5.4.tgz#15925414e0ad2cd765bfef58842f7e26a7accb24"
   integrity sha1-FZJUFOCtLNdlv+9YhC9+JqesyyQ=
 
-"@types/react-dom@^17.0.3":
-  version "17.0.3"
-  resolved "https://registry.npm.taobao.org/@types/react-dom/download/@types/react-dom-17.0.3.tgz#7fdf37b8af9d6d40127137865bb3fff8871d7ee1"
-  integrity sha1-f983uK+dbUAScTeGW7P/+IcdfuE=
+"@types/react-dom@^17.0.4":
+  version "17.0.4"
+  resolved "https://registry.nlark.com/@types/react-dom/download/@types/react-dom-17.0.4.tgz#d65159a847aca2a0fc87a7544a2f8fece8754d04"
+  integrity sha1-1lFZqEesoqD8h6dUSi+P7Oh1TQQ=
   dependencies:
     "@types/react" "*"
 
