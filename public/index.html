@@ -4,36 +4,25 @@
 <head>
   <meta charset="utf-8" />
   <meta http-equiv="x-ua-compatible" content="ie=edge,chrome=1" />
-  <meta http-equiv="x-ua-compatible" content="IE=EmulateIE9" />
   <meta name="renderer" content="webkit" />
   <meta name="viewport" content="width=device-width" />
-  <!-- [if IE8]>
-  <script>
-    window.isIEBrowser = true;
-    console.log(234)
-  </script>
-  <![endif] -->
-  <!-- [if !IE]>
-  <script>
-    window.isIEBrowser = false;
-    console.log(090)
-  </script>
-  <![endif] -->
-  <script>
-    console.log(window.isIEBrowser)
-    // if (!window.isIEBrowser) {
-    //   window.location.replace(window.location.origin)
-    // }
-  </script>
   <title>公众号管理</title>
+  <script>
+    function upgradeBrowser() {
+      var isIEBrowser = (!!window.ActiveXObject || "ActiveXObject" in window);
+      if (!isIEBrowser) return;
+      window.open('/upgrade.html', '_self')
+    }
+    upgradeBrowser();
+  </script>
 </head>
 
 <body>
   <div id="icestark-container"></div>
-  <scrip src="https://cdn.bootcdn.net/ajax/libs/raven.js/3.26.2/raven.min.js" crossorigin="anonymous"></scrip>
-  <scrip>
+  <script src="https://cdn.bootcdn.net/ajax/libs/raven.js/3.26.2/raven.min.js" crossorigin="anonymous"></script>
+  <script>
     Raven.config('https://aa88bba1d4fe4cbcab6e369f2f3a959c@sentry.airdropin.com/17').install();
-  </scrip>
+  </script>
 </body>
 
 </html>
