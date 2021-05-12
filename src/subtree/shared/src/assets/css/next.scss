@@ -390,6 +390,17 @@
   }
 }
 
+.next-tabs-height-100 {
+  height: 100%;
+  .next-tabs-content {
+    height: 100%;
+  }
+
+  .next-tabs-tabpane {
+    height: 100%;
+  }
+}
+
 // Icon
 @font-face {
   font-family: 'next'; /* Project id 2413764 */
