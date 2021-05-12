@@ -142,11 +142,17 @@ const PlanPushTime = ({ val, item, type }: { val: number; item: IPushPlanItem; t
     >
       {type === 'loop' ? (
         <>
-          {dateText.isPrev ? dayjs(val).format('YYYY/MM/DD HH:mm') : '-'}
-          {dateText.isPrev && (
-            <p style={{ opacity: 0.5, margin: '2px 0 -2px', transform: 'scale(0.95)', transformOrigin: '0 50%' }}>
-              {dateText.text}
-            </p>
+          {val === 0 ? (
+            '-'
+          ) : (
+            <>
+              {dateText.isPrev ? dayjs(val).format('YYYY/MM/DD HH:mm') : '-'}
+              {dateText.isPrev && (
+                <p style={{ opacity: 0.5, margin: '2px 0 -2px', transform: 'scale(0.95)', transformOrigin: '0 50%' }}>
+                  {dateText.text}
+                </p>
+              )}
+            </>
           )}
         </>
       ) : (
