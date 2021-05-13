@@ -30,6 +30,8 @@ export interface IPushPlanItem {
   createTime: number;
   /** 推送时间  */
   pushTime: number;
+  /** 上次推送时间 */
+  lastTime: number;
   /** 下次推送时间 */
   nextTime: number;
   /** 推送对象类型 */
@@ -255,6 +257,7 @@ export default class PlanModel {
       name: '',
       targetType: 'all',
       pushTime: 0,
+      lastTime: 0,
       createTime: 0,
       id: -1,
       accruedNum: 0,

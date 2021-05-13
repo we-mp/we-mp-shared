@@ -1,6 +1,6 @@
 import React, { PropsWithChildren, useEffect, useMemo } from 'react';
 import FormDialog from '../FormDialog';
-import { Balloon, Button, Icon } from '@cool/cool-ui';
+import { Balloon, Button, Icon, Message } from '@cool/cool-ui';
 
 import styles from './index.module.scss';
 import { IMiniProgramCheckItem, IMiniProgramCheckResult } from '../../models/MiniProgram';
@@ -8,7 +8,7 @@ import { useImmerState, usePersistFn } from 'cool-hooks';
 import services from '@/services';
 import catchAndShowError from '../../libs/catchAndShowError';
 
-type IMiniProgramStatus = 'prepare' | 'success' | 'fail';
+type IMiniProgramStatus = 'prepare' | 'success' | 'fail' | 'loading';
 
 interface IMiniProgramExtraItem {
   appid: string;
@@ -42,6 +42,9 @@ const MiniList = ({
 
   const submitLink = usePersistFn(async (appid: string, itemIdx: number) => {
     try {
+      setMiniExtraList((draft) => {
+        draft[itemIdx].status = 'loading';
+      });
       await services.miniProgram.link(officialId, appid);
       setMiniExtraList((draft) => {
         draft[itemIdx].status = 'success';
@@ -69,6 +72,12 @@ const MiniList = ({
               {item.status === 'prepare' && (
                 <Button type="primary" className={styles.MiniLinkBtn} onClick={() => submitLink(item.appid, index)}>
                   点击关联
+                </Button>
+              )}
+
+              {item.status === 'loading' && (
+                <Button loading type="primary" className={styles.MiniLinkBtn}>
+                  关联中
                 </Button>
               )}
 
@@ -142,7 +151,7 @@ export default ({
         <>
           本次提交内容中包含部分未关联的小程序，需要手动进行关联
           <div />
-          注意：由于微信限制，每个公众号每月只能绑定3个不同主体小程序
+          注意：由于微信限制，每个公众号最多且每月只能绑定3个不同主体小程序
         </>
       }
       okProps={{

@@ -11,6 +11,8 @@ export enum EGetFansListSearchCode {
   Province = 7,
   Country = 8,
   SubscribeTime = 10,
+  TagIdList = 14,
+  SubscribeScene = 15,
 }
 
 export enum EGetFansListSortCode {
@@ -38,7 +40,15 @@ export enum EGetFansListSortCode {
 export type IGetFansListSearchInfos = Array<
   | { msg: string; code: EGetFansListSearchCode }
   | { code: EGetFansListSearchCode.SubscribeTime; startTime: number; endTime: number; msg: string }
+  | IGetFansListSearchTagIds
 >;
+
+export interface IGetFansListSearchTagIds {
+  code: EGetFansListSearchCode.TagIdList;
+  msg: string;
+  isContain: boolean;
+  tagIds: number[];
+}
 
 const sortKeyToSortCode = (sortKey: string) => {
   return {
@@ -68,6 +78,7 @@ export default class {
       searchInfos?: IGetFansListSearchInfos;
       sortCode?: EGetFansListSortCode;
       isAsc?: boolean;
+      isTag?: boolean;
       sort?: { [key: string]: 'asc' | 'desc' };
       filter?: {
         followTime: {
@@ -79,6 +90,7 @@ export default class {
   ) {
     let sortCode = extraOptions.sortCode ?? EGetFansListSortCode.SubscribeTime;
     let isAsc = extraOptions.isAsc ?? false;
+    const isTag = extraOptions.isTag ?? false;
     const searchInfos = [...(extraOptions.searchInfos ?? [])];
 
     if (sort) {
@@ -105,6 +117,7 @@ export default class {
       searchInfos,
       sortCode,
       isAsc,
+      isTag,
     });
     return res.data;
   }
