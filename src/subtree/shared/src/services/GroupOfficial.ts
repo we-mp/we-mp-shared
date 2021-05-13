@@ -1,4 +1,5 @@
 import request from '@/libs/request';
+import officialPosition, { IOfficialAccountPosition } from '../libs/officialPosition';
 import {
   IGroupOfficeAccountItem,
   IGroupOfficeAccountList,
@@ -9,11 +10,6 @@ export default class {
   async getList({ hideEmptyGroup }: { hideEmptyGroup?: boolean } = {}) {
     const res = await request.get<IResponse<IGroupOfficeAccountList>>('/api/group_official/page?page=0&page_size=100');
     const result: IGroupOfficeAccountList = res.data.data;
-
-    // STEP: 按需删除数组
-    if (hideEmptyGroup) {
-      result.list = result.list.filter((item) => item.officialInfoList.length);
-    }
 
     // 临时兼容影子组
     // STEP: 找出组里面的masterId
@@ -31,7 +27,19 @@ export default class {
       }
     });
 
-    return result;
+    // STEP: 应用自定义排序
+
+    let customResultList = await officialPosition.getCustomSortResult(result.list);
+
+    // STEP: 按需删除数组
+    if (hideEmptyGroup) {
+      customResultList = customResultList.filter((item) => item.officialInfoList.length);
+    }
+
+    return {
+      ...result,
+      list: customResultList,
+    };
   }
 
   async getGroupInfoById(id: number) {
@@ -105,5 +113,17 @@ export default class {
     }
 
     return officialIds;
+  }
+
+  async savePositionConfig(list: IOfficialAccountPosition[]) {
+    const res = await request.post('/api/group_official/position/save', {
+      list,
+    });
+    return res.data;
+  }
+
+  async getPositionConfig() {
+    const res = await request.get<IResponse<{ list: IOfficialAccountPosition[] }>>('/api/group_official/position/get');
+    return res.data;
   }
 }

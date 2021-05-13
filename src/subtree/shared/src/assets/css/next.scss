@@ -111,6 +111,23 @@
   }
 }
 
+// Select
+.next-search-with-menu {
+  .next-select {
+    &:nth-of-type(1) {
+      .next-input {
+        border-radius: 4px 0 0 4px;
+      }
+    }
+    &:nth-of-type(2) {
+      .next-input {
+        border-left: none;
+        border-radius: 0 4px 4px 0;
+      }
+    }
+  }
+}
+
 // TimePicker
 .next-time-picker2-menu:not(:last-child) {
   border-right: 1px solid $color-line1-1 !important;
@@ -373,15 +390,37 @@
   }
 }
 
+.next-tabs-height-100 {
+  height: 100%;
+  .next-tabs-content {
+    height: 100%;
+  }
+
+  .next-tabs-tabpane {
+    height: 100%;
+  }
+}
+
 // Icon
 @font-face {
-  font-family: 'next'; /* project id 2413764 */
-  src: url('//at.alicdn.com/t/font_2413764_dv1d9v90yie.eot');
-  src: url('//at.alicdn.com/t/font_2413764_dv1d9v90yie.eot?#iefix') format('embedded-opentype'),
-    url('//at.alicdn.com/t/font_2413764_dv1d9v90yie.woff2') format('woff2'),
-    url('//at.alicdn.com/t/font_2413764_dv1d9v90yie.woff') format('woff'),
-    url('//at.alicdn.com/t/font_2413764_dv1d9v90yie.ttf') format('truetype'),
-    url('//at.alicdn.com/t/font_2413764_dv1d9v90yie.svg#next') format('svg');
+  font-family: 'next'; /* Project id 2413764 */
+  src: url('//at.alicdn.com/t/font_2413764_tyoc60e70nd.woff2?t=1620632316848') format('woff2'),
+    url('//at.alicdn.com/t/font_2413764_tyoc60e70nd.woff?t=1620632316848') format('woff'),
+    url('//at.alicdn.com/t/font_2413764_tyoc60e70nd.ttf?t=1620632316848') format('truetype');
+}
+
+.next-icon-material {
+  &:before {
+    font-family: 'next';
+    content: '\e674';
+  }
+}
+
+.next-icon-qrcode {
+  &:before {
+    font-family: 'next';
+    content: '\e804';
+  }
 }
 
 .next-icon-copy-to {

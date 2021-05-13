@@ -13,8 +13,9 @@
 .Aside {
   flex-shrink: 0;
   width: 180px;
-  height: calc(100% - 16px);
-  max-height: 390px;
+  // height: calc(100% - 16px);
+  // max-height: 300px;
+  height: max-content;
   margin: 8px 0 8px 16px;
   padding: 8px 0 0 0;
   border: 1px solid $color-fill1-3;
@@ -22,7 +23,7 @@
   border-radius: 8px;
   box-shadow: 0 2px 4px rgba(#00000c, 0.04);
   overflow: hidden;
-  overflow-y: scroll;
+  overflow-y: auto;
 }
 
 .MenuArticle {
