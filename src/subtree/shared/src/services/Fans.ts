@@ -40,7 +40,15 @@ export enum EGetFansListSortCode {
 export type IGetFansListSearchInfos = Array<
   | { msg: string; code: EGetFansListSearchCode }
   | { code: EGetFansListSearchCode.SubscribeTime; startTime: number; endTime: number; msg: string }
+  | IGetFansListSearchTagIds
 >;
+
+export interface IGetFansListSearchTagIds {
+  code: EGetFansListSearchCode.TagIdList;
+  msg: string;
+  isContain: boolean;
+  tagIds: number[];
+}
 
 const sortKeyToSortCode = (sortKey: string) => {
   return {
@@ -82,7 +90,7 @@ export default class {
   ) {
     let sortCode = extraOptions.sortCode ?? EGetFansListSortCode.SubscribeTime;
     let isAsc = extraOptions.isAsc ?? false;
-    const isTag =  extraOptions.isTag ?? false;
+    const isTag = extraOptions.isTag ?? false;
     const searchInfos = [...(extraOptions.searchInfos ?? [])];
 
     if (sort) {
