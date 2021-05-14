@@ -9,11 +9,23 @@
   <title>公众号管理</title>
   <script>
     function upgradeBrowser() {
+      var ua = navigator.userAgent.toLowerCase();
       var isIEBrowser = (!!window.ActiveXObject || "ActiveXObject" in window);
-      if (!isIEBrowser) return;
+      if (isIEBrowser) {
+        window.open('/upgrade.html', '_self')
+        return;
+      }
+
+      if (ua.indexOf('chrome') < 0) return;
+
+      var chromeVersion = ua.match(/chrome\/[\d.]+/gi)[0].replace('chrome/', '');
+      var mainVersion = Number(chromeVersion.substr(0, 2))
+      console.log(mainVersion)
+      if (mainVersion >= 55) return;
       window.open('/upgrade.html', '_self')
     }
     upgradeBrowser();
+
   </script>
 </head>
 
