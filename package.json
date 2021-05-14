@@ -10,7 +10,7 @@
     "@ice/stark-data": "^0.1.2",
     "@icedesign/container": "^1.x",
     "@types/react": "^17.0.5",
-    "@types/react-dom": "^17.0.4",
+    "@types/react-dom": "^17.0.5",
     "axios": "^0.21.1",
     "build-plugin-fusion": "^0.1.15",
     "classnames": "^2.3.1",

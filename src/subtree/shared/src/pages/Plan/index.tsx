@@ -5,7 +5,12 @@ import { useImmerState, useMount, usePersistFn, useSearchQuery, useUpdateEffect 
 import { Pagination, Button, Table, Dialog, Balloon, Divider, Icon } from '@cool/cool-ui';
 
 import services from '@/services';
-import { IPushPlanList, IPushPlanItem, IPushPlanItemTypeWithAll } from '@/subtree/shared/src/models/PushPlan';
+import {
+  IPushPlanList,
+  IPushPlanItem,
+  IPushPlanItemTypeWithAll,
+  IPushPlanItemType,
+} from '@/subtree/shared/src/models/PushPlan';
 
 // Libs
 import catchAndShowError from '@/subtree/shared/src/libs/catchAndShowError';
@@ -137,11 +142,17 @@ const PlanPushTime = ({ val, item, type }: { val: number; item: IPushPlanItem; t
     >
       {type === 'loop' ? (
         <>
-          {dateText.isPrev ? dayjs(val).format('YYYY/MM/DD HH:mm') : '-'}
-          {dateText.isPrev && (
-            <p style={{ opacity: 0.5, margin: '2px 0 -2px', transform: 'scale(0.95)', transformOrigin: '0 50%' }}>
-              {dateText.text}
-            </p>
+          {val === 0 ? (
+            '-'
+          ) : (
+            <>
+              {dateText.isPrev ? dayjs(val).format('YYYY/MM/DD HH:mm') : '-'}
+              {dateText.isPrev && (
+                <p style={{ opacity: 0.5, margin: '2px 0 -2px', transform: 'scale(0.95)', transformOrigin: '0 50%' }}>
+                  {dateText.text}
+                </p>
+              )}
+            </>
           )}
         </>
       ) : (
@@ -397,13 +408,21 @@ export default function Plan() {
           />
           <Table.Column title="公众号" dataIndex="officialAccountList" width={150} cell={PlanOfficialAccountList} />
           <Table.Column title="创建时间" dataIndex="createTime" cell={PlanCreateTime} />
-          <Table.Column
-            title={`${query.type === 'loop' ? '上次' : ''}推送时间`}
-            dataIndex="pushTime"
-            cell={(val, itemIdx, item) => (
-              <PlanPushTime {...{ val, item, type: query.type as IPushPlanItemTypeWithAll }} />
-            )}
-          />
+          {query.type === 'loop' ? (
+            <Table.Column
+              title="上次推送时间"
+              dataIndex="lastTime"
+              cell={(val, itemIdx, item) => <PlanPushTime {...{ val, item, type: query.type as IPushPlanItemType }} />}
+            />
+          ) : (
+            <Table.Column
+              title="推送时间"
+              dataIndex="pushTime"
+              cell={(val, itemIdx, item) => (
+                <PlanPushTime {...{ val, item, type: query.type as IPushPlanItemTypeWithAll }} />
+              )}
+            />
+          )}
           {query.type === 'loop' && (
             <Table.Column title="下次推送时间" dataIndex="nextTime" cell={PlanNextTime} sortable />
           )}

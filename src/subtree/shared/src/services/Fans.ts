@@ -1,6 +1,10 @@
 /* eslint-disable @typescript-eslint/indent */
-import request from '@/libs/request';
+import { Wechat } from 'wechat-mp-specs/typings/message';
+
 import { IFansItem, IFansMessageItem } from '../models/Fans';
+
+// Libs
+import request from '@/libs/request';
 
 export enum EGetFansListSearchCode {
   ID = 1,
@@ -38,9 +42,28 @@ export enum EGetFansListSortCode {
 }
 
 export type IGetFansListSearchInfos = Array<
-  | { msg: string; code: EGetFansListSearchCode }
-  | { code: EGetFansListSearchCode.SubscribeTime; startTime: number; endTime: number; msg: string }
+  { msg: string; code: EGetFansListSearchCode } | IGetFansListSearchFollowTime | IGetFansListSearchTagIds
 >;
+
+export interface IGetFansListSearchFollowTime {
+  code: EGetFansListSearchCode.SubscribeTime;
+  startTime: number;
+  endTime: number;
+  msg: string;
+}
+
+export interface IGetFansListSearchTagIds {
+  code: EGetFansListSearchCode.TagIdList;
+  msg: string;
+  isContain: boolean;
+  tagIds: number[];
+}
+
+interface IGetFanListPayload {
+  pageSize?: number;
+  searchInfos?: IGetFansListSearchInfos;
+  sort?: { [key: string]: 'asc' | 'desc' };
+}
 
 const sortKeyToSortCode = (sortKey: string) => {
   return {
@@ -57,49 +80,14 @@ export default class {
     return res.data;
   }
 
-  async getList(
-    officialId: number,
-    page = 0,
-    {
-      pageSize,
-      sort,
-      filter,
-      ...extraOptions
-    }: {
-      pageSize?: number;
-      searchInfos?: IGetFansListSearchInfos;
-      sortCode?: EGetFansListSortCode;
-      isAsc?: boolean;
-      isTag?: boolean;
-      sort?: { [key: string]: 'asc' | 'desc' };
-      filter?: {
-        followTime: {
-          start: number;
-          end: number;
-        };
-      };
-    } = {},
-  ) {
-    let sortCode = extraOptions.sortCode ?? EGetFansListSortCode.SubscribeTime;
-    let isAsc = extraOptions.isAsc ?? false;
-    const isTag =  extraOptions.isTag ?? false;
-    const searchInfos = [...(extraOptions.searchInfos ?? [])];
-
+  async getList(officialId: number, page = 0, { pageSize, sort, searchInfos }: IGetFanListPayload = {}) {
+    // STEP: 排序
+    let sortCode = EGetFansListSortCode.SubscribeTime;
+    let isAsc = false;
     if (sort) {
       const key = Object.keys(sort)[0];
       isAsc = sort[key] === 'asc';
       sortCode = sortKeyToSortCode(key) ?? sortCode;
-    }
-
-    if (filter) {
-      if (filter.followTime.start) {
-        searchInfos.push({
-          code: EGetFansListSearchCode.SubscribeTime,
-          startTime: filter.followTime.start / 1000,
-          endTime: filter.followTime.end / 1000,
-          msg: '',
-        });
-      }
     }
 
     const res = await request.post<IResponse<IFansItem>>('/api/fans/page', {
@@ -109,7 +97,7 @@ export default class {
       searchInfos,
       sortCode,
       isAsc,
-      isTag,
+      isTag: searchInfos && searchInfos.findIndex((item) => item.code === EGetFansListSearchCode.TagIdList) > -1,
     });
     return res.data;
   }
