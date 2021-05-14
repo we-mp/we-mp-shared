@@ -172,7 +172,7 @@ function Container() {
   const [navActiveIdx, setNavActiveIdx] = useState(0);
 
   useMount(() => {
-    window.scrollTo({ top: 0 });
+    window.scrollTo(0, 0);
   });
 
   return (

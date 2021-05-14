@@ -13,6 +13,7 @@ import './index.scss';
 import { IMpNewsManagerApi, IMpNewsManagerProps } from '@/subtree/shared/src/components/MpNewsManager';
 import OfficialAccountStore from '@/subtree/shared/src/store/OfficialAccount';
 import { IOfficialAccountExtraItem } from '@/subtree/shared/src/models/OfficialAccount';
+import { EInsertModeType } from '@/subtree/shared/src/components/MessageForm/store';
 
 const { Input } = form;
 
@@ -84,7 +85,13 @@ export default () => {
         <MessageForm
           isPreview={!storeState.isEditing}
           limitCount={1}
-          insertMode={['emoji', 'date', 'link', 'miniprogram']}
+          insertMode={[
+            EInsertModeType.EMOJI,
+            EInsertModeType.DATE,
+            EInsertModeType.LINK,
+            EInsertModeType.MINIPROGRAM,
+            EInsertModeType.INTERACTIVE_LINK,
+          ]}
           typeOptions={MESSAGE_FORM_TYPE_OPTIONS}
           miniProgramList={[]}
           messageList={[storeState.postState.message]}
