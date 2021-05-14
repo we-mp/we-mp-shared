@@ -16,6 +16,7 @@ import Controller from './comps/Controller';
 import GroupSection from './comps/GroupSection';
 
 import styles from './index.module.scss';
+import GlobalEvents from '@/subtree/shared/src/libs/globalEvents';
 
 const Tab = ({ activeId }: { activeId: number }) => {
   const {
@@ -45,6 +46,10 @@ const Tab = ({ activeId }: { activeId: number }) => {
 
   const handleReloadTab = usePersistFn(() => {
     initData();
+  });
+
+  const goOfficial = usePersistFn((id: number) => {
+    GlobalEvents.invokeChildHistory({ path: `?id=${id}` });
   });
 
   // STEP: 设置默认公众号id
@@ -89,7 +94,7 @@ const Tab = ({ activeId }: { activeId: number }) => {
                 item={item}
                 isGroup={item.id === 0 && state.list.length === 1}
                 onTabItemTap={(e, id) => {
-                  setOfficialId(id);
+                  goOfficial(id);
                   handleScrollSome(e.clientX);
                 }}
               />
