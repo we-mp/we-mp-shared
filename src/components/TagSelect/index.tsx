@@ -1,5 +1,5 @@
 import { Button, form, Menu } from '@cool/cool-ui';
-import React from 'react';
+import React, { useMemo, useState } from 'react';
 
 import styles from './index.module.scss';
 import FormDialogStyles from '@/subtree/shared/src/components/FormDialog/index.module.scss';
@@ -28,6 +28,19 @@ function TagSelect({
   onCreateTag: () => void;
   onModeChange: (mode: 'add' | 'delete') => void;
 }) {
+  const [searchLabel, setSearchLabel] = useState('');
+
+  const hasSearchResult = useMemo(() => {
+    let result = false;
+    for (let i = 0, len = tagList.length; i < len; i += 1) {
+      if (tagList[i].label.indexOf(searchLabel) > -1) {
+        result = true;
+        break;
+      }
+    }
+    return result;
+  }, [searchLabel, tagList]);
+
   const onSelectChange = usePersistFn((checked: boolean, value: number) => {
     const tempIds = JSON.parse(JSON.stringify(selectTagsIds)) as number[];
     if (checked) {
@@ -108,17 +121,22 @@ function TagSelect({
           }}
           value={selectTagsIds}
           dataSource={tagList}
+          searchValue={searchLabel}
           popupContent={
             <Menu style={{ maxHeight: 260, overflow: 'auto' }}>
               {tagList.map((item) => {
                 return (
-                  <Menu.Item key={item.label}>
+                  <Menu.Item
+                    key={item.label}
+                    style={{ display: item.label.indexOf(searchLabel) > -1 ? 'block' : 'none' }}
+                  >
                     <Checkbox
                       style={{ display: 'block' }}
                       value={item.value}
                       checked={selectTagsIds.findIndex((selectItem) => selectItem === item.value) > -1}
                       onChange={(checked) => {
                         onSelectChange(checked, item.value);
+                        setSearchLabel('');
                       }}
                     >
                       {item.label}
@@ -126,10 +144,15 @@ function TagSelect({
                   </Menu.Item>
                 );
               })}
+              {(tagList.length <= 0 || !hasSearchResult) && <Menu.Item>无选项</Menu.Item>}
             </Menu>
           }
           onRemove={(item: { label: string; value: number }) => {
             onSelectChange(false, item.value);
+            setSearchLabel('');
+          }}
+          onSearch={(value) => {
+            setSearchLabel(value);
           }}
         />
       </div>
