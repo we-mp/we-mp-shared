@@ -1,17 +1,15 @@
-import { Button, form, Menu } from '@cool/cool-ui';
-import React, { useMemo, useState } from 'react';
+import { Button, form } from '@cool/cool-ui';
+import React from 'react';
 
 import styles from './index.module.scss';
 import FormDialogStyles from '@/subtree/shared/src/components/FormDialog/index.module.scss';
-import { usePersistFn } from 'ahooks';
-import { Checkbox } from '@alifd/next';
+import SelectMultiple from '../SelectMultiple';
 
 function TagSelect({
   userList = [],
   mode,
   tagList,
   initialTagsIds = [],
-  selectTagsIds = [],
   onTargetTagsIdsChange,
   onCreateTag,
   onModeChange,
@@ -23,37 +21,10 @@ function TagSelect({
   mode: 'add' | 'delete';
   tagList: Array<{ value: number; label: string }>;
   initialTagsIds: number[];
-  selectTagsIds: number[];
   onTargetTagsIdsChange: (ids: number[]) => void;
   onCreateTag: () => void;
   onModeChange: (mode: 'add' | 'delete') => void;
 }) {
-  const [searchLabel, setSearchLabel] = useState('');
-
-  const hasSearchResult = useMemo(() => {
-    let result = false;
-    for (let i = 0, len = tagList.length; i < len; i += 1) {
-      if (tagList[i].label.indexOf(searchLabel) > -1) {
-        result = true;
-        break;
-      }
-    }
-    return result;
-  }, [searchLabel, tagList]);
-
-  const onSelectChange = usePersistFn((checked: boolean, value: number) => {
-    const tempIds = JSON.parse(JSON.stringify(selectTagsIds)) as number[];
-    if (checked) {
-      tempIds.push(value);
-    } else {
-      tempIds.splice(
-        tempIds.findIndex((item) => item === value),
-        1,
-      );
-    }
-    onTargetTagsIdsChange(tempIds);
-  });
-
   return (
     <>
       <div className={FormDialogStyles.Form} style={{ margin: 0 }}>
@@ -108,52 +79,15 @@ function TagSelect({
             + 新建标签
           </Button>
         </div>
-        <form.Select
+        <SelectMultiple
           size="large"
-          mode="multiple"
-          showSearch
           style={{ width: '100%' }}
           placeholder="请选择标签"
           className="mt1n mb1n"
+          showSearch
           defaultValue={initialTagsIds}
-          menuProps={{
-            hasSelectedIcon: false,
-          }}
-          value={selectTagsIds}
           dataSource={tagList}
-          searchValue={searchLabel}
-          popupContent={
-            <Menu style={{ maxHeight: 260, overflow: 'auto' }}>
-              {tagList.map((item) => {
-                return (
-                  <Menu.Item
-                    key={item.label}
-                    style={{ display: item.label.indexOf(searchLabel) > -1 ? 'block' : 'none' }}
-                  >
-                    <Checkbox
-                      style={{ display: 'block' }}
-                      value={item.value}
-                      checked={selectTagsIds.findIndex((selectItem) => selectItem === item.value) > -1}
-                      onChange={(checked) => {
-                        onSelectChange(checked, item.value);
-                        setSearchLabel('');
-                      }}
-                    >
-                      {item.label}
-                    </Checkbox>
-                  </Menu.Item>
-                );
-              })}
-              {(tagList.length <= 0 || !hasSearchResult) && <Menu.Item>无选项</Menu.Item>}
-            </Menu>
-          }
-          onRemove={(item: { label: string; value: number }) => {
-            onSelectChange(false, item.value);
-            setSearchLabel('');
-          }}
-          onSearch={(value) => {
-            setSearchLabel(value);
-          }}
+          onChange={onTargetTagsIdsChange}
         />
       </div>
     </>
