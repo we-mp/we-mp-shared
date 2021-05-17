@@ -1,17 +1,15 @@
-import { Button, form, Menu } from '@cool/cool-ui';
+import { Button, form } from '@cool/cool-ui';
 import React from 'react';
 
 import styles from './index.module.scss';
 import FormDialogStyles from '@/subtree/shared/src/components/FormDialog/index.module.scss';
-import { usePersistFn } from 'ahooks';
-import { Checkbox } from '@alifd/next';
+import SelectMultiple from '../SelectMultiple';
 
 function TagSelect({
   userList = [],
   mode,
   tagList,
   initialTagsIds = [],
-  selectTagsIds = [],
   onTargetTagsIdsChange,
   onCreateTag,
   onModeChange,
@@ -23,24 +21,10 @@ function TagSelect({
   mode: 'add' | 'delete';
   tagList: Array<{ value: number; label: string }>;
   initialTagsIds: number[];
-  selectTagsIds: number[];
   onTargetTagsIdsChange: (ids: number[]) => void;
   onCreateTag: () => void;
   onModeChange: (mode: 'add' | 'delete') => void;
 }) {
-  const onSelectChange = usePersistFn((checked: boolean, value: number) => {
-    const tempIds = JSON.parse(JSON.stringify(selectTagsIds)) as number[];
-    if (checked) {
-      tempIds.push(value);
-    } else {
-      tempIds.splice(
-        tempIds.findIndex((item) => item === value),
-        1,
-      );
-    }
-    onTargetTagsIdsChange(tempIds);
-  });
-
   return (
     <>
       <div className={FormDialogStyles.Form} style={{ margin: 0 }}>
@@ -95,42 +79,15 @@ function TagSelect({
             + 新建标签
           </Button>
         </div>
-        <form.Select
+        <SelectMultiple
           size="large"
-          mode="multiple"
-          showSearch
           style={{ width: '100%' }}
           placeholder="请选择标签"
           className="mt1n mb1n"
+          showSearch
           defaultValue={initialTagsIds}
-          menuProps={{
-            hasSelectedIcon: false,
-          }}
-          value={selectTagsIds}
           dataSource={tagList}
-          popupContent={
-            <Menu style={{ maxHeight: 260, overflow: 'auto' }}>
-              {tagList.map((item) => {
-                return (
-                  <Menu.Item key={item.label}>
-                    <Checkbox
-                      style={{ display: 'block' }}
-                      value={item.value}
-                      checked={selectTagsIds.findIndex((selectItem) => selectItem === item.value) > -1}
-                      onChange={(checked) => {
-                        onSelectChange(checked, item.value);
-                      }}
-                    >
-                      {item.label}
-                    </Checkbox>
-                  </Menu.Item>
-                );
-              })}
-            </Menu>
-          }
-          onRemove={(item: { label: string; value: number }) => {
-            onSelectChange(false, item.value);
-          }}
+          onChange={onTargetTagsIdsChange}
         />
       </div>
     </>

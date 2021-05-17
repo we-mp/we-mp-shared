@@ -10,17 +10,22 @@ import formStyles from '../../assets/css/form.module.scss';
 export default (props: IMessageFormProps) => {
   const AddArticleBtnVisible = useMemo(() => {
     let visible = true;
-
     if (props.isPreview) {
       visible = false;
     }
-
-    if (props.limitCount && props.messageList.length >= props.limitCount) {
+    if (props.limitCount === 1) {
       visible = false;
     }
-
     return visible;
-  }, [props.isPreview, props.limitCount, props.messageList.length]);
+  }, [props.isPreview, props.limitCount]);
+
+  const AddArticleBtnDisabled = useMemo(() => {
+    let disabled = false;
+    if (props.limitCount && props.limitCount > 1 && props.messageList.length >= props.limitCount) {
+      disabled = true;
+    }
+    return disabled;
+  }, [props.limitCount, props.messageList.length]);
 
   return (
     <div className="mt2n">
@@ -32,16 +37,21 @@ export default (props: IMessageFormProps) => {
             key={itemIdx}
             itemIdx={itemIdx}
             insertMode={props.insertMode}
+            maxTextLength={props.maxTextLength}
             radioProps={props.radioProps}
           />
         ))}
 
         <button
-          className={formStyles.AddArticleBtn}
+          className={`${formStyles.AddArticleBtn} ${AddArticleBtnDisabled ? formStyles.AddArticleBtnDisabled : ''}`}
           style={{
             display: AddArticleBtnVisible ? 'block' : 'none',
           }}
-          onClick={props.onAddItem}
+          disabled={AddArticleBtnDisabled}
+          onClick={() => {
+            if (AddArticleBtnDisabled) return;
+            props.onAddItem();
+          }}
         >
           + 新增推送内容
         </button>
