@@ -1,0 +1,62 @@
+.Article {
+  border: 1px solid $color-fill1-3;
+  padding: 24px;
+  border-radius: 6px;
+  margin: 16px 0;
+  box-shadow: 0 5px 15px rgba(#000, 0.03);
+  background: #fff;
+}
+
+.ArticleFooter {
+  display: flex;
+  justify-content: flex-end;
+  margin: 24px 0 0 0;
+  position: relative;
+  @include hairline(top, #e7e8e9);
+}
+
+// Select - 文本状态
+.SelectText {
+  background-color: transparent;
+}
+
+.SelectTextLabel {
+  padding-left: 0;
+  padding-right: 0;
+  border: none;
+  color: $color-text1-5 !important;
+}
+
+// Input - 文本状态
+.InputText {
+  padding-left: 0;
+  padding-right: 0;
+  background-color: transparent;
+  border: none;
+}
+
+.InputTextInput {
+  color: $color-text1-4 !important;
+}
+
+.AddArticleBtn {
+  border: 1px solid $color-brand1-6;
+  border-radius: 6px;
+  color: $color-brand1-6;
+  text-align: center;
+  width: 100%;
+  font-size: 14px;
+  line-height: 40px;
+  font-weight: 500;
+  background: transparent;
+  cursor: pointer;
+  &:hover {
+    opacity: 0.8;
+  }
+}
+
+.AddArticleBtnDisabled {
+  border: 1px solid $color-text1-1;
+  color: $color-text1-1;
+  cursor: not-allowed;
+}
