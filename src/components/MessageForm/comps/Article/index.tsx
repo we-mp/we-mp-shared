@@ -22,6 +22,7 @@ const Article: FC<{
   item: Wechat.Message.IMessageItem;
   radioProps?: RadioProps;
   insertMode?: InsertMode;
+  maxTextLength?: number;
 }> = ({
   item,
   itemIdx,
@@ -34,23 +35,18 @@ const Article: FC<{
     EInsertModeType.MINIPROGRAM,
     EInsertModeType.INTERACTIVE_LINK,
   ],
+  maxTextLength = undefined,
 }) => {
   const { isPreview, typeOptions } = useContext(messageFormStoreState);
-  const {
-    onPutItem,
-    onDeleteItem,
-    onChooseImage,
-    onChooseMpNews,
-    onTypeChange,
-    onMoveUpItem,
-    onMoveDownItem,
-  } = useContext(messageFormStoreDispatcher);
+  const { onPutItem, onDeleteItem, onChooseImage, onChooseMpNews, onTypeChange, onMoveUpItem, onMoveDownItem } =
+    useContext(messageFormStoreDispatcher);
 
   const Form = useMemo(() => {
     const baseProps = {
       itemIdx,
       isPreview,
       insertMode,
+      maxTextLength,
       onPutItem,
     };
 
