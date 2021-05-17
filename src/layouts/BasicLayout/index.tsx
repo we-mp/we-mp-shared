@@ -1,4 +1,5 @@
-import { useMount } from 'react-use';
+import { Message } from '@cool/cool-ui';
+import { useUnmount, useMount } from 'cool-hooks';
 import React, { PropsWithChildren, useState } from 'react';
 
 import officialAccountStore from '@/subtree/shared/src/store/OfficialAccount';
@@ -23,6 +24,10 @@ export default (props: PropsWithChildren<{}>) => {
     tokenHelper.initToken().then(() => {
       setHasInitToken(true);
     });
+  });
+
+  useUnmount(() => {
+    Message.hide();
   });
 
   return (
