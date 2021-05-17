@@ -39,7 +39,7 @@
     "eslint": "eslint --cache --ext .js,.jsx,.ts,.tsx ./",
     "eslint:fix": "npm run eslint -- --fix",
     "stylelint": "stylelint \"**/*.{css,scss,less}\"",
-    "pull:base": "git subtree pull --prefix=src/subtree/shared https://e.coding.net/frontend-git/we-mp/we-mp-shared.git master --squash"
+    "pull:base": "git subtree add --prefix=src/subtree/shared https://e.coding.net/frontend-git/we-mp/we-mp-shared.git master --squash"
   },
   "engines": {
     "node": ">=8.0.0"
