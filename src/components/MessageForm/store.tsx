@@ -3,8 +3,21 @@ import React, { createContext, PropsWithChildren, useMemo } from 'react';
 
 import { IImageManagerProps } from '../ImageManager';
 import { IOfficialAccountCommonMiniProgramItem } from '../../models/OfficialAccount';
+import { IMpNewsManagerProps } from '../MpNewsManager';
+import { Wechat } from 'wechat-mp-specs/typings/message';
 
 type IMessageItem = Wechat.Message.IMessageItem;
+
+export enum EInsertModeType {
+  EMOJI = 'emoji',
+  NICKNAME = 'nickname',
+  DATE = 'date',
+  LINK = 'link',
+  MINIPROGRAM = 'miniprogram',
+  INTERACTIVE_LINK = 'interactiveLink',
+}
+
+export type InsertMode = EInsertModeType[];
 
 interface IStoreState {
   /** 是否可预览状态 */
@@ -19,6 +32,7 @@ interface IStoreDispatcher {
   onAddItem: () => void;
   onPutItem: <T extends IMessageItem>(itemIdx: number, item: T) => void;
   onDeleteItem: (itemIdx: number) => void;
+  onChooseMpNews: (callback: IMpNewsManagerProps['onItemTap']) => void;
   onChooseImage: (callback: IImageManagerProps['onItemTap']) => void;
   onTypeChange: (itemIdx: number, value: Wechat.Message.IMessageItem['msgType']) => void;
   onMoveUpItem: (itemIdx: number) => void;
@@ -28,6 +42,8 @@ interface IStoreDispatcher {
 export interface IMessageFormProps extends IStoreDispatcher, IStoreState {
   messageList: Wechat.Message.IMessageItem[];
   radioProps?: GroupProps;
+  limitCount?: number;
+  insertMode?: InsertMode;
 }
 
 export const messageFormStoreState = createContext<IStoreState>({
@@ -40,6 +56,7 @@ export const messageFormStoreDispatcher = createContext<IStoreDispatcher>({
   onPutItem: () => {},
   onDeleteItem: () => {},
   onChooseImage: () => {},
+  onChooseMpNews: () => {},
   onTypeChange: () => {},
   onAddItem: () => {},
   onMoveUpItem: () => {},
@@ -56,6 +73,7 @@ export default ({
   onDeleteItem,
   onTypeChange,
   onChooseImage,
+  onChooseMpNews,
   onMoveUpItem,
   onMoveDownItem,
 }: PropsWithChildren<IMessageFormProps>) => {
@@ -72,12 +90,13 @@ export default ({
       onPutItem,
       onDeleteItem,
       onChooseImage,
+      onChooseMpNews,
       onTypeChange,
       onAddItem,
       onMoveUpItem,
       onMoveDownItem,
     };
-  }, [onPutItem, onDeleteItem, onChooseImage, onTypeChange, onAddItem, onMoveUpItem, onMoveDownItem]);
+  }, [onPutItem, onDeleteItem, onChooseImage, onChooseMpNews, onTypeChange, onAddItem, onMoveUpItem, onMoveDownItem]);
 
   return (
     <messageFormStoreState.Provider value={storeState}>

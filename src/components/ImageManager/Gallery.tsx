@@ -5,7 +5,6 @@ import services from '@/services';
 import { IMediaImageItem, IMediaImageResData } from '../../models/Media';
 
 import style from './Gallery.module.scss';
-import { Message } from '@cool/cool-ui';
 import catchAndShowError from '../../libs/catchAndShowError';
 
 interface IGalleryProps {
@@ -104,7 +103,7 @@ export default forwardRef(
     });
 
     return (
-      <div className={style.Gallery} ref={scrollRef}>
+      <div className={`${style.Gallery} scroll-bar-pretty`} ref={scrollRef}>
         <ul className={style.GalleryList}>
           {state.list.map((item) => (
             <li

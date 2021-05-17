@@ -1,11 +1,16 @@
+import { message } from 'we-chat-mp-ui';
+
+import { Wechat } from 'wechat-mp-specs/typings/message';
 import { useImmerState, useMount, useLatest, useScroll, useUpdateEffect } from 'cool-hooks';
 import React, { forwardRef, PropsWithChildren, RefObject, useImperativeHandle, useCallback } from 'react';
 
 import services from '@/services';
 
-import style from './Gallery.module.scss';
+// Libs
 import catchAndShowError from '../../libs/catchAndShowError';
-import { message } from 'we-chat-mp-ui';
+
+import style from './Gallery.module.scss';
+import { Loading } from '@cool/cool-ui';
 
 interface IGalleryProps {
   officialAccountId: number;
@@ -28,6 +33,7 @@ export default forwardRef(
     }>,
   ) => {
     const [state, setState] = useImmerState<IPage<Wechat.Message.IMessageMpNewsItem>>(LIST_DEFAULT);
+    const [isLoading, setIsLoading] = useImmerState(false);
     const stateRef = useLatest(state);
     const scrollRef = React.useRef(null);
     const { isReachBottom } = useScroll(scrollRef);
@@ -35,12 +41,15 @@ export default forwardRef(
     const loadMoreData = useCallback(
       async (page = 0, pageSize = 20) => {
         let res = LIST_DEFAULT;
+        setIsLoading(() => true);
         try {
-          res = await services.media.getGraphicList(officialAccountId, page, {
+          res = await services.media.getMpNewsList(officialAccountId, page, {
             pageSize,
           });
         } catch (err) {
           catchAndShowError(err);
+        } finally {
+          setIsLoading(() => false);
         }
 
         setState((draft) => {
@@ -62,7 +71,7 @@ export default forwardRef(
           res = null;
         });
       },
-      [officialAccountId, setState],
+      [officialAccountId, setIsLoading, setState],
     );
 
     async function reloadData() {
@@ -86,21 +95,29 @@ export default forwardRef(
     });
 
     return (
-      <div className={style.Gallery} ref={scrollRef}>
-        <ul className={style.GalleryList}>
-          {state.list.map((item) => (
-            <li
-              key={item.id}
-              className={style.GalleryItem}
-              onClick={() => {
-                onItemTap && onItemTap(item);
-              }}
-            >
-              <message.Dispatcher item={item} />
-            </li>
-          ))}
-        </ul>
-      </div>
+      <Loading
+        style={{ display: 'block', height: '100%' }}
+        className="next-loading-full next-loading-clickable next-loading-opacity-60"
+        visible={isLoading}
+      >
+        <div className={`${style.Gallery}`}>
+          <div className={`${style.GalleryScroll} scroll-bar-pretty`} ref={scrollRef}>
+            <ul className={style.GalleryList} style={{ columnGap: state.list.length > 2 ? '0px' : 'normal' }}>
+              {state.list.map((item) => (
+                <li
+                  key={item.data.mediaId}
+                  style={{ display: 'inline-block', verticalAlign: 'top', transform: 'scale(0.96)' }}
+                  onClick={() => {
+                    onItemTap && onItemTap(item);
+                  }}
+                >
+                  <message.MpNews list={item.data.articles} className={style.GalleryItem} />
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </Loading>
     );
   },
 );

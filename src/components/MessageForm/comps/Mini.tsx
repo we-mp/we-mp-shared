@@ -30,6 +30,19 @@ export default ({
     };
   }, [isPreview]);
 
+  const miniPagePathTipsVisible = useMemo(() => {
+    let visible = false;
+
+    if (item.msgType === 'miniProgramPage' && item.data.pagePath) {
+      const len = item.data.pagePath.length;
+      if (len > 0 && item.data.pagePath.substring(len - 5) === '.html') {
+        visible = true;
+      }
+    }
+
+    return visible;
+  }, [item.data.pagePath, item.msgType]);
+
   function handleChange(key: keyof IMessageItem['data'], val: string) {
     onPutItem<IMessageItem>(itemIdx, {
       ...item,
@@ -95,8 +108,17 @@ export default ({
           showSearch
           value={item.data.appid}
           placeholder="请选择小程序appId，需先关联小程序"
-          onChange={(val) => {
-            handleChange('appid', val);
+          onChange={(miniAppid) => {
+            const miniItem = miniProgramList.find((miniProgramItem) => miniProgramItem.appid === miniAppid);
+            onPutItem<IMessageItem>(itemIdx, {
+              ...item,
+              data: {
+                ...item.data,
+                appid: miniItem?.appid,
+                logo: miniItem?.headImgUrl,
+                name: miniItem?.nickname,
+              },
+            });
           }}
         >
           {miniProgramList.map((miniProgramItem) => {
@@ -121,6 +143,11 @@ export default ({
             handleChange('pagePath', val);
           }}
         />
+        {miniPagePathTipsVisible && (
+          <div className="mt1n" style={{ fontSize: 12, color: '#fa5151' }}>
+            格式有误，请删除后缀.html
+          </div>
+        )}
       </form.Article>
     </div>
   );

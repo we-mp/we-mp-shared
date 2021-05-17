@@ -1,114 +1,36 @@
-import queryString from 'querystring';
 import { event } from '@ice/stark-data';
-import { Balloon, Button, Icon } from '@cool/cool-ui';
-import React, { useEffect, useRef, useState } from 'react';
-import { useMount, usePersistFn, useUnmount } from 'cool-hooks';
+import React, { useEffect, useState } from 'react';
+import { useMount, usePersistFn } from 'cool-hooks';
 
 import services from '@/services';
-import { NavList } from '@/layouts/BasicLayout/navConfig';
-import { IGroupOfficeAccountList, IOfficeAccountItem } from '@/subtree/shared/src/models/OfficialAccount';
+import OfficialHelperLayoutEvent from '../../event';
+import { IGroupOfficeAccountList } from '@/subtree/shared/src/models/OfficialAccount';
+
+// Hooks
+import useScroll from './hooks/useScroll';
+import useController from './hooks/useController';
+import useOfficialId from '@/hooks/useAppOfficialId';
+
+// Comps
+import Controller from './comps/Controller';
+import GroupSection from './comps/GroupSection';
 
 import styles from './index.module.scss';
-
-const Controller = ({
-  isReachLeft,
-  isReachRight,
-  onScrollBack,
-  onScrollNext,
-}: {
-  isReachLeft: boolean;
-  isReachRight: boolean;
-  onScrollBack: () => void;
-  onScrollNext: () => void;
-}) => {
-  return (
-    <div className={styles.TabNavController}>
-      <div className={styles.TabNavControllerPlaceholder} />
-      <Button
-        disabled={isReachLeft}
-        style={{ border: 'none', background: 'transparent' }}
-        className={styles.TabNavControllerBtn}
-        iconSize={14}
-        onClick={onScrollBack}
-      >
-        <Icon type="arrow-left" />
-      </Button>
-      <Button
-        disabled={isReachRight}
-        style={{ border: 'none', background: 'transparent' }}
-        className={styles.TabNavControllerBtn}
-        iconSize={14}
-        onClick={onScrollNext}
-      >
-        <Icon type="arrow-right" />
-      </Button>
-    </div>
-  );
-};
-
-const TabArticle = ({
-  item,
-  activeId,
-  onItemTap,
-}: {
-  item: IOfficeAccountItem;
-  activeId: number;
-  onItemTap: (e) => void;
-}) => {
-  return (
-    <Balloon.Tooltip
-      align="t"
-      delay={800}
-      className="next-tooltip-black"
-      trigger={
-        <div className={`${styles.TabNavItem} ${activeId === item.id && styles.TabNavItemChose}`} onClick={onItemTap}>
-          <i
-            className={styles.TabNavItemAvatar}
-            style={{
-              backgroundImage: `url(${item.headImg})`,
-            }}
-          />
-          <span className={styles.TabNavItemNickname}>{item.nickname}</span>
-          <i className={styles.TabNavItemSplit} />
-        </div>
-      }
-    >
-      {item.nickname}
-    </Balloon.Tooltip>
-  );
-};
-
-function switchQueryId(id: number) {
-  event.emit('history', {
-    method: 'push',
-    path: `?id=${id}`,
-  });
-}
-
-function getCurrentQueryId() {
-  return queryString.parse(location.search.replace('?', '')).id;
-}
-
-function setInitialQueryId(id: number, retryTimes = 0) {
-  if (retryTimes > 10) return;
-  if (!getCurrentQueryId()) {
-    setTimeout(
-      () => {
-        switchQueryId(id);
-        setInitialQueryId(id, retryTimes + 1);
-      },
-      retryTimes === 0 ? 100 : 300,
-    );
-  }
-}
+import GlobalEvents from '@/subtree/shared/src/libs/globalEvents';
 
 const Tab = ({ activeId }: { activeId: number }) => {
-  const [showController, setShowController] = useState(false);
-  const listRef = useRef<HTMLDivElement>(null);
-  const listWrapperRef = useRef<HTMLDivElement>(null);
-  const listScrollRef = useRef<HTMLDivElement>(null);
-  const [isReachLeft, setIsReachLeft] = useState(true);
-  const [isReachRight, setIsReachRight] = useState(false);
+  const {
+    listScrollRef,
+    isReachLeft,
+    isReachRight,
+    handleScroll,
+    handleScrollSome,
+    handleScrollBack,
+    handleScrollNext,
+  } = useScroll();
+  const { listRef, listWrapperRef, showController, handleShowController } = useController();
+  const [officialId, setOfficialId] = useOfficialId();
+
   const [state, setState] = useState<IGroupOfficeAccountList>({
     page: 10,
     pageSize: 10,
@@ -119,7 +41,6 @@ const Tab = ({ activeId }: { activeId: number }) => {
 
   const initData = usePersistFn(async () => {
     const res = await services.groupOfficial.getList({ hideEmptyGroup: true });
-    setInitialQueryId(res.list[0]?.officialInfoList[0]?.id);
     setState(res);
   });
 
@@ -127,89 +48,36 @@ const Tab = ({ activeId }: { activeId: number }) => {
     initData();
   });
 
-  // CANDO: 暂时没想到什么好方法
+  const goOfficial = usePersistFn((id: number) => {
+    GlobalEvents.invokeChildHistory({ path: `?id=${id}` });
+  });
+
+  // STEP: 设置默认公众号id
   useEffect(() => {
-    if (!getCurrentQueryId()) {
-      const pathnameArray: string[] = [];
-      NavList.find((item) => item.name === '公众号助手')?.child?.forEach((item) => {
-        item.child?.forEach((childItem) => pathnameArray.push(childItem.path));
-      });
+    if (officialId !== -1) return;
+    if (!state.list[0] || !state.list[0].officialInfoList[0]) return;
 
-      if (!pathnameArray.some((item) => location.pathname.indexOf(item) === 0)) return;
+    setOfficialId(state.list[0].officialInfoList[0].id);
+  }, [officialId, setOfficialId, state.list]);
 
-      const id = state.list[0]?.officialInfoList[0]?.id;
-      if (id) {
-        setInitialQueryId(id);
-      }
-    }
-  }, [location.search]);
+  // STEP: 初始化event
+  useEffect(() => {
+    event.on(OfficialHelperLayoutEvent.RELOAD_TAB, handleReloadTab);
+
+    return () => {
+      event.off(OfficialHelperLayoutEvent.RELOAD_TAB, handleReloadTab);
+    };
+  });
+
+  // STEP: 监听数据看是否要显示控制条
+  useEffect(() => {
+    handleShowController();
+  }, [handleShowController, state]);
 
   useMount(() => {
+    // STEP: 加载数据
     initData();
-    event.on('officialAccountHelperLayout/reloadTab', handleReloadTab);
   });
-
-  useUnmount(() => {
-    event.off('officialAccountHelperLayout/reloadTab', handleReloadTab);
-  });
-
-  useEffect(() => {
-    setShowController((listRef.current?.clientWidth ?? 0) > (listWrapperRef.current?.clientWidth ?? 0));
-  }, [state]);
-
-  useUnmount(() => {
-    // @ts-ignore ref.Current
-    listRef.current = null;
-    // @ts-ignore ref.Current
-    listWrapperRef.current = null;
-  });
-
-  function handleScroll(e) {
-    const { clientWidth, scrollLeft, scrollWidth } = e.target;
-    setIsReachRight(Number(clientWidth) + Number(scrollLeft) >= Number(scrollWidth));
-    setIsReachLeft(Number(scrollLeft) === 0);
-  }
-
-  function handleScrollNext() {
-    const { clientWidth, scrollLeft, scrollWidth } = listScrollRef.current!;
-
-    const diffValue = scrollWidth - clientWidth;
-    listScrollRef.current!.scroll({
-      top: 0,
-      left: Number(scrollLeft) + (diffValue >= 100 ? 100 : diffValue),
-      behavior: 'smooth',
-    });
-  }
-
-  function handleScrollBack() {
-    const { scrollLeft } = listScrollRef.current!;
-
-    listScrollRef.current!.scroll({
-      top: 0,
-      left: Number(scrollLeft) - (scrollLeft >= 100 ? 100 : scrollLeft),
-      behavior: 'smooth',
-    });
-  }
-
-  function handleScrollSome(clickX) {
-    const { clientWidth, scrollLeft, scrollWidth } = listScrollRef.current!;
-
-    if (clickX < clientWidth / 2) {
-      const diffValue = scrollLeft - (clientWidth / 2 - clickX);
-      listScrollRef.current!.scroll({
-        top: 0,
-        left: diffValue < 0 ? 0 : diffValue,
-        behavior: 'smooth',
-      });
-    } else {
-      const diffValue = Number(scrollLeft) + Number(clickX - clientWidth / 2);
-      listScrollRef.current!.scroll({
-        top: 0,
-        left: diffValue >= scrollWidth ? scrollWidth - clientWidth : diffValue,
-        behavior: 'smooth',
-      });
-    }
-  }
 
   return (
     <>
@@ -219,65 +87,30 @@ const Tab = ({ activeId }: { activeId: number }) => {
       >
         <div className={styles.TabBox} ref={listScrollRef} onScroll={handleScroll}>
           <div className={`${styles.TabNav}`} ref={listRef}>
-            {state.list.map((item) => {
-              return item.officialInfoList.length ? (
-                <section
-                  key={item.id}
-                  className={`${styles.GroupSection} ${
-                    item.id === 0 && state.list.length === 1 ? styles.GroupSectionUnGroup : ''
-                  }`}
-                >
-                  <p
-                    className={styles.GroupSectionName}
-                    onClick={() => {
-                      if (activeId === item.officialInfoList[0].id) return;
-                      switchQueryId(item.officialInfoList[0].id);
-                    }}
-                  >
-                    {item.name}
-                    <Balloon.Tooltip
-                      className="next-tooltip-black"
-                      trigger={
-                        <span
-                          className={styles.GroupSectionType}
-                          style={{
-                            display: item.masterId > 0 ? 'block' : 'none',
-                            background: '#ECC043',
-                            color: '#FFFFFF',
-                            borderColor: '#ECC043',
-                          }}
-                        >
-                          影
-                        </span>
-                      }
-                    >
-                      影子组内的所有账号将自动保持同步设置
-                    </Balloon.Tooltip>
-                  </p>
-                  {item.officialInfoList.map((childItem) => (
-                    <TabArticle
-                      item={childItem}
-                      key={childItem.id}
-                      activeId={activeId}
-                      onItemTap={(e) => {
-                        switchQueryId(childItem.id);
-                        handleScrollSome(e.clientX);
-                      }}
-                    />
-                  ))}
-                </section>
-              ) : null;
-            })}
+            {state.list.map((item) => (
+              <GroupSection
+                key={item.id}
+                activeId={activeId}
+                item={item}
+                isGroup={item.id === 0 && state.list.length === 1}
+                onTabItemTap={(e, id) => {
+                  goOfficial(id);
+                  handleScrollSome(e.clientX);
+                }}
+              />
+            ))}
             <div style={{ width: 80, height: '100%' }} />
           </div>
         </div>
 
-        <Controller
-          isReachLeft={isReachLeft}
-          isReachRight={isReachRight}
-          onScrollBack={handleScrollBack}
-          onScrollNext={handleScrollNext}
-        />
+        {showController && (
+          <Controller
+            isReachLeft={isReachLeft}
+            isReachRight={isReachRight}
+            onScrollBack={handleScrollBack}
+            onScrollNext={handleScrollNext}
+          />
+        )}
       </div>
     </>
   );

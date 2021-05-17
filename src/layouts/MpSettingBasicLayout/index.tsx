@@ -1,6 +1,6 @@
 import { history } from 'ice';
 import { event } from '@ice/stark-data';
-import { useUpdateEffect, useMount, useSearchQuery } from 'cool-hooks';
+import { useUpdateEffect, useMount, useSearchQuery, useUnmount } from 'cool-hooks';
 import React, { PropsWithChildren, useCallback, useEffect, useState } from 'react';
 
 import OfficialAccountStore from '../../store/OfficialAccount';
@@ -9,8 +9,9 @@ import OfficialAccountStore from '../../store/OfficialAccount';
 import tokenHelper from '@/libs/token';
 
 import styles from './index.module.scss';
+import { Message } from '@cool/cool-ui';
 
-function Container(props) {
+function Container(props: PropsWithChildren<{}>) {
   const [query] = useSearchQuery({
     id: -1,
   });
@@ -40,6 +41,11 @@ function Container(props) {
 
 const WaitForInit = ({ children }: PropsWithChildren<{}>) => {
   const officialAccountState = OfficialAccountStore.useState();
+  const officialAccountDispatcher = OfficialAccountStore.useDispatcher();
+
+  useMount(() => {
+    officialAccountDispatcher.initData();
+  });
   return <>{officialAccountState.list.length ? <Container>{children}</Container> : null}</>;
 };
 
@@ -70,6 +76,10 @@ export default (props: PropsWithChildren<{}>) => {
     tokenHelper.initToken().then(() => {
       setHasInitToken(true);
     });
+  });
+
+  useUnmount(() => {
+    Message.hide();
   });
 
   return (

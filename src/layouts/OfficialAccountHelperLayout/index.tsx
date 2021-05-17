@@ -31,7 +31,7 @@ const Aside = ({ navList, activeId }: { navList: INavItem[]; activeId: number })
   }, [location.pathname, navList]);
 
   return (
-    <div className={styles.Aside}>
+    <div className={`${styles.Aside}`}>
       {navList.map((item, itemIdx) => (
         <div className={styles.MenuArticle} key={item.name}>
           <b className={styles.MenuArticleName}>{item.name}</b>
@@ -63,7 +63,7 @@ const Aside = ({ navList, activeId }: { navList: INavItem[]; activeId: number })
   );
 };
 
-function OfficialAccountHelper({ children, pathname, navList }: PropsWithChildren<Props>) {
+function OfficialAccountHelper({ children, navList }: PropsWithChildren<Props>) {
   const [activeId, setActiveId] = useState(-1);
 
   useEffect(() => {
@@ -74,7 +74,7 @@ function OfficialAccountHelper({ children, pathname, navList }: PropsWithChildre
 
   return (
     <div className={styles.Layout}>
-      <Tab pathname={pathname} activeId={activeId} />
+      <Tab activeId={activeId} />
       <div className={styles.Container}>
         <Aside navList={navList} activeId={activeId} />
         <div className={styles.Page}>{children}</div>

@@ -1,15 +1,15 @@
 import request from '@/libs/request';
-import { IGroupOfficeAccountList } from '../models/OfficialAccount';
+import officialPosition, { IOfficialAccountPosition } from '../libs/officialPosition';
+import {
+  IGroupOfficeAccountItem,
+  IGroupOfficeAccountList,
+  IOfficialRelationCheckResult,
+} from '../models/OfficialAccount';
 
 export default class {
   async getList({ hideEmptyGroup }: { hideEmptyGroup?: boolean } = {}) {
     const res = await request.get<IResponse<IGroupOfficeAccountList>>('/api/group_official/page?page=0&page_size=100');
     const result: IGroupOfficeAccountList = res.data.data;
-
-    // STEP: 按需删除数组
-    if (hideEmptyGroup) {
-      result.list = result.list.filter((item) => item.officialInfoList.length);
-    }
 
     // 临时兼容影子组
     // STEP: 找出组里面的masterId
@@ -27,8 +27,43 @@ export default class {
       }
     });
 
+    // STEP: 应用自定义排序
+
+    let customResultList = await officialPosition.getCustomSortResult(result.list);
+
+    // STEP: 按需删除数组
+    if (hideEmptyGroup) {
+      customResultList = customResultList.filter((item) => item.officialInfoList.length);
+    }
+
+    return {
+      ...result,
+      list: customResultList,
+    };
+  }
+
+  async getGroupInfoById(id: number) {
+    const res = await this.getList();
+    const { list } = res;
+    let result: IGroupOfficeAccountItem = {
+      id: -1,
+      masterId: -1,
+      name: '',
+      officialInfoList: [],
+    };
+
+    for (let i = 0; i < list.length; i += 1) {
+      const item = list[i];
+
+      if (item.officialInfoList.find((childItem) => childItem.id === id)) {
+        result = item;
+        break;
+      }
+    }
+
     return result;
   }
+
   async create(name: string) {
     const res = await request.post<IResponse<IGroupOfficeAccountList>>('/api/group_official/insert', {
       name,
@@ -60,5 +95,35 @@ export default class {
       groupId,
       targetId,
     });
+  }
+
+  async check(id: number) {
+    return (await request.put<IResponse<IOfficialRelationCheckResult>>(`/api/official_account/relation/check/${id}`))
+      .data;
+  }
+
+  async getGroupOfficialIds(officialId: number) {
+    const res = await this.check(officialId);
+    const { isMaster, slaveIds } = res.data;
+
+    let officialIds: number[] = [officialId];
+
+    if (isMaster) {
+      officialIds = officialIds.concat(slaveIds);
+    }
+
+    return officialIds;
+  }
+
+  async savePositionConfig(list: IOfficialAccountPosition[]) {
+    const res = await request.post('/api/group_official/position/save', {
+      list,
+    });
+    return res.data;
+  }
+
+  async getPositionConfig() {
+    const res = await request.get<IResponse<{ list: IOfficialAccountPosition[] }>>('/api/group_official/position/get');
+    return res.data;
   }
 }

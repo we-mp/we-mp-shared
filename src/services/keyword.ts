@@ -4,6 +4,8 @@ import {
   IGetReplyKeywordsPlanListRes,
   IReplyKeywordsPlanSyncRepeat,
 } from '@/subtree/shared/src/models/keyword';
+import { Wechat } from 'wechat-mp-specs/typings/message';
+import { IMiniProgramCheckResult } from '../models/MiniProgram';
 
 export default class {
   async getPlanList(id: number, page: number, pageSize: number) {
@@ -27,6 +29,14 @@ export default class {
 
   async getPlanDetail(id: number) {
     const res = await request.get<IResponse<IGetReplyKeywordsPlan>>(`/api/keyword/get/${id}`);
+    return res.data;
+  }
+
+  async checkMessage(officialIds: number[], messageList: Wechat.Message.IMessageItem[]) {
+    const res = await request.post<IResponse<IMiniProgramCheckResult>>('/api/mini_program/check_msg', {
+      officialIds,
+      items: messageList,
+    });
     return res.data;
   }
 
@@ -56,6 +66,14 @@ export default class {
       },
     });
 
+    return res.data;
+  }
+
+  async deletePlanEnsure(planId: number, OAId: number) {
+    const res = await request.post('/api/keyword/compulsory/delete', {
+      kid: planId,
+      officialId: OAId,
+    });
     return res.data;
   }
 
