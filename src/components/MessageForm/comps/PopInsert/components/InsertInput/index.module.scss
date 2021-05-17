@@ -1,0 +1,33 @@
+.Container {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  margin-top: 8px;
+}
+.Label {
+  display: flex;
+  align-items: center;
+  flex-grow: 1;
+  margin-right: 8px;
+}
+.LabelText {
+  font-size: 12px;
+  color: #a2a6ad;
+  font-weight: normal;
+  line-height: 1.5;
+  text-align: left;
+  white-space: nowrap;
+}
+.LabelTip {
+  width: 12px;
+  height: 12px;
+  line-height: 12px;
+  font-size: 12px;
+  color: rgb(156, 160, 169);
+  margin: -2px 0px 0px 4px;
+}
+
+.InputBox {
+  flex-shrink: 0;
+  max-width: 240px;
+}
