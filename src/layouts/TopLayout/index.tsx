@@ -1,6 +1,6 @@
 import React from 'react';
 
-import UserStore from '@/subtree/shared/src/store/UserStore';
+import UserStore from '@/subtree/shared/src/store/User';
 import officialAccountStore from '@/subtree/shared/src/store/OfficialAccount';
 
 // Comps

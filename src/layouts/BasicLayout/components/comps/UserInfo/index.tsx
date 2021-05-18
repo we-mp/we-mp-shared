@@ -1,8 +1,8 @@
 import React from 'react';
 import { useComponentApi, usePersistFn } from 'cool-hooks';
-import { Balloon, Button, Icon, Menu } from '@cool/cool-ui';
+import { Balloon, Button, Icon, Menu, Message } from '@cool/cool-ui';
 
-import UserStore from '@/subtree/shared/src/store/UserStore';
+import UserStore from '@/subtree/shared/src/store/User';
 
 // Comps
 import LoginPopup from '@/subtree/shared/src/components/LoginPopup';
@@ -25,9 +25,21 @@ const Avatar = () => {
 
 export default () => {
   const userState = UserStore.useState();
-  const userDispatcher = UserStore.useDispatcher();
 
   const [loginApi, loginApiPlaceholder] = useComponentApi(LoginPopup, {});
+
+  const handleLoginOut = usePersistFn(() => {
+    localStorage.removeItem('tokenInfo');
+
+    Message.success({
+      title: '退出成功',
+      className: 'message-filled',
+      duration: 1200,
+    });
+    setTimeout(() => {
+      window.location.reload();
+    }, 1200);
+  });
 
   const handleLoginIn = usePersistFn(() => {
     loginApi.show({
@@ -41,7 +53,7 @@ export default () => {
   return (
     <>
       <div className={styles.UserInfo}>
-        {userState.isLogin ? (
+        {userState.userInfo.id ? (
           <Balloon
             triggerType="hover"
             closable={false}
@@ -55,7 +67,7 @@ export default () => {
             offset={[-10, 0]}
           >
             <Menu style={{ border: 'none', padding: '4px 0' }}>
-              <Menu.Item onClick={userDispatcher.loginOut}>
+              <Menu.Item onClick={handleLoginOut}>
                 <Icon type="exit" size={14} style={{ marginRight: '8px' }} />
                 退出登录
               </Menu.Item>

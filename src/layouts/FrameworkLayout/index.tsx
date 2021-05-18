@@ -9,7 +9,7 @@ import tokenHelper from '@/libs/token';
 // Comps
 import UserLayout from '../UserLayout';
 import BasicLayout from '../BasicLayout';
-import UserStore from '@/subtree/shared/src/store/UserStore';
+import UserStore from '@/subtree/shared/src/store/User';
 import LoginPopup from '@/subtree/shared/src/components/LoginPopup';
 import officialAccountStore from '@/subtree/shared/src/store/OfficialAccount';
 import { appHistory } from '@ice/stark';
@@ -66,7 +66,7 @@ export default function FrameworkLayout(props: {
   });
 
   useEffect(() => {
-    if (!hasInit || pathname.indexOf('/official_account/list') === 0 || !userState.isLogin) return;
+    if (!hasInit || pathname.indexOf('/official_account/list') === 0 || !userState.userInfo.id) return;
 
     if (!officialAccountState.list.length) {
       Dialog.alert({
@@ -81,7 +81,7 @@ export default function FrameworkLayout(props: {
         closeMode: [],
       });
     }
-  }, [pathname, hasInit, officialAccountState.list, userState.isLogin]);
+  }, [pathname, hasInit, officialAccountState.list, userState.userInfo.id]);
 
   useEffect(() => {
     //  console.log('== app leave ==');
