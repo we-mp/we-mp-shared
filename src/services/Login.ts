@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/indent */
 import request from '@/libs/request';
-import { ILoginQRCodeResData, IUserInfo } from '../models/login';
+import { ILoginQRCodeResData } from '../models/login';
 
 export default class {
   async getQRCode() {
@@ -15,11 +15,6 @@ export default class {
         token_expire: number;
       }>
     >(url);
-    return res.data;
-  }
-
-  async getUserInfo() {
-    const res = await request.get<IResponse<IUserInfo>>('/api/user/info');
     return res.data;
   }
 }

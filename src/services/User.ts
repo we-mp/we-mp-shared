@@ -1,0 +1,17 @@
+import request from '@/libs/request';
+import { IUserInfo } from '../models/User';
+
+export default class {
+  async getUserInfo() {
+    const res = await request.get<IResponse<IUserInfo>>('/api/user/info');
+    const result = res.data;
+    result.data.experienceFunctions = result.data.experienceFunctions || [];
+
+    // STEP: 管理员开放一些特殊功能
+    if (result.data.isAdmin) {
+      result.data.experienceFunctions.push('massPush/isToAllSetting');
+    }
+
+    return result;
+  }
+}
