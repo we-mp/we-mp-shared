@@ -1,3 +1,5 @@
+import { Wechat } from 'wechat-mp-specs/typings/message';
+
 const ValidatorRules = {
   text: {
     content: {
