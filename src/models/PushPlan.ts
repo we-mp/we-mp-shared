@@ -1,4 +1,5 @@
 import { IOfficeAccountItem } from '@/subtree/shared/src/models/OfficialAccount';
+import { Wechat } from 'wechat-mp-specs/typings/message';
 import { IPushSchedule } from './PushSchedule';
 import { IPushTargetFilterItem, IPushTargetType } from './PushTarget';
 

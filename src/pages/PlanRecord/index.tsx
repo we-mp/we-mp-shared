@@ -173,7 +173,9 @@ const RecordId = (val, itemIdx, item) => (
 );
 
 function PlanRecord() {
-  const params = useParams();
+  const params = useParams<{
+    id: string;
+  }>();
   const [page, setPage] = useState(-1);
 
   const [listInfo, setListInfo] = useImmerState<IPage<IGetPushPlanRecordInfo>>({
@@ -244,7 +246,7 @@ function PlanRecord() {
   });
 
   const handleRowOpen = usePersistFn(
-    (openRowKeys: Array<number | string>, currentRowKey: String, expanded: Boolean, currentRecord: Object) => {
+    (openRowKeys: Array<number | string>, currentRowKey: String, expanded: Boolean) => {
       if (expanded) {
         setOpenRowKey(() => currentRowKey);
         return;

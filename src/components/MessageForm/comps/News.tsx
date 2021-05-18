@@ -4,6 +4,7 @@ import { Button, form } from '@cool/cool-ui';
 import React, { useContext, useMemo } from 'react';
 
 import { messageFormStoreDispatcher } from '../store';
+import { Wechat } from 'wechat-mp-specs/typings/message';
 
 // Comps
 type IMessageItem = Wechat.Message.IMessageNewsItem;

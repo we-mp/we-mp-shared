@@ -1,4 +1,5 @@
 import request from '@/libs/request';
+import { Wechat } from 'wechat-mp-specs/typings/message';
 import { IMediaMpNewsInfo, IMediaImageItem, IMediaImageResData } from '../models/Media';
 
 export default class {
