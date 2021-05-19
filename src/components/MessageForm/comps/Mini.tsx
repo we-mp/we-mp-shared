@@ -4,6 +4,7 @@ import { Button, form } from '@cool/cool-ui';
 import React, { PropsWithChildren, useContext, useMemo } from 'react';
 
 import { messageFormStoreState, messageFormStoreDispatcher } from '../store';
+import { Wechat } from 'wechat-mp-specs/typings/message';
 
 type IMessageItem = Wechat.Message.IMessageMiniItem;
 
@@ -114,9 +115,9 @@ export default ({
               ...item,
               data: {
                 ...item.data,
-                appid: miniItem?.appid,
-                logo: miniItem?.headImgUrl,
-                name: miniItem?.nickname,
+                appid: miniItem?.appid ?? '',
+                logo: miniItem?.headImgUrl ?? '',
+                name: miniItem?.nickname ?? '',
               },
             });
           }}

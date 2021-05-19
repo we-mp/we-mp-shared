@@ -1,4 +1,5 @@
 import { IOfficeAccountItem } from '@/subtree/shared/src/models/OfficialAccount';
+import { Wechat } from 'wechat-mp-specs/typings/message';
 import { IPushSchedule } from './PushSchedule';
 import { IPushTargetFilterItem, IPushTargetType } from './PushTarget';
 
@@ -30,6 +31,8 @@ export interface IPushPlanItem {
   createTime: number;
   /** 推送时间  */
   pushTime: number;
+  /** 上次推送时间 */
+  lastTime: number;
   /** 下次推送时间 */
   nextTime: number;
   /** 推送对象类型 */
@@ -50,6 +53,7 @@ export interface IPushPlanItem {
   totalFailNum: number;
   totalPushNum: number;
   pushDescription: string;
+  errors: Array<{ id: number; headImg: string; nickname: string; fail: string }>;
 }
 
 /** 推送计划列表响应 */
@@ -141,6 +145,7 @@ export interface IGetPushPlanRecordInfo {
   pushTime: number;
   status: IPushPlanItemStatus;
   executeTime: number;
+  errors: string;
 }
 interface PushTargetStatusInfoItem {
   text: string;
@@ -255,6 +260,7 @@ export default class PlanModel {
       name: '',
       targetType: 'all',
       pushTime: 0,
+      lastTime: 0,
       createTime: 0,
       id: -1,
       accruedNum: 0,
@@ -275,6 +281,7 @@ export default class PlanModel {
       totalFailNum: 0,
       totalPushNum: 0,
       pushDescription: '',
+      errors: [],
     };
   }
 

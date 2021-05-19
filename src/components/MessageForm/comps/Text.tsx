@@ -11,7 +11,17 @@ import PopInsert from './PopInsert';
 type IMessageItem = Wechat.Message.IMessageTextItem;
 
 const { Input } = form;
-export default ({ item, itemIdx, insertMode }: { itemIdx: number; item: IMessageItem; insertMode: InsertMode }) => {
+export default ({
+  item,
+  itemIdx,
+  insertMode,
+  maxTextLength,
+}: {
+  itemIdx: number;
+  item: IMessageItem;
+  insertMode: InsertMode;
+  maxTextLength?: number;
+}) => {
   const { isPreview } = useContext(messageFormStoreState);
   const { onPutItem } = useContext(messageFormStoreDispatcher);
 
@@ -59,7 +69,10 @@ export default ({ item, itemIdx, insertMode }: { itemIdx: number; item: IMessage
       <Input.TextArea
         value={item.data.content}
         placeholder="请输入文本内容"
+        // @ts-ignore Fusion类型错误
         isPreview={isPreview}
+        maxLength={maxTextLength}
+        showLimitHint
         renderPreview={(val: string) => <p style={{ whiteSpace: 'pre-wrap' }}>{val}</p>}
         autoHeight={{ minRows: 10, maxRows: 20 }}
         className="mt2n"

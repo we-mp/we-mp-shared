@@ -2,15 +2,7 @@ import request from '@/libs/request';
 import { IOfficialRelationCheckResult } from '../models/OfficialAccount';
 
 export default class {
-  /** @deprecated 已废弃 */
   async set(masterId: number, slaveIds: number[]) {
-    await request.post('/api/official_account/relation/insert', {
-      masterId,
-      slaveIds,
-    });
-  }
-
-  async addLink(masterId: number, slaveIds: number[]) {
     await request.post('/api/official_account/relation/insert', {
       masterId,
       slaveIds,

@@ -1,5 +1,5 @@
 import React, { PropsWithChildren, useMemo, useState } from 'react';
-import { Button, Balloon, BalloonProps } from '@cool/cool-ui';
+import { Button, Balloon, BalloonProps, Message } from '@cool/cool-ui';
 import styles from './index.module.scss';
 import InsertInput from './components/InsertInput';
 
@@ -134,7 +134,20 @@ function MiniProgramLink({ onInsert }: { onInsert: (insert: string) => void }) {
       </div>
 
       <div className={styles.RightBtn}>
-        <Button size="medium" type="primary" onClick={() => onInsert(resultLink)}>
+        <Button
+          size="medium"
+          type="primary"
+          onClick={() => {
+            if (input.appid === '') {
+              Message.warning({
+                title: '小程序AppId不能为空',
+                className: 'message-filled',
+              });
+              return;
+            }
+            onInsert(resultLink);
+          }}
+        >
           插入
         </Button>
       </div>

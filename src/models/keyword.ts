@@ -1,3 +1,5 @@
+import { Wechat } from 'wechat-mp-specs/typings/message';
+
 /** 关键词回复计划关键词触发类型 */
 export type IReplyKeywordsPlanKeywordTriggerType =
   | 'equal' // 等于

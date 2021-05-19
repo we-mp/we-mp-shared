@@ -3,12 +3,13 @@ import React from 'react';
 
 import styles from './index.module.scss';
 import FormDialogStyles from '@/subtree/shared/src/components/FormDialog/index.module.scss';
+import SelectMultiple from '../SelectMultiple';
 
 function TagSelect({
   userList = [],
   mode,
   tagList,
-  initialTagsIds,
+  initialTagsIds = [],
   onTargetTagsIdsChange,
   onCreateTag,
   onModeChange,
@@ -19,7 +20,7 @@ function TagSelect({
   }>;
   mode: 'add' | 'delete';
   tagList: Array<{ value: number; label: string }>;
-  initialTagsIds: number[] | undefined;
+  initialTagsIds: number[];
   onTargetTagsIdsChange: (ids: number[]) => void;
   onCreateTag: () => void;
   onModeChange: (mode: 'add' | 'delete') => void;
@@ -78,15 +79,14 @@ function TagSelect({
             + 新建标签
           </Button>
         </div>
-        <form.Select
+        <SelectMultiple
           size="large"
-          mode="multiple"
-          showSearch
           style={{ width: '100%' }}
           placeholder="请选择标签"
           className="mt1n mb1n"
-          dataSource={tagList}
+          showSearch
           defaultValue={initialTagsIds}
+          dataSource={tagList}
           onChange={onTargetTagsIdsChange}
         />
       </div>

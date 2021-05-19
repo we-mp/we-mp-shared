@@ -44,6 +44,7 @@ export interface IMessageFormProps extends IStoreDispatcher, IStoreState {
   radioProps?: GroupProps;
   limitCount?: number;
   insertMode?: InsertMode;
+  maxTextLength?: number;
 }
 
 export const messageFormStoreState = createContext<IStoreState>({
