@@ -69,6 +69,7 @@ export default ({
       <Input.TextArea
         value={item.data.content}
         placeholder="请输入文本内容"
+        // @ts-ignore Fusion类型错误
         isPreview={isPreview}
         maxLength={maxTextLength}
         showLimitHint

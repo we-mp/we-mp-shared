@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Button, Icon, form } from '@cool/cool-ui';
 
 import { IPushTargetFilterItem, IPushTargetType } from '@/subtree/shared/src/models/PushTarget';
@@ -6,6 +6,10 @@ import { IPushTargetFilterItem, IPushTargetType } from '@/subtree/shared/src/mod
 import formStyles from '@/subtree/shared/src/assets/css/form.module.scss';
 import styles from './index.module.scss';
 import { Sex } from '@/subtree/shared/src/enum';
+import SelectMultiple from '@/subtree/shared/src/components/SelectMultiple';
+import { useImmerState, usePersistFn } from 'cool-hooks';
+import services from '@/services';
+import catchAndShowError from '@/subtree/shared/src/libs/catchAndShowError';
 
 const { Radio, Select } = form;
 const TARGET_OPTIONS = [
@@ -22,6 +26,10 @@ const TYPE_OPTIONS = [
   {
     label: '性别',
     value: 'sex',
+  },
+  {
+    label: '标签',
+    value: 'tags',
   },
 ];
 
@@ -52,6 +60,7 @@ const SEX_OPTIONS = [
 ];
 
 interface Props {
+  targetOfficialIds: number[];
   isEditing: boolean;
   targetType: IPushTargetType;
   targetFilters: IPushTargetFilterItem[];
@@ -62,6 +71,7 @@ interface Props {
 }
 
 export default ({
+  targetOfficialIds,
   isEditing,
   targetType,
   targetFilters,
@@ -70,6 +80,22 @@ export default ({
   handleDeleteFilter,
   handleFilterChange,
 }: Props) => {
+  const [tagList, setTagList] = useImmerState<Array<{ label: string; value: string }>>([]);
+
+  const initTagList = usePersistFn(async () => {
+    try {
+      const { data: result } = await services.tags.getCommon(targetOfficialIds);
+      setTagList(() => result.list.map((item) => ({ label: item, value: item })));
+    } catch (err) {
+      catchAndShowError(err);
+    }
+  });
+
+  useEffect(() => {
+    if (targetOfficialIds.length <= 0) return;
+    initTagList();
+  }, [initTagList, targetOfficialIds.length]);
+
   return (
     <div className="mb5n">
       <Radio.Group
@@ -125,28 +151,40 @@ export default ({
                 ))}
               </Select>
 
-              <div
-                style={{
-                  display: item.type === 'sex' ? 'block' : 'none',
-                }}
-              >
-                <Select
-                  value={item.data[0] && String(item.data[0])}
-                  onChange={(val: IPushTargetFilterItem['type']) => {
-                    handleFilterChange(itemIdx, { ...item, data: [Number(val)] });
-                  }}
-                  className={`${styles.ArticleSelect} ${styles.ArticleSelectThird}`}
-                  isPreview={!isEditing}
-                  autoWidth={false}
-                  hiddenSelected
-                >
-                  {SEX_OPTIONS.map((selectItem) => (
-                    <Select.Option value={selectItem.value} key={selectItem.value}>
-                      {selectItem.label}
-                    </Select.Option>
-                  ))}
-                </Select>
-              </div>
+              {item.type === 'sex' && (
+                <div>
+                  <Select
+                    value={item.data[0] && String(item.data[0])}
+                    onChange={(val: IPushTargetFilterItem['type']) => {
+                      handleFilterChange(itemIdx, { ...item, data: [Number(val)] });
+                    }}
+                    className={`${styles.ArticleSelect} ${styles.ArticleSelectThird}`}
+                    isPreview={!isEditing}
+                    autoWidth={false}
+                    hiddenSelected
+                  >
+                    {SEX_OPTIONS.map((selectItem) => (
+                      <Select.Option value={selectItem.value} key={selectItem.value}>
+                        {selectItem.label}
+                      </Select.Option>
+                    ))}
+                  </Select>
+                </div>
+              )}
+
+              {item.type === 'tags' && (
+                <div>
+                  <SelectMultiple
+                    className={`${styles.ArticleSelect} ${styles.ArticleSelectThird}`}
+                    isPreview={!isEditing}
+                    dataSource={tagList}
+                    defaultValue={item.data}
+                    onChange={(value) => {
+                      handleFilterChange(itemIdx, { ...item, data: value });
+                    }}
+                  />
+                </div>
+              )}
 
               {isEditing && (
                 <Button

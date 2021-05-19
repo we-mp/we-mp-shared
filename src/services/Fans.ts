@@ -189,6 +189,7 @@ export default class {
     res.data.data.list.forEach((item) => {
       result.data.list.push({
         id: item.id,
+        // TODO: 类型?
         key: item.id + currentTime, // 避免相同key
         name: item.name,
         lastTime: item.lastTime,

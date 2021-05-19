@@ -115,9 +115,9 @@ export default ({
               ...item,
               data: {
                 ...item.data,
-                appid: miniItem?.appid,
-                logo: miniItem?.headImgUrl,
-                name: miniItem?.nickname,
+                appid: miniItem?.appid ?? '',
+                logo: miniItem?.headImgUrl ?? '',
+                name: miniItem?.nickname ?? '',
               },
             });
           }}
