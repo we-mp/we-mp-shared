@@ -1,15 +1,19 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Button, Icon, form } from '@cool/cool-ui';
 
-import { IPushTargetFilterItem, IPushTargetType } from '@/subtree/shared/src/models/PushTarget';
+import {
+  IPushTargetFilterItem,
+  IPushTargetFilterTagsItem,
+  IPushTargetType,
+} from '@/subtree/shared/src/models/PushTarget';
 
 import formStyles from '@/subtree/shared/src/assets/css/form.module.scss';
 import styles from './index.module.scss';
 import { Sex } from '@/subtree/shared/src/enum';
-import SelectMultiple from '@/subtree/shared/src/components/SelectMultiple';
-import { useImmerState, usePersistFn } from 'cool-hooks';
+import { usePersistFn } from 'cool-hooks';
 import services from '@/services';
 import catchAndShowError from '@/subtree/shared/src/libs/catchAndShowError';
+import { CascaderSelect } from '@alifd/next';
 
 const { Radio, Select } = form;
 const TARGET_OPTIONS = [
@@ -80,7 +84,7 @@ export default ({
   handleDeleteFilter,
   handleFilterChange,
 }: Props) => {
-  const [tagList, setTagList] = useImmerState<Array<{ label: string; value: string }>>([]);
+  const [tagList, setTagList] = useState<Array<{ label: string; value: string }>>([]);
 
   const initTagList = usePersistFn(async () => {
     try {
@@ -92,9 +96,8 @@ export default ({
   });
 
   useEffect(() => {
-    if (targetOfficialIds.length <= 0) return;
     initTagList();
-  }, [initTagList, targetOfficialIds.length]);
+  }, [initTagList, targetOfficialIds]);
 
   return (
     <div className="mb5n">
@@ -119,7 +122,7 @@ export default ({
               value={item.type}
               onChange={(val: IPushTargetFilterItem['type']) => {
                 // @ts-ignore 暂不判断类型强制覆盖
-                handleFilterChange(itemIdx, { ...item, type: val });
+                handleFilterChange(itemIdx, { ...item, type: val, data: [], isInclude: true });
               }}
               className={styles.ArticleSelect}
               isPreview={!isEditing}
@@ -174,13 +177,22 @@ export default ({
 
               {item.type === 'tags' && (
                 <div>
-                  <SelectMultiple
+                  <CascaderSelect
                     className={`${styles.ArticleSelect} ${styles.ArticleSelectThird}`}
-                    isPreview={!isEditing}
                     dataSource={tagList}
-                    defaultValue={item.data}
-                    onChange={(value) => {
-                      handleFilterChange(itemIdx, { ...item, data: value });
+                    multiple
+                    value={(item as IPushTargetFilterTagsItem).data}
+                    showSearch
+                    followTrigger
+                    notFoundContent="无选项"
+                    popupProps={{
+                      wrapperClassName: styles.ArticleSelectMultiple,
+                    }}
+                    isPreview={!isEditing}
+                    listClassName={styles.ArticleSelectMultiple}
+                    footer={<span className={styles.ArticleSelectFooter}>仅展示所选目标公众号的共有标签</span>}
+                    onChange={(val: Array<IPushTargetFilterItem['type']>) => {
+                      handleFilterChange(itemIdx, { ...item, type: 'tags', data: val });
                     }}
                   />
                 </div>
