@@ -26,7 +26,7 @@ const datePreset = {
   '10分钟后': () => dayjs().add(10, 'minute').add(30, 'second'),
 };
 
-const renderTimeMenuItems = (list) =>
+const renderTimeMenuItems = (list: Array<{ value: number }>) =>
   list.map(({ value }) => ({
     value,
     label: value > 9 ? String(value) : `0${value}`,
@@ -120,10 +120,11 @@ export default ({ pushSchedule, isEditing, onChange }: PropsWithChildren<Props>)
     };
 
     const data = pushTimeState[type] === -1 ? typeTime[type] : pushTimeState[type];
-    const result: IPushSchedule = {
+    // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
+    const result = {
       type,
       data,
-    };
+    } as IPushSchedule;
 
     onChange(result);
   });
@@ -141,6 +142,7 @@ export default ({ pushSchedule, isEditing, onChange }: PropsWithChildren<Props>)
         dataSource={RADIO_OPTIONS}
         size="large"
         value={pushSchedule.type}
+        // @ts-ignore Fusion类型错误
         isPreview={!isEditing}
         className="next-radio-group-full mt2n mb2n"
         onChange={changeType}
@@ -149,6 +151,7 @@ export default ({ pushSchedule, isEditing, onChange }: PropsWithChildren<Props>)
       {pushSchedule.type === 'everyday' && (
         <TimePicker
           size="large"
+          // @ts-ignore Fusion类型错误
           isPreview={!isEditing}
           format="HH:mm"
           value={dayjs(currentTime, 'HH:mm:ss')}
@@ -161,6 +164,7 @@ export default ({ pushSchedule, isEditing, onChange }: PropsWithChildren<Props>)
           onChange={(e) => {
             onChange({
               ...pushSchedule,
+              // @ts-ignore Fusion类型错误
               data: e.diff(today.format('YYYY-MM-DD'), 'second'),
             });
           }}
@@ -191,6 +195,7 @@ export default ({ pushSchedule, isEditing, onChange }: PropsWithChildren<Props>)
               width: '100%',
             }}
             isPreview={!isEditing}
+            // @ts-ignore Fusion类型错误
             disabledDate={disabledDate}
             showTime
           />
@@ -207,6 +212,7 @@ export default ({ pushSchedule, isEditing, onChange }: PropsWithChildren<Props>)
             <Checkbox.Group
               value={pushSchedule.weekList}
               dataSource={CHECK_WEEK_OPTIONS}
+              // @ts-ignore Fusion类型错误
               isPreview={!isEditing}
               onChange={(value) => {
                 onChange({
@@ -222,11 +228,13 @@ export default ({ pushSchedule, isEditing, onChange }: PropsWithChildren<Props>)
               size="large"
               format="HH:mm"
               value={dayjs(currentTime, 'HH:mm:ss')}
+              // @ts-ignore Fusion类型错误
               isPreview={!isEditing}
               renderTimeMenuItems={renderTimeMenuItems}
               onChange={(e) => {
                 onChange({
                   ...pushSchedule,
+                  // @ts-ignore Fusion类型错误
                   data: e.diff(today.format('YYYY-MM-DD'), 'second'),
                 });
               }}

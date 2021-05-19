@@ -53,6 +53,7 @@ export interface IPushPlanItem {
   totalFailNum: number;
   totalPushNum: number;
   pushDescription: string;
+  errors: Array<{ id: number; headImg: string; nickname: string; fail: string }>;
 }
 
 /** 推送计划列表响应 */
@@ -144,6 +145,7 @@ export interface IGetPushPlanRecordInfo {
   pushTime: number;
   status: IPushPlanItemStatus;
   executeTime: number;
+  errors: string;
 }
 interface PushTargetStatusInfoItem {
   text: string;
@@ -279,6 +281,7 @@ export default class PlanModel {
       totalFailNum: 0,
       totalPushNum: 0,
       pushDescription: '',
+      errors: [],
     };
   }
 

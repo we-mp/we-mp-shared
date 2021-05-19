@@ -32,7 +32,7 @@ export interface IOfficeAccountItem {
   /** 公众号id */
   id: number;
   /** 别名 */
-  alias: string;
+  // alias: string;
   /** 公众号appId */
   appID: string;
   /** logo */
@@ -40,25 +40,25 @@ export interface IOfficeAccountItem {
   /** 公众号名称 */
   nickname: string;
   /** 公众号原始Id */
-  userName: string;
+  // userName: string;
   /** 二维码  */
-  qrcodeUrl: string;
+  // qrcodeUrl: string;
   /** 主体名称 */
-  principalName: string;
+  // principalName: string;
   /** 公众号类型 */
   serviceTypeInfo: OfficeAccountServiceType;
   /** 公众号认证状态 */
   verifyTypeInfo: OfficeAccountVerifyType;
-  open_card: string;
-  open_pay: string;
-  open_scan: string;
-  open_shake: string;
-  open_store: string;
-  funcInfo: number[];
-  businessInfo: { open_card: string; open_pay: string; open_scan: string; open_shake: string; open_store: string };
+  // open_card: string;
+  // open_pay: string;
+  // open_scan: string;
+  // open_shake: string;
+  // open_store: string;
+  // funcInfo: number[];
+  // businessInfo: { open_card: string; open_pay: string; open_scan: string; open_shake: string; open_store: string };
   isMaster: boolean;
   haveRelation: boolean;
-  masterInfo: IOfficeAccountItem;
+  masterInfo: Omit<IOfficeAccountItem, 'masterInfo'>;
   activityFansNum: number;
   fansNum: number;
 }
@@ -147,6 +147,26 @@ const VERIFY_INFO: Record<
 export default class OfficialAccountModel {
   static getVerifyTypeInfo(type: OfficeAccountVerifyType) {
     return VERIFY_INFO[type];
+  }
+
+  static get defaultItem(): IOfficeAccountItem {
+    const baseInfo: Omit<IOfficeAccountItem, 'masterInfo'> = {
+      id: -1,
+      appID: '',
+      headImg: '',
+      nickname: '',
+      serviceTypeInfo: OfficeAccountServiceType.SERVICE,
+      verifyTypeInfo: OfficeAccountVerifyType.UN_VERIFY,
+      isMaster: false,
+      haveRelation: false,
+      activityFansNum: 0,
+      fansNum: 0,
+    };
+
+    return {
+      ...baseInfo,
+      masterInfo: baseInfo,
+    };
   }
 }
 

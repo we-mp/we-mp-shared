@@ -1,7 +1,8 @@
+/* eslint-disable @typescript-eslint/indent */
 import dayjs from 'dayjs';
 import React, { useEffect, useMemo, useState } from 'react';
 import TableStyles from '@/subtree/shared/src/assets/css/table.module.scss';
-import { Balloon, Dialog, Pagination, Table } from '@cool/cool-ui';
+import { Balloon, Pagination, Table } from '@cool/cool-ui';
 import { IGetPushPlanRecordInfo, IPushPlanItem } from '@/subtree/shared/src/models/PushPlan';
 import { useMount, usePersistFn } from 'ahooks';
 import services from '@/services';
@@ -13,7 +14,8 @@ import getPrevOrNextDateText from '@/subtree/shared/src/libs/getPrevOrNextDateTe
 import dayjsDuration from 'dayjs/plugin/duration';
 
 import styles from './index.module.scss';
-import getThousandText from '@/libs/getThousandText';
+import { OfficialErrorsPopupApi } from '../../components/OfficialErrorsPopup';
+import getThousandText from '../../libs/getThousandText';
 
 dayjs.extend(dayjsDuration);
 
@@ -26,22 +28,13 @@ const RecordStatus = (val: IPushPlanItem['status'], itemIdx: number, item: IPush
     }}
     onClick={() => {
       if (val === 'fail') {
-        Dialog.alert({
-          title: '错误信息',
-          overlayProps: {
-            style: {
-              maxWidth: '600px',
-            },
-          },
-          closeMode: ['mask'],
-          content: item.pushDescription,
-        });
+        OfficialErrorsPopupApi({ errors: item.errors });
       }
     }}
   />
 );
 
-const RecordPushTime = (val, itemIdx, item: { type: 'children' | 'parent'; pushTime: number }) => {
+const RecordPushTime = (val: number, itemIdx: number, item: { type: 'children' | 'parent'; pushTime: number }) => {
   if (item.type === 'children') return '-';
 
   const dateText = getPrevOrNextDateText(item.pushTime);
@@ -76,7 +69,11 @@ const RecordPeopleNum = (val: number, itemIdx: number, item: { type: 'children' 
   </div>
 );
 
-const RecordOfficialAccount = (val, itemIdx, currentItem: { type: 'children' | 'parent' }) => {
+const RecordOfficialAccount = (
+  val: IPushPlanItem['officialAccountList'],
+  itemIdx: number,
+  currentItem: { type: 'children' | 'parent' },
+) => {
   if (currentItem.type === 'children') {
     return (
       <div
@@ -168,7 +165,7 @@ const RecordExecutedTime = (val: number) => {
   );
 };
 
-const RecordId = (val, itemIdx, item) => (
+const RecordId = (val: string, itemIdx: number, item: { type: 'children' | 'parent' }) => (
   <div style={{ display: 'inline-block' }}>{item.type === 'parent' ? val : ''}</div>
 );
 
@@ -189,9 +186,9 @@ function PlanRecord() {
   const [openRowKey, setOpenRowKey] = useImmerState(-1);
 
   // TODO: 缺失类型 且 不适合用Memo做
-  const dataSource = useMemo(() => {
-    const list = listInfo.list.map((item) => {
-      const children = item.officialList.map((officialItem, officialIndex) => ({
+  const dataSource = useMemo<IPushPlanItem[]>(() => {
+    const list: IPushPlanItem[] = listInfo.list.map((item) => {
+      const children: IPushPlanItem[] = item.officialList.map((officialItem, officialIndex) => ({
         id: Number(`${item.id}${officialIndex}`),
         officialAccountList: [
           {
@@ -200,12 +197,34 @@ function PlanRecord() {
             headImg: officialItem.headImageUrl,
           },
         ],
-        accruedNum: '',
+        accruedNum: 0,
         actualNum: officialItem.actualNum,
         pushTime: item.pushTime,
         executedTime: officialItem.executeTime,
         status: officialItem.status,
         type: 'children',
+        errors: item.officialList.length
+          ? [
+              {
+                id: item.officialList[0].id,
+                headImg: item.officialList[0].headImageUrl,
+                nickname: item.officialList[0].officialName,
+                fail: item.errors,
+              },
+            ]
+          : [],
+
+        // name: '',
+        // createTime: 0,
+        // lastTime: 0,
+        // nextTime: 0,
+        // targetType: 'all',
+        // pushSchedule: '',
+        // totalAccruedNum: 0,
+        // totalActualNum: 0,
+        // totalFailNum: 0,
+        // totalPushNum: 0,
+        // pushDescription: '',
       }));
 
       return {
@@ -222,6 +241,16 @@ function PlanRecord() {
         status: item.status,
         children,
         type: 'parent',
+        errors: item.officialList.length
+          ? [
+              {
+                id: item.officialList[0].id,
+                headImg: item.officialList[0].headImageUrl,
+                nickname: item.officialList[0].officialName,
+                fail: item.errors,
+              },
+            ]
+          : [],
       };
     });
     return list;

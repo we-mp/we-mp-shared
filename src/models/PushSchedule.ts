@@ -37,3 +37,5 @@ export type IPushSchedule =
   | IPushScheduleUseEveryday
   | IPushScheduleUseImmediately
   | IPushScheduleUseTiming;
+
+export type IPushScheduleType = IPushSchedule['type'];

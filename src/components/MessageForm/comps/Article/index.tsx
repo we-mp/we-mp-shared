@@ -38,8 +38,15 @@ const Article: FC<{
   maxTextLength = undefined,
 }) => {
   const { isPreview, typeOptions } = useContext(messageFormStoreState);
-  const { onPutItem, onDeleteItem, onChooseImage, onChooseMpNews, onTypeChange, onMoveUpItem, onMoveDownItem } =
-    useContext(messageFormStoreDispatcher);
+  const {
+    onPutItem,
+    onDeleteItem,
+    onChooseImage,
+    onChooseMpNews,
+    onTypeChange,
+    onMoveUpItem,
+    onMoveDownItem,
+  } = useContext(messageFormStoreDispatcher);
 
   const Form = useMemo(() => {
     const baseProps = {
@@ -103,7 +110,7 @@ const Article: FC<{
             item={item}
             isPreview={isPreview}
             onChooseImage={() => {
-              onChooseImage((e, type) => {
+              onChooseImage((e) => {
                 onPutItem<Wechat.Message.IMessageNewsItem>(itemIdx, {
                   msgType: item.msgType,
                   data: {
@@ -146,7 +153,7 @@ const Article: FC<{
       default:
         return null;
     }
-  }, [insertMode, isPreview, item, itemIdx, onChooseImage, onChooseMpNews, onPutItem]);
+  }, [insertMode, isPreview, item, itemIdx, maxTextLength, onChooseImage, onChooseMpNews, onPutItem]);
 
   return (
     <article className={formStyles.Article}>
@@ -155,6 +162,7 @@ const Article: FC<{
         size="large"
         value={item.msgType}
         dataSource={typeOptions}
+        // @ts-ignore Fusion类型错误
         isPreview={isPreview}
         className="next-radio-group-full mt0n mb2n"
         onChange={(newVal: typeof item.msgType) => {
