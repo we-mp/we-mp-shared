@@ -3,13 +3,14 @@ import React from 'react';
 
 import styles from './index.module.scss';
 import FormDialogStyles from '@/subtree/shared/src/components/FormDialog/index.module.scss';
-import SelectMultiple from '../SelectMultiple';
+import { CascaderSelect } from '@alifd/next';
 
 function TagSelect({
   userList = [],
   mode,
   tagList,
-  initialTagsIds = [],
+  initialTagsIds,
+  selectTagsIds,
   onTargetTagsIdsChange,
   onCreateTag,
   onModeChange,
@@ -21,6 +22,7 @@ function TagSelect({
   mode: 'add' | 'delete';
   tagList: Array<{ value: number; label: string }>;
   initialTagsIds: number[];
+  selectTagsIds: number[];
   onTargetTagsIdsChange: (ids: number[]) => void;
   onCreateTag: () => void;
   onModeChange: (mode: 'add' | 'delete') => void;
@@ -79,15 +81,26 @@ function TagSelect({
             + 新建标签
           </Button>
         </div>
-        <SelectMultiple
+        <CascaderSelect
           size="large"
+          className="mt1n mb1n"
           style={{ width: '100%' }}
           placeholder="请选择标签"
-          className="mt1n mb1n"
+          dataSource={tagList.map((item) => ({ ...item, value: String(item.value) }))}
+          multiple
           showSearch
-          defaultValue={initialTagsIds}
-          dataSource={tagList}
-          onChange={onTargetTagsIdsChange}
+          defaultValue={initialTagsIds.map((item) => String(item))}
+          value={selectTagsIds.map((item) => String(item))}
+          followTrigger
+          notFoundContent="无选项"
+          popupProps={{
+            wrapperClassName: styles.SelectMultiple,
+          }}
+          listClassName={styles.SelectMultiple}
+          onChange={(value) => {
+            if (typeof value === 'string') return;
+            onTargetTagsIdsChange(value.map((item) => Number(item)));
+          }}
         />
       </div>
     </>
