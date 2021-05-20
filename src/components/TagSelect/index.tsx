@@ -3,13 +3,14 @@ import React from 'react';
 
 import styles from './index.module.scss';
 import FormDialogStyles from '@/subtree/shared/src/components/FormDialog/index.module.scss';
-import SelectMultiple from '../SelectMultiple';
+import { CascaderSelect } from '@alifd/next';
 
 function TagSelect({
   userList = [],
   mode,
   tagList,
-  initialTagsIds = [],
+  initialTagsIds,
+  selectTagsIds,
   onTargetTagsIdsChange,
   onCreateTag,
   onModeChange,
@@ -21,10 +22,13 @@ function TagSelect({
   mode: 'add' | 'delete';
   tagList: Array<{ value: number; label: string }>;
   initialTagsIds: number[];
+  selectTagsIds: number[];
   onTargetTagsIdsChange: (ids: number[]) => void;
   onCreateTag: () => void;
   onModeChange: (mode: 'add' | 'delete') => void;
 }) {
+  const SelectMultipleDom = document.getElementById('selectMultiple');
+
   return (
     <>
       <div className={FormDialogStyles.Form} style={{ margin: 0 }}>
@@ -79,16 +83,29 @@ function TagSelect({
             + 新建标签
           </Button>
         </div>
-        <SelectMultiple
-          size="large"
-          style={{ width: '100%' }}
-          placeholder="请选择标签"
-          className="mt1n mb1n"
-          showSearch
-          defaultValue={initialTagsIds}
-          dataSource={tagList}
-          onChange={onTargetTagsIdsChange}
-        />
+        <div id="selectMultiple">
+          <CascaderSelect
+            size="large"
+            className="mt1n mb1n"
+            style={{ width: '100%' }}
+            placeholder="请选择标签"
+            dataSource={tagList.map((item) => ({ ...item, value: String(item.value) }))}
+            multiple
+            showSearch
+            defaultValue={initialTagsIds.map((item) => String(item))}
+            value={selectTagsIds.map((item) => String(item))}
+            notFoundContent="无选项"
+            popupProps={{
+              wrapperClassName: styles.SelectMultiple,
+              wrapperStyle: { width: SelectMultipleDom?.clientWidth },
+            }}
+            listStyle={{ width: SelectMultipleDom?.clientWidth }}
+            onChange={(value) => {
+              if (typeof value === 'string') return;
+              onTargetTagsIdsChange(value.map((item) => Number(item)));
+            }}
+          />
+        </div>
       </div>
     </>
   );

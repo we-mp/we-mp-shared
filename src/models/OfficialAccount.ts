@@ -61,6 +61,7 @@ export interface IOfficeAccountItem {
   masterInfo: Omit<IOfficeAccountItem, 'masterInfo'>;
   activityFansNum: number;
   fansNum: number;
+  interactionRate: number;
 }
 
 /** 公众号列表 */

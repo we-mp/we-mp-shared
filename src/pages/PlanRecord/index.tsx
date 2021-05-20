@@ -1,9 +1,9 @@
 /* eslint-disable @typescript-eslint/indent */
 import dayjs from 'dayjs';
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import TableStyles from '@/subtree/shared/src/assets/css/table.module.scss';
 import { Balloon, Pagination, Table } from '@cool/cool-ui';
-import { IGetPushPlanRecordInfo, IPushPlanItem } from '@/subtree/shared/src/models/PushPlan';
+import { IPushPlanHasChildrenRecordItem, IPushPlanItem } from '@/subtree/shared/src/models/PushPlan';
 import { useMount, usePersistFn } from 'ahooks';
 import services from '@/services';
 import { useParams } from 'ice';
@@ -65,7 +65,7 @@ const RecordPeopleNum = (val: number, itemIdx: number, item: { type: 'children' 
       fontWeight: item.type === 'parent' ? 500 : 'normal',
     }}
   >
-    {val ? getThousandText(val) : '-'}
+    {getThousandText(val)}
   </div>
 );
 
@@ -175,7 +175,7 @@ function PlanRecord() {
   }>();
   const [page, setPage] = useState(-1);
 
-  const [listInfo, setListInfo] = useImmerState<IPage<IGetPushPlanRecordInfo>>({
+  const [listInfo, setListInfo] = useState<IPage<IPushPlanHasChildrenRecordItem>>({
     list: [],
     last: false,
     total: 0,
@@ -185,77 +185,6 @@ function PlanRecord() {
 
   const [openRowKey, setOpenRowKey] = useImmerState(-1);
 
-  // TODO: 缺失类型 且 不适合用Memo做
-  const dataSource = useMemo<IPushPlanItem[]>(() => {
-    const list: IPushPlanItem[] = listInfo.list.map((item) => {
-      const children: IPushPlanItem[] = item.officialList.map((officialItem, officialIndex) => ({
-        id: Number(`${item.id}${officialIndex}`),
-        officialAccountList: [
-          {
-            id: officialItem.id,
-            nickname: officialItem.officialName,
-            headImg: officialItem.headImageUrl,
-          },
-        ],
-        accruedNum: 0,
-        actualNum: officialItem.actualNum,
-        pushTime: item.pushTime,
-        executedTime: officialItem.executeTime,
-        status: officialItem.status,
-        type: 'children',
-        errors: item.officialList.length
-          ? [
-              {
-                id: item.officialList[0].id,
-                headImg: item.officialList[0].headImageUrl,
-                nickname: item.officialList[0].officialName,
-                fail: item.errors,
-              },
-            ]
-          : [],
-
-        // name: '',
-        // createTime: 0,
-        // lastTime: 0,
-        // nextTime: 0,
-        // targetType: 'all',
-        // pushSchedule: '',
-        // totalAccruedNum: 0,
-        // totalActualNum: 0,
-        // totalFailNum: 0,
-        // totalPushNum: 0,
-        // pushDescription: '',
-      }));
-
-      return {
-        id: item.id,
-        officialAccountList: item.officialList.map((oaItem, oaIdx) => ({
-          id: oaIdx,
-          nickname: oaItem.officialName,
-          headImg: oaItem.headImageUrl,
-        })),
-        accruedNum: item.accruedNum,
-        actualNum: item.actualNum,
-        pushTime: item.pushTime,
-        executedTime: item.executeTime,
-        status: item.status,
-        children,
-        type: 'parent',
-        errors: item.officialList.length
-          ? [
-              {
-                id: item.officialList[0].id,
-                headImg: item.officialList[0].headImageUrl,
-                nickname: item.officialList[0].officialName,
-                fail: item.errors,
-              },
-            ]
-          : [],
-      };
-    });
-    return list;
-  }, [listInfo.list]);
-
   const initData = usePersistFn(async () => {
     let nextPage = page;
     nextPage -= 1;
@@ -263,7 +192,7 @@ function PlanRecord() {
       nextPage = 0;
     }
     try {
-      const { data: result } = await services.plan.getRecordList(Number(params.id), nextPage);
+      const result = await services.plan.getHasChildrenRecordList(Number(params.id), nextPage);
       setListInfo(() => result);
     } catch (err) {
       catchAndShowError(err);
@@ -286,9 +215,9 @@ function PlanRecord() {
   );
 
   useEffect(() => {
-    if (dataSource.length <= 0) return;
-    setOpenRowKey(() => dataSource[0].id);
-  }, [dataSource, setOpenRowKey]);
+    if (listInfo.list.length <= 0) return;
+    setOpenRowKey(() => listInfo.list[0].id);
+  }, [listInfo.list, setOpenRowKey]);
 
   useEffect(() => {
     initData();
@@ -305,7 +234,7 @@ function PlanRecord() {
       <div className={TableStyles.Table}>
         <Table
           primaryKey="id"
-          dataSource={dataSource}
+          dataSource={listInfo.list}
           isTree
           loading={false}
           openRowKeys={[openRowKey]}
