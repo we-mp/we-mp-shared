@@ -56,6 +56,10 @@ export interface IPushPlanItem {
   errors: Array<{ id: number; headImg: string; nickname: string; fail: string }>;
 }
 
+export interface IPushPlanHasChildrenRecordItem extends IPushPlanItem {
+  children: IPushPlanItem[];
+}
+
 /** 推送计划列表响应 */
 export interface IPushPlanList {
   page: number;
@@ -127,6 +131,7 @@ export interface IGetPushPlanAccruedNumInfo {
 /** 公众号单独推送记录 */
 export interface IGetPushPlanOfficialAccountRecordItem {
   actualNum: number;
+  accruedNum: number;
   appid: string;
   executeTime: number;
   headImageUrl: string;
