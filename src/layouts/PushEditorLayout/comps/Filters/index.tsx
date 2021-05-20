@@ -219,7 +219,7 @@ export default ({
           </article>
         ))}
 
-        {isEditing && (
+        {isEditing && targetFilters.length < 1 && (
           <button className={formStyles.AddArticleBtn} onClick={handleAddFilter}>
             + 新增筛选条件
           </button>
