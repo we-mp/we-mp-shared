@@ -27,6 +27,8 @@ function TagSelect({
   onCreateTag: () => void;
   onModeChange: (mode: 'add' | 'delete') => void;
 }) {
+  const SelectMultipleDom = document.getElementById('selectMultiple');
+
   return (
     <>
       <div className={FormDialogStyles.Form} style={{ margin: 0 }}>
@@ -81,27 +83,29 @@ function TagSelect({
             + 新建标签
           </Button>
         </div>
-        <CascaderSelect
-          size="large"
-          className="mt1n mb1n"
-          style={{ width: '100%' }}
-          placeholder="请选择标签"
-          dataSource={tagList.map((item) => ({ ...item, value: String(item.value) }))}
-          multiple
-          showSearch
-          defaultValue={initialTagsIds.map((item) => String(item))}
-          value={selectTagsIds.map((item) => String(item))}
-          followTrigger
-          notFoundContent="无选项"
-          popupProps={{
-            wrapperClassName: styles.SelectMultiple,
-          }}
-          listClassName={styles.SelectMultiple}
-          onChange={(value) => {
-            if (typeof value === 'string') return;
-            onTargetTagsIdsChange(value.map((item) => Number(item)));
-          }}
-        />
+        <div id="selectMultiple">
+          <CascaderSelect
+            size="large"
+            className="mt1n mb1n"
+            style={{ width: '100%' }}
+            placeholder="请选择标签"
+            dataSource={tagList.map((item) => ({ ...item, value: String(item.value) }))}
+            multiple
+            showSearch
+            defaultValue={initialTagsIds.map((item) => String(item))}
+            value={selectTagsIds.map((item) => String(item))}
+            notFoundContent="无选项"
+            popupProps={{
+              wrapperClassName: styles.SelectMultiple,
+              wrapperStyle: { width: SelectMultipleDom?.clientWidth },
+            }}
+            listStyle={{ width: SelectMultipleDom?.clientWidth }}
+            onChange={(value) => {
+              if (typeof value === 'string') return;
+              onTargetTagsIdsChange(value.map((item) => Number(item)));
+            }}
+          />
+        </div>
       </div>
     </>
   );
