@@ -1,7 +1,6 @@
 /* eslint-disable @typescript-eslint/indent */
 import dayjs from 'dayjs';
 import React, { useEffect, useState } from 'react';
-import TableStyles from '@/subtree/shared/src/assets/css/table.module.scss';
 import { Balloon, Pagination, Table } from '@cool/cool-ui';
 import { IPushPlanHasChildrenRecordItem, IPushPlanItem } from '@/subtree/shared/src/models/PushPlan';
 import { useMount, usePersistFn } from 'ahooks';
@@ -231,24 +230,25 @@ function PlanRecord() {
     <>
       <div className="mt1n" />
       <div className={styles.Title}>推送记录</div>
-      <div className={TableStyles.Table}>
-        <Table
-          primaryKey="id"
-          dataSource={listInfo.list}
-          isTree
-          loading={false}
-          openRowKeys={[openRowKey]}
-          onRowOpen={handleRowOpen}
-        >
-          <Table.Column title="记录ID" dataIndex="id" width={80} cell={RecordId} />
-          <Table.Column title="公众号" dataIndex="officialAccountList" width={150} cell={RecordOfficialAccount} />
-          <Table.Column title="预估推送人数" dataIndex="accruedNum" cell={RecordPeopleNum} />
-          <Table.Column title="实际推送人数" dataIndex="actualNum" cell={RecordPeopleNum} />
-          <Table.Column title="推送时间" dataIndex="pushTime" cell={RecordPushTime} />
-          <Table.Column title="推送耗时" dataIndex="executedTime" cell={RecordExecutedTime} />
-          <Table.Column title="推送状态" dataIndex="status" align="center" cell={RecordStatus} />
-        </Table>
-      </div>
+
+      <Table
+        primaryKey="id"
+        dataSource={listInfo.list}
+        isTree
+        loading={false}
+        openRowKeys={[openRowKey]}
+        onRowOpen={handleRowOpen}
+        className="next-table-theme-1"
+      >
+        <Table.Column title="记录ID" dataIndex="id" width={80} cell={RecordId} />
+        <Table.Column title="公众号" dataIndex="officialAccountList" width={150} cell={RecordOfficialAccount} />
+        <Table.Column title="预估推送人数" dataIndex="accruedNum" cell={RecordPeopleNum} />
+        <Table.Column title="实际推送人数" dataIndex="actualNum" cell={RecordPeopleNum} />
+        <Table.Column title="推送时间" dataIndex="pushTime" cell={RecordPushTime} />
+        <Table.Column title="推送耗时" dataIndex="executedTime" cell={RecordExecutedTime} />
+        <Table.Column title="推送状态" dataIndex="status" align="center" cell={RecordStatus} />
+      </Table>
+
       <div
         className="flex mt2n"
         style={{
