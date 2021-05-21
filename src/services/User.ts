@@ -10,6 +10,7 @@ export default class {
     // STEP: 管理员开放一些特殊功能
     if (result.data.isAdmin) {
       result.data.experienceFunctions.push('massPush/isToAllSetting');
+      result.data.experienceFunctions.push('keyword/autoTag');
     }
 
     return result;

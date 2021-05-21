@@ -4,13 +4,14 @@ import { IPushSchedule } from './PushSchedule';
 import { IPushTargetFilterItem, IPushTargetType } from './PushTarget';
 
 /** 推送计划状态 */
-export type IPushPlanItemStatus =
-  | 'pushing' // 推送中
-  | 'success' // 推送成功
-  | 'fail' // 推送失败
-  | 'planning' // 待推送
-  | 'delete' // 已删除
-  | 'pause'; // 已暂停
+export enum IPushPlanItemStatus {
+  PUSHING = 'pushing', // 推送中
+  SUCCESS = 'success', // 推送成功
+  FAIL = 'fail', // 推送失败
+  PLANNING = 'planning', // 待推送
+  DELETE = 'delete', // 已删除
+  PAUSE = 'pause', // 已暂停
+}
 
 /** 推送计划类型 */
 export type IPushPlanItemType =
@@ -54,6 +55,10 @@ export interface IPushPlanItem {
   totalPushNum: number;
   pushDescription: string;
   errors: Array<{ id: number; headImg: string; nickname: string; fail: string }>;
+}
+
+export interface IPushPlanHasChildrenRecordItem extends IPushPlanItem {
+  children: IPushPlanItem[];
 }
 
 /** 推送计划列表响应 */
@@ -127,6 +132,7 @@ export interface IGetPushPlanAccruedNumInfo {
 /** 公众号单独推送记录 */
 export interface IGetPushPlanOfficialAccountRecordItem {
   actualNum: number;
+  accruedNum: number;
   appid: string;
   executeTime: number;
   headImageUrl: string;
@@ -266,7 +272,7 @@ export default class PlanModel {
       accruedNum: 0,
       actualNum: 0,
       officialAccountList: [],
-      status: 'planning',
+      status: IPushPlanItemStatus.PLANNING,
       messageList: [],
       targetOfficialAccountIds: [],
       targetFilters: [],
