@@ -1,9 +1,10 @@
 import { Button, form } from '@cool/cool-ui';
-import React from 'react';
+import React, { useState } from 'react';
 
 import styles from './index.module.scss';
 import FormDialogStyles from '@/subtree/shared/src/components/FormDialog/index.module.scss';
 import { CascaderSelect } from '@alifd/next';
+import { useMount } from 'ahooks';
 
 function TagSelect({
   userList = [],
@@ -27,11 +28,17 @@ function TagSelect({
   onCreateTag: () => void;
   onModeChange: (mode: 'add' | 'delete') => void;
 }) {
-  const SelectMultipleDom = document.getElementById('selectMultiple');
+  const [selectWidth, setSelectWidth] = useState(0);
+
+  useMount(() => {
+    const SelectMultipleDom = document.getElementById('selectMultiple');
+    if (!SelectMultipleDom) return;
+    setSelectWidth(SelectMultipleDom.offsetWidth);
+  });
 
   return (
     <>
-      <div className={FormDialogStyles.Form} style={{ margin: 0 }}>
+      <div className={FormDialogStyles.Form} style={{ margin: 0 }} id="formBox">
         <div style={{ display: userList.length > 0 ? 'block' : 'none' }}>
           <span className={FormDialogStyles.FormLabel}>目标用户</span>
           <ul className={`${styles.AvatarList} mb1n`}>
@@ -97,9 +104,9 @@ function TagSelect({
             notFoundContent="无选项"
             popupProps={{
               wrapperClassName: styles.SelectMultiple,
-              wrapperStyle: { width: SelectMultipleDom?.clientWidth },
+              wrapperStyle: { width: selectWidth },
             }}
-            listStyle={{ width: SelectMultipleDom?.clientWidth }}
+            listStyle={{ width: selectWidth }}
             onChange={(value) => {
               if (typeof value === 'string') return;
               onTargetTagsIdsChange(value.map((item) => Number(item)));
