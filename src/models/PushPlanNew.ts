@@ -76,6 +76,12 @@ export interface IPushPlanItem {
   errors: Array<{ id: number; headImg: string; nickname: string; fail: string }>;
 }
 
+export type IPushPlanStatusRadio = {
+  [key in EPushPlanStatus]: number;
+} & {
+  total: number;
+};
+
 export default class PushPlanModel {
   static get defaultItem(): IPushPlanItem {
     return {
