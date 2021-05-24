@@ -1,8 +1,8 @@
 import dayjs from 'dayjs';
 import { history, Link } from 'ice';
 import React, { useState } from 'react';
+import { Pagination, Button, Table, Balloon, Divider, Icon } from '@cool/cool-ui';
 import { useImmerState, useMount, usePersistFn, useSearchQuery, useUpdateEffect } from 'cool-hooks';
-import { Pagination, Button, Table, Dialog, Balloon, Divider, Icon } from '@cool/cool-ui';
 
 import services from '@/services';
 import {
@@ -21,6 +21,7 @@ import TargetStatus from '@/subtree/shared/src/components/PushTargetStatus';
 import PushScheduleType from '@/subtree/shared/src/components/PushScheduleType';
 
 import TableStyles from '@/subtree/shared/src/assets/css/table.module.scss';
+import { OfficialErrorsPopupApi } from '../../components/OfficialErrorsPopup';
 
 const INITIAL_SORT_INFO: {
   sortName: string;
@@ -47,7 +48,9 @@ const PlanName = (val: string, itemIdx: number, item: IPushPlanItem) => {
     >
       <PushScheduleType
         style={{ marginRight: '2px', transform: 'scale(0.9)' }}
-        visible={item.pushSchedule.type !== 'immediately' && item.pushSchedule.type !== 'once'}
+        visible={
+          item.pushSchedule.type !== 'immediately' && item.pushSchedule.type !== 'once' && item.pushSchedule.type !== ''
+        }
         scheduleType={item.pushSchedule.type}
       />
       <span style={{ color: '#3E71F7' }}>{val}</span>
@@ -217,28 +220,21 @@ const PlanStatus = (val: IPushPlanItem['status'], itemIdx: number, item: IPushPl
   }
 
   return (
-    <TargetStatus
-      className="mr3n"
-      type={val}
-      style={{
-        margin: '0 auto',
-        transform: 'scale(0.95)',
-      }}
-      onClick={() => {
-        if (val === 'fail') {
-          Dialog.alert({
-            title: '错误信息',
-            overlayProps: {
-              style: {
-                maxWidth: '600px',
-              },
-            },
-            closeMode: ['mask'],
-            content: item.pushDescription,
-          });
-        }
-      }}
-    />
+    <>
+      <TargetStatus
+        className="mr3n"
+        type={val}
+        style={{
+          margin: '0 auto',
+          transform: 'scale(0.95)',
+        }}
+        onClick={() => {
+          if (val === 'fail') {
+            OfficialErrorsPopupApi({ errors: item.errors });
+          }
+        }}
+      />
+    </>
   );
 };
 
@@ -394,7 +390,12 @@ export default function Plan() {
           }}
           onSort={handleOnPaginationSort}
         >
-          <Table.Column title="计划ID" dataIndex="id" width={80} cell={(val) => <div className="c-s">{val}</div>} />
+          <Table.Column
+            title="计划ID"
+            dataIndex="id"
+            width={80}
+            cell={(val: IPushPlanItem['id']) => <div className="c-s">{val}</div>}
+          />
           <Table.Column title="计划名称" dataIndex="name" width={240} cell={PlanName} />
           <Table.Column
             title={
@@ -412,13 +413,15 @@ export default function Plan() {
             <Table.Column
               title="上次推送时间"
               dataIndex="lastTime"
-              cell={(val, itemIdx, item) => <PlanPushTime {...{ val, item, type: query.type as IPushPlanItemType }} />}
+              cell={(val: IPushPlanItem['lastTime'], itemIdx: number, item: IPushPlanItem) => (
+                <PlanPushTime {...{ val, item, type: query.type as IPushPlanItemType }} />
+              )}
             />
           ) : (
             <Table.Column
               title="推送时间"
               dataIndex="pushTime"
-              cell={(val, itemIdx, item) => (
+              cell={(val: IPushPlanItem['pushTime'], itemIdx: number, item: IPushPlanItem) => (
                 <PlanPushTime {...{ val, item, type: query.type as IPushPlanItemTypeWithAll }} />
               )}
             />

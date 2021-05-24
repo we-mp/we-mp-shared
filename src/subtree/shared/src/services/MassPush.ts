@@ -1,0 +1,105 @@
+/* eslint-disable @typescript-eslint/indent */
+import request from '@/libs/request';
+import { EPushPlanStatus, IPushPlanItem } from '../models/PushPlanNew';
+
+interface IGetMassTaskListItem {
+  id: number;
+  name: string;
+  createTime: number;
+  pushTime: number;
+  accruedNum: number;
+  actualNum: number;
+  officialAccountList: IPushPlanItem['officialList'];
+  status: EPushPlanStatus;
+  totalAccruedNum: number;
+  totalActualNum: number;
+  totalFailNum: number;
+  totalPushNum: number;
+  pushType:
+    | 'immediately' // 立即推送
+    | 'once'; // 定时推送;
+  errors: IPushPlanItem['errors'];
+}
+
+export default class MassPushService {
+  async getList(
+    page = 0,
+    {
+      pageSize = 10,
+    }: {
+      pageSize?: number;
+    } = {},
+  ) {
+    const { data } = await request.get<IResponse<IPage<IGetMassTaskListItem>>>('/api/mass/task/list', {
+      params: {
+        page,
+        page_size: pageSize,
+      },
+    });
+
+    const result: IResponse<IPage<IPushPlanItem>> = {
+      ...data,
+      data: {
+        ...data.data,
+        list: data.data.list.map((item) => {
+          const {
+            id,
+            name,
+            createTime,
+            status,
+            actualNum,
+            accruedNum,
+            officialAccountList: officialList,
+            pushTime,
+            pushType,
+            errors,
+          } = item;
+          const isOverPushTime = +new Date() > pushTime;
+
+          const newItem: IPushPlanItem = {
+            id,
+            name,
+            createTime,
+            status,
+            actualNum,
+            accruedNum,
+            officialList,
+            pushTime,
+            lastPushTime: isOverPushTime ? pushTime : 0,
+            nextPushTime: isOverPushTime || item.status === EPushPlanStatus.PAUSE ? 0 : pushTime, // 暂停的任务理论上也没有下次推送时间
+            pushSchedule:
+              pushType === 'immediately'
+                ? {
+                    type: 'immediately',
+                    data: pushTime,
+                  }
+                : {
+                    type: 'once',
+                    data: pushTime,
+                  },
+            errors,
+          };
+
+          return newItem;
+        }),
+      },
+    };
+
+    return result;
+  }
+
+  async pause(planId: number) {
+    const res = await request.put(`/api/mass/task/stop/${planId}`);
+    return res.data;
+  }
+
+  async restart(planId: number) {
+    const res = await request.put(`/api/mass/task/start/${planId}`);
+    return res.data;
+  }
+
+  async delete(planId: number) {
+    const res = await request.delete(`/api/mass/task/delete/${planId}`);
+    return res.data;
+  }
+}

@@ -1,8 +1,16 @@
 import request from '@/libs/request';
-import { IOfficialRelationCheckResult } from '../models/OfficialAccount';
+import { IOfficeAccountItem } from '../models/OfficialAccount';
 
 export default class {
+  /** @deprecated 已废弃 */
   async set(masterId: number, slaveIds: number[]) {
+    await request.post('/api/official_account/relation/insert', {
+      masterId,
+      slaveIds,
+    });
+  }
+
+  async addLink(masterId: number, slaveIds: number[]) {
     await request.post('/api/official_account/relation/insert', {
       masterId,
       slaveIds,
@@ -14,8 +22,7 @@ export default class {
   }
 
   async check(id: number) {
-    return (await request.put<IResponse<IOfficialRelationCheckResult>>(`/api/official_account/relation/check/${id}`))
-      .data;
+    return (await request.put<IResponse<IOfficeAccountItem>>(`/api/official_account/relation/check/${id}`)).data;
   }
 
   async changeMaster(oldMasterId: number, newMasterId: number) {

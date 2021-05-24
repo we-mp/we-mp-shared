@@ -1,0 +1,60 @@
+.DataItem {
+  border: 1px solid #ebeced;
+  padding: 20px 24px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(#21204a, 0.03);
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.Header {
+  display: flex;
+  align-items: center;
+}
+
+.Icon {
+  display: block;
+  width: 20px;
+  height: 20px;
+  margin: 0 8px 0 0;
+  border-radius: 6px;
+  background-color: #f3f1fa;
+}
+
+.Title {
+  display: block;
+  font-weight: 500;
+  color: $color-sub-title;
+  font-size: 13px;
+}
+
+.Container {
+  padding: 20px 0 0;
+}
+
+.Num {
+  font-size: 32px;
+  color: $color-title;
+  font-weight: 500;
+}
+
+.Unit {
+  margin: 0 0 0 4px;
+  font-size: 24px;
+  color: $color-title;
+  font-weight: 500;
+}
+
+.SubNum {
+  display: inline-block;
+  margin: 0 0 0 4px;
+  font-size: 16px;
+  color: $color-text1-5;
+  font-weight: normal;
+}
+
+.Desc {
+  margin: 8px 0 0 0;
+  font-size: 12px;
+  color: $color-secondary;
+}

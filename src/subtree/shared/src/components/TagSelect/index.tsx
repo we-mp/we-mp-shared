@@ -1,15 +1,17 @@
 import { Button, form } from '@cool/cool-ui';
-import React from 'react';
+import React, { useState } from 'react';
 
 import styles from './index.module.scss';
 import FormDialogStyles from '@/subtree/shared/src/components/FormDialog/index.module.scss';
-import SelectMultiple from '../SelectMultiple';
+import { CascaderSelect } from '@alifd/next';
+import { useMount } from 'ahooks';
 
 function TagSelect({
   userList = [],
   mode,
   tagList,
-  initialTagsIds = [],
+  initialTagsIds,
+  selectTagsIds,
   onTargetTagsIdsChange,
   onCreateTag,
   onModeChange,
@@ -21,13 +23,22 @@ function TagSelect({
   mode: 'add' | 'delete';
   tagList: Array<{ value: number; label: string }>;
   initialTagsIds: number[];
+  selectTagsIds: number[];
   onTargetTagsIdsChange: (ids: number[]) => void;
   onCreateTag: () => void;
   onModeChange: (mode: 'add' | 'delete') => void;
 }) {
+  const [selectWidth, setSelectWidth] = useState(0);
+
+  useMount(() => {
+    const SelectMultipleDom = document.getElementById('selectMultiple');
+    if (!SelectMultipleDom) return;
+    setSelectWidth(SelectMultipleDom.offsetWidth);
+  });
+
   return (
     <>
-      <div className={FormDialogStyles.Form} style={{ margin: 0 }}>
+      <div className={FormDialogStyles.Form} style={{ margin: 0 }} id="formBox">
         <div style={{ display: userList.length > 0 ? 'block' : 'none' }}>
           <span className={FormDialogStyles.FormLabel}>目标用户</span>
           <ul className={`${styles.AvatarList} mb1n`}>
@@ -79,16 +90,29 @@ function TagSelect({
             + 新建标签
           </Button>
         </div>
-        <SelectMultiple
-          size="large"
-          style={{ width: '100%' }}
-          placeholder="请选择标签"
-          className="mt1n mb1n"
-          showSearch
-          defaultValue={initialTagsIds}
-          dataSource={tagList}
-          onChange={onTargetTagsIdsChange}
-        />
+        <div id="selectMultiple">
+          <CascaderSelect
+            size="large"
+            className="mt1n mb1n"
+            style={{ width: '100%' }}
+            placeholder="请选择标签"
+            dataSource={tagList.map((item) => ({ ...item, value: String(item.value) }))}
+            multiple
+            showSearch
+            defaultValue={initialTagsIds.map((item) => String(item))}
+            value={selectTagsIds.map((item) => String(item))}
+            notFoundContent="无选项"
+            popupProps={{
+              wrapperClassName: styles.SelectMultiple,
+              wrapperStyle: { width: selectWidth },
+            }}
+            listStyle={{ width: selectWidth }}
+            onChange={(value) => {
+              if (typeof value === 'string') return;
+              onTargetTagsIdsChange(value.map((item) => Number(item)));
+            }}
+          />
+        </div>
       </div>
     </>
   );

@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/indent */
 import { Wechat } from 'wechat-mp-specs/typings/message';
 
-import { IFansItem, IFansMessageItem } from '../models/Fans';
+import { IFansItem, IFansMessageChatItem, IFansMessageItem } from '../models/Fans';
 
 // Libs
 import request from '@/libs/request';
@@ -216,14 +216,7 @@ export default class {
   ) {
     const nextPage = page;
     const nextPageSize = extraOptions.pageSize ?? 50;
-    const res = await request.get<
-      IResponse<
-        IPage<{
-          createTime: number;
-          msg: Wechat.Message.IMessageItem;
-        }>
-      >
-    >('/api/fans_message/page/chat', {
+    const res = await request.get<IResponse<IPage<IFansMessageChatItem>>>('/api/fans_message/page/chat', {
       params: {
         oid: officialAccountId,
         fans_id: fansId,

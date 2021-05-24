@@ -79,7 +79,7 @@ const MiniProgramLinkConfigList = [
   {
     id: 2,
     label: '小程序AppId',
-    tip: '必填',
+    tip: '',
     placeholder: '输入小程序AppId',
     key: 'appid',
   },
