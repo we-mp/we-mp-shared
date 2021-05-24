@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/indent */
 import request from '@/libs/request';
-import { EPushPlanStatus, IPushPlanItem } from '../models/PushPlanNew';
+import { EPushPlanStatus, IPushPlanItem, IPushPlanStatusRadio } from '../models/PushPlanNew';
+import { EGetPushPlanListFiltersCode, IGetPushPlanListFilters } from './Push';
 
 interface IGetMassTaskListItem {
   id: number;
@@ -26,14 +27,17 @@ export default class MassPushService {
     page = 0,
     {
       pageSize = 10,
+      filters = [],
     }: {
       pageSize?: number;
+      filters?: IGetPushPlanListFilters[];
     } = {},
-  ) {
+  ): Promise<IResponse<IPage<IPushPlanItem>>> {
     const { data } = await request.get<IResponse<IPage<IGetMassTaskListItem>>>('/api/mass/task/list', {
       params: {
         page,
         page_size: pageSize,
+        status: filters[0]?.code === EGetPushPlanListFiltersCode.STATUS ? filters[0].data : undefined,
       },
     });
 
@@ -86,6 +90,12 @@ export default class MassPushService {
     };
 
     return result;
+  }
+
+  async getListData() {
+    const { data: res } = await request.get<IResponse<IPushPlanStatusRadio>>('/api/mass/task/status/statistics');
+
+    return res;
   }
 
   async pause(planId: number) {
