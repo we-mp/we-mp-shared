@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/indent */
 import dayjs from 'dayjs';
 import React, { useEffect, useState } from 'react';
-import { Balloon, Pagination, Table } from '@cool/cool-ui';
+import { Balloon, Table } from '@cool/cool-ui';
 import { IPushPlanHasChildrenRecordItem, IPushPlanItem } from '@/subtree/shared/src/models/PushPlan';
 import { useMount, usePersistFn } from 'ahooks';
 import services from '@/services';
@@ -12,9 +12,9 @@ import TargetStatus from '@/subtree/shared/src/components/PushTargetStatus';
 import getPrevOrNextDateText from '@/subtree/shared/src/libs/getPrevOrNextDateText';
 import dayjsDuration from 'dayjs/plugin/duration';
 
-import styles from './index.module.scss';
 import { OfficialErrorsPopupApi } from '../../components/OfficialErrorsPopup';
 import getThousandText from '../../libs/getThousandText';
+import TableSection from '../../components/TableSection';
 
 dayjs.extend(dayjsDuration);
 
@@ -169,9 +169,10 @@ const RecordId = (val: string, itemIdx: number, item: { type: 'children' | 'pare
 );
 
 function PlanRecord() {
-  const params = useParams<{
-    id: string;
-  }>();
+  const params =
+    useParams<{
+      id: string;
+    }>();
   const [page, setPage] = useState(-1);
 
   const [listInfo, setListInfo] = useState<IPage<IPushPlanHasChildrenRecordItem>>({
@@ -229,16 +230,22 @@ function PlanRecord() {
   return (
     <>
       <div className="mt1n" />
-      <div className={styles.Title}>推送记录</div>
 
-      <Table
-        primaryKey="id"
-        dataSource={listInfo.list}
-        isTree
-        loading={false}
-        openRowKeys={[openRowKey]}
-        onRowOpen={handleRowOpen}
-        className="next-table-theme-1"
+      <TableSection
+        title="推送记录"
+        paginationProps={{
+          type: 'normal',
+          pageSize: listInfo.pageSize,
+          current: listInfo.page + 1,
+          total: listInfo.total,
+          onChange: handleOnPaginationChange,
+        }}
+        tableProps={{
+          dataSource: listInfo.list,
+          isTree: true,
+          openRowKeys: [openRowKey],
+          onRowOpen: handleRowOpen,
+        }}
       >
         <Table.Column title="记录ID" dataIndex="id" width={80} cell={RecordId} />
         <Table.Column title="公众号" dataIndex="officialAccountList" width={150} cell={RecordOfficialAccount} />
@@ -247,23 +254,7 @@ function PlanRecord() {
         <Table.Column title="推送时间" dataIndex="pushTime" cell={RecordPushTime} />
         <Table.Column title="推送耗时" dataIndex="executedTime" cell={RecordExecutedTime} />
         <Table.Column title="推送状态" dataIndex="status" align="center" cell={RecordStatus} />
-      </Table>
-
-      <div
-        className="flex mt2n"
-        style={{
-          justifyContent: 'flex-end',
-          paddingBottom: 32,
-        }}
-      >
-        <Pagination
-          type="pretty"
-          current={listInfo.page + 1}
-          total={listInfo.total}
-          pageSize={listInfo.pageSize}
-          onChange={handleOnPaginationChange}
-        />
-      </div>
+      </TableSection>
     </>
   );
 }
