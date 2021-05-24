@@ -33,26 +33,11 @@ export default class MassPushService {
       filters?: IGetPushPlanListFilters[];
     } = {},
   ): Promise<IResponse<IPage<IPushPlanItem>>> {
-    if (filters[0] && filters[0].code === EGetPushPlanListFiltersCode.STATUS) {
-      const res = await this.getList(page, { pageSize: 100 });
-
-      const list = res.data.list.filter((item) => item.status === filters[0].data);
-
-      return {
-        ...res,
-        data: {
-          ...res.data,
-          list,
-          total: list.length,
-          last: list.length < pageSize,
-        },
-      };
-    }
-
     const { data } = await request.get<IResponse<IPage<IGetMassTaskListItem>>>('/api/mass/task/list', {
       params: {
         page,
         page_size: pageSize,
+        status: filters[0]?.code === EGetPushPlanListFiltersCode.STATUS ? filters[0].data : undefined,
       },
     });
 
@@ -107,27 +92,10 @@ export default class MassPushService {
     return result;
   }
 
-  async getListData(): Promise<IResponse<IPushPlanStatusRadio>> {
-    const res = await this.getList(0, { pageSize: 100 });
+  async getListData() {
+    const { data: res } = await request.get<IResponse<IPushPlanStatusRadio>>('/api/mass/task/status/statistics');
 
-    const result = {
-      ...res,
-      data: {
-        total: res.data.total,
-        [EPushPlanStatus.PLANNING]: 0,
-        [EPushPlanStatus.PAUSE]: 0,
-        [EPushPlanStatus.SUCCESS]: 0,
-        [EPushPlanStatus.FAIL]: 0,
-        [EPushPlanStatus.PUSHING]: 0,
-        [EPushPlanStatus.DELETE]: 0,
-      },
-    };
-
-    res.data.list.forEach((item) => {
-      result.data[item.status] += 1;
-    });
-
-    return result;
+    return res;
   }
 
   async pause(planId: number) {
