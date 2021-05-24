@@ -2,7 +2,7 @@ import tokenHelper from '@/libs/token';
 import services from '@/services';
 import { Dialog, Icon, Loading } from '@cool/cool-ui';
 import { useInterval, useMount, usePersistFn } from 'cool-hooks';
-import React, { PropsWithChildren, useMemo, useState } from 'react';
+import React, { PropsWithChildren, useState } from 'react';
 import catchAndShowError from '../../libs/catchAndShowError';
 import { ILoginQRCodeResData } from '../../models/login';
 
@@ -64,7 +64,6 @@ export default ({ onClose, onSuccess }: PropsWithChildren<{ onClose?: () => void
       }
 
       checkStatus();
-
 
       setWaitTimes((prevState) => prevState + 1);
     },

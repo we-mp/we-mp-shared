@@ -1,4 +1,5 @@
 import request from '@/libs/request';
+import { Wechat } from 'wechat-mp-specs/typings/message';
 import { IMediaMpNewsInfo, IMediaImageItem, IMediaImageResData } from '../models/Media';
 
 export default class {
@@ -73,7 +74,7 @@ export default class {
     const list: Wechat.Message.IMessageMpNewsItem[] = res.data.data.list.map((item) => {
       const { updateTime, fileKey, items } = item;
 
-      const articles = items.map((mpNewsItem) => ({
+      const articles: Wechat.Message.IMessageMpNewsItem['data']['articles'] = items.map((mpNewsItem) => ({
         type: 'official',
         mediaId: mpNewsItem.id,
         title: mpNewsItem.title,

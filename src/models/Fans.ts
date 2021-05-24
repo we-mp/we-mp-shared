@@ -1,3 +1,4 @@
+import { Wechat } from 'wechat-mp-specs/typings/message';
 import { ITagItem } from './Tags';
 
 export interface IFansItem {
@@ -35,6 +36,13 @@ export interface IFansMessageItem {
   lastMsgType: string;
   name: string;
   unreadNum: number;
+}
+
+export interface IFansMessageChatItem {
+  createTime: number;
+  msg: Wechat.Message.IMessageItem & {
+    isMine: boolean;
+  };
 }
 
 const FANS_MESSAGE_ITEM_DEFAULT = {

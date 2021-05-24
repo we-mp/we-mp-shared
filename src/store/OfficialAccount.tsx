@@ -33,7 +33,7 @@ const dispatcherCtx = createContext<IStoreDispatcher>(initialDispatcher);
 const Provider = ({ children }: PropsWithChildren<{}>) => {
   const [state, setState] = useImmerState(initialState);
   const dispatcher = useMemo<IStoreDispatcher>(() => {
-    function setList(list) {
+    function setList(list: IOfficialAccountExtraItem[]) {
       setState((draft) => {
         draft.list = list;
       });
@@ -48,7 +48,7 @@ const Provider = ({ children }: PropsWithChildren<{}>) => {
       }
     }
 
-    function setTime(timeList) {
+    function setTime(timeList: Array<{ id: number; time: number }>) {
       setState((draft) => {
         draft.list = draft.list.map((item) => {
           const idx = timeList.map((timeItem) => timeItem.id).indexOf(item.id);

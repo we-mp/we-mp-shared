@@ -1,6 +1,7 @@
 import Img from '@icedesign/img';
 import { Button } from '@cool/cool-ui';
 import React, { PropsWithChildren } from 'react';
+import { Wechat } from 'wechat-mp-specs/typings/message';
 
 type IMessageItem = Wechat.Message.IMessageImageItem;
 
