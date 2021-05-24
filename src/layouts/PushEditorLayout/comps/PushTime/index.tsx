@@ -4,7 +4,7 @@ import { form } from '@cool/cool-ui';
 import React, { PropsWithChildren, useEffect, useMemo } from 'react';
 // import relativeTime from 'dayjs/plugin/relativeTime';
 
-import { IPushSchedule } from '@/subtree/shared/src/models/PushSchedule';
+import { IPushSchedule, IPushScheduleType } from '@/subtree/shared/src/models/PushSchedule';
 
 import styles from './index.module.scss';
 import getPrevOrNextDateText from '@/subtree/shared/src/libs/getPrevOrNextDateText';
@@ -16,6 +16,7 @@ const { DatePicker, Radio, TimePicker } = form;
 interface Props {
   pushSchedule: IPushSchedule;
   isEditing: boolean;
+  radioOptions?: IPushScheduleType[];
   onChange: (payload: IPushSchedule) => void;
 }
 
@@ -42,7 +43,10 @@ const disabledDate = (date: typeof dayjs) => {
   return +date < +currentDate.subtract(1, 'day');
 };
 
-const RADIO_OPTIONS = [
+const RADIO_OPTIONS: Array<{
+  label: string;
+  value: IPushScheduleType;
+}> = [
   {
     label: '立即推送',
     value: 'immediately',
@@ -93,7 +97,7 @@ const CHECK_WEEK_OPTIONS = [
 ];
 
 const today = dayjs(dayjs().format('YYYY-MM-DD'));
-export default ({ pushSchedule, isEditing, onChange }: PropsWithChildren<Props>) => {
+export default ({ pushSchedule, isEditing, radioOptions, onChange }: PropsWithChildren<Props>) => {
   // STEP: 如果原来没有值就设置一个默认的
 
   const [pushTimeState, setPushTimeState] = useImmerState<
@@ -108,6 +112,25 @@ export default ({ pushSchedule, isEditing, onChange }: PropsWithChildren<Props>)
   });
 
   const currentTime = useMemo(() => today.add(pushSchedule.data, 'second').format('HH:mm:ss'), [pushSchedule.data]);
+  const options = useMemo(() => {
+    let result: Array<{
+      label: string;
+      value: IPushScheduleType;
+    }> = [];
+
+    if (radioOptions) {
+      radioOptions.forEach((item) => {
+        const newItem = RADIO_OPTIONS.find((childItem) => childItem.value === item);
+        if (newItem) {
+          result.push(newItem);
+        }
+      });
+    } else {
+      result = [...RADIO_OPTIONS];
+    }
+
+    return result;
+  }, [radioOptions]);
 
   const changeType = usePersistFn((type: IPushSchedule['type']) => {
     const typeTime: {
@@ -139,7 +162,7 @@ export default ({ pushSchedule, isEditing, onChange }: PropsWithChildren<Props>)
     <>
       <Radio.Group
         shape="button"
-        dataSource={RADIO_OPTIONS}
+        dataSource={options}
         size="large"
         value={pushSchedule.type}
         // @ts-ignore Fusion类型错误
