@@ -3,7 +3,7 @@ import { useParams } from 'ice';
 import { Table } from '@cool/cool-ui';
 import dayjsDuration from 'dayjs/plugin/duration';
 import React, { useEffect, useState } from 'react';
-import { useMount, usePersistFn, useImmerState } from 'cool-hooks';
+import { useMount, usePersistFn, useImmerState, useUpdateEffect } from 'cool-hooks';
 
 import services from '@/services';
 
@@ -69,7 +69,7 @@ function PlanRecord() {
     setOpenRowKey(() => listInfo.list[0].id);
   }, [listInfo.list, setOpenRowKey]);
 
-  useEffect(() => {
+  useUpdateEffect(() => {
     initData();
   }, [initData, page]);
 
