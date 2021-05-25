@@ -5,15 +5,13 @@ import { EGetPushPlanListFiltersCode } from '@/subtree/shared/src/services/Push'
 import PushPlanModel, { IPushPlanStatusRadio, EPushPlanStatus } from '@/subtree/shared/src/models/PushPlanNew';
 
 // Hooks
-import useQueryFilters, { IUseQueryFiltersState } from '../../../hooks/useQueryFilters';
+import useQueryFilters from '../../../hooks/useQueryFilters';
 
 export default ({
   onReload,
-  setFilters,
   handlers,
 }: {
   onReload: () => void;
-  setFilters: (payload: IUseQueryFiltersState) => void;
   handlers: {
     getListData: () => Promise<IResponse<IPushPlanStatusRadio>>;
   };
@@ -27,7 +25,7 @@ export default ({
     [EPushPlanStatus.PUSHING]: 0,
     [EPushPlanStatus.DELETE]: 0,
   });
-  const [filters] = useQueryFilters();
+  const [filters, setFilters] = useQueryFilters();
 
   const list = useMemo(() => {
     return [
