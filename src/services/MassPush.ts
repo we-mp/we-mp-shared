@@ -58,7 +58,6 @@ export default class MassPushService {
             pushType,
             errors,
           } = item;
-          const isOverPushTime = +new Date() > pushTime;
 
           const newItem: IPushPlanItem = {
             id,
@@ -69,8 +68,8 @@ export default class MassPushService {
             accruedNum,
             officialList,
             pushTime,
-            lastPushTime: isOverPushTime ? pushTime : 0,
-            nextPushTime: isOverPushTime || item.status === EPushPlanStatus.PAUSE ? 0 : pushTime, // 暂停的任务理论上也没有下次推送时间
+            lastPushTime: 0,
+            nextPushTime: 0,
             pushSchedule:
               pushType === 'immediately'
                 ? {
@@ -83,6 +82,12 @@ export default class MassPushService {
                   },
             errors,
           };
+
+          // STEP: 根据情况显示下一次推送时间
+          const isOverPushTime = +new Date() > pushTime;
+          // 暂停的任务理论上也没有下次推送时间
+          newItem.nextPushTime = isOverPushTime || item.status === EPushPlanStatus.PAUSE ? 0 : pushTime;
+          newItem.lastPushTime = isOverPushTime ? pushTime : 0;
 
           return newItem;
         }),
