@@ -36,6 +36,7 @@ export interface IFansMessageItem {
   lastMsgType: string;
   name: string;
   unreadNum: number;
+  key: number;
 }
 
 export interface IFansMessageChatItem {

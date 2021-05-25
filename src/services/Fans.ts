@@ -41,6 +41,11 @@ export enum EGetFansListSortCode {
   State,
 }
 
+export enum EGetFansMessageListSortCode {
+  LastTime = 1,
+  Unread,
+}
+
 export type IGetFansListSearchInfos = Array<
   { msg: string; code: EGetFansListSearchCode } | IGetFansListSearchFollowTime | IGetFansListSearchTagIds
 >;
@@ -153,10 +158,17 @@ export default class {
     return res.data;
   }
 
-  async getMessageList(officialAccountId: number, page = 0, extraOptions: { pageSize?: number } = {}) {
+  // 粉丝消息左侧的列表
+  async getMessageList(
+    officialAccountId: number,
+    page = 0,
+    extraOptions: { pageSize?: number; isAsc?: boolean; sortCode?: EGetFansMessageListSortCode } = {},
+  ) {
     const currentTime = +new Date();
     const nextPage = page;
     const nextPageSize = extraOptions.pageSize ?? 30;
+    const isAsc = extraOptions.isAsc ?? false;
+    const sortCode = extraOptions.sortCode ?? EGetFansMessageListSortCode.LastTime;
     const res = await request.get<
       IResponse<
         IPage<{
@@ -172,6 +184,8 @@ export default class {
       params: {
         page: nextPage,
         page_size: nextPageSize,
+        sort_code: sortCode,
+        is_asc: isAsc,
       },
     });
 
