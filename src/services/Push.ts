@@ -2,7 +2,7 @@ import request from '@/libs/request';
 import { IOfficeAccountItem } from '../models/OfficialAccount';
 import { IPushPlanItemType } from '../models/PushPlan';
 
-import { EPushPlanStatus, IPushPlanItem, IPushPlanStatusRadio } from '../models/PushPlanNew';
+import { EPushPlanStatus, IPushPlanItem, IPushPlanRecordItem, IPushPlanStatusRadio } from '../models/PushPlanNew';
 import { IPushSchedule } from '../models/PushSchedule';
 import { IPushTargetType } from '../models/PushTarget';
 
@@ -121,5 +121,39 @@ export default class PushService {
     const { data: res } = await request.get<IResponse<IPushPlanStatusRadio>>('/api/push_plan/status/statistics');
 
     return res;
+  }
+
+  async getRecordList(planId: number, page = 0, extraOptions: { pageSize?: number } = {}) {
+    const nextPage = page;
+    const nextPageSize = extraOptions.pageSize ?? 10;
+
+    const res = await request.get<IResponse<IPage<IPushPlanRecordItem & { items: IPushPlanRecordItem[] }>>>(
+      '/api/push_plan/find_cron_records',
+      {
+        params: {
+          id: planId,
+          page: nextPage,
+          page_size: nextPageSize,
+        },
+      },
+    );
+
+    const result: IResponse<IPage<IPushPlanRecordItem>> = {
+      ...res.data,
+      data: {
+        ...res.data.data,
+        list: [],
+      },
+    };
+
+    result.data.list = res.data.data.list.map((item) => {
+      const { items, ...restItem } = item;
+      return {
+        ...restItem,
+        children: item.items,
+      };
+    });
+
+    return result;
   }
 }
