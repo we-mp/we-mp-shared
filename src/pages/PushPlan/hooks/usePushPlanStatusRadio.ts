@@ -1,7 +1,6 @@
 import { usePersistFn } from 'cool-hooks';
 import { useState, useMemo } from 'react';
 
-import services from '@/services';
 import { EGetPushPlanListFiltersCode } from '@/subtree/shared/src/services/Push';
 import PushPlanModel, { IPushPlanStatusRadio, EPushPlanStatus } from '@/subtree/shared/src/models/PushPlanNew';
 
@@ -11,9 +10,13 @@ import useQueryFilters, { IUseQueryFiltersState } from '../../../hooks/useQueryF
 export default ({
   onReload,
   setFilters,
+  handlers,
 }: {
   onReload: () => void;
   setFilters: (payload: IUseQueryFiltersState) => void;
+  handlers: {
+    getListData: () => Promise<IResponse<IPushPlanStatusRadio>>;
+  };
 }) => {
   const [state, setState] = useState<IPushPlanStatusRadio>({
     total: 0,
@@ -64,7 +67,7 @@ export default ({
   }, [filters]);
 
   const initData = usePersistFn(async () => {
-    const res = await services.massPush.getListData();
+    const res = await handlers.getListData();
     setState(res.data);
   });
 
