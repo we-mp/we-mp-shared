@@ -34,6 +34,7 @@ const Data = () => {
           num={String(totalActualNum).replace(new RegExp('(\\d)(?=(\\d{3})+$)', 'ig'), '$1,')}
           subNum={String(totalAccruedNum).replace(new RegExp('(\\d)(?=(\\d{3})+$)', 'ig'), '$1,')}
           iconColor="#90C38B"
+          tip="由于微信本身的推送策略，会出现部分用户未推送成功的情况"
         />
       </Col>
       <Col className={`${styles.DataItemCol} `}>

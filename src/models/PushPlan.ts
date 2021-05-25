@@ -1,17 +1,8 @@
 import { IOfficeAccountItem } from '@/subtree/shared/src/models/OfficialAccount';
 import { Wechat } from 'wechat-mp-specs/typings/message';
+import { EPushPlanStatus } from './PushPlanNew';
 import { IPushSchedule } from './PushSchedule';
 import { IPushTargetFilterItem, IPushTargetType } from './PushTarget';
-
-/** 推送计划状态 */
-export enum IPushPlanItemStatus {
-  PUSHING = 'pushing', // 推送中
-  SUCCESS = 'success', // 推送成功
-  FAIL = 'fail', // 推送失败
-  PLANNING = 'planning', // 待推送
-  DELETE = 'delete', // 已删除
-  PAUSE = 'pause', // 已暂停
-}
 
 /** 推送计划类型 */
 export type IPushPlanItemType =
@@ -45,7 +36,7 @@ export interface IPushPlanItem {
   /** 推送公众号信息  */
   officialAccountList: IOfficeAccountItem[];
   /** 推送状态  */
-  status: IPushPlanItemStatus;
+  status: EPushPlanStatus;
   /** 推送类型 */
   type: IPushPlanItemType;
   pushSchedule: IPushSchedule;
@@ -138,21 +129,32 @@ export interface IGetPushPlanOfficialAccountRecordItem {
   headImageUrl: string;
   id: number;
   officialName: string;
-  status: IPushPlanItemStatus;
+  status: EPushPlanStatus;
 }
 
 /** 推送记录 */
-export interface IGetPushPlanRecordInfo {
+export interface IPushPlanRecordItem {
   id: number;
+  pushTime: number;
+  status: EPushPlanStatus;
   accruedNum: number;
   actualNum: number;
-  name: string;
-  officialList: IGetPushPlanOfficialAccountRecordItem[];
-  pushTime: number;
-  status: IPushPlanItemStatus;
-  executeTime: number;
-  errors: string;
+  useTime: number;
+  officialInfoList: Array<{
+    id: number;
+    nickname: string;
+    headImg: string;
+    num: number;
+  }>;
+  errors: Array<{
+    id: number;
+    nickname: string;
+    headImg: string;
+    fail: string;
+  }>;
+  children: IPushPlanRecordItem[];
 }
+
 interface PushTargetStatusInfoItem {
   text: string;
   color: string;
@@ -185,10 +187,10 @@ export interface IPushPlanExecuteInfo {
   /** 预计剩余时间[前] */
   lastTime: number;
   /** 计划状态[前] */
-  status: IPushPlanItemStatus;
+  status: EPushPlanStatus;
 }
 
-const PUSH_TARGET_STATUS_INFO: Record<IPushPlanItemStatus, PushTargetStatusInfoItem> = {
+const PUSH_TARGET_STATUS_INFO: Record<EPushPlanStatus, PushTargetStatusInfoItem> = {
   planning: {
     text: '待推送',
     color: '#349BB8',
@@ -253,7 +255,7 @@ const PUSH_SCHEDULE_TYPE_INFO: Record<IPushPlanPushScheduleType, PushTargetStatu
 };
 
 export default class PlanModel {
-  static getTargetStatusInfo(type: IPushPlanItemStatus) {
+  static getTargetStatusInfo(type: EPushPlanStatus) {
     return PUSH_TARGET_STATUS_INFO[type];
   }
 
@@ -272,7 +274,7 @@ export default class PlanModel {
       accruedNum: 0,
       actualNum: 0,
       officialAccountList: [],
-      status: IPushPlanItemStatus.PLANNING,
+      status: EPushPlanStatus.PLANNING,
       messageList: [],
       targetOfficialAccountIds: [],
       targetFilters: [],
