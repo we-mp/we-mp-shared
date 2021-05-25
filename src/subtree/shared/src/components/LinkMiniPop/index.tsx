@@ -1,6 +1,6 @@
 import React, { PropsWithChildren, useEffect, useMemo } from 'react';
 import FormDialog from '../FormDialog';
-import { Balloon, Button, Icon, Message } from '@cool/cool-ui';
+import { Balloon, Button, Icon } from '@cool/cool-ui';
 
 import styles from './index.module.scss';
 import { IMiniProgramCheckItem, IMiniProgramCheckResult } from '../../models/MiniProgram';

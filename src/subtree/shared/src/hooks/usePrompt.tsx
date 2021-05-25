@@ -56,7 +56,7 @@ export default (blockCallback?: Blocker) => {
   }, [history, blockCallback, initialBlockCallback]);
 
   useEffect(() => {
-    const listener = (ev) => {
+    const listener = (ev: BeforeUnloadEvent) => {
       if (canLeave.current) return;
       ev.preventDefault();
       // eslint-disable-next-line no-param-reassign

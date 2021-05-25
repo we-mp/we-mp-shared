@@ -24,7 +24,7 @@ export default () => {
     });
   }
 
-  function handleLinkError(err, extraOptions: Partial<IMiniGuideInfo>) {
+  function handleLinkError(err: any, extraOptions: Partial<IMiniGuideInfo>) {
     let canContinue = true;
     if (err.isAxiosError) {
       const requestErr = err as AxiosError<IResponse<IMiniProgramCheckResult>>;

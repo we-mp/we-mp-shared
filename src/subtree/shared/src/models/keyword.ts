@@ -1,3 +1,5 @@
+import { Wechat } from 'wechat-mp-specs/typings/message';
+
 /** 关键词回复计划关键词触发类型 */
 export type IReplyKeywordsPlanKeywordTriggerType =
   | 'equal' // 等于
@@ -51,6 +53,7 @@ export interface IGetReplyKeywordsPlanListItem extends IGetReplyKeywordsPlanList
 export interface IGetReplyKeywordsPlan extends IGetReplyKeywordsPlanListItemBase {
   /** 回复内容列表 */
   replyList: Wechat.Message.IMessageItem[];
+  tagIds: number[];
 }
 
 /** 获取关键词回复计划列表响应主体 */

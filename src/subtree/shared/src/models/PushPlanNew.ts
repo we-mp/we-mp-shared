@@ -1,0 +1,188 @@
+import dayjs from 'dayjs';
+import { IPushSchedule } from './PushSchedule';
+
+export enum EPushPlanStatus {
+  PUSHING = 'pushing', // 推送中
+  SUCCESS = 'success', // 推送成功
+  FAIL = 'fail', // 推送失败
+  PLANNING = 'planning', // 待推送
+  DELETE = 'delete', // 已删除
+  PAUSE = 'pause', // 已暂停
+}
+
+const STATUS_DATA: {
+  [key in EPushPlanStatus]: {
+    icon: string;
+    iconColor: string;
+    label: string;
+    value: string;
+  };
+} = {
+  [EPushPlanStatus.PLANNING]: {
+    label: '待推送',
+    value: EPushPlanStatus.PLANNING,
+    icon: 'wait-bg',
+    iconColor: '#4c84ff',
+  },
+  [EPushPlanStatus.PAUSE]: {
+    label: '已暂停',
+    value: EPushPlanStatus.PAUSE,
+    icon: 'pause-bg',
+    iconColor: '#ffb64c',
+  },
+  [EPushPlanStatus.SUCCESS]: {
+    label: '推送成功',
+    value: EPushPlanStatus.SUCCESS,
+    icon: 'success-bg',
+    iconColor: '#15c96d',
+  },
+  [EPushPlanStatus.FAIL]: {
+    label: '推送失败',
+    value: EPushPlanStatus.FAIL,
+    icon: 'fail-bg',
+    iconColor: '#99a9bf',
+  },
+  [EPushPlanStatus.PUSHING]: {
+    label: '推送中',
+    value: EPushPlanStatus.PUSHING,
+    icon: 'pushing-bg',
+    iconColor: '#7977e7',
+  },
+  [EPushPlanStatus.DELETE]: {
+    label: '已删除',
+    value: EPushPlanStatus.DELETE,
+    icon: '',
+    iconColor: '',
+  },
+};
+
+export interface IPushPlanItem {
+  id: number;
+  name: string;
+  createTime: number;
+  status: EPushPlanStatus;
+  actualNum: number;
+  accruedNum: number;
+  officialList: Array<{
+    headImg: string;
+    id: number;
+    nickname: string;
+  }>;
+  /** 推送时间 定期/立即 = 定时时间 每天/每周 = 下次推送时间 */
+  pushTime: number;
+  lastPushTime: number;
+  nextPushTime: number;
+  pushSchedule: IPushSchedule;
+  errors: Array<{ id: number; headImg: string; nickname: string; fail: string }>;
+}
+
+export type IPushPlanStatusRadio = {
+  [key in EPushPlanStatus]: number;
+} & {
+  total: number;
+};
+
+export default class PushPlanModel {
+  static get defaultItem(): IPushPlanItem {
+    return {
+      id: -1,
+      name: '',
+      createTime: 0,
+      status: EPushPlanStatus.PLANNING,
+      actualNum: 0,
+      accruedNum: 0,
+      officialList: [],
+      pushTime: 0,
+      lastPushTime: 0,
+      nextPushTime: 0,
+      pushSchedule: {
+        type: 'immediately',
+        data: 0,
+      },
+      errors: [],
+    };
+  }
+
+  static getStatusInfo(status: EPushPlanStatus) {
+    return STATUS_DATA[status];
+  }
+
+  static getPlanTypeInfo(pushSchedule: IPushPlanItem['pushSchedule']) {
+    const info = {
+      name: '',
+      text: '',
+    };
+
+    switch (pushSchedule.type) {
+      case 'immediately':
+        info.name = '定时 - 单次';
+        info.text = '立即推送';
+        break;
+
+      case 'once':
+        info.name = '定时 - 单次';
+        info.text = dayjs(pushSchedule.data).format('YYYY-MM-DD HH:mm');
+        break;
+
+      case 'everyday':
+        info.name = '定时 - 循环';
+        break;
+
+      case 'week':
+        info.name = '定时 - 循环';
+        // 每周 一、二、三、四、五、六、日 13:00
+        break;
+
+      default:
+        break;
+    }
+
+    return info;
+  }
+
+  static getPlanPauseInfo({ pushTime, status }: { pushTime: number; status: EPushPlanStatus }) {
+    const isOverPushTime = +new Date() > pushTime;
+    const pauseInfo = {
+      disabled: true,
+      message: '暂停计划',
+    };
+
+    switch (status) {
+      case EPushPlanStatus.PUSHING:
+        pauseInfo.message = '推送中无法暂停';
+        break;
+
+      case EPushPlanStatus.SUCCESS:
+        pauseInfo.message = '计划已结束';
+        break;
+
+      case EPushPlanStatus.FAIL:
+        pauseInfo.message = '计划已结束';
+        break;
+
+      case EPushPlanStatus.PLANNING:
+        pauseInfo.disabled = false;
+
+        break;
+
+      case EPushPlanStatus.DELETE:
+        break;
+
+      case EPushPlanStatus.PAUSE:
+        // CONDI: 根据计划时间判断
+        if (isOverPushTime) {
+          pauseInfo.message = '已超过推送时间';
+        } else {
+          pauseInfo.message = '开启计划';
+          pauseInfo.disabled = false;
+        }
+
+        break;
+
+      default:
+        break;
+    }
+
+    return pauseInfo;
+  }
+}

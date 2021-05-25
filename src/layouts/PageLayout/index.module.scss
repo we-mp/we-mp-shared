@@ -1,8 +1,8 @@
 .LayoutBasic {
   display: flex;
   justify-content: space-between;
-  // height: calc(100vh - 64px);
-  height: 100%;
+  height: calc(100% - 48px);
+  // height: 100%;
 }
 
 .Container {

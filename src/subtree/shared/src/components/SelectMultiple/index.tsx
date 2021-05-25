@@ -43,6 +43,10 @@ function SelectMultiple({ ...props }: ISelectMultipleProps) {
     handleSelectCancel(value);
   });
 
+  const submitChange = usePersistFn(() => {
+    onChange(selectValues);
+  });
+
   const initSelectValues = usePersistFn((values: Array<number | string> = []) => {
     if (values.length <= 0 || selectValues.length > 0) return;
     setSelectValues(() => values);
@@ -53,8 +57,8 @@ function SelectMultiple({ ...props }: ISelectMultipleProps) {
   }, [defaultValue, initSelectValues]);
 
   useEffect(() => {
-    onChange(selectValues);
-  }, [onChange, selectValues]);
+    submitChange();
+  }, [selectValues, submitChange]);
 
   return (
     <form.Select

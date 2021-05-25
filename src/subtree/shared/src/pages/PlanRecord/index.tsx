@@ -1,8 +1,8 @@
+/* eslint-disable @typescript-eslint/indent */
 import dayjs from 'dayjs';
-import React, { useEffect, useMemo, useState } from 'react';
-import TableStyles from '@/subtree/shared/src/assets/css/table.module.scss';
-import { Balloon, Dialog, Pagination, Table } from '@cool/cool-ui';
-import { IGetPushPlanRecordInfo, IPushPlanItem } from '@/subtree/shared/src/models/PushPlan';
+import React, { useEffect, useState } from 'react';
+import { Balloon, Pagination, Table } from '@cool/cool-ui';
+import { IPushPlanHasChildrenRecordItem, IPushPlanItem } from '@/subtree/shared/src/models/PushPlan';
 import { useMount, usePersistFn } from 'ahooks';
 import services from '@/services';
 import { useParams } from 'ice';
@@ -13,7 +13,8 @@ import getPrevOrNextDateText from '@/subtree/shared/src/libs/getPrevOrNextDateTe
 import dayjsDuration from 'dayjs/plugin/duration';
 
 import styles from './index.module.scss';
-import getThousandText from '@/libs/getThousandText';
+import { OfficialErrorsPopupApi } from '../../components/OfficialErrorsPopup';
+import getThousandText from '../../libs/getThousandText';
 
 dayjs.extend(dayjsDuration);
 
@@ -26,22 +27,13 @@ const RecordStatus = (val: IPushPlanItem['status'], itemIdx: number, item: IPush
     }}
     onClick={() => {
       if (val === 'fail') {
-        Dialog.alert({
-          title: '错误信息',
-          overlayProps: {
-            style: {
-              maxWidth: '600px',
-            },
-          },
-          closeMode: ['mask'],
-          content: item.pushDescription,
-        });
+        OfficialErrorsPopupApi({ errors: item.errors });
       }
     }}
   />
 );
 
-const RecordPushTime = (val, itemIdx, item: { type: 'children' | 'parent'; pushTime: number }) => {
+const RecordPushTime = (val: number, itemIdx: number, item: { type: 'children' | 'parent'; pushTime: number }) => {
   if (item.type === 'children') return '-';
 
   const dateText = getPrevOrNextDateText(item.pushTime);
@@ -72,11 +64,15 @@ const RecordPeopleNum = (val: number, itemIdx: number, item: { type: 'children' 
       fontWeight: item.type === 'parent' ? 500 : 'normal',
     }}
   >
-    {val ? getThousandText(val) : '-'}
+    {getThousandText(val)}
   </div>
 );
 
-const RecordOfficialAccount = (val, itemIdx, currentItem: { type: 'children' | 'parent' }) => {
+const RecordOfficialAccount = (
+  val: IPushPlanItem['officialAccountList'],
+  itemIdx: number,
+  currentItem: { type: 'children' | 'parent' },
+) => {
   if (currentItem.type === 'children') {
     return (
       <div
@@ -168,15 +164,17 @@ const RecordExecutedTime = (val: number) => {
   );
 };
 
-const RecordId = (val, itemIdx, item) => (
+const RecordId = (val: string, itemIdx: number, item: { type: 'children' | 'parent' }) => (
   <div style={{ display: 'inline-block' }}>{item.type === 'parent' ? val : ''}</div>
 );
 
 function PlanRecord() {
-  const params = useParams();
+  const params = useParams<{
+    id: string;
+  }>();
   const [page, setPage] = useState(-1);
 
-  const [listInfo, setListInfo] = useImmerState<IPage<IGetPushPlanRecordInfo>>({
+  const [listInfo, setListInfo] = useState<IPage<IPushPlanHasChildrenRecordItem>>({
     list: [],
     last: false,
     total: 0,
@@ -186,45 +184,6 @@ function PlanRecord() {
 
   const [openRowKey, setOpenRowKey] = useImmerState(-1);
 
-  // TODO: 缺失类型 且 不适合用Memo做
-  const dataSource = useMemo(() => {
-    const list = listInfo.list.map((item) => {
-      const children = item.officialList.map((officialItem, officialIndex) => ({
-        id: Number(`${item.id}${officialIndex}`),
-        officialAccountList: [
-          {
-            id: officialItem.id,
-            nickname: officialItem.officialName,
-            headImg: officialItem.headImageUrl,
-          },
-        ],
-        accruedNum: '',
-        actualNum: officialItem.actualNum,
-        pushTime: item.pushTime,
-        executedTime: officialItem.executeTime,
-        status: officialItem.status,
-        type: 'children',
-      }));
-
-      return {
-        id: item.id,
-        officialAccountList: item.officialList.map((oaItem, oaIdx) => ({
-          id: oaIdx,
-          nickname: oaItem.officialName,
-          headImg: oaItem.headImageUrl,
-        })),
-        accruedNum: item.accruedNum,
-        actualNum: item.actualNum,
-        pushTime: item.pushTime,
-        executedTime: item.executeTime,
-        status: item.status,
-        children,
-        type: 'parent',
-      };
-    });
-    return list;
-  }, [listInfo.list]);
-
   const initData = usePersistFn(async () => {
     let nextPage = page;
     nextPage -= 1;
@@ -232,7 +191,7 @@ function PlanRecord() {
       nextPage = 0;
     }
     try {
-      const { data: result } = await services.plan.getRecordList(Number(params.id), nextPage);
+      const result = await services.plan.getHasChildrenRecordList(Number(params.id), nextPage);
       setListInfo(() => result);
     } catch (err) {
       catchAndShowError(err);
@@ -244,7 +203,7 @@ function PlanRecord() {
   });
 
   const handleRowOpen = usePersistFn(
-    (openRowKeys: Array<number | string>, currentRowKey: String, expanded: Boolean, currentRecord: Object) => {
+    (openRowKeys: Array<number | string>, currentRowKey: String, expanded: Boolean) => {
       if (expanded) {
         setOpenRowKey(() => currentRowKey);
         return;
@@ -255,9 +214,9 @@ function PlanRecord() {
   );
 
   useEffect(() => {
-    if (dataSource.length <= 0) return;
-    setOpenRowKey(() => dataSource[0].id);
-  }, [dataSource, setOpenRowKey]);
+    if (listInfo.list.length <= 0) return;
+    setOpenRowKey(() => listInfo.list[0].id);
+  }, [listInfo.list, setOpenRowKey]);
 
   useEffect(() => {
     initData();
@@ -271,24 +230,25 @@ function PlanRecord() {
     <>
       <div className="mt1n" />
       <div className={styles.Title}>推送记录</div>
-      <div className={TableStyles.Table}>
-        <Table
-          primaryKey="id"
-          dataSource={dataSource}
-          isTree
-          loading={false}
-          openRowKeys={[openRowKey]}
-          onRowOpen={handleRowOpen}
-        >
-          <Table.Column title="记录ID" dataIndex="id" width={80} cell={RecordId} />
-          <Table.Column title="公众号" dataIndex="officialAccountList" width={150} cell={RecordOfficialAccount} />
-          <Table.Column title="预估推送人数" dataIndex="accruedNum" cell={RecordPeopleNum} />
-          <Table.Column title="实际推送人数" dataIndex="actualNum" cell={RecordPeopleNum} />
-          <Table.Column title="推送时间" dataIndex="pushTime" cell={RecordPushTime} />
-          <Table.Column title="推送耗时" dataIndex="executedTime" cell={RecordExecutedTime} />
-          <Table.Column title="推送状态" dataIndex="status" align="center" cell={RecordStatus} />
-        </Table>
-      </div>
+
+      <Table
+        primaryKey="id"
+        dataSource={listInfo.list}
+        isTree
+        loading={false}
+        openRowKeys={[openRowKey]}
+        onRowOpen={handleRowOpen}
+        className="next-table-theme-1"
+      >
+        <Table.Column title="记录ID" dataIndex="id" width={80} cell={RecordId} />
+        <Table.Column title="公众号" dataIndex="officialAccountList" width={150} cell={RecordOfficialAccount} />
+        <Table.Column title="预估推送人数" dataIndex="accruedNum" cell={RecordPeopleNum} />
+        <Table.Column title="实际推送人数" dataIndex="actualNum" cell={RecordPeopleNum} />
+        <Table.Column title="推送时间" dataIndex="pushTime" cell={RecordPushTime} />
+        <Table.Column title="推送耗时" dataIndex="executedTime" cell={RecordExecutedTime} />
+        <Table.Column title="推送状态" dataIndex="status" align="center" cell={RecordStatus} />
+      </Table>
+
       <div
         className="flex mt2n"
         style={{

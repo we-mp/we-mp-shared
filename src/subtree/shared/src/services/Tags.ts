@@ -50,4 +50,11 @@ export default class {
     });
     return res.data;
   }
+
+  async getCommon(targetOfficialIds: number[]) {
+    const res = await request.put<IResponse<{ list: string[] }>>('/api/tag/common', {
+      officialIds: targetOfficialIds,
+    });
+    return res.data;
+  }
 }

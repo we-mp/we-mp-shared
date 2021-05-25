@@ -4,6 +4,7 @@ import { Button, form } from '@cool/cool-ui';
 import React, { useContext, useMemo } from 'react';
 
 import { messageFormStoreDispatcher } from '../store';
+import { Wechat } from 'wechat-mp-specs/typings/message';
 
 // Comps
 type IMessageItem = Wechat.Message.IMessageNewsItem;
@@ -76,6 +77,7 @@ export default ({
           onChange={(val) => {
             handleChange('title', val);
           }}
+          // @ts-ignore Fusion类型错误
           isPreview={isPreview}
         />
       </form.Article>
@@ -93,8 +95,9 @@ export default ({
           onChange={(val) => {
             handleChange('description', val);
           }}
+          // @ts-ignore Fusion类型错误
           isPreview={isPreview}
-          renderPreview={(val) => <p style={{ whiteSpace: 'pre-wrap' }}>{val}</p>}
+          renderPreview={(val: string) => <p style={{ whiteSpace: 'pre-wrap' }}>{val}</p>}
         />
       </form.Article>
 
@@ -108,8 +111,9 @@ export default ({
           onChange={(val) => {
             handleChange('url', val);
           }}
+          // @ts-ignore Fusion类型错误
           isPreview={isPreview}
-          renderPreview={(val) => <p style={{ wordWrap: 'break-word', wordBreak: 'break-all' }}>{val}</p>}
+          renderPreview={(val: string) => <p style={{ wordWrap: 'break-word', wordBreak: 'break-all' }}>{val}</p>}
         />
       </form.Article>
     </>
