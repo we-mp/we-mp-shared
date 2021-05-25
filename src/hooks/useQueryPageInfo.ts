@@ -10,8 +10,11 @@ interface IState {
 const INITIAL_VALUE = { page: 0, page_size: 10 };
 
 const getCurrentValue = () => {
-  const { page = INITIAL_VALUE.page, page_size: pageSize = INITIAL_VALUE.page_size } = getCurrentQuery();
-  const result: IState = { page: Number(page), page_size: Number(pageSize) };
+  const { page, page_size: pageSize } = getCurrentQuery();
+  const result: IState = {
+    page: page === undefined ? INITIAL_VALUE.page : Number(page),
+    page_size: pageSize === undefined ? INITIAL_VALUE.page_size : Number(pageSize),
+  };
 
   return result;
 };

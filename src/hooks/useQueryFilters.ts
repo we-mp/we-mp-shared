@@ -16,8 +16,8 @@ export type IUseQueryFiltersState = IState;
 const INITIAL_STATE: IState = [];
 
 const getCurrentValue = () => {
-  const { filters = INITIAL_STATE } = getCurrentQuery();
-  const result: IState = typeof filters === 'string' ? (JSON.parse(filters) as IState) : [];
+  const { filters } = getCurrentQuery();
+  const result: IState = typeof filters === 'string' ? (JSON.parse(filters) as IState) : INITIAL_STATE;
 
   return result;
 };
