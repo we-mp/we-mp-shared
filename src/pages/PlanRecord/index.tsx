@@ -1,172 +1,26 @@
-/* eslint-disable @typescript-eslint/indent */
 import dayjs from 'dayjs';
-import React, { useEffect, useState } from 'react';
-import { Balloon, Table } from '@cool/cool-ui';
-import { IPushPlanHasChildrenRecordItem, IPushPlanItem } from '@/subtree/shared/src/models/PushPlan';
-import { useMount, usePersistFn } from 'ahooks';
-import services from '@/services';
 import { useParams } from 'ice';
-import { useImmerState } from 'cool-hooks';
-import catchAndShowError from '@/subtree/shared/src/libs/catchAndShowError';
-import TargetStatus from '@/subtree/shared/src/components/PushTargetStatus';
-import getPrevOrNextDateText from '@/subtree/shared/src/libs/getPrevOrNextDateText';
+import { Table } from '@cool/cool-ui';
 import dayjsDuration from 'dayjs/plugin/duration';
+import React, { useEffect, useState } from 'react';
+import { useMount, usePersistFn, useImmerState } from 'cool-hooks';
 
-import { OfficialErrorsPopupApi } from '../../components/OfficialErrorsPopup';
+import services from '@/services';
+
+// Libs
 import getThousandText from '../../libs/getThousandText';
+import { IPushPlanRecordItem } from '@/subtree/shared/src/models/PushPlanNew';
+import catchAndShowError from '@/subtree/shared/src/libs/catchAndShowError';
+
+// Comps
+import TableTime from '../../components/Table/Time';
 import TableSection from '../../components/TableSection';
+import TableText from '@/subtree/shared/src/components/Table/Text';
+import TableOfficialList from '../../components/Table/OfficialList';
+import TargetStatus from '@/subtree/shared/src/components/PushTargetStatus';
+import { OfficialErrorsPopupApi } from '../../components/OfficialErrorsPopup';
 
 dayjs.extend(dayjsDuration);
-
-const RecordStatus = (val: IPushPlanItem['status'], itemIdx: number, item: IPushPlanItem) => (
-  <TargetStatus
-    className="mr3n"
-    type={val}
-    style={{
-      margin: '0 auto',
-    }}
-    onClick={() => {
-      if (val === 'fail') {
-        OfficialErrorsPopupApi({ errors: item.errors });
-      }
-    }}
-  />
-);
-
-const RecordPushTime = (val: number, itemIdx: number, item: { type: 'children' | 'parent'; pushTime: number }) => {
-  if (item.type === 'children') return '-';
-
-  const dateText = getPrevOrNextDateText(item.pushTime);
-
-  return (
-    <div
-      style={{
-        whiteSpace: 'nowrap',
-        opacity: 0.9,
-      }}
-    >
-      <>
-        {item.pushTime !== 0 ? dayjs(val).format('YYYY/MM/DD HH:mm') : '-'}
-        {dateText.isPrev && item.pushTime !== 0 && (
-          <p style={{ opacity: 0.5, margin: '2px 0 -2px', transform: 'scale(0.95)', transformOrigin: '0 50%' }}>
-            {dateText.text}
-          </p>
-        )}
-      </>
-    </div>
-  );
-};
-
-const RecordPeopleNum = (val: number, itemIdx: number, item: { type: 'children' | 'parent' }) => (
-  <div
-    className="c-st"
-    style={{
-      fontWeight: item.type === 'parent' ? 500 : 'normal',
-    }}
-  >
-    {getThousandText(val)}
-  </div>
-);
-
-const RecordOfficialAccount = (
-  val: IPushPlanItem['officialAccountList'],
-  itemIdx: number,
-  currentItem: { type: 'children' | 'parent' },
-) => {
-  if (currentItem.type === 'children') {
-    return (
-      <div
-        style={{
-          display: 'flex',
-        }}
-      >
-        {val.slice(0, 1).map((item) => {
-          return (
-            <div
-              className="flex"
-              style={{
-                alignItems: 'center',
-                marginLeft: '4px',
-              }}
-              key={item.id}
-            >
-              <div
-                style={{
-                  backgroundImage: `url(${item.headImg})`,
-                  backgroundColor: '#f7f8f9',
-                }}
-                className={'avatar3n mr1n'}
-              />
-              <span
-                style={{
-                  opacity: 0.8,
-                  fontSize: '12px',
-                }}
-              >
-                {item.nickname}
-              </span>
-            </div>
-          );
-        })}
-      </div>
-    );
-  }
-
-  return (
-    <Balloon.Tooltip
-      className="next-tooltip-black"
-      align="r"
-      trigger={
-        <div
-          style={{
-            display: 'flex',
-          }}
-        >
-          {val.slice(0, 5).map((item) => {
-            return (
-              <div
-                key={item.id}
-                style={{
-                  backgroundImage: `url(${item.headImg})`,
-                  backgroundColor: '#f7f8f9',
-                  border: '2px solid #fff',
-                }}
-                className={'avatar4n -mr2n'}
-              />
-            );
-          })}
-        </div>
-      }
-    >
-      <>
-        {val.map((item) => {
-          return <div key={item.id}> • {item.nickname}</div>;
-        })}
-      </>
-    </Balloon.Tooltip>
-  );
-};
-
-const RecordExecutedTime = (val: number) => {
-  const duration = dayjs.duration(val < 1000 ? 1000 : val);
-
-  return val ? (
-    <div
-      className="c-st"
-      style={{
-        opacity: 0.9,
-      }}
-    >
-      {duration.minutes()}分{duration.seconds()}秒
-    </div>
-  ) : (
-    '-'
-  );
-};
-
-const RecordId = (val: string, itemIdx: number, item: { type: 'children' | 'parent' }) => (
-  <div style={{ display: 'inline-block' }}>{item.type === 'parent' ? val : ''}</div>
-);
 
 function PlanRecord() {
   const params =
@@ -175,7 +29,7 @@ function PlanRecord() {
     }>();
   const [page, setPage] = useState(-1);
 
-  const [listInfo, setListInfo] = useState<IPage<IPushPlanHasChildrenRecordItem>>({
+  const [listInfo, setListInfo] = useState<IPage<IPushPlanRecordItem>>({
     list: [],
     last: false,
     total: 0,
@@ -186,14 +40,11 @@ function PlanRecord() {
   const [openRowKey, setOpenRowKey] = useImmerState(-1);
 
   const initData = usePersistFn(async () => {
-    let nextPage = page;
-    nextPage -= 1;
-    if (nextPage <= 0) {
-      nextPage = 0;
-    }
+    const nextPage = Math.max(page - 1, 0);
+
     try {
-      const result = await services.plan.getHasChildrenRecordList(Number(params.id), nextPage);
-      setListInfo(() => result);
+      const result = await services.plan.getRecordList(Number(params.id), nextPage);
+      setListInfo(() => result.data);
     } catch (err) {
       catchAndShowError(err);
     }
@@ -247,13 +98,88 @@ function PlanRecord() {
           onRowOpen: handleRowOpen,
         }}
       >
-        <Table.Column title="记录ID" dataIndex="id" width={80} cell={RecordId} />
-        <Table.Column title="公众号" dataIndex="officialAccountList" width={150} cell={RecordOfficialAccount} />
-        <Table.Column title="预估推送人数" dataIndex="accruedNum" cell={RecordPeopleNum} />
-        <Table.Column title="实际推送人数" dataIndex="actualNum" cell={RecordPeopleNum} />
-        <Table.Column title="推送时间" dataIndex="pushTime" cell={RecordPushTime} />
-        <Table.Column title="推送耗时" dataIndex="executedTime" cell={RecordExecutedTime} />
-        <Table.Column title="推送状态" dataIndex="status" align="center" cell={RecordStatus} />
+        <Table.Column
+          title="ID"
+          dataIndex="id"
+          width={80}
+          cell={(val: IPushPlanRecordItem['id'], itemIdx: number, item: IPushPlanRecordItem) => (
+            <TableText opacity={item.children ? 0.8 : 0.5}>{val}</TableText>
+          )}
+        />
+
+        <Table.Column
+          title="公众号"
+          dataIndex="officialInfoList"
+          cell={(val: IPushPlanRecordItem['officialInfoList'], itemIdx: number, item: IPushPlanRecordItem) => (
+            <>
+              {item.children ? (
+                <TableOfficialList val={val} />
+              ) : (
+                <div className="flex flex-y-center">
+                  <i style={{ backgroundImage: `url(${val[0]?.headImg})` }} className={'avatar3n'} />
+                  <span style={{ opacity: 0.8, margin: '0 0 0 4px' }}>{val[0]?.nickname}</span>
+                </div>
+              )}
+            </>
+          )}
+        />
+
+        <Table.Column
+          title="预估推送人数"
+          dataIndex="accruedNum"
+          cell={(val: IPushPlanRecordItem['accruedNum'], itemIdx: number, item: IPushPlanRecordItem) => (
+            <TableText fontWeight={item.children ? 500 : undefined} opacity={0.9}>
+              {getThousandText(val)}
+            </TableText>
+          )}
+        />
+
+        <Table.Column
+          title="实际推送人数"
+          dataIndex="actualNum"
+          cell={(val: IPushPlanRecordItem['actualNum'], itemIdx: number, item: IPushPlanRecordItem) => (
+            <TableText fontWeight={item.children ? 500 : undefined} opacity={0.9}>
+              {getThousandText(val)}
+            </TableText>
+          )}
+        />
+
+        <Table.Column
+          title="推送时间"
+          dataIndex="pushTime"
+          cell={(val: IPushPlanRecordItem['pushTime'], itemIdx: number, item: IPushPlanRecordItem) => (
+            <>{item.children ? <TableTime val={val} /> : '-'}</>
+          )}
+        />
+
+        <Table.Column
+          title="推送耗时"
+          dataIndex="useTime"
+          cell={(val: IPushPlanRecordItem['useTime']) => {
+            const duration = dayjs.duration(val < 1000 ? 1000 : val);
+
+            return (
+              <TableText opacity={0.9}>
+                {duration.minutes()}分{duration.seconds()}秒
+              </TableText>
+            );
+          }}
+        />
+
+        <Table.Column
+          title="推送状态"
+          dataIndex="status"
+          cell={(val: IPushPlanRecordItem['status'], itemIdx: number, item: IPushPlanRecordItem) => (
+            <TargetStatus
+              type={val}
+              onClick={() => {
+                if (val === 'fail') {
+                  OfficialErrorsPopupApi({ errors: item.errors });
+                }
+              }}
+            />
+          )}
+        />
       </TableSection>
     </>
   );

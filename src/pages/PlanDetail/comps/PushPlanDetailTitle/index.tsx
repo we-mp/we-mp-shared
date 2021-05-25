@@ -5,7 +5,8 @@ import PushTargetStatus from '@/subtree/shared/src/components/PushTargetStatus';
 import getPrevOrNextDateText from '@/subtree/shared/src/libs/getPrevOrNextDateText';
 import { OfficialErrorsPopupApi } from '@/subtree/shared/src/components/OfficialErrorsPopup';
 import { IPushSchedule } from '@/subtree/shared/src/models/PushSchedule';
-import { IPushPlanDetail, IPushPlanItemStatus } from '@/subtree/shared/src/models/PushPlan';
+import { IPushPlanDetail } from '@/subtree/shared/src/models/PushPlan';
+import { EPushPlanStatus } from '@/subtree/shared/src/models/PushPlanNew';
 
 export default ({
   pushSchedule,
@@ -17,7 +18,7 @@ export default ({
   pushSchedule: IPushSchedule;
   name: string;
   nextTime: number;
-  status: IPushPlanItemStatus;
+  status: EPushPlanStatus;
   errors: IPushPlanDetail['errors'];
 }) => {
   return (
