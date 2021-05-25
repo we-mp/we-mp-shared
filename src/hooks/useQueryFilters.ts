@@ -1,6 +1,9 @@
-import { usePersistFn, useSearchQuery } from 'cool-hooks';
-import { useMemo, useRef, useCallback, useEffect } from 'react';
+import { useSearchQuery } from 'cool-hooks';
+import { useMemo, useCallback } from 'react';
+
 import { IGetPushPlanListFilters } from '@/subtree/shared/src/services/Push';
+
+// Libs
 import getCurrentQuery from '../libs/getCurrentQuery';
 
 type IState = IGetPushPlanListFilters[];
@@ -11,6 +14,13 @@ interface IQuery {
 export type IUseQueryFiltersState = IState;
 
 const INITIAL_STATE: IState = [];
+
+const getCurrentValue = () => {
+  const { filters = INITIAL_STATE } = getCurrentQuery();
+  const result: IState = typeof filters === 'string' ? (JSON.parse(filters) as IState) : [];
+
+  return result;
+};
 
 export default () => {
   const [query, setQuery] = useSearchQuery<IQuery>({ filters: INITIAL_STATE });
@@ -33,18 +43,6 @@ export default () => {
     },
     [setQuery],
   );
-
-  const getCurrentValue = usePersistFn(() => {
-    const currentQuery = getCurrentQuery();
-    const currentState = JSON.parse((currentQuery.filters as string) || '[]') as IState;
-
-    const result: IState = {
-      ...state,
-      ...currentState,
-    };
-
-    return result;
-  });
 
   return [state, setState, getCurrentValue] as const;
 };
