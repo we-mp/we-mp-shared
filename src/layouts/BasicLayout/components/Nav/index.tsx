@@ -4,6 +4,7 @@ import { appHistory } from '@ice/stark-app';
 import style from './index.module.scss';
 import { Icon } from '@cool/cool-ui';
 import { INavItem, NavList } from '../../navConfig';
+import queryString from 'querystring';
 
 const SubNavItem = ({ item }: { item: INavItem }) => {
   return (
@@ -11,8 +12,9 @@ const SubNavItem = ({ item }: { item: INavItem }) => {
       className={style.SubNavItem}
       key={item.name}
       onClick={() => {
+        const { id } = queryString.parse(location.search.replace('?', ''));
         if (location.pathname.indexOf(item.path) === 0) return;
-        appHistory.push(`${item.path}`);
+        appHistory.push(`${item.path}?id=${id}`);
       }}
     >
       <i className={style.SubNavItemIcon}>
