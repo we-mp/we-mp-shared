@@ -23,10 +23,9 @@ import { OfficialErrorsPopupApi } from '../../components/OfficialErrorsPopup';
 dayjs.extend(dayjsDuration);
 
 function PlanRecord() {
-  const params =
-    useParams<{
-      id: string;
-    }>();
+  const params = useParams<{
+    id: string;
+  }>();
   const [page, setPage] = useState(-1);
 
   const [listInfo, setListInfo] = useState<IPage<IPushPlanRecordItem>>({
@@ -110,7 +109,7 @@ function PlanRecord() {
         <Table.Column
           title="公众号"
           dataIndex="officialInfoList"
-          cell={(val: IPushPlanRecordItem['officialInfoList'], itemIdx: number, item: IPushPlanRecordItem) => (
+          cell={(val: IPushPlanRecordItem['officialInfoList'] = [], itemIdx: number, item: IPushPlanRecordItem) => (
             <>
               {item.children ? (
                 <TableOfficialList val={val} />
