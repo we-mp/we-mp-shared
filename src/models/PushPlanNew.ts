@@ -105,6 +105,52 @@ export type IPushPlanStatusRadio = {
   total: number;
 };
 
+export const WEEK_OPTIONS = [
+  {
+    label: '周一',
+    value: 1,
+  },
+  {
+    label: '周二',
+    value: 2,
+  },
+  {
+    label: '周三',
+    value: 3,
+  },
+  {
+    label: '周四',
+    value: 4,
+  },
+  {
+    label: '周五',
+    value: 5,
+  },
+  {
+    label: '周六',
+    value: 6,
+  },
+  {
+    label: '周日',
+    value: 0,
+  },
+];
+
+function diffSecondsToTime(seconds = 0) {
+  const daySec = 24 * 60 * 60;
+  const hourSec = 60 * 60;
+  const minuteSec = 60;
+  const hh = Math.floor((seconds % daySec) / hourSec);
+  const mm = Math.floor((seconds % hourSec) / minuteSec);
+  const ss = seconds % minuteSec;
+
+  return {
+    hh,
+    mm,
+    ss,
+  };
+}
+
 export default class PushPlanModel {
   static get defaultItem(): IPushPlanItem {
     return {
@@ -149,11 +195,15 @@ export default class PushPlanModel {
 
       case 'everyday':
         info.name = '定时 - 循环';
+        info.text = `每天 ${diffSecondsToTime(pushSchedule.data).hh}:${diffSecondsToTime(pushSchedule.data).mm}`;
         break;
 
       case 'week':
         info.name = '定时 - 循环';
         // 每周 一、二、三、四、五、六、日 13:00
+        info.text = `每周  ${pushSchedule.weekList
+          .map((item) => WEEK_OPTIONS.find((childItem) => childItem.value === item)?.label.replace('周', ''))
+          .join(' ')} ${diffSecondsToTime(pushSchedule.data).hh}:${diffSecondsToTime(pushSchedule.data).mm}`;
         break;
 
       default:
