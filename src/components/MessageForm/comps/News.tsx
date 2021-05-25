@@ -31,6 +31,7 @@ export default ({
     onPutItem<IMessageItem>(itemIdx, {
       ...item,
       data: {
+        ...item.data,
         articles: [
           {
             ...item.data.articles[0],
