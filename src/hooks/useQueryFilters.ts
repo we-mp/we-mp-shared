@@ -25,10 +25,7 @@ const getCurrentValue = () => {
 export default () => {
   const [query, setQuery] = useSearchQuery<IQuery>({ filters: INITIAL_STATE });
 
-  const state = useMemo<IState>(
-    () => (typeof query.filters === 'object' ? query.filters : JSON.parse(query.filters || '[]')),
-    [query.filters],
-  );
+  const state = useMemo<IState>(getCurrentValue, [query.filters]);
   // const stateRef = useRef<IState>(state);
 
   const setState = useCallback(
