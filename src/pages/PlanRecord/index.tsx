@@ -9,7 +9,7 @@ import services from '@/services';
 
 // Libs
 import getThousandText from '../../libs/getThousandText';
-import { IPushPlanRecordItem } from '@/subtree/shared/src/models/PushPlan';
+import { IPushPlanRecordItem } from '@/subtree/shared/src/models/PushPlanNew';
 import catchAndShowError from '@/subtree/shared/src/libs/catchAndShowError';
 
 // Comps

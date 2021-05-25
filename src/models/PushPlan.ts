@@ -132,29 +132,6 @@ export interface IGetPushPlanOfficialAccountRecordItem {
   status: EPushPlanStatus;
 }
 
-/** 推送记录 */
-export interface IPushPlanRecordItem {
-  id: number;
-  pushTime: number;
-  status: EPushPlanStatus;
-  accruedNum: number;
-  actualNum: number;
-  useTime: number;
-  officialInfoList: Array<{
-    id: number;
-    nickname: string;
-    headImg: string;
-    num: number;
-  }>;
-  errors: Array<{
-    id: number;
-    nickname: string;
-    headImg: string;
-    fail: string;
-  }>;
-  children: IPushPlanRecordItem[];
-}
-
 interface PushTargetStatusInfoItem {
   text: string;
   color: string;
