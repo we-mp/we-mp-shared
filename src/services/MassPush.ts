@@ -119,4 +119,18 @@ export default class MassPushService {
     const res = await request.delete(`/api/mass/task/delete/${planId}`);
     return res.data;
   }
+
+  async getTaskErrors(planId: number) {
+    const res = await request.get<
+      IResponse<{
+        errors: Array<{
+          id: number;
+          nickname: string;
+          headImg: string;
+          fail: string;
+        }>;
+      }>
+    >(`/api/mass/task/errors/${planId}`);
+    return res.data;
+  }
 }
