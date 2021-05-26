@@ -258,4 +258,9 @@ export default class {
     });
     return res.data;
   }
+
+  async getUnreadTotal(officialId: number) {
+    const res = await request.get<IResponse<{ total: number }>>(`/api/fans_message/unread_total/${officialId}`);
+    return res.data;
+  }
 }
