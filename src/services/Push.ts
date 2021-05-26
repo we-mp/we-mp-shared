@@ -2,14 +2,23 @@ import request from '@/libs/request';
 import { IOfficeAccountItem } from '../models/OfficialAccount';
 import { IPushPlanItemType } from '../models/PushPlan';
 
-import { EPushPlanStatus, IPushPlanItem, IPushPlanRecordItem, IPushPlanStatusRadio } from '../models/PushPlanNew';
+import {
+  EPushPlanItemType,
+  EPushPlanStatus,
+  IPushPlanItem,
+  IPushPlanRecordItem,
+  IPushPlanStatusRadio,
+} from '../models/PushPlanNew';
 import { IPushSchedule } from '../models/PushSchedule';
 import { IPushTargetType } from '../models/PushTarget';
 
 export enum EGetPushPlanListFiltersCode {
   STATUS = 1,
+  TYPE,
 }
-export type IGetPushPlanListFilters = { code: EGetPushPlanListFiltersCode.STATUS; data: EPushPlanStatus };
+export type IGetPushPlanListFilters =
+  | { code: EGetPushPlanListFiltersCode.STATUS; data: EPushPlanStatus }
+  | { code: EGetPushPlanListFiltersCode.TYPE; data: EPushPlanItemType };
 
 interface IGetPushPlanItem {
   /** 计划ID  */ id: number;
@@ -44,6 +53,12 @@ interface IGetPushPlanItem {
   errors: Array<{ id: number; headImg: string; nickname: string; fail: string }>;
 }
 
+const GET_LIST_TYPE_FILTERS: Record<EPushPlanItemType, number> = {
+  [EPushPlanItemType.ALL]: 0,
+  [EPushPlanItemType.ONCE]: 1,
+  [EPushPlanItemType.LOOP]: 2,
+};
+
 export default class PushService {
   async getList(
     page = 0,
@@ -55,11 +70,15 @@ export default class PushService {
       filters?: IGetPushPlanListFilters[];
     } = {},
   ): Promise<IResponse<IPage<IPushPlanItem>>> {
+    const statusFilter = filters.find((item) => item.code === EGetPushPlanListFiltersCode.STATUS);
+    const typeFilter = filters.find((item) => item.code === EGetPushPlanListFiltersCode.TYPE);
+
     const { data } = await request.get<IResponse<IPage<IGetPushPlanItem>>>('/api/push_plan/find_page', {
       params: {
         page,
         page_size: pageSize,
-        status: filters[0]?.code === EGetPushPlanListFiltersCode.STATUS ? filters[0].data : undefined,
+        status: statusFilter?.data,
+        filter: typeFilter ? GET_LIST_TYPE_FILTERS[typeFilter.data] : undefined,
       },
     });
 
@@ -150,7 +169,10 @@ export default class PushService {
       const { items, ...restItem } = item;
       return {
         ...restItem,
-        children: item.items,
+        children: item.items.map((childItem, childItemIdx) => ({
+          ...childItem,
+          id: Number(`${item.id}0000${childItemIdx}`),
+        })),
       };
     });
 
