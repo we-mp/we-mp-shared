@@ -45,7 +45,7 @@ const Aside = ({ navList, activeId }: { navList: INavItem[]; activeId: number })
         .map((item) => item.name)
         .join('')
         .indexOf('粉丝') > -1;
-    if (!isFansNav || activeId === -1) return;
+    if (!isFansNav || activeId === -1 || !activeId) return;
     updateFansMessageBadge(activeId);
   }, [activeId, activeIdx, navList, updateFansMessageBadge]);
 
