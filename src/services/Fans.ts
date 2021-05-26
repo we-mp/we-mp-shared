@@ -117,7 +117,7 @@ export default class {
   }
 
   async batchAddTag(officialId: number, targetIds: number[], tagIds: number[]) {
-    const res = await request.post('/api/fans/batch/add_tag', {
+    const res = await request.post('/api/fans_tag/batch/add_tag', {
       officialId,
       targetIds,
       tagIds,
