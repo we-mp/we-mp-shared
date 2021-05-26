@@ -63,8 +63,9 @@ function Nav({ activeIdx }: { activeIdx: number }) {
           <a
             className={`${style.NavItem} ${activeIdx === itemIdx ? style.NavItemActive : ''}`}
             onClick={() => {
+              const { id } = queryString.parse(location.search.replace('?', ''));
               if (location.pathname.indexOf(item.path) === 0) return;
-              appHistory.push(`${item.path}`);
+              appHistory.push(`${item.path}?id=${id}`);
             }}
           >
             <Icon type={item.icon} size={12} className={style.NavItemIcon} />
