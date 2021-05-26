@@ -7,7 +7,7 @@ interface IState {
   page_size: number;
 }
 
-const INITIAL_VALUE = { page: 0, page_size: 10 };
+const INITIAL_VALUE: IState = { page: 0, page_size: 10 };
 
 const getCurrentValue = () => {
   const { page, page_size: pageSize } = getCurrentQuery();
