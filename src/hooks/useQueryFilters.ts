@@ -1,45 +1,43 @@
-import { useSearchQuery } from 'cool-hooks';
+import { usePersistFn, useSearchQuery } from 'cool-hooks';
 import { useMemo, useCallback } from 'react';
-
-import { IGetPushPlanListFilters } from '@/subtree/shared/src/services/Push';
 
 // Libs
 import getCurrentQuery from '../libs/getCurrentQuery';
 
-type IState = IGetPushPlanListFilters[];
-interface IQuery {
-  filters: IState;
-}
+function useQueryFilters<IState extends any[]>(initialData: IState) {
+  const [query, setQuery] = useSearchQuery({ filters: initialData });
 
-export type IUseQueryFiltersState = IState;
+  const getCurrentValue = usePersistFn(() => {
+    const { filters } = getCurrentQuery();
+    const result: IState = typeof filters === 'string' ? (JSON.parse(filters) as IState) : initialData;
 
-const INITIAL_STATE: IState = [];
+    return result;
+  });
 
-const getCurrentValue = () => {
-  const { filters } = getCurrentQuery();
-  const result: IState = typeof filters === 'string' ? (JSON.parse(filters) as IState) : INITIAL_STATE;
-
-  return result;
-};
-
-export default () => {
-  const [query, setQuery] = useSearchQuery<IQuery>({ filters: INITIAL_STATE });
-
-  const state = useMemo<IState>(getCurrentValue, [query.filters]);
+  const state = useMemo<IState>(getCurrentValue, [query.filters, getCurrentValue]);
   // const stateRef = useRef<IState>(state);
 
   const setState = useCallback(
-    (newVal: IState | undefined) => {
+    (newVal: IState | undefined | ((val: IState) => IState | undefined)) => {
       // // 值为undefined时 => 复原会默认值
       // stateRef.current = newVal || [];
 
+      let result: IState | undefined = typeof newVal === 'function' ? newVal(getCurrentValue()) : newVal;
+
+      // CONDI: 如果没有筛选条件 => 去除
+      if (!result || !result.length) {
+        result = undefined;
+      }
+
       // 值为undefined时 => 去除显示
       setQuery({
-        filters: newVal && newVal.length ? JSON.stringify(newVal) : undefined,
+        filters: result === undefined ? undefined : JSON.stringify(result),
       });
     },
-    [setQuery],
+    [getCurrentValue, setQuery],
   );
 
   return [state, setState, getCurrentValue] as const;
-};
+}
+
+export default useQueryFilters;

@@ -4,6 +4,7 @@ import { usePersistFn } from 'cool-hooks';
 import { IPushPlanItem } from '@/subtree/shared/src/models/PushPlanNew';
 import { IGetPushPlanListFilters } from '@/subtree/shared/src/services/Push';
 import useQueryFilters from '../../../hooks/useQueryFilters';
+import useQuerySortInfo from '../../../hooks/useQuerySortInfo';
 
 export default ({
   handlers,
@@ -11,12 +12,11 @@ export default ({
   handlers: {
     getList: (
       page?: number,
-      {
-        pageSize,
-        filters,
-      }?: {
+      payload?: {
         pageSize?: number | undefined;
         filters?: IGetPushPlanListFilters[] | undefined;
+        orderBy?: 'desc' | 'asc';
+        sortBy?: string;
       },
     ) => Promise<IResponse<IPage<IPushPlanItem>>>;
   };
@@ -28,7 +28,8 @@ export default ({
     page: 0,
     pageSize: 10,
   });
-  const [, , getCurrentFilters] = useQueryFilters();
+  const [, , getCurrentFilters] = useQueryFilters<IGetPushPlanListFilters[]>([]);
+  const [, , getCurrentSortInfo] = useQuerySortInfo();
 
   const initData = usePersistFn(
     async (
@@ -44,6 +45,8 @@ export default ({
 
       const { data: res } = await handlers.getList(nextPage, {
         filters: getCurrentFilters(),
+        orderBy: getCurrentSortInfo().order_by,
+        sortBy: getCurrentSortInfo().sort_by,
         pageSize,
       });
       setListInfo(res);

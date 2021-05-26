@@ -1,8 +1,12 @@
 import { usePersistFn } from 'cool-hooks';
 import { useState, useMemo } from 'react';
 
-import { EGetPushPlanListFiltersCode } from '@/subtree/shared/src/services/Push';
-import PushPlanModel, { IPushPlanStatusRadio, EPushPlanStatus } from '@/subtree/shared/src/models/PushPlanNew';
+import { EGetPushPlanListFiltersCode, IGetPushPlanListFilters } from '@/subtree/shared/src/services/Push';
+import PushPlanModel, {
+  IPushPlanStatusRadio,
+  EPushPlanStatus,
+  EPushPlanItemType,
+} from '@/subtree/shared/src/models/PushPlanNew';
 
 // Hooks
 import useQueryFilters from '../../../hooks/useQueryFilters';
@@ -13,7 +17,7 @@ export default ({
 }: {
   onReload: () => void;
   handlers: {
-    getListData: () => Promise<IResponse<IPushPlanStatusRadio>>;
+    getListData: ({ type }: { type?: EPushPlanItemType }) => Promise<IResponse<IPushPlanStatusRadio>>;
   };
 }) => {
   const [state, setState] = useState<IPushPlanStatusRadio>({
@@ -25,7 +29,7 @@ export default ({
     [EPushPlanStatus.PUSHING]: 0,
     [EPushPlanStatus.DELETE]: 0,
   });
-  const [filters, setFilters] = useQueryFilters();
+  const [filters, setFilters, getCurrentFiltersValue] = useQueryFilters<IGetPushPlanListFilters[]>([]);
 
   const list = useMemo(() => {
     return [
@@ -65,13 +69,33 @@ export default ({
   }, [filters]);
 
   const initData = usePersistFn(async () => {
-    const res = await handlers.getListData();
+    const typeFilter = getCurrentFiltersValue().find((item) => item.code === EGetPushPlanListFiltersCode.TYPE);
+
+    const res = await handlers.getListData({ type: typeFilter?.data as EPushPlanItemType });
     setState(res.data);
   });
 
   const handleStatusRadioItemTap = usePersistFn((value: string) => {
-    // CANDO: 临时是覆盖模式
-    setFilters(value === 'all' ? [] : [{ code: EGetPushPlanListFiltersCode.STATUS, data: value as EPushPlanStatus }]);
+    setFilters((currentFilters) => {
+      const result = [...currentFilters];
+      const oldItemIdx = result.findIndex((item) => item.code === EGetPushPlanListFiltersCode.STATUS);
+
+      result[oldItemIdx === -1 ? result.length : oldItemIdx] = {
+        code: EGetPushPlanListFiltersCode.STATUS,
+        data: value as EPushPlanStatus,
+      };
+
+      // CONDI: 如果是all => 去除筛选，因为是默认的
+      if (value === 'all') {
+        const itemAllIdx = result.findIndex((item) => item.code === EGetPushPlanListFiltersCode.STATUS);
+        if (itemAllIdx !== -1) {
+          result.splice(itemAllIdx, 1);
+        }
+      }
+
+      return result;
+    });
+
     onReload();
   });
 

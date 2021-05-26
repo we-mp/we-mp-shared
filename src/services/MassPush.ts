@@ -33,11 +33,13 @@ export default class MassPushService {
       filters?: IGetPushPlanListFilters[];
     } = {},
   ): Promise<IResponse<IPage<IPushPlanItem>>> {
+    const statusFilter = filters.find((item) => item.code === EGetPushPlanListFiltersCode.STATUS);
+
     const { data } = await request.get<IResponse<IPage<IGetMassTaskListItem>>>('/api/mass/task/list', {
       params: {
         page,
         page_size: pageSize,
-        status: filters[0]?.code === EGetPushPlanListFiltersCode.STATUS ? filters[0].data : undefined,
+        status: statusFilter ? statusFilter.data : undefined,
       },
     });
 
@@ -115,6 +117,20 @@ export default class MassPushService {
 
   async delete(planId: number) {
     const res = await request.delete(`/api/mass/task/delete/${planId}`);
+    return res.data;
+  }
+
+  async getTaskErrors(planId: number) {
+    const res = await request.get<
+      IResponse<{
+        errors: Array<{
+          id: number;
+          nickname: string;
+          headImg: string;
+          fail: string;
+        }>;
+      }>
+    >(`/api/mass/task/errors/${planId}`);
     return res.data;
   }
 }
