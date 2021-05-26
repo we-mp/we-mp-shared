@@ -3,6 +3,7 @@ import Login from '@/subtree/shared/src/services/Login';
 import GroupOfficial from '@/subtree/shared/src/services/GroupOfficial';
 import OfficialAccount from '@/subtree/shared/src/services/OfficialAccount';
 import MiniProgram from '@/subtree/shared/src/services/MiniProgram';
+import Fans from '@/subtree/shared/src/services/Fans';
 
 export default {
   login: new Login(),
@@ -10,4 +11,5 @@ export default {
   miniProgram: new MiniProgram(),
   groupOfficial: new GroupOfficial(),
   officialAccount: new OfficialAccount(),
+  fans: new Fans(),
 };
