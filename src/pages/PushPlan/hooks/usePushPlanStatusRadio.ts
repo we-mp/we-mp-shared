@@ -70,8 +70,26 @@ export default ({
   });
 
   const handleStatusRadioItemTap = usePersistFn((value: string) => {
-    // CANDO: 临时是覆盖模式
-    setFilters(value === 'all' ? [] : [{ code: EGetPushPlanListFiltersCode.STATUS, data: value as EPushPlanStatus }]);
+    setFilters((currentFilters) => {
+      const result = [...currentFilters];
+      const oldItemIdx = result.findIndex((item) => item.code === EGetPushPlanListFiltersCode.STATUS);
+
+      result[oldItemIdx === -1 ? result.length : oldItemIdx] = {
+        code: EGetPushPlanListFiltersCode.STATUS,
+        data: value as EPushPlanStatus,
+      };
+
+      // CONDI: 如果是all => 去除筛选，因为是默认的
+      if (value === 'all') {
+        const itemAllIdx = result.findIndex((item) => item.code === EGetPushPlanListFiltersCode.STATUS);
+        if (itemAllIdx !== -1) {
+          result.splice(itemAllIdx, 1);
+        }
+      }
+
+      return result;
+    });
+
     onReload();
   });
 

@@ -56,6 +56,13 @@ const STATUS_DATA: {
   },
 };
 
+/** 推送计划类型 */
+export enum EPushPlanItemType {
+  ALL = 'all',
+  ONCE = 'regular', // 定时-单次 触发-单次
+  LOOP = 'loop', // 定时-循环
+}
+
 export interface IPushPlanItem {
   id: number;
   name: string;
@@ -194,12 +201,12 @@ export default class PushPlanModel {
         break;
 
       case 'everyday':
-        info.name = '定时 - 循环';
+        info.name = '定时 - 周期';
         info.text = `每天 ${diffSecondsToTime(pushSchedule.data).hh}:${diffSecondsToTime(pushSchedule.data).mm}`;
         break;
 
       case 'week':
-        info.name = '定时 - 循环';
+        info.name = '定时 - 周期';
         // 每周 一、二、三、四、五、六、日 13:00
         info.text = `每周  ${pushSchedule.weekList
           .map((item) => WEEK_OPTIONS.find((childItem) => childItem.value === item)?.label.replace('周', ''))

@@ -20,23 +20,25 @@ const getCurrentValue = () => {
 };
 
 export default () => {
-  const [query, setQuery] = useSearchQuery<Partial<IState>>(INITIAL_VALUE);
+  const [query, setQuery] = useSearchQuery<IState>(INITIAL_VALUE);
 
-  const state = useMemo<Partial<IState>>(getCurrentValue, [query.page, query.page_size]);
+  const state = useMemo<IState>(getCurrentValue, [query.page, query.page_size]);
   // const stateRef = useRef<Partial<IState>>(state);
 
   const setState = useCallback(
-    (newVal: Partial<IState>) => {
+    (newVal: Partial<IState> | ((val: IState) => Partial<IState>)) => {
       // // 值为undefined时 => 复原会默认值
       // stateRef.current = {
       //   page: typeof newVal.page === 'number' ? newVal.page : INITIAL_VALUE.page,
       //   page_size: typeof newVal.page_size === 'number' ? newVal.page_size : INITIAL_VALUE.page_size,
       // };
 
+      const result: Partial<IState> = typeof newVal === 'function' ? newVal(getCurrentValue()) : newVal;
+
       // 值为undefined时 => 去除显示
       setQuery({
-        page: typeof newVal.page === 'number' ? String(newVal.page) : undefined,
-        page_size: typeof newVal.page_size === 'number' ? String(newVal.page_size) : undefined,
+        page: typeof result.page === 'undefined' ? undefined : String(result.page),
+        page_size: typeof result.page_size === 'undefined' ? undefined : String(result.page_size),
       });
     },
     [setQuery],
