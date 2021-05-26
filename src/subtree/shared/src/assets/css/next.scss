@@ -215,6 +215,37 @@
       border-bottom: none;
     }
   }
+
+  .next-table-tree-arrow {
+    opacity: 0.6;
+  }
+}
+
+.next-table-wrapper-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  border-bottom: 1px solid #ebedf0;
+  min-height: 56px;
+}
+
+.next-table-wrapper-header-title {
+  display: block;
+  font-size: 16px;
+  color: $color-sub-title;
+  font-weight: 500;
+}
+
+.next-table-wrapper-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 56px;
+  padding: 0 16px;
+  border-top: 1px solid #ebedf0;
+  font-size: 12px;
+  color: $color-secondary;
 }
 
 // Message

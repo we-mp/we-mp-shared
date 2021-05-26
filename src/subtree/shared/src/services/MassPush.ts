@@ -33,26 +33,13 @@ export default class MassPushService {
       filters?: IGetPushPlanListFilters[];
     } = {},
   ): Promise<IResponse<IPage<IPushPlanItem>>> {
-    if (filters[0] && filters[0].code === EGetPushPlanListFiltersCode.STATUS) {
-      const res = await this.getList(page, { pageSize: 100 });
-
-      const list = res.data.list.filter((item) => item.status === filters[0].data);
-
-      return {
-        ...res,
-        data: {
-          ...res.data,
-          list,
-          total: list.length,
-          last: list.length < pageSize,
-        },
-      };
-    }
+    const statusFilter = filters.find((item) => item.code === EGetPushPlanListFiltersCode.STATUS);
 
     const { data } = await request.get<IResponse<IPage<IGetMassTaskListItem>>>('/api/mass/task/list', {
       params: {
         page,
         page_size: pageSize,
+        status: statusFilter ? statusFilter.data : undefined,
       },
     });
 
@@ -73,7 +60,6 @@ export default class MassPushService {
             pushType,
             errors,
           } = item;
-          const isOverPushTime = +new Date() > pushTime;
 
           const newItem: IPushPlanItem = {
             id,
@@ -84,8 +70,8 @@ export default class MassPushService {
             accruedNum,
             officialList,
             pushTime,
-            lastPushTime: isOverPushTime ? pushTime : 0,
-            nextPushTime: isOverPushTime || item.status === EPushPlanStatus.PAUSE ? 0 : pushTime, // 暂停的任务理论上也没有下次推送时间
+            lastPushTime: 0,
+            nextPushTime: 0,
             pushSchedule:
               pushType === 'immediately'
                 ? {
@@ -99,6 +85,12 @@ export default class MassPushService {
             errors,
           };
 
+          // STEP: 根据情况显示下一次推送时间
+          const isOverPushTime = +new Date() > pushTime;
+          // 暂停的任务理论上也没有下次推送时间
+          newItem.nextPushTime = isOverPushTime || item.status === EPushPlanStatus.PAUSE ? 0 : pushTime;
+          newItem.lastPushTime = isOverPushTime ? pushTime : 0;
+
           return newItem;
         }),
       },
@@ -107,27 +99,10 @@ export default class MassPushService {
     return result;
   }
 
-  async getListData(): Promise<IResponse<IPushPlanStatusRadio>> {
-    const res = await this.getList(0, { pageSize: 100 });
+  async getListData() {
+    const { data: res } = await request.get<IResponse<IPushPlanStatusRadio>>('/api/mass/task/status/statistics');
 
-    const result = {
-      ...res,
-      data: {
-        total: res.data.total,
-        [EPushPlanStatus.PLANNING]: 0,
-        [EPushPlanStatus.PAUSE]: 0,
-        [EPushPlanStatus.SUCCESS]: 0,
-        [EPushPlanStatus.FAIL]: 0,
-        [EPushPlanStatus.PUSHING]: 0,
-        [EPushPlanStatus.DELETE]: 0,
-      },
-    };
-
-    res.data.list.forEach((item) => {
-      result.data[item.status] += 1;
-    });
-
-    return result;
+    return res;
   }
 
   async pause(planId: number) {
@@ -142,6 +117,20 @@ export default class MassPushService {
 
   async delete(planId: number) {
     const res = await request.delete(`/api/mass/task/delete/${planId}`);
+    return res.data;
+  }
+
+  async getTaskErrors(planId: number) {
+    const res = await request.get<
+      IResponse<{
+        errors: Array<{
+          id: number;
+          nickname: string;
+          headImg: string;
+          fail: string;
+        }>;
+      }>
+    >(`/api/mass/task/errors/${planId}`);
     return res.data;
   }
 }

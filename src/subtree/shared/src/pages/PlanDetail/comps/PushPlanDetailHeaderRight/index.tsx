@@ -6,7 +6,8 @@ import services from '@/services';
 
 // Libs
 import catchAndShowError from '@/subtree/shared/src/libs/catchAndShowError';
-import { IPushPlanItemStatus, IPushPlanItemType } from '@/subtree/shared/src/models/PushPlan';
+import { IPushPlanItemType } from '@/subtree/shared/src/models/PushPlan';
+import { EPushPlanStatus } from '@/subtree/shared/src/models/PushPlanNew';
 
 // Comps
 
@@ -18,7 +19,7 @@ export default ({
   setIsSavingPostState,
 }: {
   id: number;
-  status: IPushPlanItemStatus;
+  status: EPushPlanStatus;
   type: IPushPlanItemType;
   nextTime: number;
   setIsSavingPostState: (payload: boolean) => void;

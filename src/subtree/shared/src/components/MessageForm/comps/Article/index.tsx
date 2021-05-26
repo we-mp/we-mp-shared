@@ -112,8 +112,10 @@ const Article: FC<{
             onChooseImage={() => {
               onChooseImage((e) => {
                 onPutItem<Wechat.Message.IMessageNewsItem>(itemIdx, {
+                  ...item,
                   msgType: item.msgType,
                   data: {
+                    ...item.data,
                     articles: [
                       {
                         ...item.data.articles[0],
