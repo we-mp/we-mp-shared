@@ -33,11 +33,13 @@ export default class MassPushService {
       filters?: IGetPushPlanListFilters[];
     } = {},
   ): Promise<IResponse<IPage<IPushPlanItem>>> {
+    const statusFilter = filters.find((item) => item.code === EGetPushPlanListFiltersCode.STATUS);
+
     const { data } = await request.get<IResponse<IPage<IGetMassTaskListItem>>>('/api/mass/task/list', {
       params: {
         page,
         page_size: pageSize,
-        status: filters[0]?.code === EGetPushPlanListFiltersCode.STATUS ? filters[0].data : undefined,
+        status: statusFilter ? statusFilter.data : undefined,
       },
     });
 
