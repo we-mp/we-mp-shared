@@ -7,20 +7,38 @@ import { OfficialErrorsPopupApi } from '@/subtree/shared/src/components/Official
 import { IPushSchedule } from '@/subtree/shared/src/models/PushSchedule';
 import { IPushPlanDetail } from '@/subtree/shared/src/models/PushPlan';
 import { EPushPlanStatus } from '@/subtree/shared/src/models/PushPlanNew';
+import { usePersistFn } from 'ahooks';
+import services from '@/services';
 
 export default ({
+  id,
   pushSchedule,
   name,
   status,
   errors,
   nextTime,
 }: {
+  id: number;
   pushSchedule: IPushSchedule;
   name: string;
   nextTime: number;
   status: EPushPlanStatus;
   errors: IPushPlanDetail['errors'];
 }) => {
+  const handleShowError = usePersistFn(async () => {
+    let currentErrors = errors;
+
+    // CANDO: 这个逻辑并不完整，理论上可能length为0，应该判断是推送计划类型
+    if (!currentErrors.length) {
+      if (services.massPush) {
+        const res = await services.massPush.getTaskErrors(id);
+        currentErrors = res.data.errors;
+      }
+    }
+
+    OfficialErrorsPopupApi({ errors: currentErrors });
+  });
+
   return (
     <div className="flex flex-y-center">
       {`推送计划 / ${name}`}
@@ -43,7 +61,7 @@ export default ({
           bordered
           onClick={() => {
             if (status === 'fail') {
-              OfficialErrorsPopupApi({ errors });
+              handleShowError();
             }
           }}
         />
