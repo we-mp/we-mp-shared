@@ -136,8 +136,12 @@ export default class PushService {
     return result;
   }
 
-  async getListData() {
-    const { data: res } = await request.get<IResponse<IPushPlanStatusRadio>>('/api/push_plan/status/statistics');
+  async getListData({ type }: { type?: EPushPlanItemType } = {}) {
+    const { data: res } = await request.get<IResponse<IPushPlanStatusRadio>>('/api/push_plan/status/statistics', {
+      params: {
+        filter: type ? GET_LIST_TYPE_FILTERS[type] : undefined,
+      },
+    });
 
     return res;
   }

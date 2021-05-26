@@ -28,7 +28,7 @@ export default ({
     page: 0,
     pageSize: 10,
   });
-  const [, , getCurrentFilters] = useQueryFilters();
+  const [, , getCurrentFilters] = useQueryFilters<IGetPushPlanListFilters[]>([]);
 
   const initData = usePersistFn(
     async (
