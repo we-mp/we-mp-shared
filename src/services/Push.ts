@@ -196,11 +196,11 @@ export default class PushService {
   }
 
   async delete(planId: number) {
-    const res = await request.delete(`/api/mass/task/delete/${planId}`);
+    const res = await request.delete(`/api/push_plan/${planId}`);
     return res.data;
   }
 
   async batchDelete(ids: number[]) {
-    return Promise.all(ids.map((id) => request.delete(`/api/mass/task/delete/${id}`)));
+    return Promise.all(ids.map((id) => request.delete(`/api/push_plan/${id}`)));
   }
 }
