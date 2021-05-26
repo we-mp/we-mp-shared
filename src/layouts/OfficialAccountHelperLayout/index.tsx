@@ -10,6 +10,8 @@ import officialAccountStore from '@/subtree/shared/src/store/OfficialAccount';
 import Tab from './comps/Tab';
 
 import styles from './index.module.scss';
+import { Badge } from '@alifd/next';
+import useBadge from './useBadge';
 
 interface Props {
   nav: INavItem;
@@ -21,6 +23,8 @@ const Aside = ({ navList, activeId }: { navList: INavItem[]; activeId: number })
   const [activeIdx, setActiveIdx] = useState(-1);
   const [childActiveIdx, setChildActiveIdx] = useState(-1);
 
+  const { badgeInit, badgeList, initBadgeList, updateFansMessageBadge } = useBadge();
+
   useEffect(() => {
     const parentIdx = findNavIdx(location.pathname, navList);
     setActiveIdx(parentIdx);
@@ -29,6 +33,21 @@ const Aside = ({ navList, activeId }: { navList: INavItem[]; activeId: number })
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [location.pathname, navList]);
+
+  useEffect(() => {
+    if (badgeInit) return;
+    initBadgeList(navList);
+  }, [badgeInit, initBadgeList, navList]);
+
+  useEffect(() => {
+    const isFansNav =
+      navList
+        .map((item) => item.name)
+        .join('')
+        .indexOf('粉丝') > -1;
+    if (!isFansNav || activeId === -1) return;
+    updateFansMessageBadge(activeId);
+  }, [activeId, activeIdx, navList, updateFansMessageBadge]);
 
   return (
     <div className={`${styles.Aside}`}>
@@ -52,8 +71,11 @@ const Aside = ({ navList, activeId }: { navList: INavItem[]; activeId: number })
                   });
                 }}
               >
-                <Icon type={childItem.icon} className={styles.MenuItemIcon} size={14} />
-                <span className={styles.MenuItemName}>{childItem.name}</span>
+                <div>
+                  <Icon type={childItem.icon} className={styles.MenuItemIcon} size={14} />
+                  <span className={styles.MenuItemName}>{childItem.name}</span>
+                </div>
+                {badgeInit && <Badge className={styles.MenuItemBadge} count={badgeList[itemIdx][childItemIdx]} />}
               </li>
             ))}
           </ul>
