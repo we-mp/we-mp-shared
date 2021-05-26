@@ -1,4 +1,4 @@
-import { Breadcrumb, Tab } from '@cool/cool-ui';
+import { Breadcrumb, Tab, TabProps } from '@cool/cool-ui';
 import React, { PropsWithChildren, ReactElement } from 'react';
 
 import styles from './index.module.scss';
@@ -8,6 +8,7 @@ export default ({
   desc,
   title,
   children,
+  tabProps,
   breadcrumbList,
 }: PropsWithChildren<{
   title?: string | ReactElement;
@@ -17,6 +18,7 @@ export default ({
     link?: string;
     name: string;
   }>;
+  tabProps?: TabProps;
 }>) => {
   return (
     <div className={styles.PageLayout}>
@@ -45,6 +47,7 @@ export default ({
         navClassName={styles.TabNav}
         contentClassName={styles.TabContent}
         animation={false}
+        {...tabProps}
       >
         {children}
       </Tab>
