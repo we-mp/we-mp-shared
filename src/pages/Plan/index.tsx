@@ -48,7 +48,9 @@ const PlanName = (val: string, itemIdx: number, item: IPushPlanItem) => {
     >
       <PushScheduleType
         style={{ marginRight: '2px', transform: 'scale(0.9)' }}
-        visible={item.pushSchedule.type !== 'immediately' && item.pushSchedule.type !== 'once'}
+        visible={
+          item.pushSchedule.type !== 'immediately' && item.pushSchedule.type !== 'once' && item.pushSchedule.type !== ''
+        }
         scheduleType={item.pushSchedule.type}
       />
       <span style={{ color: '#3E71F7' }}>{val}</span>

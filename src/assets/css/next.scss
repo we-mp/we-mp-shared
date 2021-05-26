@@ -10,6 +10,11 @@
     background-color: $color-brand1-6 !important;
   }
 }
+.next-button-shadow {
+  &.next-btn-primary {
+    box-shadow: 0 2px 3px rgba(#2254f4, 0.2);
+  }
+}
 
 // Loading
 .next-loading-fixed {
@@ -186,6 +191,61 @@
   left: -5px;
   transform: scale(0.8);
   color: #98979b;
+}
+
+.next-table-theme-1 {
+  box-shadow: 0 3px 10px 0px rgba(#21204a, 0.04);
+  border-radius: 8px;
+  overflow: auto;
+  border: 1px solid #eaebec !important;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  th {
+    background: #f8f7fb;
+    color: #7f7c9a;
+    border-right: 1px solid #f8f7fb;
+    border-bottom: 1px solid #ebedf0;
+  }
+
+  .last {
+    td {
+      border-bottom: none;
+    }
+  }
+
+  .next-table-tree-arrow {
+    opacity: 0.6;
+  }
+}
+
+.next-table-wrapper-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  border-bottom: 1px solid #ebedf0;
+  min-height: 56px;
+}
+
+.next-table-wrapper-header-title {
+  display: block;
+  font-size: 16px;
+  color: $color-sub-title;
+  font-weight: 500;
+}
+
+.next-table-wrapper-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 56px;
+  padding: 0 16px;
+  border-top: 1px solid #ebedf0;
+  font-size: 12px;
+  color: $color-secondary;
 }
 
 // Message
@@ -378,7 +438,7 @@
   }
 
   & > .next-tabs-bar .next-tabs-nav-container .next-tabs-tab.active {
-    font-weight: 500;
+    // font-weight: 500;
     &:before {
       border-radius: 100px;
       border-bottom: 2px solid #2254f4;
@@ -401,12 +461,83 @@
   }
 }
 
+// pagination
+.next-pagination.next-small {
+  .next-pagination-item {
+    min-width: 24px;
+  }
+  .next-pagination-item {
+    font-weight: normal;
+  }
+}
+
+.next-pagination-no-border {
+  .next-pagination-item {
+    border: none !important;
+    &.next-current {
+      // border: 1px solid $brand-primary !important;
+      color: $brand-primary !important;
+      background: rgba(#2254f4, 0.1) !important;
+      // background: transparent !important;
+    }
+  }
+}
+
 // Icon
 @font-face {
   font-family: 'next'; /* Project id 2413764 */
-  src: url('//at.alicdn.com/t/font_2413764_tyoc60e70nd.woff2?t=1620632316848') format('woff2'),
-    url('//at.alicdn.com/t/font_2413764_tyoc60e70nd.woff?t=1620632316848') format('woff'),
-    url('//at.alicdn.com/t/font_2413764_tyoc60e70nd.ttf?t=1620632316848') format('truetype');
+  src: url('//at.alicdn.com/t/font_2413764_ml5aefzhxs.woff2?t=1621478763585') format('woff2'),
+    url('//at.alicdn.com/t/font_2413764_ml5aefzhxs.woff?t=1621478763585') format('woff'),
+    url('//at.alicdn.com/t/font_2413764_ml5aefzhxs.ttf?t=1621478763585') format('truetype');
+}
+
+.next-icon-timing {
+  &:before {
+    font-family: 'next';
+    content: '\e611';
+  }
+}
+
+.next-icon-pushing-bg {
+  &:before {
+    font-family: 'next';
+    content: '\e629';
+  }
+}
+
+.next-icon-task-bg {
+  &:before {
+    font-family: 'next';
+    content: '\e600';
+  }
+}
+
+.next-icon-fail-bg {
+  &:before {
+    font-family: 'next';
+    content: '\e651';
+  }
+}
+
+.next-icon-pause-bg {
+  &:before {
+    font-family: 'next';
+    content: '\e61b';
+  }
+}
+
+.next-icon-wait-bg {
+  &:before {
+    font-family: 'next';
+    content: '\e7f6';
+  }
+}
+
+.next-icon-success-bg {
+  &:before {
+    font-family: 'next';
+    content: '\e628';
+  }
 }
 
 .next-icon-material {

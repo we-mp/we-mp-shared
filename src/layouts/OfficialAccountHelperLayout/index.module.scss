@@ -37,7 +37,9 @@
 }
 
 .MenuItem {
-  // padding: 4px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   padding: 0;
   margin: 16px 0;
   cursor: pointer;
@@ -58,6 +60,10 @@
 .MenuItemName {
   font-size: 12px;
   color: $color-text1-5;
+}
+
+.MenuItemBadge {
+  margin: 0 8px 0 0;
 }
 
 .MenuItemChose {

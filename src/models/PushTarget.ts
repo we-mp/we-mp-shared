@@ -4,7 +4,7 @@ export type IPushTargetType =
   | 'particular'; // 部分粉丝
 
 /** 推送对象筛选 - 标签 */
-interface IPushTargetFilterTagsItem {
+export interface IPushTargetFilterTagsItem {
   /** 筛选类型 */
   type: 'tags';
   /** 是否包含条件 */

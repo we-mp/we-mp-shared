@@ -10,12 +10,15 @@ import tokenHelper from '@/libs/token';
 
 import styles from './index.module.scss';
 import { Message } from '@cool/cool-ui';
+import UserStore from '../../store/User';
 
 function Container(props: PropsWithChildren<{}>) {
   const [query] = useSearchQuery({
     id: -1,
   });
   const [current, setCurrent] = useState(-1);
+
+  const UserStoreDispatcher = UserStore.useDispatcher();
 
   const initData = useCallback(() => {
     setCurrent(Number(query.id));
@@ -30,6 +33,7 @@ function Container(props: PropsWithChildren<{}>) {
       return;
     }
     initData();
+    UserStoreDispatcher.initUserInfo();
   });
 
   return (
@@ -85,9 +89,11 @@ export default (props: PropsWithChildren<{}>) => {
   return (
     <>
       {hasInitToken ? (
-        <OfficialAccountStore.Provider>
-          <WaitForInit>{props.children}</WaitForInit>
-        </OfficialAccountStore.Provider>
+        <UserStore.Provider>
+          <OfficialAccountStore.Provider>
+            <WaitForInit>{props.children}</WaitForInit>
+          </OfficialAccountStore.Provider>
+        </UserStore.Provider>
       ) : null}
     </>
   );

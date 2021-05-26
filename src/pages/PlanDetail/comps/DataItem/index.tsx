@@ -1,3 +1,4 @@
+import { Balloon, Icon } from '@alifd/next';
 import React, { PropsWithChildren } from 'react';
 
 import styles from './index.module.scss';
@@ -8,6 +9,7 @@ export default ({
   subNum,
   desc,
   unit,
+  tip,
   iconColor,
 }: PropsWithChildren<{
   title?: string;
@@ -16,12 +18,31 @@ export default ({
   desc?: string;
   unit?: string;
   iconColor?: string;
+  tip?: string;
 }>) => {
   return (
     <article className={styles.DataItem}>
       <header className={styles.Header}>
         <i className={styles.Icon} style={{ color: iconColor, backgroundColor: `${iconColor}20` }} />
         <b className={styles.Title}>{title}</b>
+        {tip && (
+          <Balloon.Tooltip
+            align="t"
+            className="next-tooltip-black"
+            trigger={
+              <Icon
+                type="prompt"
+                size={12}
+                style={{
+                  margin: '0 0 0 4px',
+                  opacity: 0.5,
+                }}
+              />
+            }
+          >
+            {tip}
+          </Balloon.Tooltip>
+        )}
       </header>
       <div className={styles.Container}>
         <b className={styles.Num}>{num}</b>

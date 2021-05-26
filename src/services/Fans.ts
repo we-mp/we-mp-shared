@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/indent */
 import { Wechat } from 'wechat-mp-specs/typings/message';
 
-import { IFansItem, IFansMessageItem } from '../models/Fans';
+import { IFansItem, IFansMessageChatItem, IFansMessageItem } from '../models/Fans';
 
 // Libs
 import request from '@/libs/request';
@@ -39,6 +39,11 @@ export enum EGetFansListSortCode {
   QrSceneStr,
   LastTime,
   State,
+}
+
+export enum EGetFansMessageListSortCode {
+  LastTime = 1,
+  Unread,
 }
 
 export type IGetFansListSearchInfos = Array<
@@ -103,7 +108,7 @@ export default class {
   }
 
   async addTag(officialId: number, targetId: number, tagIds: number[]) {
-    const res = await request.post('/api/fans/batch/add_tag', {
+    const res = await request.post('/api/fans_tag/batch/add_tag', {
       officialId,
       targetIds: [targetId],
       tagIds,
@@ -121,7 +126,7 @@ export default class {
   }
 
   async deleteTag(officialId: number, targetId: number, tagIds: number[]) {
-    const res = await request.put('/api/fans/batch/delete_tag', {
+    const res = await request.put('/api/fans_tag/batch/delete_tag', {
       officialId,
       targetIds: [targetId],
       tagIds,
@@ -130,7 +135,7 @@ export default class {
   }
 
   async batchDeleteTag(officialId: number, targetIds: number[], tagIds: number[]) {
-    const res = await request.put('/api/fans/batch/delete_tag', {
+    const res = await request.put('/api/fans_tag/batch/delete_tag', {
       officialId,
       targetIds,
       tagIds,
@@ -146,17 +151,24 @@ export default class {
       fansId: number;
     }>,
   ) {
-    const res = await request.put('/api/fans/batch/update_tag', {
+    const res = await request.put('/api/fans_tag/batch/update_tag', {
       officialId,
       infoList,
     });
     return res.data;
   }
 
-  async getMessageList(officialAccountId: number, page = 0, extraOptions: { pageSize?: number } = {}) {
+  // 粉丝消息左侧的列表
+  async getMessageList(
+    officialAccountId: number,
+    page = 0,
+    extraOptions: { pageSize?: number; isAsc?: boolean; sortCode?: EGetFansMessageListSortCode } = {},
+  ) {
     const currentTime = +new Date();
     const nextPage = page;
     const nextPageSize = extraOptions.pageSize ?? 30;
+    const isAsc = extraOptions.isAsc ?? false;
+    const sortCode = extraOptions.sortCode ?? EGetFansMessageListSortCode.LastTime;
     const res = await request.get<
       IResponse<
         IPage<{
@@ -172,6 +184,8 @@ export default class {
       params: {
         page: nextPage,
         page_size: nextPageSize,
+        sort_code: sortCode,
+        is_asc: isAsc,
       },
     });
 
@@ -189,7 +203,6 @@ export default class {
     res.data.data.list.forEach((item) => {
       result.data.list.push({
         id: item.id,
-        // TODO: 类型?
         key: item.id + currentTime, // 避免相同key
         name: item.name,
         lastTime: item.lastTime,
@@ -217,14 +230,7 @@ export default class {
   ) {
     const nextPage = page;
     const nextPageSize = extraOptions.pageSize ?? 50;
-    const res = await request.get<
-      IResponse<
-        IPage<{
-          createTime: number;
-          msg: Wechat.Message.IMessageItem;
-        }>
-      >
-    >('/api/fans_message/page/chat', {
+    const res = await request.get<IResponse<IPage<IFansMessageChatItem>>>('/api/fans_message/page/chat', {
       params: {
         oid: officialAccountId,
         fans_id: fansId,
@@ -250,6 +256,11 @@ export default class {
       officialId: officialAccountId,
       msg: message,
     });
+    return res.data;
+  }
+
+  async getUnreadTotal(officialId: number) {
+    const res = await request.get<IResponse<{ total: number }>>(`/api/fans_message/unread_total/${officialId}`);
     return res.data;
   }
 }
