@@ -59,15 +59,26 @@ const GET_LIST_TYPE_FILTERS: Record<EPushPlanItemType, number> = {
   [EPushPlanItemType.LOOP]: 2,
 };
 
+const GET_LIST_SORT = {
+  nextPushTime: {
+    asc: 7,
+    desc: 8,
+  },
+};
+
 export default class PushService {
   async getList(
     page = 0,
     {
       pageSize = 10,
       filters = [],
+      sortBy,
+      orderBy,
     }: {
       pageSize?: number;
       filters?: IGetPushPlanListFilters[];
+      sortBy?: string;
+      orderBy?: 'asc' | 'desc';
     } = {},
   ): Promise<IResponse<IPage<IPushPlanItem>>> {
     const statusFilter = filters.find((item) => item.code === EGetPushPlanListFiltersCode.STATUS);
@@ -79,6 +90,7 @@ export default class PushService {
         page_size: pageSize,
         status: statusFilter?.data,
         filter: typeFilter ? GET_LIST_TYPE_FILTERS[typeFilter.data] : undefined,
+        sort: sortBy && GET_LIST_SORT[sortBy] ? GET_LIST_SORT[sortBy][orderBy] : undefined,
       },
     });
 
