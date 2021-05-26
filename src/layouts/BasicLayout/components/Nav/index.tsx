@@ -5,16 +5,16 @@ import style from './index.module.scss';
 import { Icon } from '@cool/cool-ui';
 import { INavItem, NavList } from '../../navConfig';
 import queryString from 'querystring';
+import OfficialAccountHelperLayout from '@/subtree/shared/src/layouts/OfficialAccountHelperLayout';
+import { usePersistFn } from 'ahooks';
 
-const SubNavItem = ({ item }: { item: INavItem }) => {
+const SubNavItem = ({ item, onNavigateTo }: { item: INavItem; onNavigateTo: (item: INavItem) => void }) => {
   return (
     <li
       className={style.SubNavItem}
       key={item.name}
       onClick={() => {
-        const { id } = queryString.parse(location.search.replace('?', ''));
-        if (location.pathname.indexOf(item.path) === 0) return;
-        appHistory.push(`${item.path}?id=${id}`);
+        onNavigateTo(item);
       }}
     >
       <i className={style.SubNavItemIcon}>
@@ -34,7 +34,7 @@ const SubNavItem = ({ item }: { item: INavItem }) => {
   );
 };
 
-const SubNav = ({ list }: { list: INavItem[] }) => (
+const SubNav = ({ list, onNavigateTo }: { list: INavItem[]; onNavigateTo: (item: INavItem) => void }) => (
   <div className={style.SubNav}>
     <ul>
       {list.map((item, itemIdx) => {
@@ -43,12 +43,12 @@ const SubNav = ({ list }: { list: INavItem[] }) => (
             <b className={style.SubNavSubTitle}>{item.name}</b>
             <ul>
               {item.child.map((subItem) => (
-                <SubNavItem item={subItem} key={subItem.name} />
+                <SubNavItem item={subItem} key={subItem.name} onNavigateTo={onNavigateTo} />
               ))}
             </ul>
           </li>
         ) : (
-          <SubNavItem item={item} key={item.name} />
+          <SubNavItem item={item} key={item.name} onNavigateTo={onNavigateTo} />
         );
       })}
     </ul>
@@ -56,23 +56,36 @@ const SubNav = ({ list }: { list: INavItem[] }) => (
 );
 
 function Nav({ activeIdx }: { activeIdx: number }) {
+  const handleNavigateTo = usePersistFn((item: INavItem) => {
+    let path = `${item.path}`;
+    if (NavList[activeIdx].layout === OfficialAccountHelperLayout && item.layout === OfficialAccountHelperLayout) {
+      const { id } = queryString.parse(location.search.replace('?', ''));
+      if (!id) return;
+      path = `${item.path}?id=${id}`;
+    }
+
+    if (location.pathname.indexOf(item.path) === 0) return;
+    appHistory.push(path);
+  });
+
   return (
     <nav className={style.Nav}>
       {NavList.map((item, itemIdx) => (
         <div key={item.name} className={style.NavItemWrapper}>
           <a
             className={`${style.NavItem} ${activeIdx === itemIdx ? style.NavItemActive : ''}`}
-            onClick={() => {
-              const { id } = queryString.parse(location.search.replace('?', ''));
-              if (location.pathname.indexOf(item.path) === 0) return;
-              appHistory.push(`${item.path}?id=${id}`);
-            }}
+            onClick={() => handleNavigateTo(item)}
           >
             <Icon type={item.icon} size={12} className={style.NavItemIcon} />
             <span className={style.NavItemName}>{item.name}</span>
             <i />
           </a>
-          {item.child && <SubNav list={item.child} />}
+          {item.child && (
+            <SubNav
+              list={item.child}
+              onNavigateTo={(tapItem) => handleNavigateTo({ ...tapItem, layout: item.layout })}
+            />
+          )}
         </div>
       ))}
     </nav>
