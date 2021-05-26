@@ -1,30 +1,20 @@
-import { useSearchQuery } from 'cool-hooks';
+import { usePersistFn, useSearchQuery } from 'cool-hooks';
 import { useMemo, useCallback } from 'react';
-
-import { IGetPushPlanListFilters } from '@/subtree/shared/src/services/Push';
 
 // Libs
 import getCurrentQuery from '../libs/getCurrentQuery';
 
-type IState = IGetPushPlanListFilters[];
+function useQueryFilters<IState extends any[]>(initialData: IState) {
+  const [query, setQuery] = useSearchQuery({ filters: initialData });
 
-export type IUseQueryFiltersState = IState;
+  const getCurrentValue = usePersistFn(() => {
+    const { filters } = getCurrentQuery();
+    const result: IState = typeof filters === 'string' ? (JSON.parse(filters) as IState) : initialData;
 
-const INITIAL_STATE: IState = [];
+    return result;
+  });
 
-const getCurrentValue = () => {
-  const { filters } = getCurrentQuery();
-  const result: IState = typeof filters === 'string' ? (JSON.parse(filters) as IState) : INITIAL_STATE;
-
-  return result;
-};
-
-export default () => {
-  const [query, setQuery] = useSearchQuery<{
-    filters: IState;
-  }>({ filters: INITIAL_STATE });
-
-  const state = useMemo<IState>(getCurrentValue, [query.filters]);
+  const state = useMemo<IState>(getCurrentValue, [query.filters, getCurrentValue]);
   // const stateRef = useRef<IState>(state);
 
   const setState = useCallback(
@@ -44,8 +34,10 @@ export default () => {
         filters: result === undefined ? undefined : JSON.stringify(result),
       });
     },
-    [setQuery],
+    [getCurrentValue, setQuery],
   );
 
   return [state, setState, getCurrentValue] as const;
-};
+}
+
+export default useQueryFilters;
