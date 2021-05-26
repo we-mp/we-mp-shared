@@ -29,7 +29,7 @@ const QrCodeDownload = ({ url, onClose }: PropsWithChildren<IQrCodeDownloadProps
       }}
     >
       <div className={styles.Container}>
-        <img src={url} className={styles.Image} />
+        <img src={url} className={styles.Image} referrerPolicy="no-referrer" />
       </div>
     </FormDialog>
   );
