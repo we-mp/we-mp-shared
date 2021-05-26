@@ -23,9 +23,10 @@ import { OfficialErrorsPopupApi } from '../../components/OfficialErrorsPopup';
 dayjs.extend(dayjsDuration);
 
 function PlanRecord() {
-  const params = useParams<{
-    id: string;
-  }>();
+  const params =
+    useParams<{
+      id: string;
+    }>();
   const [page, setPage] = useState(-1);
 
   const [listInfo, setListInfo] = useState<IPage<IPushPlanRecordItem>>({
@@ -102,7 +103,7 @@ function PlanRecord() {
           dataIndex="id"
           width={80}
           cell={(val: IPushPlanRecordItem['id'], itemIdx: number, item: IPushPlanRecordItem) => (
-            <TableText opacity={item.children ? 0.8 : 0.5}>{val}</TableText>
+            <TableText opacity={item.children ? 0.8 : 0}>{val}</TableText>
           )}
         />
 
