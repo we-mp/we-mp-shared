@@ -108,7 +108,7 @@ export default class {
   }
 
   async addTag(officialId: number, targetId: number, tagIds: number[]) {
-    const res = await request.post('/api/fans/batch/add_tag', {
+    const res = await request.post('/api/fans_tag/batch/add_tag', {
       officialId,
       targetIds: [targetId],
       tagIds,
@@ -117,7 +117,7 @@ export default class {
   }
 
   async batchAddTag(officialId: number, targetIds: number[], tagIds: number[]) {
-    const res = await request.post('/api/fans/batch/add_tag', {
+    const res = await request.post('/api/fans_tag/batch/add_tag', {
       officialId,
       targetIds,
       tagIds,
@@ -126,7 +126,7 @@ export default class {
   }
 
   async deleteTag(officialId: number, targetId: number, tagIds: number[]) {
-    const res = await request.put('/api/fans/batch/delete_tag', {
+    const res = await request.put('/api/fans_tag/batch/delete_tag', {
       officialId,
       targetIds: [targetId],
       tagIds,
@@ -135,7 +135,7 @@ export default class {
   }
 
   async batchDeleteTag(officialId: number, targetIds: number[], tagIds: number[]) {
-    const res = await request.put('/api/fans/batch/delete_tag', {
+    const res = await request.put('/api/fans_tag/batch/delete_tag', {
       officialId,
       targetIds,
       tagIds,
@@ -151,7 +151,7 @@ export default class {
       fansId: number;
     }>,
   ) {
-    const res = await request.put('/api/fans/batch/update_tag', {
+    const res = await request.put('/api/fans_tag/batch/update_tag', {
       officialId,
       infoList,
     });

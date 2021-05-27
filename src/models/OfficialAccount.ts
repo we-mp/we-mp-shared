@@ -42,7 +42,7 @@ export interface IOfficeAccountItem {
   /** 公众号原始Id */
   // userName: string;
   /** 二维码  */
-  // qrcodeUrl: string;
+  qrcodeUrl: string;
   /** 主体名称 */
   // principalName: string;
   /** 公众号类型 */
