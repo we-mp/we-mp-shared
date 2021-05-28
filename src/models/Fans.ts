@@ -20,11 +20,11 @@ export interface IFansItem {
   tagList: ITagItem[];
   tagIdList: number[];
   unionid: string;
-  /** 上次活跃时间 */
+  /** 上次互动时间 */
   lastTime: number;
-  /** 总活跃天数 */
+  /** 总互动天数 */
   activityDay: number;
-  /** 近30天活跃天数 */
+  /** 近30天互动天数 */
   recent30: number;
 }
 
