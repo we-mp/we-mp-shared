@@ -1,3 +1,4 @@
+import { history } from 'ice';
 import { parse } from 'query-string';
 
 const parseConfig = {
@@ -8,7 +9,7 @@ const parseConfig = {
 };
 
 const getCurrentQuery = () => {
-  return parse(location.search, parseConfig);
+  return parse(history.location.search, parseConfig);
 };
 
 export default getCurrentQuery;
