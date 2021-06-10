@@ -1,6 +1,9 @@
+import { history } from 'ice';
 import { ComponentType } from 'react';
-import OfficialAccountHelperLayout from '@/subtree/shared/src/layouts/OfficialAccountHelperLayout';
+import { pathToRegexp } from 'path-to-regexp';
+
 import PageLayout from '../PageLayout';
+import OfficialAccountHelperLayout from '@/subtree/shared/src/layouts/OfficialAccountHelperLayout';
 
 export interface INavItem {
   name: string;
@@ -197,4 +200,17 @@ function findNavIdx(pathname: string, list: INavItem[]) {
   return parentIdx;
 }
 
-export { NavList, findNavIdx };
+const IGNORE_AUTH_PATHS = ['/qrcode/channel/share/:id'];
+
+function isInIgnoreAuthPath() {
+  const { pathname } = history.location;
+
+  const isIgnore = IGNORE_AUTH_PATHS.some((item) => {
+    const regexp = pathToRegexp(item);
+    return regexp.exec(pathname) !== null;
+  });
+
+  return isIgnore;
+}
+
+export { NavList, findNavIdx, isInIgnoreAuthPath };

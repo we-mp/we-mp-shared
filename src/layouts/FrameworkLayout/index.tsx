@@ -1,10 +1,12 @@
+import { Dialog } from '@cool/cool-ui';
 import { event } from '@ice/stark-data';
+import { appHistory } from '@ice/stark';
 import React, { useEffect, useState } from 'react';
 import { useComponentApi, useMount, usePersistFn } from 'cool-hooks';
-import { Dialog } from '@cool/cool-ui';
 
 import services from '@/services';
 import tokenHelper from '@/libs/token';
+import { isInIgnoreAuthPath } from '../BasicLayout/navConfig';
 
 // Comps
 import UserLayout from '../UserLayout';
@@ -12,7 +14,6 @@ import BasicLayout from '../BasicLayout';
 import UserStore from '@/subtree/shared/src/store/User';
 import LoginPopup from '@/subtree/shared/src/components/LoginPopup';
 import officialAccountStore from '@/subtree/shared/src/store/OfficialAccount';
-import { appHistory } from '@ice/stark';
 
 export default function FrameworkLayout(props: {
   children: React.ReactNode;
@@ -53,14 +54,19 @@ export default function FrameworkLayout(props: {
     // STEP: 初始化token
     await tokenHelper.initToken();
 
-    await Promise.all([
-      // STEP: 同步所有小程序
-      handleSyncOfficialAccountsLinkMiniProgram(),
-      // STEP: 初始化用户信息
-      userStoreDispatcher.initUserInfo(),
-      // STEP: 初始化公众号信息
-      officialAccountDispatcher.initData(),
-    ]);
+    if (isInIgnoreAuthPath()) {
+      //
+    } else {
+      // STEP: 加载所有数据
+      await Promise.all([
+        // STEP: 同步所有小程序
+        handleSyncOfficialAccountsLinkMiniProgram(),
+        // STEP: 初始化用户信息
+        userStoreDispatcher.initUserInfo(),
+        // STEP: 初始化公众号信息
+        officialAccountDispatcher.initData(),
+      ]);
+    }
 
     setHasInit(true);
   });
