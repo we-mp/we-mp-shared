@@ -10,6 +10,7 @@ export default ({
   children,
   tabProps,
   breadcrumbList,
+  tabHide = false,
 }: PropsWithChildren<{
   title?: string | ReactElement;
   desc?: string | ReactElement;
@@ -19,6 +20,7 @@ export default ({
     name: string;
   }>;
   tabProps?: TabProps;
+  tabHide?: boolean;
 }>) => {
   return (
     <div className={styles.PageLayout}>
@@ -42,15 +44,19 @@ export default ({
           <div className={styles.HeaderMainRight}>{right}</div>
         </div>
       </header>
-      <Tab
-        className={`next-tabs-pretty next-tabs-theme2 ${styles.Tab}`}
-        navClassName={styles.TabNav}
-        contentClassName={styles.TabContent}
-        animation={false}
-        {...tabProps}
-      >
-        {children}
-      </Tab>
+      {tabHide ? (
+        children
+      ) : (
+        <Tab
+          className={`next-tabs-pretty next-tabs-theme2 ${styles.Tab}`}
+          navClassName={styles.TabNav}
+          contentClassName={styles.TabContent}
+          animation={false}
+          {...tabProps}
+        >
+          {children}
+        </Tab>
+      )}
     </div>
   );
 };

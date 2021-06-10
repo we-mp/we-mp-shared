@@ -10,4 +10,5 @@ const routes = [
   },
 ];
 
+export const IGNORE_AUTH_PATHS = ['/qrcode/channel/share/:id'];
 export default routes;

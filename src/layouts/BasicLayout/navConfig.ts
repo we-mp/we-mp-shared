@@ -1,6 +1,7 @@
 import { ComponentType } from 'react';
-import OfficialAccountHelperLayout from '@/subtree/shared/src/layouts/OfficialAccountHelperLayout';
+
 import PageLayout from '../PageLayout';
+import OfficialAccountHelperLayout from '@/subtree/shared/src/layouts/OfficialAccountHelperLayout';
 
 export interface INavItem {
   name: string;

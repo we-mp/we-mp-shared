@@ -12,6 +12,7 @@ import Tab from './comps/Tab';
 import styles from './index.module.scss';
 import { Badge } from '@alifd/next';
 import useBadge from './useBadge';
+import useIgnoreAuthPath from '../../hooks/useIgnoreAuthPath';
 
 interface Props {
   nav: INavItem;
@@ -91,6 +92,7 @@ const Aside = ({ navList, activeId }: { navList: INavItem[]; activeId: number })
 
 function OfficialAccountHelper({ children, navList }: PropsWithChildren<Props>) {
   const [activeId, setActiveId] = useState(-1);
+  const [isInIgnoreAuthPath] = useIgnoreAuthPath();
 
   useEffect(() => {
     const { id } = queryString.parse(location.search.replace('?', ''));
@@ -100,9 +102,14 @@ function OfficialAccountHelper({ children, navList }: PropsWithChildren<Props>) 
 
   return (
     <div className={styles.Layout}>
-      <Tab activeId={activeId} />
-      <div className={styles.Container}>
-        <Aside navList={navList} activeId={activeId} />
+      {!isInIgnoreAuthPath && <Tab activeId={activeId} />}
+      <div
+        className={styles.Container}
+        style={{
+          height: isInIgnoreAuthPath ? '100%' : 'calc(100% - 44px)',
+        }}
+      >
+        {!isInIgnoreAuthPath && <Aside navList={navList} activeId={activeId} />}
         <div className={styles.Page}>{children}</div>
       </div>
     </div>

@@ -38,15 +38,8 @@ const Article: FC<{
   maxTextLength = undefined,
 }) => {
   const { isPreview, typeOptions } = useContext(messageFormStoreState);
-  const {
-    onPutItem,
-    onDeleteItem,
-    onChooseImage,
-    onChooseMpNews,
-    onTypeChange,
-    onMoveUpItem,
-    onMoveDownItem,
-  } = useContext(messageFormStoreDispatcher);
+  const { onPutItem, onDeleteItem, onChooseImage, onChooseMpNews, onTypeChange, onMoveUpItem, onMoveDownItem } =
+    useContext(messageFormStoreDispatcher);
 
   const Form = useMemo(() => {
     const baseProps = {
@@ -136,17 +129,26 @@ const Article: FC<{
             {...baseProps}
             item={item}
             onChooseMpNews={() => {
-              onChooseMpNews((e) => {
-                let message: Wechat.Message.IMessageItem = e;
+              onChooseMpNews((e: Wechat.Message.IMessageMpNewsItem) => {
                 if (e.data.articles[0].picUrl === '') {
-                  message = {
+                  onPutItem(itemIdx, {
+                    ...item,
                     msgType: 'text',
                     data: {
+                      ...item.data,
                       content: e.data.articles[0].title,
                     },
-                  };
+                  });
+                } else {
+                  onPutItem(itemIdx, {
+                    ...item,
+                    msgType: 'mpNews',
+                    data: {
+                      ...item.data,
+                      ...e.data,
+                    },
+                  });
                 }
-                onPutItem(itemIdx, message);
               });
             }}
           />

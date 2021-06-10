@@ -1,7 +1,8 @@
-import { event } from '@ice/stark-data';
-import React, { useEffect, useState } from 'react';
-import { useComponentApi, useMount, usePersistFn } from 'cool-hooks';
 import { Dialog } from '@cool/cool-ui';
+import { event } from '@ice/stark-data';
+import { appHistory } from '@ice/stark';
+import React, { useEffect, useState } from 'react';
+import { useComponentApi, useMount, usePersistFn, useUpdateEffect } from 'cool-hooks';
 
 import services from '@/services';
 import tokenHelper from '@/libs/token';
@@ -12,7 +13,7 @@ import BasicLayout from '../BasicLayout';
 import UserStore from '@/subtree/shared/src/store/User';
 import LoginPopup from '@/subtree/shared/src/components/LoginPopup';
 import officialAccountStore from '@/subtree/shared/src/store/OfficialAccount';
-import { appHistory } from '@ice/stark';
+import useIgnoreAuthPath from '@/subtree/shared/src/hooks/useIgnoreAuthPath';
 
 export default function FrameworkLayout(props: {
   children: React.ReactNode;
@@ -28,6 +29,7 @@ export default function FrameworkLayout(props: {
   const userState = UserStore.useState();
   const officialAccountDispatcher = officialAccountStore.useDispatcher();
   const officialAccountState = officialAccountStore.useState();
+  const [isInIgnoreAuthPath] = useIgnoreAuthPath();
 
   /**
    * @name 未授权处理
@@ -53,14 +55,19 @@ export default function FrameworkLayout(props: {
     // STEP: 初始化token
     await tokenHelper.initToken();
 
-    await Promise.all([
-      // STEP: 同步所有小程序
-      handleSyncOfficialAccountsLinkMiniProgram(),
-      // STEP: 初始化用户信息
-      userStoreDispatcher.initUserInfo(),
-      // STEP: 初始化公众号信息
-      officialAccountDispatcher.initData(),
-    ]);
+    if (isInIgnoreAuthPath) {
+      //
+    } else {
+      // STEP: 加载所有数据
+      await Promise.all([
+        // STEP: 同步所有小程序
+        handleSyncOfficialAccountsLinkMiniProgram(),
+        // STEP: 初始化用户信息
+        userStoreDispatcher.initUserInfo(),
+        // STEP: 初始化公众号信息
+        officialAccountDispatcher.initData(),
+      ]);
+    }
 
     setHasInit(true);
   });
@@ -105,6 +112,11 @@ export default function FrameworkLayout(props: {
       event.off('unauthorized', handleUnauthorized);
     };
   }, [handleUnauthorized]);
+
+  useUpdateEffect(() => {
+    if (isInIgnoreAuthPath) return;
+    initData();
+  }, [isInIgnoreAuthPath]);
 
   useMount(() => {
     initData();
