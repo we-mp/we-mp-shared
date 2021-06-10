@@ -1,7 +1,8 @@
 /* eslint-disable @typescript-eslint/indent */
 import request from '@/libs/request';
-import { EPushPlanStatus, IPushPlanItem, IPushPlanStatusRadio } from '../models/PushPlanNew';
+
 import { EGetPushPlanListFiltersCode, IGetPushPlanListFilters } from './Push';
+import { EPushPlanStatus, IPushPlanItem, IPushPlanRecordItem, IPushPlanStatusRadio } from '../models/PushPlanNew';
 
 interface IGetMassTaskListItem {
   id: number;
@@ -95,6 +96,42 @@ export default class MassPushService {
         }),
       },
     };
+
+    return result;
+  }
+
+  async getRecordList(planId: number, page = 0, extraOptions: { pageSize?: number } = {}) {
+    const nextPage = page;
+    const nextPageSize = extraOptions.pageSize ?? 10;
+
+    const res = await request.get<IResponse<IPage<IPushPlanRecordItem & { items: IPushPlanRecordItem[] }>>>(
+      `/api/mass/task/records/${planId}`,
+      {
+        params: {
+          page: nextPage,
+          page_size: nextPageSize,
+        },
+      },
+    );
+
+    const result: IResponse<IPage<IPushPlanRecordItem>> = {
+      ...res.data,
+      data: {
+        ...res.data.data,
+        list: [],
+      },
+    };
+
+    result.data.list = res.data.data.list.map((item) => {
+      const { items, ...restItem } = item;
+      return {
+        ...restItem,
+        children: item.items.map((childItem, childItemIdx) => ({
+          ...childItem,
+          id: Number(`${item.id}000${childItemIdx}`),
+        })),
+      };
+    });
 
     return result;
   }

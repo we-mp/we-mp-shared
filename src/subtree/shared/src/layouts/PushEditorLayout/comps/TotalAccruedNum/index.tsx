@@ -1,32 +1,50 @@
 import React from 'react';
+import { Balloon, Icon } from '@cool/cool-ui';
 
 import { IGetPushPlanAccruedNumInfo } from '@/subtree/shared/src/models/PushPlan';
 
 import styles from './index.module.scss';
 
 export default ({
-  accruedNumInfo,
-  isEditing,
+  accruedNum,
   isLoading,
+  tip,
 }: {
-  accruedNumInfo: IGetPushPlanAccruedNumInfo;
-  isEditing: boolean;
+  accruedNum: IGetPushPlanAccruedNumInfo['total'];
   isLoading?: boolean;
+  tip?: string;
 }) => {
   return (
     <div className={styles.Data}>
-      {isEditing && (
-        <article className={styles.DataItem}>
-          <b className={styles.DataItemNum}>
-            {isLoading ? (
-              <span style={{ display: 'inline-block', transform: 'scale(0.8)' }}>获取中</span>
-            ) : (
-              String(accruedNumInfo.total).replace(new RegExp('(\\d)(?=(\\d{3})+$)', 'ig'), '$1,')
-            )}
-          </b>
-          <span className={styles.DataItemName}>预估推送人数</span>
-        </article>
-      )}
+      <article className={styles.DataItem}>
+        <b className={styles.DataItemNum}>
+          {isLoading ? (
+            <span style={{ display: 'inline-block', transform: 'scale(0.8)' }}>获取中</span>
+          ) : (
+            String(accruedNum).replace(new RegExp('(\\d)(?=(\\d{3})+$)', 'ig'), '$1,')
+          )}
+        </b>
+        <span className={styles.DataItemName}>
+          预估推送人数
+          {tip && (
+            <Balloon.Tooltip
+              align="t"
+              className="next-tooltip-black"
+              trigger={
+                <Icon
+                  type="prompt"
+                  size={12}
+                  style={{
+                    opacity: 0.6,
+                  }}
+                />
+              }
+            >
+              {tip}
+            </Balloon.Tooltip>
+          )}
+        </span>
+      </article>
     </div>
   );
 };
