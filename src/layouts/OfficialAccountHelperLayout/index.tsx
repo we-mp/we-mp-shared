@@ -103,7 +103,12 @@ function OfficialAccountHelper({ children, navList }: PropsWithChildren<Props>) 
   return (
     <div className={styles.Layout}>
       {!isInIgnoreAuthPath && <Tab activeId={activeId} />}
-      <div className={styles.Container}>
+      <div
+        className={styles.Container}
+        style={{
+          height: isInIgnoreAuthPath ? '100%' : 'calc(100% - 44px)',
+        }}
+      >
         {!isInIgnoreAuthPath && <Aside navList={navList} activeId={activeId} />}
         <div className={styles.Page}>{children}</div>
       </div>
