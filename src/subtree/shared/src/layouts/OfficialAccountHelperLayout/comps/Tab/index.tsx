@@ -17,7 +17,6 @@ import GroupSection from './comps/GroupSection';
 
 import styles from './index.module.scss';
 import GlobalEvents from '@/subtree/shared/src/libs/globalEvents';
-import { isInIgnoreAuthPath } from '@/layouts/BasicLayout/navConfig';
 
 const Tab = ({ activeId }: { activeId: number }) => {
   const {
@@ -41,8 +40,6 @@ const Tab = ({ activeId }: { activeId: number }) => {
   });
 
   const initData = usePersistFn(async () => {
-    if (isInIgnoreAuthPath()) return;
-
     const res = await services.groupOfficial.getList({ hideEmptyGroup: true });
     setState(res);
   });
