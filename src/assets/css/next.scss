@@ -132,6 +132,14 @@
     }
   }
 }
+.next-select-bg-eaeaea {
+  .next-input {
+    background: #eaeaea !important;
+    &:hover {
+      background: #eaeaea;
+    }
+  }
+}
 
 // TimePicker
 .next-time-picker2-menu:not(:last-child) {
