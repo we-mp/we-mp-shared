@@ -17,7 +17,7 @@ function getIsInIgnoreAuthPath() {
 }
 
 export default () => {
-  const [isInIgnoreAuthPath, setIsInIgnoreAuthPath] = useState(false);
+  const [isInIgnoreAuthPath, setIsInIgnoreAuthPath] = useState(getIsInIgnoreAuthPath);
 
   useEffect(() => {
     const onHistoryChange = () => {
@@ -33,5 +33,5 @@ export default () => {
     };
   }, []);
 
-  return [isInIgnoreAuthPath, getIsInIgnoreAuthPath] as const;
+  return [isInIgnoreAuthPath];
 };
