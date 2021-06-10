@@ -1,16 +1,17 @@
 import { history } from 'ice';
+import { Message } from '@cool/cool-ui';
 import { event } from '@ice/stark-data';
 import { useUpdateEffect, useMount, useSearchQuery, useUnmount } from 'cool-hooks';
 import React, { PropsWithChildren, useCallback, useEffect, useState } from 'react';
 
+import UserStore from '../../store/User';
 import OfficialAccountStore from '../../store/OfficialAccount';
 
 // Libs
 import tokenHelper from '@/libs/token';
+import { isInIgnoreAuthPath } from '@/routes';
 
 import styles from './index.module.scss';
-import { Message } from '@cool/cool-ui';
-import UserStore from '../../store/User';
 
 function Container(props: PropsWithChildren<{}>) {
   const [query] = useSearchQuery({
@@ -48,7 +49,12 @@ const WaitForInit = ({ children }: PropsWithChildren<{}>) => {
   const officialAccountDispatcher = OfficialAccountStore.useDispatcher();
 
   useMount(() => {
-    officialAccountDispatcher.initData();
+    // NOTICE: 因为并不是所有子应用都有暴露这个函数
+    if (isInIgnoreAuthPath?.()) {
+      //
+    } else {
+      officialAccountDispatcher.initData();
+    }
   });
   return <>{officialAccountState.list.length ? <Container>{children}</Container> : null}</>;
 };
