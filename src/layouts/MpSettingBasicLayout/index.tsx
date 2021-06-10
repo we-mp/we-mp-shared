@@ -49,12 +49,7 @@ const WaitForInit = ({ children }: PropsWithChildren<{}>) => {
   const officialAccountDispatcher = OfficialAccountStore.useDispatcher();
 
   useMount(() => {
-    // NOTICE: 因为并不是所有子应用都有暴露这个函数
-    if (isInIgnoreAuthPath?.()) {
-      //
-    } else {
-      officialAccountDispatcher.initData();
-    }
+    officialAccountDispatcher.initData();
   });
   return <>{officialAccountState.list.length ? <Container>{children}</Container> : null}</>;
 };
