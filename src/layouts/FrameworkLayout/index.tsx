@@ -29,7 +29,7 @@ export default function FrameworkLayout(props: {
   const userState = UserStore.useState();
   const officialAccountDispatcher = officialAccountStore.useDispatcher();
   const officialAccountState = officialAccountStore.useState();
-  const [isInIgnoreAuthPath, getIsInIgnoreAuthPath] = useIgnoreAuthPath();
+  const [isInIgnoreAuthPath] = useIgnoreAuthPath();
 
   /**
    * @name 未授权处理
@@ -55,7 +55,7 @@ export default function FrameworkLayout(props: {
     // STEP: 初始化token
     await tokenHelper.initToken();
 
-    if (getIsInIgnoreAuthPath()) {
+    if (isInIgnoreAuthPath) {
       //
     } else {
       // STEP: 加载所有数据
