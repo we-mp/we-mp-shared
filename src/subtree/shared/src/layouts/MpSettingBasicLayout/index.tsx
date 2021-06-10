@@ -9,9 +9,9 @@ import OfficialAccountStore from '../../store/OfficialAccount';
 
 // Libs
 import tokenHelper from '@/libs/token';
-import { isInIgnoreAuthPath } from '@/routes';
 
 import styles from './index.module.scss';
+import useIgnoreAuthPath from '../../hooks/useIgnoreAuthPath';
 
 function Container(props: PropsWithChildren<{}>) {
   const [query] = useSearchQuery({
@@ -74,6 +74,7 @@ function onAppHistoryRequestChange(payload: { method: 'push'; path: string; jump
 
 export default (props: PropsWithChildren<{}>) => {
   const [hasInitToken, setHasInitToken] = useState(false);
+  const [isInIgnoreAuthPath] = useIgnoreAuthPath();
 
   useEffect(() => {
     event.on('history', onAppHistoryRequestChange);
@@ -97,7 +98,7 @@ export default (props: PropsWithChildren<{}>) => {
       {hasInitToken ? (
         <UserStore.Provider>
           <OfficialAccountStore.Provider>
-            <WaitForInit>{props.children}</WaitForInit>
+            {isInIgnoreAuthPath ? props.children : <WaitForInit>{props.children}</WaitForInit>}
           </OfficialAccountStore.Provider>
         </UserStore.Provider>
       ) : null}
