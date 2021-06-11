@@ -10,6 +10,8 @@
   @error "wrong number of arguments";
 }
 
+$n: 8px;
+
 @import '~cool-common-css/src/normalize.scss';
 @import '~cool-common-css/src/atom.scss';
 @import '~cool-common-css/src/responsive.scss';
