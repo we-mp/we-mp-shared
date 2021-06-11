@@ -15,13 +15,13 @@ export default ({
   const [isInIgnoreAuthPath] = useIgnoreAuthPath();
 
   return (
-    <>
+    <div style={{ display: isInIgnoreAuthPath ? 'none' : 'block' }}>
       <header className={style.Header}>
         <img className={style.Logo} src="https://cdn.qqchat.airdropx.top/we-mp/images/logo.svg" />
-        {isInIgnoreAuthPath ? null : <Nav activeIdx={activeIdx} />}
-        {isInIgnoreAuthPath ? null : <UserInfo />}
+        <Nav activeIdx={activeIdx} />
+        <UserInfo />
       </header>
       <div className={style.Placeholder} />
-    </>
+    </div>
   );
 };
