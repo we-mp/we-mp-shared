@@ -101,7 +101,12 @@ function OfficialAccountHelper({ children, navList }: PropsWithChildren<Props>) 
   }, [location.search]);
 
   return (
-    <div className={styles.Layout}>
+    <div
+      className={styles.Layout}
+      style={{
+        height: isInIgnoreAuthPath ? '100vh' : 'calc(100vh - 48px)',
+      }}
+    >
       {!isInIgnoreAuthPath && <Tab activeId={activeId} />}
       <div
         className={styles.Container}
