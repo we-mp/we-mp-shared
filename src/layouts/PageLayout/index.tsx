@@ -1,4 +1,4 @@
-import { Breadcrumb, Tab, TabProps } from '@cool/cool-ui';
+import { Breadcrumb, Message, MessageProps, Tab, TabProps } from '@cool/cool-ui';
 import React, { PropsWithChildren, ReactElement } from 'react';
 
 import styles from './index.module.scss';
@@ -10,7 +10,7 @@ export default ({
   children,
   tabProps,
   breadcrumbList,
-  tabHide = false,
+  messageProps,
 }: PropsWithChildren<{
   title?: string | ReactElement;
   desc?: string | ReactElement;
@@ -20,10 +20,11 @@ export default ({
     name: string;
   }>;
   tabProps?: TabProps;
-  tabHide?: boolean;
+  messageProps?: MessageProps;
 }>) => {
   return (
     <div className={styles.PageLayout}>
+      <Message visible={false} closeable type="warning" {...messageProps} />
       <header className={styles.Header}>
         {breadcrumbList && (
           <Breadcrumb className={styles.Breadcrumb}>
@@ -44,19 +45,15 @@ export default ({
           <div className={styles.HeaderMainRight}>{right}</div>
         </div>
       </header>
-      {tabHide ? (
-        children
-      ) : (
-        <Tab
-          className={`next-tabs-pretty next-tabs-theme2 ${styles.Tab}`}
-          navClassName={styles.TabNav}
-          contentClassName={styles.TabContent}
-          animation={false}
-          {...tabProps}
-        >
-          {children}
-        </Tab>
-      )}
+      <Tab
+        className={`next-tabs-pretty next-tabs-theme2 ${styles.Tab}`}
+        navClassName={styles.TabNav}
+        contentClassName={styles.TabContent}
+        animation={false}
+        {...tabProps}
+      >
+        {children}
+      </Tab>
     </div>
   );
 };
