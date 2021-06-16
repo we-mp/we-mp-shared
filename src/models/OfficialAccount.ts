@@ -34,7 +34,7 @@ export interface IOfficeAccountItem {
   /** 别名 */
   // alias: string;
   /** 公众号appId */
-  appID: string;
+  appId: string;
   /** logo */
   headImg: string;
   /** 公众号名称 */
