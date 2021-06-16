@@ -33,12 +33,15 @@ const ValidatorRules = {
   },
 };
 
-export default function validateMessageList(list: Wechat.Message.IMessageItem[]) {
-  if (list.length <= 0) {
+export default function validateMessageList(
+  list: Wechat.Message.IMessageItem[],
+  { minLen = 1 }: { minLen?: number } = {},
+) {
+  if (list.length < minLen) {
     return [
       {
         pass: false,
-        message: '请至少设置一条回复消息',
+        message: `请至少设置${minLen}条回复消息`,
       },
     ];
   }
