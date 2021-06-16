@@ -1,4 +1,5 @@
 import { Button, form } from '@cool/cool-ui';
+import { usePersistFn } from 'cool-hooks';
 import React, { useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { Wechat } from 'wechat-mp-specs/typings/message';
 import Emoji from '../../Emoji';
@@ -58,11 +59,13 @@ export default ({
     return visible;
   }, [insertMode.length, isPreview]);
 
-  useEffect(() => {
-    if (item.msgType !== 'text') return;
-
+  const initCursorIdx = usePersistFn(() => {
     setCursorIdx(item.data.content ? item.data.content.length : 0);
-  }, [item.data.content, item.msgType]);
+  });
+
+  useEffect(() => {
+    initCursorIdx();
+  }, []);
 
   return (
     <form.Article label="文本内容">
@@ -88,17 +91,13 @@ export default ({
             },
           });
         }}
-        onFocus={() => {
-          const activeTextarea = document.activeElement;
-          if (!activeTextarea) return;
-          activeTextarea.addEventListener(
-            'mouseup',
-            () => {
-              const textareaDom = document.activeElement as HTMLTextAreaElement;
-              setCursorIdx(textareaDom.selectionStart);
-            },
-            false,
-          );
+        onMouseUp={(e) => {
+          const textareaDom = e.target as HTMLTextAreaElement;
+          setCursorIdx(textareaDom.selectionStart);
+        }}
+        onKeyUp={(e) => {
+          const textareaDom = e.target as HTMLTextAreaElement;
+          setCursorIdx(textareaDom.selectionStart);
         }}
       />
 
