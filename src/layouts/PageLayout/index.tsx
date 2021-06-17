@@ -1,4 +1,4 @@
-import { Breadcrumb, Tab, TabProps } from '@cool/cool-ui';
+import { Breadcrumb, Message, MessageProps, Tab, TabProps } from '@cool/cool-ui';
 import React, { PropsWithChildren, ReactElement } from 'react';
 
 import styles from './index.module.scss';
@@ -10,6 +10,7 @@ export default ({
   children,
   tabProps,
   breadcrumbList,
+  messageProps,
 }: PropsWithChildren<{
   title?: string | ReactElement;
   desc?: string | ReactElement;
@@ -19,9 +20,11 @@ export default ({
     name: string;
   }>;
   tabProps?: TabProps;
+  messageProps?: MessageProps;
 }>) => {
   return (
     <div className={styles.PageLayout}>
+      <Message visible={false} closeable type="warning" {...messageProps} />
       <header className={styles.Header}>
         {breadcrumbList && (
           <Breadcrumb className={styles.Breadcrumb}>

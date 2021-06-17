@@ -179,7 +179,7 @@ function InteractiveLink({ onInsert }: { onInsert: (insert: string) => void }) {
   });
 
   const resultLink = useMemo(() => {
-    return `<a href='weixin://bizmsgmenu?msgmenuid=1&msgmenucontent=${input.replyText}'>${input.text}</a>`;
+    return `<a href='weixin://bizmsgmenu?msgmenuid=0&msgmenucontent=${input.replyText}'>${input.text}</a>`;
   }, [input]);
 
   return (

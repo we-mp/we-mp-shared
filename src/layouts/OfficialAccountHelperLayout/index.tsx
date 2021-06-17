@@ -1,7 +1,7 @@
 import { Icon } from '@cool/cool-ui';
 import queryString from 'querystring';
 import { event } from '@ice/stark-data';
-import React, { PropsWithChildren, useEffect, useState } from 'react';
+import React, { PropsWithChildren, useEffect, useMemo, useState } from 'react';
 
 import { findNavIdx, INavItem } from '@/layouts/BasicLayout/navConfig';
 import officialAccountStore from '@/subtree/shared/src/store/OfficialAccount';
@@ -12,6 +12,7 @@ import Tab from './comps/Tab';
 import styles from './index.module.scss';
 import { Badge } from '@alifd/next';
 import useBadge from './useBadge';
+import useIgnoreAuthPath from '../../hooks/useIgnoreAuthPath';
 
 interface Props {
   nav: INavItem;
@@ -25,6 +26,15 @@ const Aside = ({ navList, activeId }: { navList: INavItem[]; activeId: number })
 
   const { badgeInit, badgeList, initBadgeList, updateFansMessageBadge } = useBadge();
 
+  const isFansNav = useMemo(
+    () =>
+      navList
+        .map((item) => item.name)
+        .join('')
+        .indexOf('粉丝') > -1,
+    [navList],
+  );
+
   useEffect(() => {
     const parentIdx = findNavIdx(location.pathname, navList);
     setActiveIdx(parentIdx);
@@ -35,19 +45,14 @@ const Aside = ({ navList, activeId }: { navList: INavItem[]; activeId: number })
   }, [location.pathname, navList]);
 
   useEffect(() => {
-    if (badgeInit) return;
+    if (!isFansNav) return;
     initBadgeList(navList);
-  }, [badgeInit, initBadgeList, navList]);
+  }, [badgeInit, initBadgeList, isFansNav, navList]);
 
   useEffect(() => {
-    const isFansNav =
-      navList
-        .map((item) => item.name)
-        .join('')
-        .indexOf('粉丝') > -1;
-    if (!isFansNav || activeId === -1) return;
+    if (!isFansNav || activeId === -1 || !activeId) return;
     updateFansMessageBadge(activeId);
-  }, [activeId, activeIdx, navList, updateFansMessageBadge]);
+  }, [activeId, activeIdx, isFansNav, navList, updateFansMessageBadge]);
 
   return (
     <div className={`${styles.Aside}`}>
@@ -87,6 +92,7 @@ const Aside = ({ navList, activeId }: { navList: INavItem[]; activeId: number })
 
 function OfficialAccountHelper({ children, navList }: PropsWithChildren<Props>) {
   const [activeId, setActiveId] = useState(-1);
+  const [isInIgnoreAuthPath] = useIgnoreAuthPath();
 
   useEffect(() => {
     const { id } = queryString.parse(location.search.replace('?', ''));
@@ -95,10 +101,20 @@ function OfficialAccountHelper({ children, navList }: PropsWithChildren<Props>) 
   }, [location.search]);
 
   return (
-    <div className={styles.Layout}>
-      <Tab activeId={activeId} />
-      <div className={styles.Container}>
-        <Aside navList={navList} activeId={activeId} />
+    <div
+      className={styles.Layout}
+      style={{
+        height: isInIgnoreAuthPath ? '100vh' : 'calc(100vh - 48px)',
+      }}
+    >
+      {!isInIgnoreAuthPath && <Tab activeId={activeId} />}
+      <div
+        className={styles.Container}
+        style={{
+          height: isInIgnoreAuthPath ? '100%' : 'calc(100% - 44px)',
+        }}
+      >
+        {!isInIgnoreAuthPath && <Aside navList={navList} activeId={activeId} />}
         <div className={styles.Page}>{children}</div>
       </div>
     </div>

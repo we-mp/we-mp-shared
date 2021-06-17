@@ -1,11 +1,7 @@
-.Emoji {
+.Emoticon {
   cursor: pointer;
   color: $color-caption;
   &:hover {
     color: $color-sub-title;
   }
-}
-.EmojiPop {
-  padding: 0;
-  max-width: 340px;
 }
