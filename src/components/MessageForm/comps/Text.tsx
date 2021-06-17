@@ -2,7 +2,7 @@ import { Button, form } from '@cool/cool-ui';
 import { usePersistFn } from 'cool-hooks';
 import React, { useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { Wechat } from 'wechat-mp-specs/typings/message';
-import Emoji from '../../Emoji';
+import Emoticon from '../../ Emoticon';
 
 import { messageFormStoreState, messageFormStoreDispatcher, InsertMode } from '../store';
 
@@ -40,6 +40,9 @@ export default ({
         data: {
           content,
         },
+      });
+      setCursorIdx((preCursorIdx) => {
+        return preCursorIdx + insertValue.length;
       });
     },
     [cursorIdx, item, itemIdx, onPutItem],
@@ -108,7 +111,7 @@ export default ({
             switch (insertItem) {
               case 'emoji':
                 return (
-                  <Emoji
+                  <Emoticon
                     key={insertItem}
                     onSelect={(native) => handleInsert(native)}
                     trigger={<Button size="small">表情</Button>}
