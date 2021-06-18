@@ -1,13 +1,16 @@
-import React, { useState } from 'react';
-import { Balloon, BalloonProps, Icon } from '@cool/cool-ui';
-import { BaseEmoji, Picker as EmojiPicker } from 'emoji-mart';
-
-import './index.scss';
+import React from 'react';
+import { BaseEmoji, CategoryName, Picker as EmojiPicker } from 'emoji-mart';
 import 'emoji-mart/css/emoji-mart.css';
-import styles from './index.module.scss';
+import './index.scss';
+import WechatEmoji from 'wechat-emoji-plus';
 
-const I18n = {
-  search: '查找',
+export enum EMOJI_TYPE {
+  NATIVE,
+  WECHAT,
+}
+
+const Native_Categories = {
+  search: '查找表情（暂不支持中文搜索）',
   notfound: '找不到你要的emoji',
   categories: {
     search: '查找结果',
@@ -25,42 +28,65 @@ const I18n = {
   },
 };
 
-export default ({
-  trigger,
-  align,
-  onSelect,
-}: {
-  trigger?: any;
-  align?: BalloonProps['align'];
-  onSelect?: (native: string) => void;
-}) => {
-  const [visible, setVisible] = useState(false);
+const Wechat_Categories = {
+  search: '查找表情（支持中文搜索,如 微笑）',
+  notfound: '找不到你要的微信标签',
+  categories: {
+    search: '查找结果',
+    recent: '最近使用',
+    custom: '全部',
+  },
+};
 
+const Wechat_Categories_Exclude: CategoryName[] = [
+  'people',
+  'nature',
+  'foods',
+  'activity',
+  'places',
+  'objects',
+  'symbols',
+  'flags',
+  'search',
+  'recent',
+];
+
+export default ({ type = EMOJI_TYPE.WECHAT, onSelect }: { type?: EMOJI_TYPE; onSelect?: (native: string) => void }) => {
   return (
-    <Balloon
-      trigger={trigger ?? <Icon type="smile" className={styles.Emoji} size={15} />}
-      triggerType="click"
-      closable={false}
-      needAdjust
-      align={align ?? 'bl'}
-      visible={visible}
-      popupClassName={styles.EmojiPop}
-      onVisibleChange={(v) => {
-        setVisible(v);
-      }}
-    >
-      <EmojiPicker
-        native
-        i18n={I18n}
-        style={{ border: 'none' }}
-        showPreview
-        showSkinTones={false}
-        useButton
-        onSelect={(e: BaseEmoji) => {
-          onSelect?.(e.native);
-          setVisible(false);
-        }}
-      />
-    </Balloon>
+    <>
+      {type === EMOJI_TYPE.NATIVE && (
+        <EmojiPicker
+          native
+          i18n={Native_Categories}
+          style={{ border: 'none' }}
+          showPreview
+          showSkinTones={false}
+          useButton
+          perLine={8}
+          emojiSize={24}
+          onSelect={(e: BaseEmoji) => {
+            onSelect?.(e.native);
+          }}
+        />
+      )}
+      {type === EMOJI_TYPE.WECHAT && (
+        <EmojiPicker
+          custom={WechatEmoji.data}
+          sheetColumns={WechatEmoji.spriteColumns}
+          sheetRows={WechatEmoji.spriteRows}
+          i18n={Wechat_Categories}
+          style={{ border: 'none' }}
+          showPreview
+          showSkinTones={false}
+          useButton
+          perLine={8}
+          emojiSize={24}
+          exclude={Wechat_Categories_Exclude}
+          onSelect={(e: BaseEmoji) => {
+            onSelect?.(e.name);
+          }}
+        />
+      )}
+    </>
   );
 };
