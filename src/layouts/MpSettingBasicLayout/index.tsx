@@ -1,16 +1,17 @@
 import { history } from 'ice';
+import { Message } from '@cool/cool-ui';
 import { event } from '@ice/stark-data';
 import { useUpdateEffect, useMount, useSearchQuery, useUnmount } from 'cool-hooks';
 import React, { PropsWithChildren, useCallback, useEffect, useState } from 'react';
 
+import UserStore from '../../store/User';
 import OfficialAccountStore from '../../store/OfficialAccount';
 
 // Libs
 import tokenHelper from '@/libs/token';
 
 import styles from './index.module.scss';
-import { Message } from '@cool/cool-ui';
-import UserStore from '../../store/User';
+import useIgnoreAuthPath from '../../hooks/useIgnoreAuthPath';
 
 function Container(props: PropsWithChildren<{}>) {
   const [query] = useSearchQuery({
@@ -68,6 +69,7 @@ function onAppHistoryRequestChange(payload: { method: 'push'; path: string; jump
 
 export default (props: PropsWithChildren<{}>) => {
   const [hasInitToken, setHasInitToken] = useState(false);
+  const [isInIgnoreAuthPath] = useIgnoreAuthPath();
 
   useEffect(() => {
     event.on('history', onAppHistoryRequestChange);
@@ -91,7 +93,7 @@ export default (props: PropsWithChildren<{}>) => {
       {hasInitToken ? (
         <UserStore.Provider>
           <OfficialAccountStore.Provider>
-            <WaitForInit>{props.children}</WaitForInit>
+            {isInIgnoreAuthPath ? props.children : <WaitForInit>{props.children}</WaitForInit>}
           </OfficialAccountStore.Provider>
         </UserStore.Provider>
       ) : null}

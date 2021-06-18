@@ -11,7 +11,7 @@ request.interceptors.request.use((draft) => {
   // STEP: 获取token
   draft.headers = {
     ...draft.headers,
-    Authorization: `Bearer ${tokenHelper.token}`,
+    Authorization: draft.headers.Authorization ?? `Bearer ${tokenHelper.token}`,
   };
   return draft;
 });

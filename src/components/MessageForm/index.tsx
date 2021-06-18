@@ -6,6 +6,7 @@ import StoreProvider, { IMessageFormProps } from './store';
 import Article from './comps/Article';
 
 import formStyles from '../../assets/css/form.module.scss';
+import { Balloon } from '@cool/cool-ui';
 
 export default (props: IMessageFormProps) => {
   const AddArticleBtnVisible = useMemo(() => {
@@ -42,19 +43,39 @@ export default (props: IMessageFormProps) => {
           />
         ))}
 
-        <button
-          className={`${formStyles.AddArticleBtn} ${AddArticleBtnDisabled ? formStyles.AddArticleBtnDisabled : ''}`}
-          style={{
-            display: AddArticleBtnVisible ? 'block' : 'none',
-          }}
-          disabled={AddArticleBtnDisabled}
-          onClick={() => {
-            if (AddArticleBtnDisabled) return;
-            props.onAddItem();
-          }}
-        >
-          + 新增推送内容
-        </button>
+        <div style={{ position: 'relative' }}>
+          <button
+            className={`${formStyles.AddArticleBtn} ${AddArticleBtnDisabled ? formStyles.AddArticleBtnDisabled : ''}`}
+            style={{
+              display: AddArticleBtnVisible ? 'block' : 'none',
+            }}
+            disabled={AddArticleBtnDisabled}
+            onClick={() => {
+              if (AddArticleBtnDisabled) return;
+              props.onAddItem();
+            }}
+          >
+            + 新增推送内容
+          </button>
+          <Balloon.Tooltip
+            className="next-tooltip-black"
+            trigger={
+              <div
+                style={{
+                  display: AddArticleBtnDisabled ? 'block' : 'none',
+                  position: 'absolute',
+                  zIndex: 1,
+                  left: 0,
+                  top: 0,
+                  width: '100%',
+                  height: '100%',
+                }}
+              />
+            }
+          >
+            {`最多支持${props.limitCount}条回复消息`}
+          </Balloon.Tooltip>
+        </div>
       </StoreProvider>
     </div>
   );
