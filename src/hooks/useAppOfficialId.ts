@@ -25,7 +25,7 @@ export default () => {
   }, [location.search]);
 
   const setOfficialId = usePersistFn((id: number) => {
-    if (id === officialId) return;
+    if (id === officialId || id === -1) return;
 
     setOfficialIdOri(id);
 
