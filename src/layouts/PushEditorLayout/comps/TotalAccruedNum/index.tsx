@@ -36,6 +36,7 @@ export default ({
                   size={12}
                   style={{
                     opacity: 0.6,
+                    marginLeft: '4px',
                   }}
                 />
               }
