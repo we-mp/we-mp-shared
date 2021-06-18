@@ -1,13 +1,12 @@
-import { useMount } from 'react-use';
 import { Dialog, Button, DialogProps } from '@cool/cool-ui';
-import React, { PropsWithChildren, ReactElement, useRef } from 'react';
+import React, { PropsWithChildren, ReactElement, useCallback } from 'react';
 
 import styles from './index.module.scss';
 
 function initHeight(dialogSelector: HTMLDivElement, times = 0) {
   if (times > 5) return;
 
-  const parentNode = dialogSelector!.parentNode! as HTMLDivElement;
+  const parentNode = dialogSelector.parentNode! as HTMLDivElement;
   if (parentNode.style.maxHeight) {
     parentNode.style.height = parentNode.style.maxHeight;
   } else {
@@ -41,11 +40,10 @@ function SelectorDialog({
   onCancel?: () => void;
   afterClose?: () => void;
 }>) {
-  const dialogSelector = useRef<null | HTMLDivElement>(null);
-
-  useMount(() => {
-    initHeight(dialogSelector.current!);
-  });
+  const selectorRef = useCallback((node: HTMLDivElement | undefined) => {
+    if (!node) return;
+    initHeight(node);
+  }, []);
 
   return (
     <Dialog
@@ -72,7 +70,7 @@ function SelectorDialog({
       animation={{ in: 'zoomIn', out: 'zoomOut' }}
       {...dialogProps}
     >
-      <div className={styles.Selector} ref={dialogSelector}>
+      <div className={styles.Selector} ref={selectorRef}>
         <div className={styles.Aside}>
           {asideTop !== undefined ? <div className={styles.AsideTop}>{asideTop}</div> : null}
           <div className={`${styles.AsideContent} scroll-bar-pretty`}>{aside}</div>
