@@ -40,7 +40,7 @@ function SelectorDialog({
   onCancel?: () => void;
   afterClose?: () => void;
 }>) {
-  const selectorRef = useCallback((node: HTMLDivElement | undefined) => {
+  const selectorRef = useCallback((node: HTMLDivElement) => {
     if (!node) return;
     initHeight(node);
   }, []);
