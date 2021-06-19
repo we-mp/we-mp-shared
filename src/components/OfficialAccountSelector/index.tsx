@@ -1,6 +1,6 @@
-import { usePersistFn, useMount } from 'cool-hooks';
+import { usePersistFn, useMount, createComponentApi } from 'cool-hooks';
 import { form, Message, MessageProps } from '@cool/cool-ui';
-import React, { PropsWithChildren, useEffect, useMemo, useState } from 'react';
+import React, { forwardRef, PropsWithChildren, useEffect, useMemo, useState } from 'react';
 
 import services from '../../../../../services';
 import { IGroupOfficeAccountItem, IGroupOfficeAccountList, IOfficeAccountItem } from '../../models/OfficialAccount';
@@ -16,24 +16,28 @@ import SelectorDialog from '../SelectorDialog';
 
 import styles from './index.module.scss';
 
-function OfficialAccountSelector({
-  title = '公众号选择器',
-  messageProps,
-  disableLinkChildChoose = true,
-  initialChoseIds = [],
-  onSubmit,
-  onCancel,
-  onClose,
-}: PropsWithChildren<{
+interface IProps {
   title?: string;
   initialChoseIds?: number[];
+  closeAfterSubmit?: boolean;
   messageProps?: MessageProps;
   /** 是否禁止影子组副号选择 */
   disableLinkChildChoose?: boolean;
   onSubmit?: (choseIds: number[]) => void;
   onCancel?: () => void;
   onClose?: () => void;
-}>) {
+}
+
+function OfficialAccountSelector({
+  title = '公众号选择器',
+  messageProps,
+  disableLinkChildChoose = true,
+  initialChoseIds = [],
+  closeAfterSubmit,
+  onSubmit,
+  onCancel,
+  onClose,
+}: PropsWithChildren<IProps>) {
   const [menuChoseIdx, setMenuChoseIdx] = useState(-1);
   const [visible, setVisible] = useState(true);
   const [choseIds, setChoseIds] = useState<number[]>(initialChoseIds);
@@ -193,6 +197,21 @@ function OfficialAccountSelector({
     }));
   });
 
+  const handleCancel = usePersistFn(() => {
+    setVisible(false);
+    onCancel?.();
+  });
+
+  const handleSubmit = usePersistFn(() => {
+    onSubmit?.(choseIds);
+    if (closeAfterSubmit) {
+      setVisible(false);
+      setTimeout(() => {
+        onClose?.();
+      }, 600);
+    }
+  });
+
   useEffect(() => {
     if (menuChoseIdx === -1 && list.length) {
       setMenuChoseIdx(0);
@@ -251,31 +270,10 @@ function OfficialAccountSelector({
             </form.Select.Option>
           ))}
         </form.Select>
-
-        // <form.Search
-        //   ref={searchRef}
-        //   placeholder="输入公众号名称"
-        //   shape="simple"
-        //   size="large"
-        //   dataSource={dataSource}
-        //   onChange={handleSearch}
-        //   onSearch={(e) => {
-        //     setSearchValue(e);
-        //   }}
-        //   hasClear
-        //   style={{
-        //     width: '208px',
-        //   }}
-        // />
       }
       footerRight={<ChoseInfo list={currentChoseList} />}
-      onSubmit={() => {
-        onSubmit?.(choseIds);
-      }}
-      onCancel={() => {
-        setVisible(false);
-        onCancel?.();
-      }}
+      onSubmit={handleSubmit}
+      onCancel={handleCancel}
     >
       <div className={styles.Selector}>
         <div className={`${styles.ListWrapper} scroll-bar-pretty`}>
@@ -325,3 +323,10 @@ function OfficialAccountSelector({
 }
 
 export default OfficialAccountSelector;
+
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+const comRef = forwardRef<{ close: () => void }, PropsWithChildren<IProps>>((props, ref) => {
+  return <OfficialAccountSelector {...props} />;
+});
+
+export const OfficialAccountSelectorApi = createComponentApi(comRef);
