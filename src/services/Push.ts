@@ -10,7 +10,7 @@ import {
   IPushPlanStatusRadio,
 } from '../models/PushPlanNew';
 import { IPushSchedule } from '../models/PushSchedule';
-import { IPushTargetType } from '../models/PushTarget';
+import { EPushTargetType } from '../models/PushTarget';
 
 export enum EGetPushPlanListFiltersCode {
   STATUS = 1,
@@ -33,7 +33,7 @@ interface IGetPushPlanItem {
   /** 下次推送时间 */
   nextTime: number;
   /** 推送对象类型 */
-  targetType: IPushTargetType;
+  targetType: EPushTargetType;
   /** 预估推送人数  */
   accruedNum: number;
   /** 实际推送人数  */
