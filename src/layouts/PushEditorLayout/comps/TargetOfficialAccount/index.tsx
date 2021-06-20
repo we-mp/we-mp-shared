@@ -17,7 +17,7 @@ export default ({
   onRemove,
 }: {
   list: IItem[];
-  isPreview: boolean;
+  isPreview?: boolean;
   onAdd: () => void;
   onRemove: (id: number) => void;
 }) => {
