@@ -2,7 +2,7 @@ import { Wechat } from 'wechat-mp-specs/typings/message';
 
 import { IAddPushPlanBody } from '../../../models/PushPlan';
 import { IPushSchedule } from '@/subtree/shared/src/models/PushSchedule';
-import { IPushTargetFilterItem, IPushTargetType } from '@/subtree/shared/src/models/PushTarget';
+import { EPushTargetType, IPushTargetFilterItem } from '@/subtree/shared/src/models/PushTarget';
 
 function createPostStateStore<
   IPostState extends {
@@ -11,7 +11,7 @@ function createPostStateStore<
     targetFilters: IAddPushPlanBody['targetFilters'];
     targetType: IAddPushPlanBody['targetType'];
     pushSchedule: IAddPushPlanBody['pushSchedule'];
-  }
+  },
 >(postState: IPostState) {
   interface State {
     postState: IPostState;
@@ -32,7 +32,7 @@ function createPostStateStore<
     moveMessage: (SetState: CoolStore.SetState<State>, itemIdx: number, targetIdx: number) => void;
     setOfficialAccountIds: (setState: CoolStore.SetState<State>, choseIds: number[]) => void;
     handlePushTimeChange: (setState: CoolStore.SetState<State>, payload: IPushSchedule) => void;
-    handleFilterTypeChange: (setState: CoolStore.SetState<State>, value: IPushTargetType) => void;
+    handleFilterTypeChange: (setState: CoolStore.SetState<State>, value: EPushTargetType) => void;
     handleDeleteFilter: (setState: CoolStore.SetState<State>, itemIdx: number) => void;
     handleFilterChange: (setState: CoolStore.SetState<State>, itemIdx: number, item: IPushTargetFilterItem) => void;
     handleAddFilter: (setState: CoolStore.SetState<State>) => void;
