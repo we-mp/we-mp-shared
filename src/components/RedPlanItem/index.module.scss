@@ -1,0 +1,65 @@
+.Container {
+  margin: 12px;
+  padding: 0 16px;
+  width: 350px;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.Header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 0;
+}
+
+.Title {
+  font-size: 16px;
+  color: #37352f;
+  font-weight: bold;
+  line-height: 1.5;
+}
+
+.Desc {
+  font-size: 14px;
+  color: #666;
+  font-weight: normal;
+  line-height: 1.5;
+}
+
+.DataList {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 16px 0;
+}
+
+.DataItem {
+  width: 33%;
+  border-right: 1px solid $color-fill1-3;
+  &:nth-last-of-type(1) {
+    border-right: none;
+  }
+}
+
+.DataItemNum {
+  display: block;
+  font-weight: 500;
+  font-size: 16px;
+  color: #37352f;
+
+  text-align: center;
+  margin: 0 auto;
+}
+
+.DataItemName {
+  display: block;
+  font-size: 12px;
+  color: #9ca0a9;
+  text-align: center;
+  margin: 4px auto 0;
+  margin-top: 0;
+  transform: scale(0.9);
+  transform-origin: 50%;
+  white-space: nowrap;
+}
