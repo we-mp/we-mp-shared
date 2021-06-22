@@ -9,7 +9,7 @@ import catchAndShowError from '../../libs/catchAndShowError';
 
 import style from './Gallery.module.scss';
 import { Loading } from '@cool/cool-ui';
-import { message } from '@/libs/we-chat-mp-ui/src';
+import { message } from 'we-chat-mp-ui';
 import { IPreviewSubscribeMessageType } from '.';
 
 interface IGalleryProps {
