@@ -1,7 +1,35 @@
 // Button
+
 .next-btn {
   font-weight: 500;
+
+  &.next-btn-normal {
+    &.primary-border {
+      border: 1px solid #2254f4;
+      color: #2254f4;
+      &:hover {
+        opacity: 0.8;
+      }
+    }
+  }
+
+  &.next-small,
+  &.next-medium,
+  &.next-large {
+    &.next-huge {
+      border-radius: 4px;
+      padding: 0 20px;
+      height: 44px;
+      font-size: 14px;
+      border-width: 1px;
+    }
+  }
+
+  &.full-width {
+    width: 100%;
+  }
 }
+
 .next-btn.next-btn-normal.next-button-primary-text {
   color: $color-brand1-6;
   border-color: $color-brand1-6;
