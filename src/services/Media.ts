@@ -131,4 +131,15 @@ export default class {
     });
     return res.data;
   }
+
+  async postPlatformImage(file: File) {
+    const formData = new FormData();
+    formData.append('image', file);
+    const res = await request.post<IResponse<IMediaImageItem>>('/api/platform_image/up_img', formData, {
+      headers: {
+        'Content-Type': 'multipart/form-data',
+      },
+    });
+    return res.data;
+  }
 }
