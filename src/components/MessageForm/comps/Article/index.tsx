@@ -14,12 +14,14 @@ import ImageForm from '../Image';
 
 import formStyles from '../../../../assets/css/form.module.scss';
 
-type IMessageItem = Wechat.Message.IMessageItem;
+type IMessageItem = Wechat.Message.IMessageItem & {
+  tip?: string;
+};
 const { Radio } = form;
 
 const Article: FC<{
   itemIdx: number;
-  item: Wechat.Message.IMessageItem;
+  item: IMessageItem;
   radioProps?: RadioProps;
   insertMode?: InsertMode;
   maxTextLength?: number;

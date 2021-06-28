@@ -7,7 +7,6 @@ import { IMpNewsManagerProps } from '../MpNewsManager';
 import { Wechat } from 'wechat-mp-specs/typings/message';
 
 type IMessageItem = Wechat.Message.IMessageItem;
-
 export enum EInsertModeType {
   EMOJI = 'emoji',
   NICKNAME = 'nickname',
@@ -23,7 +22,7 @@ interface IStoreState {
   /** 是否可预览状态 */
   isPreview: boolean;
   /** 可选择的消息类型 */
-  typeOptions: Array<{ label: string; value: Wechat.Message.IMessageItem['msgType'] }>;
+  typeOptions: Array<{ label: string; value: IMessageItem['msgType'] }>;
   /** 快速选择小程序列表 */
   miniProgramList: IOfficialAccountCommonMiniProgramItem[];
 }
@@ -34,13 +33,13 @@ interface IStoreDispatcher {
   onDeleteItem: (itemIdx: number) => void;
   onChooseMpNews: (callback: IMpNewsManagerProps['onItemTap']) => void;
   onChooseImage: (callback: IImageManagerProps['onItemTap']) => void;
-  onTypeChange: (itemIdx: number, value: Wechat.Message.IMessageItem['msgType']) => void;
+  onTypeChange: (itemIdx: number, value: IMessageItem['msgType']) => void;
   onMoveUpItem: (itemIdx: number) => void;
   onMoveDownItem: (itemIdx: number) => void;
 }
 
 export interface IMessageFormProps extends IStoreDispatcher, IStoreState {
-  messageList: Wechat.Message.IMessageItem[];
+  messageList: IMessageItem[];
   radioProps?: GroupProps;
   limitCount?: number;
   insertMode?: InsertMode;
