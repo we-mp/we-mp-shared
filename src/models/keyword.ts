@@ -54,6 +54,7 @@ export interface IGetReplyKeywordsPlan extends IGetReplyKeywordsPlanListItemBase
   /** 回复内容列表 */
   replyList: Wechat.Message.IMessageItem[];
   tagIds: number[];
+  unTagIds: number[];
 }
 
 /** 获取关键词回复计划列表响应主体 */
