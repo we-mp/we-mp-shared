@@ -1,7 +1,7 @@
-import { IOfficeAccountItem } from '@/subtree/shared/src/models/OfficialAccount';
+import { IGetPushPlanAccruedNumInfo } from '@/subtree/shared/src/models/PushPlan';
 
 interface State {
-  targetOfficialAccountState: IOfficeAccountItem[];
+  targetOfficialAccountState: IGetPushPlanAccruedNumInfo['officialAccountList'];
 }
 
 interface Dispatcher extends CoolStore.Dispatch<State> {

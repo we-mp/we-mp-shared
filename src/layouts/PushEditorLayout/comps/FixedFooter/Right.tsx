@@ -67,7 +67,9 @@ export default ({
     switch (key) {
       case 'preview':
         onPreview(() => {
-          showPreviewGuide(officialAccountId, postState.messageList);
+          showPreviewGuide(officialAccountId, postState.messageList, {
+            kfInfo: postState.kfInfo,
+          });
         });
 
         break;
@@ -76,6 +78,7 @@ export default ({
         onPreview(() => {
           showPreviewGuide(officialAccountId, postState.messageList, {
             reload: true,
+            kfInfo: postState.kfInfo,
           });
         });
 

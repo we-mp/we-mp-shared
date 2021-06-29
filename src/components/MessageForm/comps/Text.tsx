@@ -9,7 +9,9 @@ import { messageFormStoreState, messageFormStoreDispatcher, InsertMode } from '.
 // Comps
 import PopInsert from './PopInsert';
 
-type IMessageItem = Wechat.Message.IMessageTextItem;
+type IMessageItem = Wechat.Message.IMessageTextItem & {
+  tip?: string;
+};
 
 const { Input } = form;
 export default ({
@@ -103,6 +105,7 @@ export default ({
           setCursorIdx(textareaDom.selectionStart);
         }}
       />
+      {item.tip && <div style={{ fontSize: '12px', color: '#7b838a', marginTop: '8px' }}>{item.tip}</div>}
 
       <div style={{ display: insertVisible ? 'flex' : 'none', alignItems: 'center', paddingTop: '12px' }}>
         <div style={{ fontSize: '12px', color: '#A2A6AD', marginRight: '12px' }}>点击插入</div>
