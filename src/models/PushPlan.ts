@@ -1,3 +1,4 @@
+import { ICustomerServiceItem } from '@/models/CustomerService';
 import { IOfficeAccountItem } from '@/subtree/shared/src/models/OfficialAccount';
 import { Wechat } from 'wechat-mp-specs/typings/message';
 import { EPushPlanStatus } from './PushPlanNew';
@@ -87,6 +88,8 @@ export interface IAddPushPlanBody {
   targetFilters: IPushTargetFilterItem[];
   /** 推送时间安排 */
   pushSchedule: IPushSchedule;
+  /** 客服账号 */
+  kfInfo: ICustomerServiceItem;
 }
 
 /** 新增推送计划返回 */
@@ -282,6 +285,13 @@ export default class PlanModel {
       pushSchedule: {
         type: 'once',
         data: +new Date() + 1000,
+      },
+      kfInfo: {
+        id: 0,
+        kfAccount: '',
+        kfHeadImagUrl: '',
+        kfId: 0,
+        kfNick: '默认',
       },
     };
   }
