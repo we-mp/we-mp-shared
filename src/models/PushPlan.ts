@@ -72,6 +72,8 @@ export interface IPushPlanDetail extends IPushPlanItem {
   targetFilters: IPushTargetFilterItem[];
   /** 推送时间安排 */
   pushSchedule: IPushSchedule;
+  /** 客服账号 */
+  kfInfo: ICustomerServiceItem;
 }
 
 /** 新增推送计划主体 */
