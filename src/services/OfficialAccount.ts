@@ -49,4 +49,11 @@ export default class {
   async delete(id: number) {
     return (await request.delete(`/api/official_account/delete/${id}`)).data;
   }
+
+  async sync(id: number) {
+    const res = await request.post('/api/official_account/sync/info', {
+      id,
+    });
+    return res.data;
+  }
 }
