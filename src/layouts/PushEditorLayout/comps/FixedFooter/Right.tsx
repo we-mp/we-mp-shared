@@ -99,13 +99,13 @@ export default ({
       {isEditing ? (
         <>
           <SplitButton
-            label="手机预览"
+            label="预览"
             size="large"
             onItemClick={() => handleSplitButtonTap('rePreview')}
             leftButtonProps={{
               onClick: () => handleSplitButtonTap('preview'),
             }}
-            className="ml1n"
+            className="mr1n"
             autoWidth={false}
             popupAlign="tr tr"
             popupTriggerType="hover"
@@ -113,7 +113,7 @@ export default ({
           >
             <Item key="rePreview">换台手机预览</Item>
           </SplitButton>
-          <Divider direction="ver" style={{ height: '44px' }} />
+          <Divider direction="ver" style={{ height: '40px' }} />
           <Button size="large" type="secondary" onClick={handleQuitEdit} className="ml1n">
             取 消
           </Button>
