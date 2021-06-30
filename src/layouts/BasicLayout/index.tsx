@@ -2,6 +2,8 @@ import React, { PropsWithChildren, useEffect, useMemo, useState } from 'react';
 
 // Libs
 import useAppHistory from './hooks/useAppHistory';
+import useAppNotification from './hooks/useAppNotification';
+
 import { findNavIdx, NavList } from './navConfig';
 
 // Comps
@@ -19,6 +21,7 @@ export default function BasicLayout({ children, pathname }: { children: React.Re
     return activeIdx !== -1 && NavList[activeIdx].layout ? NavList[activeIdx].layout! : DefaultLayout;
   }, [activeIdx]);
   useAppHistory();
+  useAppNotification();
 
   useEffect(() => {
     setActiveIdx(findNavIdx(pathname, NavList));
