@@ -8,6 +8,7 @@ import UserStore from '@/subtree/shared/src/store/User';
 import LoginPopup from '@/subtree/shared/src/components/LoginPopup';
 
 import styles from './index.module.scss';
+import { event } from '@ice/stark-data';
 
 const Avatar = () => {
   const userState = UserStore.useState();
@@ -50,6 +51,13 @@ export default () => {
     });
   });
 
+  const handleAccessOfficial = usePersistFn(() => {
+    event.emit('appHistory', {
+      method: 'push',
+      path: '/official_account/list',
+    });
+  });
+
   return (
     <>
       <div className={styles.UserInfo}>
@@ -66,10 +74,16 @@ export default () => {
             popupClassName={styles.MorePopup}
             offset={[-10, 0]}
           >
-            <Menu style={{ border: 'none', padding: '4px 0' }}>
+            <Menu style={{ border: 'none', padding: '4px 0' }} className={styles.MorePopupMenu}>
+              <Menu.Item className={styles.MorePopupNickname}>{userState.userInfo.nickname}</Menu.Item>
+              <Menu.Divider />
+              <Menu.Item onClick={handleAccessOfficial}>
+                <Icon type="add" size={14} style={{ marginRight: '12px' }} />
+                <span>接入公众号</span>
+              </Menu.Item>
               <Menu.Item onClick={handleLoginOut}>
-                <Icon type="exit" size={14} style={{ marginRight: '8px' }} />
-                退出登录
+                <Icon type="exit" size={14} style={{ marginRight: '12px' }} />
+                <span>退出登录</span>
               </Menu.Item>
             </Menu>
           </Balloon>

@@ -31,3 +31,30 @@
   padding: 0 !important;
   box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06) !important;
 }
+
+.MorePopupMenu {
+  li {
+    padding: 0 12px !important;
+    min-width: 120px !important;
+  }
+  div {
+    min-height: 40px !important;
+  }
+  span {
+    font-size: 14px !important;
+  }
+}
+
+.MorePopupNickname {
+  cursor: default !important;
+  span {
+    font-size: 14px !important;
+  }
+  div {
+    margin-top: 4px !important;
+  }
+
+  &:hover {
+    background: transparent !important;
+  }
+}
