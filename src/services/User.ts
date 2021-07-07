@@ -11,11 +11,7 @@ export default class {
     if (result.data.isAdmin) {
       result.data.experienceFunctions.push('massPush/isToAllSetting');
       result.data.experienceFunctions.push('push/customerService');
-    }
-
-    // STEP: 给夜宵开放权限
-    if (result.data.id === 6) {
-      result.data.experienceFunctions.push('dataOverview/fansRetentionList');
+      result.data.experienceFunctions.push('keyword/autoCancelTag');
     }
 
     return result;
