@@ -9,17 +9,24 @@
   min-height: 50vh;
 }
 
+.Item {
+  border-radius: 4px;
+  border: 1px solid $color-fill1-3;
+  transform-origin: center;
+  transform: scale(0.95);
+}
+
+.ItemActive {
+  border: 2px solid #2254f4;
+}
+
 .ItemBox {
   display: inline-block;
   padding: 0;
   margin: 0;
-  border: 1px solid $color-fill1-3;
-  background: no-repeat center;
-  background-size: contain;
   cursor: pointer;
   -webkit-column-break-inside: avoid;
-  transform-origin: center;
-  transform: scale(0.95);
+
   &:hover {
     border-color: $color-line1-2;
   }

@@ -8,6 +8,7 @@ import { IPreviewSubscribeMessageType } from '../SubscribeMessageManager';
 import styles from './index.module.scss';
 
 export interface ISubscribeTemplateSelectorProps {
+  currentTemplateId: string;
   list: Wechat.Message.IMessageSubscribeItem[];
   type: IPreviewSubscribeMessageType;
   onItemTap?: (item: Wechat.Message.IMessageSubscribeItem) => void;
@@ -15,7 +16,7 @@ export interface ISubscribeTemplateSelectorProps {
 }
 
 const SubscribeTemplateSelector = forwardRef<{ close: () => void }, PropsWithChildren<ISubscribeTemplateSelectorProps>>(
-  ({ list, type, onItemTap, onClose }, ref) => {
+  ({ currentTemplateId, list, type, onItemTap, onClose }, ref) => {
     useImperativeHandle(ref, () => ({
       close: () => {
         onClose?.();
@@ -39,7 +40,13 @@ const SubscribeTemplateSelector = forwardRef<{ close: () => void }, PropsWithChi
               <ul className={styles.List}>
                 {list.map((item, index) => {
                   return (
-                    <li key={index} className={styles.Item} onClick={() => onItemTap?.(item)}>
+                    <li
+                      key={index}
+                      className={`${styles.Item} ${
+                        currentTemplateId === item.data.templateId ? styles.ItemActive : ''
+                      }`}
+                      onClick={() => onItemTap?.(item)}
+                    >
                       <message.Subscribe
                         info={item.data}
                         type={type}
