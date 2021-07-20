@@ -5,25 +5,32 @@ import FormDialog from '../FormDialog';
 
 import styles from './index.module.scss';
 
-const OpenIdDataSource = [
-  {
-    label: '陈式坚',
-    value: 'ospqEwQag41-WUhfTNtIfsihcx4o',
-  },
-  {
-    label: '吴毅超',
-    value: 'ospqEwd97EHcXOCOWSD12Rvtol_s',
-  },
-];
-
 interface IWechatIdPreviewManagerProps {
+  OpenIdDataSource?: Array<{ label: string; value: string }>;
   onSubmit?: (openId: string) => void;
   onCancel?: () => void;
   onClose?: () => void;
 }
 
 const WeChatIdPreviewManager = forwardRef<{ close: () => void }, PropsWithChildren<IWechatIdPreviewManagerProps>>(
-  ({ onSubmit, onCancel, onClose }, ref) => {
+  (
+    {
+      OpenIdDataSource = [
+        {
+          label: '陈式坚',
+          value: 'ospqEwQag41-WUhfTNtIfsihcx4o',
+        },
+        {
+          label: '吴毅超',
+          value: 'ospqEwd97EHcXOCOWSD12Rvtol_s',
+        },
+      ],
+      onSubmit,
+      onCancel,
+      onClose,
+    },
+    ref,
+  ) => {
     const [openId, setOpenId] = useState('');
 
     useImperativeHandle(ref, () => ({

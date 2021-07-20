@@ -1,5 +1,7 @@
 import request from '@/libs/request';
 import {
+  IGroupOfficeAccountItem,
+  IOfficeAccountItem,
   IOfficeAccountList,
   IOfficeAccountUpdateTimeList,
   IOfficialAccountCommonMiniProgramItem,
@@ -55,5 +57,25 @@ export default class {
       id,
     });
     return res.data;
+  }
+
+  async getSubscribeOfficialList() {
+    const res = await request.get<IResponse<{ list: IOfficeAccountItem[] }>>('/api/official_account/subscribe/list');
+    const result: IPage<IGroupOfficeAccountItem> = {
+      page: 0,
+      pageSize: 100,
+      last: true,
+      total: 1,
+      list: [
+        {
+          id: 0,
+          name: '所有',
+          officialInfoList: res.data.data.list,
+          masterId: 0,
+        },
+      ],
+    };
+
+    return result;
   }
 }
