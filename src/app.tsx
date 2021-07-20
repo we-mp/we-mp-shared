@@ -86,6 +86,18 @@ const apps = [
         ],
   },
   {
+    path: '/message_push/subscribe',
+    title: '订阅推送',
+    sandbox: true,
+    umd: true,
+    url: isDev
+      ? ['http://localhost:3033/js/index.js', 'http://localhost:3033/css/index.css']
+      : [
+          `${baseUrl}/we_mp_subscribe_push/js/index.js?ver=${version}`,
+          `${baseUrl}/we_mp_subscribe_push/css/index.css?ver=${version}`,
+        ],
+  },
+  {
     path: '/reply/keyword',
     title: '关键词回复',
     sandbox: true,

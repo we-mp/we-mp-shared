@@ -145,6 +145,12 @@ const NavList: INavItem[] = [
         desc: '微信默认推送方式',
         icon: 'push',
       },
+      {
+        name: '订阅推送',
+        path: '/message_push/subscribe',
+        desc: '微信默认推送方式',
+        icon: 'push',
+      },
     ],
   },
   {
