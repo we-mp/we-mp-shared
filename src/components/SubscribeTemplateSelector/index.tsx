@@ -37,9 +37,9 @@ const SubscribeTemplateSelector = forwardRef<{ close: () => void }, PropsWithChi
             <Divider />
             <div className={styles.Content}>
               <ul className={styles.List}>
-                {list.map((item) => {
+                {list.map((item, index) => {
                   return (
-                    <li className={styles.Item} onClick={() => onItemTap?.(item)}>
+                    <li key={index} className={styles.Item} onClick={() => onItemTap?.(item)}>
                       <message.Subscribe
                         info={item.data}
                         type={type}

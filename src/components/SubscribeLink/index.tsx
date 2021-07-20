@@ -1,6 +1,7 @@
 import { Button } from '@cool/cool-ui';
-import { Input, Radio } from '@cool/cool-ui/lib/form';
+import { Input, Radio, Select } from '@cool/cool-ui/lib/form';
 import React from 'react';
+import { IOfficialAccountCommonMiniProgramItem } from '../../models/OfficialAccount';
 
 export enum ISubscribeLinkType {
   MiniProgram = 'miniProgram',
@@ -19,6 +20,7 @@ function SubscribeLink({
   appid,
   pagePath,
   url,
+  miniList,
   onTypeChange,
   onAppidChange,
   onPagePathChange,
@@ -31,6 +33,7 @@ function SubscribeLink({
   appid?: string;
   pagePath?: string;
   url?: string;
+  miniList: IOfficialAccountCommonMiniProgramItem[];
   onTypeChange?: (type: ISubscribeLinkType) => void;
   onAppidChange?: (appid: string) => void;
   onPagePathChange?: (pagePath: string) => void;
@@ -54,7 +57,7 @@ function SubscribeLink({
 
       {type === ISubscribeLinkType.MiniProgram && (
         <>
-          <Input
+          {/* <Input
             {...inputBaseProps}
             // @ts-ignore isPreview 类型缺失
             isPreview={isPreview}
@@ -62,7 +65,24 @@ function SubscribeLink({
             value={appid}
             placeholder="填写小程序Appid"
             onChange={onAppidChange}
-          />
+          /> */}
+
+          <Select
+            {...inputBaseProps}
+            size="large"
+            showSearch
+            value={appid}
+            placeholder="请选择小程序appId"
+            onChange={onAppidChange}
+          >
+            {miniList.map((miniProgramItem) => {
+              return (
+                <Select.Option key={miniProgramItem.appid} value={miniProgramItem.appid}>
+                  {miniProgramItem.nickname}（{miniProgramItem.appid}）
+                </Select.Option>
+              );
+            })}
+          </Select>
 
           <Input
             {...inputBaseProps}
