@@ -24,10 +24,7 @@ export default ({
 }>) => {
   return (
     <div className={styles.fixedFooter}>
-      <div className={styles.Left}>
-        <b className={styles.fixedFooterTargetTitle}>推送至：</b>
-        {children}
-      </div>
+      <div className={styles.Left}>{children}</div>
 
       <Right
         isEditing={isEditing}

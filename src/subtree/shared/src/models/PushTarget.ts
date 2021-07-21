@@ -1,7 +1,12 @@
-/** 推送对象类型 */
+/** 推送对象类型 已废弃 */
 export type IPushTargetType =
   | 'all' // 全部粉丝
   | 'particular'; // 部分粉丝
+
+export enum EPushTargetType {
+  ALL = 'all',
+  PARTICULAR = 'particular',
+}
 
 /** 推送对象筛选 - 标签 */
 export interface IPushTargetFilterTagsItem {
@@ -39,7 +44,7 @@ export type IPushTargetFilterItem =
   | IPushTargetFilterSexItem
   | IPushTargetFilterAbstractItem;
 
-const PUSH_TARGET_TYPE_INFO: Record<IPushTargetType, { text: string; color: string }> = {
+const PUSH_TARGET_TYPE_INFO: Record<EPushTargetType, { text: string; color: string }> = {
   all: {
     text: '全部',
     color: '#6adf7e',
@@ -50,7 +55,7 @@ const PUSH_TARGET_TYPE_INFO: Record<IPushTargetType, { text: string; color: stri
   },
 };
 export default class TargetModel {
-  static getTargetTypeInfo(type: IPushTargetType, suffix = '粉丝') {
+  static getTargetTypeInfo(type: EPushTargetType, suffix = '粉丝') {
     return (
       PUSH_TARGET_TYPE_INFO[type] ?? {
         text: `${type}${suffix}`,

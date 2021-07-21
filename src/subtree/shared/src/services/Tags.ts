@@ -1,6 +1,17 @@
 import request from '@/libs/request';
 import { ITagItem } from '../models/Tags';
 
+export enum EGetFansTagListSortCode {
+  FansNum = 1,
+}
+
+function getTagListSortCode(key: string, isAsc: boolean) {
+  const baseCode = {
+    fansNum: EGetFansTagListSortCode.FansNum,
+  }[key];
+  return baseCode ? baseCode + (isAsc ? 0 : 1) : 0;
+}
+
 export default class {
   async add(officialId: number, tagName: string) {
     const res = await request.post('/api/tag/insert', {
@@ -38,14 +49,25 @@ export default class {
     );
   }
 
-  async getList(officialAccountId: number, page = 0, extraOptions: { pageSize?: number } = {}) {
+  async getList(
+    officialAccountId: number,
+    page = 0,
+    extraOptions: { pageSize?: number; sort?: { [key: string]: 'asc' | 'desc' } } = {},
+  ) {
     const nextPage = page;
     const nextPageSize = extraOptions.pageSize ?? 10;
+    let sortCode = 0;
+    if (extraOptions.sort) {
+      const key = Object.keys(extraOptions.sort)[0];
+      sortCode = getTagListSortCode(key, extraOptions.sort[key] === 'asc');
+    }
+
     const res = await request.get<IResponse<IPage<ITagItem>>>('/api/tag/page', {
       params: {
         page: nextPage,
         page_size: nextPageSize,
         official_id: officialAccountId,
+        sort: sortCode,
       },
     });
     return res.data;

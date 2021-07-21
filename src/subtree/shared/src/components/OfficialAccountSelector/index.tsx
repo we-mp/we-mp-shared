@@ -1,12 +1,11 @@
-import { usePersistFn, useMount } from 'cool-hooks';
+import { usePersistFn, useMount, createComponentApi } from 'cool-hooks';
 import { form, Message, MessageProps } from '@cool/cool-ui';
-import React, { PropsWithChildren, useEffect, useMemo, useState } from 'react';
+import React, { forwardRef, PropsWithChildren, useEffect, useMemo, useState } from 'react';
 
 import services from '../../../../../services';
-import { IGroupOfficeAccountItem, IGroupOfficeAccountList, IOfficeAccountItem } from '../../models/OfficialAccount';
+import { IGroupOfficeAccountItem } from '../../models/OfficialAccount';
 
 // Libs
-import catchAndShowError from '../../libs/catchAndShowError';
 
 // Comps
 import Item from './Comps/Item';
@@ -15,65 +14,47 @@ import ChoseInfo from './Comps/ChoseInfo';
 import SelectorDialog from '../SelectorDialog';
 
 import styles from './index.module.scss';
+import useOfficialSelector from './hooks/useOfficialSelector';
+
+interface IProps {
+  title?: string;
+  initialChoseIds?: number[];
+  closeAfterSubmit?: boolean;
+  messageProps?: MessageProps;
+  /** 是否禁止影子组副号选择 */
+  disableLinkChildChoose?: boolean;
+  chooseLimitNum?: number;
+  getList?: () => Promise<IPage<IGroupOfficeAccountItem>>;
+  onSubmit?: (choseIds: number[]) => void;
+  onCancel?: () => void;
+  onClose?: () => void;
+}
+
+export type IOfficialSelectorProps = IProps;
 
 function OfficialAccountSelector({
   title = '公众号选择器',
   messageProps,
   disableLinkChildChoose = true,
   initialChoseIds = [],
+  closeAfterSubmit,
+  chooseLimitNum = 0,
+  getList = services.groupOfficial.getList,
   onSubmit,
   onCancel,
   onClose,
-}: PropsWithChildren<{
-  title?: string;
-  initialChoseIds?: number[];
-  messageProps?: MessageProps;
-  /** 是否禁止影子组副号选择 */
-  disableLinkChildChoose?: boolean;
-  onSubmit?: (choseIds: number[]) => void;
-  onCancel?: () => void;
-  onClose?: () => void;
-}>) {
+}: PropsWithChildren<IProps>) {
   const [menuChoseIdx, setMenuChoseIdx] = useState(-1);
   const [visible, setVisible] = useState(true);
   const [choseIds, setChoseIds] = useState<number[]>(initialChoseIds);
-  const [state, setState] = useState<IGroupOfficeAccountList>({
-    page: 10,
-    pageSize: 10,
-    total: 0,
-    last: false,
-    list: [],
-  });
-  // const searchRef = useRef(null);
+
+  const { list, listAll, dataSource, state, initData } = useOfficialSelector({ getList });
   const [searchResult, setSearchResult] = useState<IGroupOfficeAccountItem>({
     id: -1,
     name: '搜索结果',
     officialInfoList: [],
     masterId: -1,
   });
-
-  // const [searchValue, setSearchValue] = useState('');
-
-  const list = useMemo(() => {
-    const result: IGroupOfficeAccountItem[] = [
-      { id: -1, name: '所有', officialInfoList: [], masterId: 0 },
-      ...state.list,
-    ];
-
-    state.list.forEach((item) => {
-      item.officialInfoList.forEach((childItem) => {
-        result[0].officialInfoList.push(childItem);
-      });
-    });
-
-    return result;
-  }, [state.list]);
-  const listAll = useMemo<IOfficeAccountItem[]>(() => (list.length ? list[0].officialInfoList : []), [list]);
-
-  const dataSource = useMemo(() => {
-    if (!list.length) return [];
-    return list[0].officialInfoList.map((item) => ({ label: item.nickname, value: item.id }));
-  }, [list]);
 
   const currentPageSelectedCount = useMemo(() => {
     if (!list.length || menuChoseIdx === -1) return 0;
@@ -92,19 +73,15 @@ function OfficialAccountSelector({
     return listAll.filter((item) => choseIds.includes(item.id));
   }, [listAll, choseIds]);
 
-  const initData = usePersistFn(async () => {
-    try {
-      const res = await services.groupOfficial.getList();
-      setState(res);
-    } catch (err) {
-      catchAndShowError(err);
-    }
-  });
-
   // 选择
   const handleChoseItem = usePersistFn((id: number) => {
     const idIdx = choseIds.indexOf(id);
     const item = state.list.find((childItem) => childItem.masterId === id);
+
+    if (chooseLimitNum === 1) {
+      setChoseIds([id]);
+      return;
+    }
 
     if (idIdx > -1) {
       setChoseIds((prevState) => {
@@ -193,6 +170,21 @@ function OfficialAccountSelector({
     }));
   });
 
+  const handleCancel = usePersistFn(() => {
+    setVisible(false);
+    onCancel?.();
+  });
+
+  const handleSubmit = usePersistFn(() => {
+    onSubmit?.(choseIds);
+    if (closeAfterSubmit) {
+      setVisible(false);
+      setTimeout(() => {
+        onClose?.();
+      }, 600);
+    }
+  });
+
   useEffect(() => {
     if (menuChoseIdx === -1 && list.length) {
       setMenuChoseIdx(0);
@@ -251,31 +243,10 @@ function OfficialAccountSelector({
             </form.Select.Option>
           ))}
         </form.Select>
-
-        // <form.Search
-        //   ref={searchRef}
-        //   placeholder="输入公众号名称"
-        //   shape="simple"
-        //   size="large"
-        //   dataSource={dataSource}
-        //   onChange={handleSearch}
-        //   onSearch={(e) => {
-        //     setSearchValue(e);
-        //   }}
-        //   hasClear
-        //   style={{
-        //     width: '208px',
-        //   }}
-        // />
       }
       footerRight={<ChoseInfo list={currentChoseList} />}
-      onSubmit={() => {
-        onSubmit?.(choseIds);
-      }}
-      onCancel={() => {
-        setVisible(false);
-        onCancel?.();
-      }}
+      onSubmit={handleSubmit}
+      onCancel={handleCancel}
     >
       <div className={styles.Selector}>
         <div className={`${styles.ListWrapper} scroll-bar-pretty`}>
@@ -309,19 +280,28 @@ function OfficialAccountSelector({
             )}
           </ul>
         </div>
-        <div className={styles.SelectorFooter}>
-          <form.Radio
-            label="全选"
-            checked={isCurrentPageAllSelected}
-            onClick={handleSelectAll}
-            style={{
-              display: searchResult.officialInfoList.length ? 'none' : 'inline-block',
-            }}
-          />
-        </div>
+        {chooseLimitNum === 0 && (
+          <div className={styles.SelectorFooter}>
+            <form.Radio
+              label="全选"
+              checked={isCurrentPageAllSelected}
+              onClick={handleSelectAll}
+              style={{
+                display: searchResult.officialInfoList.length ? 'none' : 'inline-block',
+              }}
+            />
+          </div>
+        )}
       </div>
     </SelectorDialog>
   );
 }
 
 export default OfficialAccountSelector;
+
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+const comRef = forwardRef<{ close: () => void }, PropsWithChildren<IProps>>((props, ref) => {
+  return <OfficialAccountSelector {...props} />;
+});
+
+export const OfficialAccountSelectorApi = createComponentApi(comRef);

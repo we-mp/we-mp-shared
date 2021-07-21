@@ -31,7 +31,13 @@ const list = [
 
 const TodayDate = dayjs();
 
-export default ({ onChange }: { onChange?: (date: dayjs.Dayjs[]) => void }) => {
+export default ({
+  containToday = false,
+  onChange,
+}: {
+  containToday?: boolean;
+  onChange?: (date: dayjs.Dayjs[]) => void;
+}) => {
   const [rangeDate, setRangeDate] = useState(() => [TodayDate.subtract(7, 'day'), TodayDate.subtract(1, 'day')]);
   const [rangeDateMode, setRangeDateMode] = useState<RangeDateMode>(RangeDateMode.LAST_7_DAYS);
 
@@ -47,17 +53,23 @@ export default ({ onChange }: { onChange?: (date: dayjs.Dayjs[]) => void }) => {
   useEffect(() => {
     switch (rangeDateMode) {
       case RangeDateMode.LAST_7_DAYS:
-        setRangeDate([TodayDate.subtract(7, 'day'), TodayDate.subtract(1, 'day')]);
+        setRangeDate([
+          TodayDate.subtract(containToday ? 6 : 7, 'day'),
+          TodayDate.subtract(containToday ? 0 : 1, 'day'),
+        ]);
         break;
 
       case RangeDateMode.LAST_30_DAYS:
-        setRangeDate([TodayDate.subtract(30, 'day'), TodayDate.subtract(1, 'day')]);
+        setRangeDate([
+          TodayDate.subtract(containToday ? 29 : 30, 'day'),
+          TodayDate.subtract(containToday ? 0 : 1, 'day'),
+        ]);
         break;
 
       default:
         break;
     }
-  }, [rangeDateMode]);
+  }, [containToday, rangeDateMode]);
 
   useEffect(() => {
     onChange?.(rangeDate);

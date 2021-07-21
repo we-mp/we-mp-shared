@@ -1,12 +1,12 @@
 import React, { useEffect } from 'react';
 import { useHistory } from 'ice';
 import { usePersistFn, useSearchQuery } from 'cool-hooks';
-import { Button, SplitButton } from '@cool/cool-ui';
+import { Button, SplitButton, Divider } from '@cool/cool-ui';
 
 import usePreview from './usePreview';
 import { IAddPushPlanBody } from '@/subtree/shared/src/models/PushPlan';
 
-const { Item, Divider } = SplitButton;
+const { Item } = SplitButton;
 
 export default ({
   isEditing,
@@ -67,7 +67,9 @@ export default ({
     switch (key) {
       case 'preview':
         onPreview(() => {
-          showPreviewGuide(officialAccountId, postState.messageList);
+          showPreviewGuide(officialAccountId, postState.messageList, {
+            kfInfo: postState.kfInfo,
+          });
         });
 
         break;
@@ -76,6 +78,7 @@ export default ({
         onPreview(() => {
           showPreviewGuide(officialAccountId, postState.messageList, {
             reload: true,
+            kfInfo: postState.kfInfo,
           });
         });
 
@@ -95,32 +98,28 @@ export default ({
     <div className="flex " style={{ flexShrink: 0 }}>
       {isEditing ? (
         <>
-          <Button size="large" type="secondary" onClick={handleQuitEdit}>
-            取 消
-          </Button>
           <SplitButton
-            type="primary"
-            label="确认并创建"
+            label="预览"
             size="large"
-            onItemClick={handleSplitButtonTap}
+            onItemClick={() => handleSplitButtonTap('rePreview')}
             leftButtonProps={{
-              onClick: onSave,
+              onClick: () => handleSplitButtonTap('preview'),
             }}
-            className="ml1n"
+            className="mr1n"
             autoWidth={false}
             popupAlign="tr tr"
             popupTriggerType="hover"
             popupProps={{ offset: [0, 40] }}
           >
-            <Item key="preview">手机预览</Item>
-
-            <Divider
-              style={{
-                display: hasScan ? 'block' : 'none',
-              }}
-            />
-            {hasScan && <Item key="rePreview">换台手机预览</Item>}
+            <Item key="rePreview">换台手机预览</Item>
           </SplitButton>
+          <Divider direction="ver" style={{ height: '40px' }} />
+          <Button size="large" type="secondary" onClick={handleQuitEdit} className="ml1n">
+            取 消
+          </Button>
+          <Button type="primary" size="large" className="ml1n" onClick={onSave}>
+            确认并创建
+          </Button>
 
           {PreviewPlaceholder}
         </>
