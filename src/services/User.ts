@@ -12,6 +12,7 @@ export default class {
       result.data.experienceFunctions.push('massPush/isToAllSetting');
       result.data.experienceFunctions.push('push/customerService');
       result.data.experienceFunctions.push('keyword/autoCancelTag');
+      result.data.experienceFunctions.push('subscribePush')
     }
 
     return result;
