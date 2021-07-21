@@ -2,9 +2,9 @@ import React, { useEffect, useState } from 'react';
 import { Button, Icon, form } from '@cool/cool-ui';
 
 import {
+  EPushTargetType,
   IPushTargetFilterItem,
   IPushTargetFilterTagsItem,
-  IPushTargetType,
 } from '@/subtree/shared/src/models/PushTarget';
 
 import formStyles from '@/subtree/shared/src/assets/css/form.module.scss';
@@ -66,11 +66,11 @@ const SEX_OPTIONS = [
 interface Props {
   targetOfficialIds: number[];
   isEditing: boolean;
-  targetType: IPushTargetType;
+  targetType: EPushTargetType;
   targetFilters: IPushTargetFilterItem[];
   handleAddFilter: () => void;
   handleDeleteFilter: (itemIdx: number) => void;
-  onTypeChange: (value: IPushTargetType) => void;
+  onTypeChange: (value: EPushTargetType) => void;
   handleFilterChange: (itemIdx: number, item: IPushTargetFilterItem) => void;
 }
 

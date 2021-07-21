@@ -1,8 +1,9 @@
+import { ICustomerServiceItem } from '@/models/CustomerService';
 import { IOfficeAccountItem } from '@/subtree/shared/src/models/OfficialAccount';
 import { Wechat } from 'wechat-mp-specs/typings/message';
 import { EPushPlanStatus } from './PushPlanNew';
 import { IPushSchedule } from './PushSchedule';
-import { IPushTargetFilterItem, IPushTargetType } from './PushTarget';
+import { EPushTargetType, IPushTargetFilterItem } from './PushTarget';
 
 /** 推送计划类型 */
 export type IPushPlanItemType =
@@ -28,7 +29,7 @@ export interface IPushPlanItem {
   /** 下次推送时间 */
   nextTime: number;
   /** 推送对象类型 */
-  targetType: IPushTargetType;
+  targetType: EPushTargetType;
   /** 预估推送人数  */
   accruedNum: number;
   /** 实际推送人数  */
@@ -71,6 +72,8 @@ export interface IPushPlanDetail extends IPushPlanItem {
   targetFilters: IPushTargetFilterItem[];
   /** 推送时间安排 */
   pushSchedule: IPushSchedule;
+  /** 客服账号 */
+  kfInfo: ICustomerServiceItem;
 }
 
 /** 新增推送计划主体 */
@@ -82,11 +85,13 @@ export interface IAddPushPlanBody {
   /** 推送内容 */
   messageList: Wechat.Message.IMessageItem[];
   /** 推送对象类型 */
-  targetType: IPushTargetType;
+  targetType: EPushTargetType;
   /** 推送对象筛选条件 */
   targetFilters: IPushTargetFilterItem[];
   /** 推送时间安排 */
   pushSchedule: IPushSchedule;
+  /** 客服账号 */
+  kfInfo: ICustomerServiceItem;
 }
 
 /** 新增推送计划返回 */
@@ -103,7 +108,7 @@ export interface IGetPushPlanAccruedNumInfoBody {
   /** 推送公众号ids */
   targetOfficialAccountIds: number[];
   /** 推送对象类型 */
-  targetType: IPushTargetType;
+  targetType: EPushTargetType;
   /** 推送对象筛选条件 */
   targetFilters: IPushTargetFilterItem[];
 }
@@ -113,6 +118,8 @@ export interface IGetPushPlanAccruedNumInfo {
   /** 总预估推送人数 */
   total: number;
   officialAccountList: Array<{
+    headImg: string;
+    nickname: string;
     /** 公众号id */
     id: number;
     /** 预估推送人数 */
@@ -280,6 +287,13 @@ export default class PlanModel {
       pushSchedule: {
         type: 'once',
         data: +new Date() + 1000,
+      },
+      kfInfo: {
+        id: 0,
+        kfAccount: '',
+        kfHeadImagUrl: '',
+        kfId: 0,
+        kfNick: '默认',
       },
     };
   }

@@ -7,6 +7,7 @@ import { Wechat } from 'wechat-mp-specs/typings/message';
 import useLinkMiniGuide from '@/subtree/shared/src/hooks/useLinkMiniGuide';
 import { usePersistFn } from 'cool-hooks';
 import editorStore from '@/pages/PlanEditor/editorStore';
+import { ICustomerServiceItem } from '@/models/CustomerService';
 
 const PreviewGuide = ({
   url,
@@ -71,9 +72,17 @@ export default () => {
   const params = useRef<{
     id: number;
     messageList: Wechat.Message.IMessageItem[];
+    kfInfo?: ICustomerServiceItem;
   }>({
     id: 0,
     messageList: [],
+    kfInfo: {
+      id: 0,
+      kfAccount: '',
+      kfHeadImagUrl: '',
+      kfId: 0,
+      kfNick: '',
+    },
   });
   const hasScanRef = useRef(hasScan);
   const previewTimer = useRef<{
@@ -114,7 +123,11 @@ export default () => {
 
   async function requestPreview() {
     try {
-      await services.plan.previewMessage(params.current.id, params.current.messageList);
+      await services.plan.previewMessage(
+        params.current.id,
+        params.current.messageList,
+        params.current.kfInfo?.kfAccount,
+      );
 
       Message.success({
         duration: 1200,
@@ -198,8 +211,10 @@ export default () => {
     messageList: Wechat.Message.IMessageItem[],
     {
       reload,
+      kfInfo,
     }: {
       reload?: boolean;
+      kfInfo?: ICustomerServiceItem;
     } = {},
   ) {
     const isSameId = id === params.current.id;
@@ -214,6 +229,7 @@ export default () => {
 
     params.current.id = id;
     params.current.messageList = messageList;
+    params.current.kfInfo = kfInfo;
 
     if (isSameId && !reload && hasScanRef.current) {
       requestPreview();

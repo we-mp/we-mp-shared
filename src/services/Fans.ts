@@ -85,6 +85,15 @@ export default class {
     return res.data;
   }
 
+  async getSyncStatus(officialId: number) {
+    const res = await request.get<IResponse<{ state: 'success' | 'start' }>>('/api/fans/sync_state', {
+      params: {
+        officialId,
+      },
+    });
+    return res.data;
+  }
+
   async getList(officialId: number, page = 0, { pageSize, sort, searchInfos }: IGetFanListPayload = {}) {
     // STEP: 排序
     let sortCode = EGetFansListSortCode.SubscribeTime;

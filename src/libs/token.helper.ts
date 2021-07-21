@@ -11,7 +11,12 @@ export default class {
   async initToken() {
     if (this.token) return;
     let token = '';
-    const tokenSources = [this.getTokenFromLocalStorage, this.getTokenFromSearch, this.getDebugToken];
+    const tokenSources = [
+      this.getTokenFromLocalStorage,
+      this.getTokenFromSearch,
+      this.getDebugToken,
+      this.getCustomToken,
+    ];
 
     for (let i = 0; i < tokenSources.length; i += 1) {
       // eslint-disable-next-line no-await-in-loop
@@ -41,6 +46,10 @@ export default class {
     this.token = '';
 
     localStorage.removeItem('tokenInfo');
+  }
+
+  async getCustomToken() {
+    return '';
   }
 
   private async getDebugToken() {
