@@ -72,7 +72,7 @@ function Nav({ activeIdx }: { activeIdx: number }) {
   });
 
   const subscribePushNavItemVisible = useMemo(
-    () => userState.userInfo.experienceFunctions.indexOf('subscribePush1') > -1,
+    () => userState.userInfo.experienceFunctions.indexOf('subscribePush') > -1,
     [userState.userInfo.experienceFunctions],
   );
 
