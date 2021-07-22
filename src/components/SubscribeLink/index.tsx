@@ -40,8 +40,6 @@ function SubscribeLink({
   onUrlChange?: (url: string) => void;
   onSetRedLink?: () => void;
 }) {
-  // const [];
-
   return (
     <>
       <Radio.Group
@@ -57,32 +55,19 @@ function SubscribeLink({
 
       {type === ISubscribeLinkType.MiniProgram && (
         <>
-          {/* <Input
-            {...inputBaseProps}
-            // @ts-ignore isPreview 类型缺失
-            isPreview={isPreview}
-            size="large"
-            value={appid}
-            placeholder="填写小程序Appid"
-            onChange={onAppidChange}
-          /> */}
-
           <Select
             {...inputBaseProps}
             size="large"
             showSearch
+            isPreview={isPreview}
             value={appid}
+            dataSource={miniList.map((item) => ({
+              label: `${item.nickname}(${item.appid})`,
+              value: item.appid,
+            }))}
             placeholder="请选择小程序appId"
             onChange={onAppidChange}
-          >
-            {miniList.map((miniProgramItem) => {
-              return (
-                <Select.Option key={miniProgramItem.appid} value={miniProgramItem.appid}>
-                  {miniProgramItem.nickname}（{miniProgramItem.appid}）
-                </Select.Option>
-              );
-            })}
-          </Select>
+          />
 
           <Input
             {...inputBaseProps}
