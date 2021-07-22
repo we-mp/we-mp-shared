@@ -1,13 +1,12 @@
-import React, { useMemo } from 'react';
+import React from 'react';
 import { appHistory } from '@ice/stark-app';
 
 import style from './index.module.scss';
 import { Icon } from '@cool/cool-ui';
-import { INavItem, NavList } from '../../navConfig';
+import { INavItem, NavList, useNavFilter } from '../../navConfig';
 import queryString from 'querystring';
 import OfficialAccountHelperLayout from '@/subtree/shared/src/layouts/OfficialAccountHelperLayout';
 import { usePersistFn } from 'ahooks';
-import UserStore from '@/subtree/shared/src/store/User';
 
 const SubNavItem = ({ item, onNavigateTo }: { item: INavItem; onNavigateTo: (item: INavItem) => void }) => {
   return (
@@ -57,7 +56,7 @@ const SubNav = ({ list, onNavigateTo }: { list: INavItem[]; onNavigateTo: (item:
 );
 
 function Nav({ activeIdx }: { activeIdx: number }) {
-  const userState = UserStore.useState();
+  const { navList } = useNavFilter();
 
   const handleNavigateTo = usePersistFn((item: INavItem) => {
     let path = `${item.path}`;
@@ -71,28 +70,9 @@ function Nav({ activeIdx }: { activeIdx: number }) {
     appHistory.push(path);
   });
 
-  const subscribePushNavItemVisible = useMemo(
-    () => userState.userInfo.experienceFunctions.indexOf('subscribePush') > -1,
-    [userState.userInfo.experienceFunctions],
-  );
-
-  const ExperienceNavList = useMemo(
-    () =>
-      NavList.map((item) => {
-        if (item.name !== '消息推送') return item;
-        return {
-          ...item,
-          child: subscribePushNavItemVisible
-            ? item.child
-            : item.child?.filter((itemItem) => itemItem.name !== '订阅推送'),
-        };
-      }),
-    [subscribePushNavItemVisible],
-  );
-
   return (
     <nav className={style.Nav}>
-      {ExperienceNavList.map((item, itemIdx) => (
+      {navList.map((item, itemIdx) => (
         <div key={item.name} className={style.NavItemWrapper}>
           <a
             className={`${style.NavItem} ${activeIdx === itemIdx ? style.NavItemActive : ''}`}

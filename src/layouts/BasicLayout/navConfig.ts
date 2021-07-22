@@ -1,7 +1,8 @@
-import { ComponentType } from 'react';
+import { ComponentType, useMemo } from 'react';
 
 import PageLayout from '../PageLayout';
 import OfficialAccountHelperLayout from '@/subtree/shared/src/layouts/OfficialAccountHelperLayout';
+import UserStore from '@/subtree/shared/src/store/User';
 
 export interface INavItem {
   name: string;
@@ -204,4 +205,25 @@ function findNavIdx(pathname: string, list: INavItem[]) {
   return parentIdx;
 }
 
-export { NavList, findNavIdx };
+function useNavFilter() {
+  const userState = UserStore.useState();
+
+  const navList = useMemo(
+    () =>
+      NavList.map((item) => {
+        if (item.name !== '消息推送') return item;
+        return {
+          ...item,
+          child:
+            userState.userInfo.experienceFunctions.indexOf('subscribePush') > -1
+              ? item.child
+              : item.child?.filter((itemItem) => itemItem.name !== '订阅推送'),
+        };
+      }),
+    [userState.userInfo.experienceFunctions],
+  );
+
+  return { navList };
+}
+
+export { NavList, useNavFilter, findNavIdx };
