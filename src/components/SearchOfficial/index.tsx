@@ -1,19 +1,18 @@
 /* eslint-disable no-confusing-arrow */
 /* eslint-disable @typescript-eslint/indent */
-import { SearchProps } from '@alifd/next/types/search';
-import { Search } from '@cool/cool-ui/lib/form';
+import { Button, Icon } from '@cool/cool-ui';
+import { Select } from '@cool/cool-ui/lib/form';
 import React, { useMemo, useState } from 'react';
 
-interface ISearchOfficialProps extends SearchProps {
+interface ISearchOfficialProps {
   list?: Array<{ id: number; nickname: string }>;
-  activeClassName?: string;
-  activePopupStyle?: React.CSSProperties;
   onItemTap?: (id: number) => void;
 }
 
 export default (props: ISearchOfficialProps) => {
   const [isActive, setActive] = useState(false);
-  const { activeClassName, activePopupStyle, list, onItemTap, ...restProps } = props;
+  const [searchValue, setSearchValue] = useState('');
+  const { list, onItemTap } = props;
 
   const baseSearchResult = useMemo(
     () =>
@@ -26,29 +25,29 @@ export default (props: ISearchOfficialProps) => {
     [list],
   );
 
-  return (
-    <Search
-      size="medium"
-      shape="simple"
-      {...restProps}
-      popupStyle={{ fontSize: 12, ...activePopupStyle }}
-      // @ts-ignore 类型缺失
-      followTrigger
+  return isActive ? (
+    <Select.AutoComplete
+      value={searchValue}
       filterLocal
-      autoWidth
-      hasIcon={!isActive}
-      fillProps="label"
-      hasClear={isActive}
       dataSource={baseSearchResult}
-      style={{ ...restProps.style }}
-      className={`${isActive ? props.activeClassName : restProps.className}`}
-      onFocus={() => setActive(true)}
-      onBlur={() => setActive(false)}
+      size="small"
+      fillProps="label"
+      innerBefore={<Icon className="ml1n" style={{ color: '#999' }} type="search" />}
+      onBlur={() => {
+        setActive(false);
+        setSearchValue('');
+      }}
       onChange={(value, type, item) => {
         if (type === 'itemClick') {
           onItemTap?.(item.value);
+          setActive(false);
+          setSearchValue('');
         }
       }}
     />
+  ) : (
+    <Button size="small" onClick={() => setActive(true)}>
+      <Icon type="search" style={{ color: '#999' }} />
+    </Button>
   );
 };
