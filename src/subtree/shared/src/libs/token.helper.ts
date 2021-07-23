@@ -8,9 +8,16 @@ export default class {
     return queryString.parse(location.search.replace('?', ''));
   }
 
+  preInitToken() {
+    return false;
+  }
+
   async initToken() {
     if (this.token) return;
+    if (this.preInitToken()) return;
+
     let token = '';
+
     const tokenSources = [
       this.getTokenFromLocalStorage,
       this.getTokenFromSearch,
