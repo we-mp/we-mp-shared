@@ -1,5 +1,5 @@
 import { event } from '@ice/stark-data';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { useMount, usePersistFn } from 'cool-hooks';
 
 import services from '@/services';
@@ -14,6 +14,7 @@ import useOfficialId from '@/hooks/useAppOfficialId';
 // Comps
 import Controller from './comps/Controller';
 import GroupSection from './comps/GroupSection';
+import Search from './comps/Search';
 
 import styles from './index.module.scss';
 import GlobalEvents from '@/subtree/shared/src/libs/globalEvents';
@@ -23,6 +24,7 @@ const Tab = ({ activeId }: { activeId: number }) => {
     listScrollRef,
     isReachLeft,
     isReachRight,
+    initScrollLeftList,
     handleScroll,
     handleScrollSome,
     handleScrollBack,
@@ -38,6 +40,19 @@ const Tab = ({ activeId }: { activeId: number }) => {
     last: false,
     list: [],
   });
+
+  const searchOfficialList = useMemo(() => {
+    const result: Array<{ label: string; value: string }> = [];
+    state.list.forEach((item) => {
+      item.officialInfoList.forEach((itemItem) => {
+        result.push({
+          label: itemItem.nickname,
+          value: String(itemItem.id),
+        });
+      });
+    });
+    return result;
+  }, [state.list]);
 
   const initData = usePersistFn(async () => {
     const res = await services.groupOfficial.getList({ hideEmptyGroup: true });
@@ -69,6 +84,12 @@ const Tab = ({ activeId }: { activeId: number }) => {
     };
   });
 
+  // STEP: 初始化每个公众号距左边的距离
+  useEffect(() => {
+    if (state.list.length <= 0) return;
+    initScrollLeftList(state.list.reduce((total, item) => total + item.officialInfoList.length, 0));
+  }, [initScrollLeftList, state.list]);
+
   // STEP: 监听数据看是否要显示控制条
   useEffect(() => {
     handleShowController();
@@ -95,13 +116,22 @@ const Tab = ({ activeId }: { activeId: number }) => {
                 isGroup={item.id === 0 && state.list.length === 1}
                 onTabItemTap={(e, id) => {
                   goOfficial(id);
-                  handleScrollSome(e.clientX);
+                  handleScrollSome(id);
                 }}
               />
             ))}
             <div style={{ width: 80, height: '100%' }} />
           </div>
         </div>
+
+        <Search
+          style={{ right: showController ? '70px' : '16px' }}
+          list={searchOfficialList}
+          onItemTap={(value) => {
+            goOfficial(Number(value));
+            handleScrollSome(Number(value));
+          }}
+        />
 
         {showController && (
           <Controller
