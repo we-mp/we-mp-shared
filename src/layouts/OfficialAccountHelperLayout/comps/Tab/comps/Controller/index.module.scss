@@ -2,7 +2,6 @@
   position: absolute;
   right: 0;
   top: 0;
-  padding: 0 8px 0 0;
   height: calc(100% - 1px);
   display: flex;
   align-items: center;
@@ -13,7 +12,7 @@
   z-index: 0;
   right: 0;
   top: 0;
-  width: calc(100% + 54px);
+  width: calc(100% + 70px);
   height: calc(100% - 1px);
   background-image: linear-gradient(
     90deg,
