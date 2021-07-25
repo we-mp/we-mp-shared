@@ -21,7 +21,7 @@ export default ({
         disabled={isReachLeft}
         style={{ border: 'none', background: 'transparent' }}
         className={styles.TabNavControllerBtn}
-        iconSize={14}
+        iconSize={12}
         onClick={onScrollBack}
       >
         <Icon type="arrow-left" />
@@ -30,7 +30,7 @@ export default ({
         disabled={isReachRight}
         style={{ border: 'none', background: 'transparent' }}
         className={styles.TabNavControllerBtn}
-        iconSize={14}
+        iconSize={12}
         onClick={onScrollNext}
       >
         <Icon type="arrow-right" />

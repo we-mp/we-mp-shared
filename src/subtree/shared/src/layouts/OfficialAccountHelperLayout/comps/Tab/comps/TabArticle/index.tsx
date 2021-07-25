@@ -20,7 +20,11 @@ export default ({
       delay={800}
       className="next-tooltip-black"
       trigger={
-        <div className={`${styles.TabNavItem} ${activeId === item.id && styles.TabNavItemChose}`} onClick={onItemTap}>
+        <div
+          className={`${styles.TabNavItem} ${activeId === item.id && styles.TabNavItemChose}`}
+          onClick={onItemTap}
+          data-id={item.id}
+        >
           <i
             className={styles.TabNavItemAvatar}
             style={{

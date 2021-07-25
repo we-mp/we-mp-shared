@@ -2,34 +2,27 @@
 /* eslint-disable @typescript-eslint/indent */
 import { Button, Icon } from '@cool/cool-ui';
 import { Select } from '@cool/cool-ui/lib/form';
-import React, { useMemo, useState } from 'react';
+import React, { useState } from 'react';
 
 interface ISearchOfficialProps {
-  list?: Array<{ id: number; nickname: string }>;
-  onItemTap?: (id: number) => void;
+  baseBtnStyle?: React.CSSProperties;
+  baseBtnIconStyle?: React.CSSProperties;
+  list?: Array<{ label: string; value: string }>;
+  onItemTap?: (id: string) => void;
 }
 
 export default (props: ISearchOfficialProps) => {
   const [isActive, setActive] = useState(false);
   const [searchValue, setSearchValue] = useState('');
-  const { list, onItemTap } = props;
-
-  const baseSearchResult = useMemo(
-    () =>
-      list
-        ? list.map((item) => ({
-            label: item.nickname,
-            value: String(item.id),
-          }))
-        : [],
-    [list],
-  );
+  const { baseBtnStyle, baseBtnIconStyle, list, onItemTap } = props;
 
   return isActive ? (
     <Select.AutoComplete
+      placeholder="搜索"
+      autoFocus
       value={searchValue}
       filterLocal
-      dataSource={baseSearchResult}
+      dataSource={list}
       size="small"
       fillProps="label"
       innerBefore={<Icon className="ml1n" style={{ color: '#999' }} type="search" />}
@@ -38,6 +31,7 @@ export default (props: ISearchOfficialProps) => {
         setSearchValue('');
       }}
       onChange={(value, type, item) => {
+        setSearchValue(value);
         if (type === 'itemClick') {
           onItemTap?.(item.value);
           setActive(false);
@@ -46,8 +40,8 @@ export default (props: ISearchOfficialProps) => {
       }}
     />
   ) : (
-    <Button size="small" onClick={() => setActive(true)}>
-      <Icon type="search" style={{ color: '#999' }} />
+    <Button size="small" style={baseBtnStyle} onClick={() => setActive(true)}>
+      <Icon type="search" style={baseBtnIconStyle} />
     </Button>
   );
 };
