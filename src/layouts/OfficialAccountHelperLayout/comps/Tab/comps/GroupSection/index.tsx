@@ -12,12 +12,16 @@ export default ({
   item,
   activeId,
   isGroup,
+  itemHovering,
   onTabItemTap,
+  onTabItemHover,
 }: {
   item: IGroupOfficeAccountItem;
   activeId: number;
   isGroup: boolean;
+  itemHovering: boolean;
   onTabItemTap: (e: MouseEvent, id: number) => void;
+  onTabItemHover: (hover: boolean) => void;
 }) => {
   return (
     <section className={`${styles.GroupSection} ${isGroup ? styles.GroupSectionUnGroup : ''}`}>
@@ -36,9 +40,11 @@ export default ({
           item={childItem}
           key={childItem.id}
           activeId={activeId}
+          isHovering={itemHovering}
           onItemTap={(e) => {
             onTabItemTap(e, childItem.id);
           }}
+          onItemHover={onTabItemHover}
         />
       ))}
     </section>

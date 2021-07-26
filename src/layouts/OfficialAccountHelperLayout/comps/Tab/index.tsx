@@ -1,6 +1,6 @@
 import { event } from '@ice/stark-data';
-import React, { useEffect, useMemo, useState } from 'react';
-import { useMount, usePersistFn } from 'cool-hooks';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { useMount, usePersistFn, useUnmount } from 'cool-hooks';
 
 import services from '@/services';
 import OfficialHelperLayoutEvent from '../../event';
@@ -32,6 +32,14 @@ const Tab = ({ activeId }: { activeId: number }) => {
   } = useScroll();
   const { listRef, listWrapperRef, showController, handleShowController } = useController();
   const [officialId, setOfficialId] = useOfficialId();
+  const [isTabHover, setTabHover] = useState(false);
+  const tabHoverTimer = useRef<{
+    inst: number | null;
+    limitTime: number;
+  }>({
+    inst: null,
+    limitTime: 2000,
+  });
 
   const [state, setState] = useState<IGroupOfficeAccountList>({
     page: 10,
@@ -67,6 +75,25 @@ const Tab = ({ activeId }: { activeId: number }) => {
     GlobalEvents.invokeChildHistory({ path: `?id=${id}` });
   });
 
+  const clearTabHoverTimer = usePersistFn(() => {
+    if (tabHoverTimer.current.inst) {
+      clearTimeout(tabHoverTimer.current.inst);
+      tabHoverTimer.current.inst = null;
+    }
+  });
+
+  const handleTabHover = usePersistFn((hover: boolean) => {
+    if (hover) {
+      clearTabHoverTimer();
+      setTabHover(true);
+      return;
+    }
+
+    tabHoverTimer.current.inst = setTimeout(() => {
+      setTabHover(false);
+    }, tabHoverTimer.current.limitTime);
+  });
+
   // STEP: 设置默认公众号id
   useEffect(() => {
     if (officialId !== -1) return;
@@ -100,6 +127,10 @@ const Tab = ({ activeId }: { activeId: number }) => {
     initData();
   });
 
+  useUnmount(() => {
+    clearTabHoverTimer();
+  });
+
   return (
     <>
       <div
@@ -113,11 +144,13 @@ const Tab = ({ activeId }: { activeId: number }) => {
                 key={item.id}
                 activeId={activeId}
                 item={item}
+                itemHovering={isTabHover}
                 isGroup={item.id === 0 && state.list.length === 1}
                 onTabItemTap={(e, id) => {
                   goOfficial(id);
                   handleScrollSome(id);
                 }}
+                onTabItemHover={handleTabHover}
               />
             ))}
             <div style={{ width: 80, height: '100%' }} />
