@@ -78,4 +78,26 @@ export default class {
 
     return result;
   }
+
+  async getSortPosition(type: string) {
+    const res = await request.get<
+      IResponse<{
+        type: string;
+        position: number[];
+      }>
+    >('/api/official_account/position', {
+      params: {
+        type,
+      },
+    });
+    return res.data;
+  }
+
+  async saveSortPosition(type: string, position: number[]) {
+    const res = await request.put('/api/official_account/position', {
+      type,
+      position,
+    });
+    return res.data;
+  }
 }
