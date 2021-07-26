@@ -1,13 +1,8 @@
-.next-balloon-medium {
+.next-ballon-tooltip-black.next-balloon-medium {
   padding: 8px !important;
 }
 
-.next-balloon-normal.next-balloon-bottom:after {
-  bottom: calc(0px - 8px / 2 - 0px) !important;
-  left: calc(50% + calc(0px - 8px / 2 - 0px)) !important;
-}
-
-.next-balloon-normal:after {
+.next-ballon-tooltip-black.next-balloon-normal:after {
   content: '';
   width: 8px !important;
   height: 8px !important;
@@ -15,8 +10,13 @@
   background-color: rgba(#333336, 1) !important;
 }
 
-.next-balloon-normal {
+.next-ballon-tooltip-black.next-balloon-normal {
   background: rgba(#333336, 1) !important;
   color: #fff !important;
   border: none !important;
+}
+
+.next-ballon-tooltip-black.next-balloon-normal.next-balloon-bottom:after {
+  bottom: calc(0px - 8px / 2 - 0px) !important;
+  left: calc(50% + calc(0px - 8px / 2 - 0px)) !important;
 }
