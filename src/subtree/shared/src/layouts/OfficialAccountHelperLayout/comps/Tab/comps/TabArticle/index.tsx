@@ -1,24 +1,31 @@
 import { Balloon } from '@cool/cool-ui';
-import React, { MouseEventHandler } from 'react';
+import React, { MouseEventHandler, useState } from 'react';
 
 import { IOfficeAccountItem } from '@/subtree/shared/src/models/OfficialAccount';
 
 import styles from './index.module.scss';
+import './index.scss';
 
 export default ({
   item,
   activeId,
+  isHovering,
   onItemTap,
+  onItemHover,
 }: {
   item: IOfficeAccountItem;
   activeId: number;
+  isHovering: boolean;
   onItemTap: MouseEventHandler<HTMLDivElement>;
+  onItemHover: (hover: boolean) => void;
 }) => {
   return (
-    <Balloon.Tooltip
+    <Balloon
       align="t"
-      delay={800}
       className="next-tooltip-black"
+      closable={false}
+      delay={isHovering ? 0 : 800}
+      onVisibleChange={onItemHover}
       trigger={
         <div
           className={`${styles.TabNavItem} ${activeId === item.id && styles.TabNavItemChose}`}
@@ -37,6 +44,6 @@ export default ({
       }
     >
       {item.nickname}
-    </Balloon.Tooltip>
+    </Balloon>
   );
 };
