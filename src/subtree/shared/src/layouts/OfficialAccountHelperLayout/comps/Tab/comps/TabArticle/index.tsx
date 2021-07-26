@@ -1,5 +1,5 @@
 import { Balloon } from '@cool/cool-ui';
-import React, { MouseEventHandler, useState } from 'react';
+import React, { MouseEventHandler } from 'react';
 
 import { IOfficeAccountItem } from '@/subtree/shared/src/models/OfficialAccount';
 
@@ -22,7 +22,7 @@ export default ({
   return (
     <Balloon
       align="t"
-      className="next-tooltip-black"
+      className="next-ballon-tooltip-black"
       closable={false}
       delay={isHovering ? 0 : 800}
       onVisibleChange={onItemHover}
