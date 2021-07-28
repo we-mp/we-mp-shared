@@ -1,6 +1,6 @@
 import React from 'react';
 import { useComponentApi, usePersistFn } from 'cool-hooks';
-import { Balloon, Button, Icon, Menu, Message } from '@cool/cool-ui';
+import { Balloon, Button, Dialog, Icon, Menu, Message } from '@cool/cool-ui';
 
 import UserStore from '@/subtree/shared/src/store/User';
 
@@ -9,6 +9,25 @@ import LoginPopup from '@/subtree/shared/src/components/LoginPopup';
 
 import styles from './index.module.scss';
 import { event } from '@ice/stark-data';
+import tokenHelper from '@/libs/token';
+
+function goAuth(callback?: () => void) {
+  const baseURL = '/api/wx/auth';
+  const targetURL = `${baseURL}?token=Bearer%20${tokenHelper.token}`;
+
+  window.open(targetURL, '_blank');
+
+  Dialog.confirm({
+    title: '是否已授权？',
+    content: '请在新页面中扫码授权公众号权限，以便我们为你提供服务',
+    okProps: {
+      children: '已授权',
+    },
+    onOk: () => {
+      window.location.reload();
+    },
+  });
+}
 
 const Avatar = () => {
   const userState = UserStore.useState();
@@ -56,6 +75,7 @@ export default () => {
       method: 'push',
       path: '/official_account/list',
     });
+    goAuth();
   });
 
   return (
