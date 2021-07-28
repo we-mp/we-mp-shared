@@ -1,8 +1,12 @@
+import { NotificationOptions } from '@alifd/next/types/notification';
 import { event } from '@ice/stark-data';
 import { useEffect } from 'react';
+import { Notification } from '@alifd/next';
 
-function onAppNotification(callback: () => void) {
-  callback();
+function onAppNotification(props: NotificationOptions) {
+  Notification.open({
+    ...props,
+  });
 }
 
 export default () => {

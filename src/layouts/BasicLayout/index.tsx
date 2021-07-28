@@ -3,6 +3,7 @@ import React, { PropsWithChildren, useEffect, useMemo, useState } from 'react';
 // Libs
 import useAppHistory from './hooks/useAppHistory';
 import useAppNotification from './hooks/useAppNotification';
+import useAppWorker from './hooks/useAppWorker';
 
 import { findNavIdx, NavList, useNavFilter } from './navConfig';
 
@@ -22,6 +23,7 @@ export default function BasicLayout({ children, pathname }: { children: React.Re
   }, [activeIdx]);
   useAppHistory();
   useAppNotification();
+  useAppWorker();
 
   const { navList } = useNavFilter();
 
