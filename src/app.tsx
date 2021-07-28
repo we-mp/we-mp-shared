@@ -122,6 +122,18 @@ const apps = [
         ],
   },
   {
+    path: '/reply/default',
+    title: '默认回复',
+    sandbox: true,
+    umd: true,
+    url: isDev
+      ? ['http://localhost:3013/js/index.js', 'http://localhost:3013/css/index.css']
+      : [
+          `${baseUrl}/we_mp_reply_default/js/index.js?ver=${version}`,
+          `${baseUrl}/we_mp_reply_default/css/index.css?ver=${version}`,
+        ],
+  },
+  {
     path: '/menu/setting',
     title: '配置自定义菜单',
     sandbox: true,
