@@ -8,10 +8,22 @@ export default class {
     return queryString.parse(location.search.replace('?', ''));
   }
 
+  preInitToken() {
+    return false;
+  }
+
   async initToken() {
     if (this.token) return;
+    if (this.preInitToken()) return;
+
     let token = '';
-    const tokenSources = [this.getTokenFromLocalStorage, this.getTokenFromSearch, this.getDebugToken];
+
+    const tokenSources = [
+      this.getTokenFromLocalStorage,
+      this.getTokenFromSearch,
+      this.getDebugToken,
+      this.getCustomToken,
+    ];
 
     for (let i = 0; i < tokenSources.length; i += 1) {
       // eslint-disable-next-line no-await-in-loop
@@ -41,6 +53,10 @@ export default class {
     this.token = '';
 
     localStorage.removeItem('tokenInfo');
+  }
+
+  async getCustomToken() {
+    return '';
   }
 
   private async getDebugToken() {
