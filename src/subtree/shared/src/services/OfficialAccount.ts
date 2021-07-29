@@ -100,4 +100,11 @@ export default class {
     });
     return res.data;
   }
+
+  async clearQuota(id: number) {
+    const res = await request.put('/api/official_account/clear_quota', {
+      id,
+    });
+    return res.data;
+  }
 }

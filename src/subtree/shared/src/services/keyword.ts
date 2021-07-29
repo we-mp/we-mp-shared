@@ -125,4 +125,11 @@ export default class {
     const res = await request.get(`/api/keyword/del/check/${id}`);
     return res.data;
   }
+
+  async changeSwitch(id: number) {
+    const res = await request.put('/api/official_account/keyword_switch', {
+      id,
+    });
+    return res.data;
+  }
 }
