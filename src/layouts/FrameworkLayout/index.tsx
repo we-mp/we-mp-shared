@@ -80,6 +80,7 @@ export default function FrameworkLayout(props: {
   });
 
   useEffect(() => {
+    console.log(hasInit, officialAccountState.list);
     if (!hasInit || pathname.indexOf('/official_account/list') === 0 || !userState.userInfo.id) return;
 
     if (!officialAccountState.list.length) {
@@ -138,6 +139,13 @@ export default function FrameworkLayout(props: {
   useMount(() => {
     initData();
   });
+
+  useEffect(() => {
+    console.log('FrameWorkMount');
+    return () => {
+      console.log('FrameWorkUnmount');
+    };
+  }, []);
 
   return (
     <Layout pathname={pathname}>
