@@ -56,12 +56,12 @@ export default () => {
 
   const handleAccessOfficial = usePersistFn(() => {
     goAuth({
-      onOk: async () => {
-        await officialDispatcher.initData();
+      onOk: () => {
+        event.emit('updateOfficialList');
         window.location.reload();
       },
-      onCancel: async () => {
-        await officialDispatcher.initData();
+      onCancel: () => {
+        event.emit('updateOfficialList');
       },
     });
     event.emit('appHistory', {

@@ -47,6 +47,13 @@ export default function FrameworkLayout(props: {
     });
   });
 
+  /**
+   * 刷新公众号列表
+   */
+  const handleUpdateOfficialList = usePersistFn(() => {
+    officialAccountDispatcher.initData();
+  });
+
   const handleSyncOfficialAccountsLinkMiniProgram = usePersistFn(() => {
     services.miniProgram.syncAll();
   });
@@ -112,6 +119,16 @@ export default function FrameworkLayout(props: {
       event.off('unauthorized', handleUnauthorized);
     };
   }, [handleUnauthorized]);
+
+  /**
+   *  监听公众号刷新
+   */
+  useEffect(() => {
+    event.on('updateOfficialList', handleUpdateOfficialList);
+    return () => {
+      event.off('updateOfficialList', handleUpdateOfficialList);
+    };
+  }, [handleUpdateOfficialList]);
 
   useUpdateEffect(() => {
     if (isInIgnoreAuthPath) return;
