@@ -80,15 +80,8 @@ export default function FrameworkLayout(props: {
   });
 
   useEffect(() => {
-    console.log(
-      hasInit,
-      pathname.indexOf('/official_account/list') === 0,
-      officialAccountState.list,
-      !userState.userInfo.id,
-    );
     if (!hasInit || pathname.indexOf('/official_account/list') === 0 || !userState.userInfo.id) return;
 
-    console.log(officialAccountState.list.length, '没有接入的公众号吗？');
     if (!officialAccountState.list.length) {
       Dialog.alert({
         title: '无已接入公众号',
@@ -145,13 +138,6 @@ export default function FrameworkLayout(props: {
   useMount(() => {
     initData();
   });
-
-  useEffect(() => {
-    console.log('FrameWorkMount');
-    return () => {
-      console.log('FrameWorkUnmount');
-    };
-  }, []);
 
   return (
     <Layout pathname={pathname}>
