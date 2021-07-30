@@ -6,6 +6,7 @@ import { IUserInfo } from '@/subtree/shared/src/models/User';
 
 // Libs
 import catchAndShowError from '../libs/catchAndShowError';
+import tokenHelper from '@/libs/token';
 
 interface IStoreState {
   userInfo: IUserInfo;
@@ -21,6 +22,7 @@ const initialState: IStoreState = {
     headImgUrl: '',
     nickname: '',
     isAdmin: false,
+    isAdminMode: false,
     experienceFunctions: [],
   },
 };
@@ -39,6 +41,14 @@ const Provider = ({ children }: PropsWithChildren<{}>) => {
         const res = await services.user.getUserInfo();
         setState((draft) => {
           draft.userInfo = res.data;
+
+          if (res.data.isAdmin) {
+            // STEP: 储存adminCode
+            window.localStorage.setItem('adminCode', tokenHelper.token);
+
+            // STEP: 标记为管理员模式
+            draft.userInfo.isAdminMode = true;
+          }
         });
       } catch (err) {
         catchAndShowError(err);
