@@ -1,19 +1,28 @@
-import tokenHelper from '@/libs/token';
-import services from '@/services';
 import { Dialog, Icon, Loading } from '@cool/cool-ui';
-import { useInterval, useMount, usePersistFn } from 'cool-hooks';
-import React, { PropsWithChildren, useState } from 'react';
-import catchAndShowError from '../../libs/catchAndShowError';
+import React, { forwardRef, PropsWithChildren, useState } from 'react';
+import { createComponentApi, useInterval, useMount, usePersistFn } from 'cool-hooks';
+
+import services from '@/services';
 import { ILoginQRCodeResData } from '../../models/login';
+
+// Libs
+import tokenHelper from '@/libs/token';
+import catchAndShowError from '../../libs/catchAndShowError';
 
 import styles from './index.module.scss';
 
-export default ({ onClose, onSuccess }: PropsWithChildren<{ onClose?: () => void; onSuccess?: () => void }>) => {
+interface IProps {
+  onClose?: () => void;
+  onSuccess?: () => void;
+}
+
+const LoginPopup = ({ onClose, onSuccess }: PropsWithChildren<IProps>) => {
   const [waitTimes, setWaitTimes] = useState(0);
   const [interval, setInterval] = useState<number | null>(null);
   const [QRCodeInfo, setQRCodeInfo] = useState<ILoginQRCodeResData['data']>({
     url: '',
     callback: '',
+    key: '',
   });
 
   const handleSuccess = usePersistFn((token: string) => {
@@ -76,7 +85,13 @@ export default ({ onClose, onSuccess }: PropsWithChildren<{ onClose?: () => void
   });
 
   return (
-    <Dialog closeMode={['esc', 'mask']} footer={false} className="next-dialog-no-padding" visible>
+    <Dialog
+      closeMode={['esc', 'mask']}
+      footer={false}
+      className="next-dialog-no-padding"
+      animation={{ in: 'zoomIn', out: 'zoomOut' }}
+      visible
+    >
       <div className={styles.Popup}>
         <button className={styles.BtnClose} onClick={onClose}>
           <Icon size={14} type="close" />
@@ -108,3 +123,11 @@ export default ({ onClose, onSuccess }: PropsWithChildren<{ onClose?: () => void
     </Dialog>
   );
 };
+
+const LoginPopupRef = forwardRef<{ close: () => void }, PropsWithChildren<IProps>>((props, ref) => {
+  return <LoginPopup {...props} />;
+});
+
+export const LoginPopupApi = createComponentApi(LoginPopupRef);
+
+export default LoginPopup;
