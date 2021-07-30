@@ -1,0 +1,62 @@
+import React from 'react';
+import { event } from '@ice/stark-data';
+import { usePersistFn } from 'cool-hooks';
+import { Menu, Icon, Message } from '@cool/cool-ui';
+
+import goAuth from '@/subtree/shared/src/libs/goAuth';
+
+import styles from './Menu.module.scss';
+import tokenHelper from '@/libs/token';
+
+function handleLoginOut() {
+  // STEP: 清除token
+  tokenHelper.clearToken();
+
+  // STEP: 提示成功
+  Message.success({
+    title: '退出成功',
+    className: 'message-filled',
+    duration: 1200,
+  });
+
+  // STEP: 刷新页面
+  setTimeout(() => {
+    window.location.reload();
+  }, 1200);
+}
+
+export default () => {
+  const handleAccessOfficial = usePersistFn(() => {
+    goAuth({
+      onOk: () => {
+        event.emit('updateOfficialList');
+        window.location.reload();
+      },
+      onCancel: () => {
+        event.emit('updateOfficialList');
+      },
+    });
+    event.emit('appHistory', {
+      method: 'push',
+      path: '/official_account/list',
+    });
+  });
+
+  return (
+    <Menu className={styles.MorePopupMenu}>
+      {/* <Menu.Item onClick={handleAccessOfficial}>
+        <Icon type="switch" size={14} style={{ marginRight: '12px' }} />
+        <span>切换账号</span>
+      </Menu.Item> */}
+      <Menu.Item onClick={handleAccessOfficial}>
+        <Icon type="add" size={14} style={{ marginRight: '12px' }} />
+        <span>接入公众号</span>
+      </Menu.Item>
+      <Menu.Divider />
+      <Menu.Item onClick={handleLoginOut}>
+        <Icon type="exit" size={14} style={{ marginRight: '12px' }} />
+        <span>退出登录</span>
+      </Menu.Item>
+    </Menu>
+  );
+};

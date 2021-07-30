@@ -1,0 +1,20 @@
+.UserInfo {
+  width: 100%;
+  padding: 16px 16px;
+  margin: 0 0 4px 0;
+  background: #f8f7fb;
+  box-sizing: border-box;
+}
+
+.UserInfoNickname {
+  display: block;
+  font-size: 16px;
+  color: $color-title;
+}
+
+.UserInfoId {
+  padding: 0;
+  margin: 2px 0 0 0;
+  font-size: 12px;
+  color: $color-caption;
+}
