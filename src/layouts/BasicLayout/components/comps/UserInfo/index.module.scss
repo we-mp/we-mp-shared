@@ -1,4 +1,4 @@
-.UserInfo {
+.UserInfoWrapper {
   margin: 0 16px 0 0;
 }
 
@@ -28,13 +28,17 @@
 }
 
 .MorePopup {
+  width: 200px;
   padding: 0 !important;
   box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06) !important;
+  &::after {
+    background: #f8f7fb !important;
+  }
 }
 
 .MorePopupMenu {
   li {
-    padding: 0 12px !important;
+    padding: 0 16px !important;
     min-width: 120px !important;
   }
   div {
@@ -45,16 +49,22 @@
   }
 }
 
-.MorePopupNickname {
-  cursor: default !important;
-  span {
-    font-size: 14px !important;
-  }
-  div {
-    margin-top: 4px !important;
-  }
+.UserInfo {
+  width: 100%;
+  padding: 16px 16px;
+  background: #f8f7fb;
+  box-sizing: border-box;
+}
 
-  &:hover {
-    background: transparent !important;
-  }
+.UserInfoNickname {
+  display: block;
+  font-size: 16px;
+  color: $color-title;
+}
+
+.UserInfoId {
+  padding: 0;
+  margin: 2px 0 0 0;
+  font-size: 12px;
+  color: $color-caption;
 }

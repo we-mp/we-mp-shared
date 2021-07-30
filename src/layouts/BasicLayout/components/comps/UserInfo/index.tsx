@@ -10,7 +10,6 @@ import LoginPopup from '@/subtree/shared/src/components/LoginPopup';
 import styles from './index.module.scss';
 import { event } from '@ice/stark-data';
 import goAuth from '@/subtree/shared/src/libs/goAuth';
-import OfficialAccountStore from '@/subtree/shared/src/store/OfficialAccount';
 
 const Avatar = () => {
   const userState = UserStore.useState();
@@ -26,9 +25,19 @@ const Avatar = () => {
   );
 };
 
+const UserInfo = () => {
+  const userState = UserStore.useState();
+
+  return (
+    <div className={styles.UserInfo}>
+      <b className={styles.UserInfoNickname}>{userState.userInfo.nickname}</b>
+      <p className={styles.UserInfoId}>ID: 1</p>
+    </div>
+  );
+};
+
 export default () => {
   const userState = UserStore.useState();
-  const officialDispatcher = OfficialAccountStore.useDispatcher();
 
   const [loginApi, loginApiPlaceholder] = useComponentApi(LoginPopup, {});
 
@@ -72,7 +81,7 @@ export default () => {
 
   return (
     <>
-      <div className={styles.UserInfo}>
+      <div className={styles.UserInfoWrapper}>
         {userState.userInfo.id ? (
           <Balloon
             triggerType="hover"
@@ -86,18 +95,20 @@ export default () => {
             popupClassName={styles.MorePopup}
             offset={[-10, 0]}
           >
-            <Menu style={{ border: 'none', padding: '4px 0' }} className={styles.MorePopupMenu}>
-              <Menu.Item className={styles.MorePopupNickname}>{userState.userInfo.nickname}</Menu.Item>
-              <Menu.Divider />
-              <Menu.Item onClick={handleAccessOfficial}>
-                <Icon type="add" size={14} style={{ marginRight: '12px' }} />
-                <span>接入公众号</span>
-              </Menu.Item>
-              <Menu.Item onClick={handleLoginOut}>
-                <Icon type="exit" size={14} style={{ marginRight: '12px' }} />
-                <span>退出登录</span>
-              </Menu.Item>
-            </Menu>
+            <>
+              <UserInfo />
+              <Menu style={{ border: 'none', padding: '4px 0', opacity: '0.8' }} className={styles.MorePopupMenu}>
+                <Menu.Item onClick={handleAccessOfficial}>
+                  <Icon type="add" size={14} style={{ marginRight: '12px' }} />
+                  <span>接入公众号</span>
+                </Menu.Item>
+                <Menu.Divider />
+                <Menu.Item onClick={handleLoginOut}>
+                  <Icon type="exit" size={14} style={{ marginRight: '12px' }} />
+                  <span>退出登录</span>
+                </Menu.Item>
+              </Menu>
+            </>
           </Balloon>
         ) : (
           <Button type="primary" onClick={handleLoginIn}>
