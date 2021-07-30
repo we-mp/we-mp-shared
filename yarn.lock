@@ -10864,7 +10864,7 @@ query-string@^6.12.1, query-string@^6.13.1, query-string@^6.13.7:
     split-on-first "^1.0.0"
     strict-uri-encode "^2.0.0"
 
-query-string@^7.0.0:
+query-string@^7.0.0, query-string@^7.0.1:
   version "7.0.1"
   resolved "https://r.cnpmjs.org/query-string/download/query-string-7.0.1.tgz#45bd149cf586aaa582dffc7ec7a8ad97dd02f75d"
   integrity sha1-Rb0UnPWGqqWC3/x+x6itl90C910=
