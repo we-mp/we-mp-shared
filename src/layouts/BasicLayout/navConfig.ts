@@ -56,12 +56,12 @@ const NavList: INavItem[] = [
             desc: '关注回复设置',
             icon: 'follow',
           },
-          {
-            name: '默认回复',
-            path: '/reply/default',
-            desc: '默认回复设置',
-            icon: 'follow',
-          },
+          // {
+          //   name: '默认回复',
+          //   path: '/reply/default',
+          //   desc: '默认回复设置',
+          //   icon: 'follow',
+          // },
         ],
       },
       {

@@ -127,6 +127,9 @@ $HeaderHeight: 48px;
   &:hover {
     background-color: #f8f9fb;
   }
+  &:nth-of-type(n + 3) {
+    margin-top: 16rpx;
+  }
 }
 
 .SubNavItemIcon {
