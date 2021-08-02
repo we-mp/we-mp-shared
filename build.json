@@ -6,6 +6,7 @@
       "target": "https://dev.isairdrop.top"
     }
   },
+  "publicPath": "https://dev-static.isairdrop.top",
   "plugins": [
     [
       "build-plugin-icestark",
