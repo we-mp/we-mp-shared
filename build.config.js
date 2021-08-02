@@ -1,7 +1,7 @@
 module.exports = {
   define: {
-    'process.env.ASSER_VERSION': JSON.stringify(process.env.ASSER_VERSION),
-    'process.env.CDN_ENV': JSON.stringify(process.env.CDN_ENV),
+    'process.env.ASSER_VERSION': process.env.ASSER_VERSION,
+    'process.env.CDN_ENV': process.env.CDN_ENV,
   },
   hash: 'contenthash',
   proxy: {

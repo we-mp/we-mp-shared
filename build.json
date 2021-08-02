@@ -1,7 +1,4 @@
 {
-  "define": {
-    "process.env.ASSER_VERSION": 123
-  },
   "hash": "contenthash",
   "proxy": {
     "/api": {
