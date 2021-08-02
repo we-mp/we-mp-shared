@@ -9,7 +9,7 @@ const isDev = process.env.NODE_ENV === 'development';
 const isUseDevUrl = true;
 const version = '20210801001';
 
-const baseUrl = '';
+const baseUrl = 'https://dev-static.isairdrop.top';
 
 const apps = [
   {
