@@ -37,7 +37,7 @@
   },
   "scripts": {
     "start": "icejs start",
-    "build": "cross-env APP_VERSION=${APP_VERSION} APP_ENV=${APP_ENV} icejs build",
+    "build": "echo $APP_VERSION && echo ${APP_VERSION} &&  cross-env APP_VERSION=${APP_VERSION} APP_ENV=${APP_ENV} icejs build",
     "lint": "npm run eslint && npm run stylelint",
     "eslint": "eslint --cache --ext .js,.jsx,.ts,.tsx ./",
     "eslint:fix": "npm run eslint -- --fix",
