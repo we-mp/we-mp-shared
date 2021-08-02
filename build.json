@@ -17,5 +17,8 @@
   ],
   "sassLoaderOptions": {
     "additionalData": "@import '~@/subtree/shared/src/assets/css/com.scss';"
+  },
+  "define": {
+    "ASSER_VERSION": "0.1.0"
   }
 }
