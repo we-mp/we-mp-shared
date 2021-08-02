@@ -10,7 +10,7 @@ const isUseDevUrl = true;
 const version = process.env.ASSER_VERSION || '20210801002';
 
 const baseUrl =
-  process.env.APP_ENV === 'development' ? 'https://dev-static.isairdrop.top' : 'https://open-static.isairdrop.top';
+  process.env.CDN_ENV === 'development' ? 'https://dev-static.isairdrop.top' : 'https://open-static.isairdrop.top';
 
 const apps = [
   {

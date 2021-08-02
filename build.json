@@ -1,4 +1,7 @@
 {
+  "define": {
+    "process.env.ASSER_VERSION": 123
+  },
   "hash": "contenthash",
   "proxy": {
     "/api": {
@@ -17,8 +20,5 @@
   ],
   "sassLoaderOptions": {
     "additionalData": "@import '~@/subtree/shared/src/assets/css/com.scss';"
-  },
-  "define": {
-    "ASSER_VERSION": "0.1.0"
   }
 }
