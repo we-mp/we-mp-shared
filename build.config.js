@@ -10,7 +10,8 @@ module.exports = {
       target: 'https://dev.isairdrop.top',
     },
   },
-  publicPath: 'https://dev-static.isairdrop.top',
+  publicPath:
+    process.env.CDN_ENV === 'development' ? 'https://dev-static.isairdrop.top' : 'https://open-static.isairdrop.top',
   plugins: [
     [
       'build-plugin-icestark',
