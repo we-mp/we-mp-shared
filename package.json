@@ -37,7 +37,7 @@
   },
   "scripts": {
     "start": "cross-env ASSER_VERSION=$ASSER_VERSION CDN_ENV=${CDN_ENV} icejs start --config ./build.config.js",
-    "build": "echo $APP_VERSION && echo ${APP_VERSION} &&  cross-env APP_VERSION=20210802003 APP_ENV=${APP_ENV} icejs build",
+    "build": "cross-env ASSER_VERSION=$ASSER_VERSION CDN_ENV=${CDN_ENV} icejs build --config ./build.config.js",
     "lint": "npm run eslint && npm run stylelint",
     "eslint": "eslint --cache --ext .js,.jsx,.ts,.tsx ./",
     "eslint:fix": "npm run eslint -- --fix",
