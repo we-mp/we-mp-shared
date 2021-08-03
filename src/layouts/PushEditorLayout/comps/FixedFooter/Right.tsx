@@ -42,6 +42,7 @@ export default ({
   function goEdit() {
     setQuery(
       {
+        ...query,
         mode: 'edit',
       },
       {
@@ -74,6 +75,7 @@ export default ({
 
     setQuery(
       {
+        ...query,
         mode: 'preview',
       },
       {
