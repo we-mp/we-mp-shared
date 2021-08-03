@@ -5,7 +5,7 @@ import {
   IMessageIntervalItem,
   TimeToTypeObj,
   TimeType,
-} from '@/models/Subscribe';
+} from '../models/Subscribe';
 import { IMiniProgramCheckResult } from '@/subtree/shared/src/models/MiniProgram';
 import { Wechat } from 'wechat-mp-specs/typings/message';
 
