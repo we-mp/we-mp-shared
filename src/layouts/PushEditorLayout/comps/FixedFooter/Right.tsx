@@ -39,17 +39,16 @@ export default ({
 
   const editInfo = PushPlanModel.getPlanEditInfo({ status: planStatus });
 
-  function goEdit() {
+  const goEdit = usePersistFn(() => {
     setQuery(
       {
-        ...query,
         mode: 'edit',
       },
       {
         navigateMode: 'replace',
       },
     );
-  }
+  });
 
   function handleEdit() {
     const { title, content } = editInfo;
@@ -67,7 +66,7 @@ export default ({
     });
   }
 
-  function handleQuitEdit() {
+  const handleQuitEdit = usePersistFn(() => {
     if (history.location.pathname === '/plan/create') {
       history.go(-1);
       return;
@@ -75,14 +74,13 @@ export default ({
 
     setQuery(
       {
-        ...query,
         mode: 'preview',
       },
       {
         navigateMode: 'replace',
       },
     );
-  }
+  });
 
   const handleSplitButtonTap = usePersistFn((key: string) => {
     switch (key) {
