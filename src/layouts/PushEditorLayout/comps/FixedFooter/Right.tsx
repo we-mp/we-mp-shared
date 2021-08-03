@@ -1,25 +1,26 @@
 import React, { useEffect } from 'react';
 import { useHistory } from 'ice';
 import { usePersistFn, useSearchQuery } from 'cool-hooks';
-import { Button, SplitButton, Divider } from '@cool/cool-ui';
+import { Button, SplitButton, Divider, Dialog } from '@cool/cool-ui';
 
 import usePreview from './usePreview';
 import { IAddPushPlanBody } from '@/subtree/shared/src/models/PushPlan';
+import PushPlanModel, { IPushPlanItem } from '@/subtree/shared/src/models/PushPlanNew';
 
 const { Item } = SplitButton;
 
 export default ({
   isEditing,
-  editable,
-  onSave,
   officialAccountId,
   postState,
+  planStatus,
+  onSave,
   onPreview,
 }: {
   isEditing: boolean;
-  editable: boolean;
   officialAccountId: number;
   postState: IAddPushPlanBody;
+  planStatus: IPushPlanItem['status'];
   onSave: () => void;
   onPreview: (callback: () => void) => void;
 }) => {
@@ -36,7 +37,9 @@ export default ({
     initScanStatus,
   } = usePreview();
 
-  function handleEdit() {
+  const editInfo = PushPlanModel.getPlanEditInfo({ status: planStatus });
+
+  function goEdit() {
     setQuery(
       {
         mode: 'edit',
@@ -45,6 +48,22 @@ export default ({
         navigateMode: 'replace',
       },
     );
+  }
+
+  function handleEdit() {
+    const { title, content } = editInfo;
+    if (!title && !content) {
+      goEdit();
+      return;
+    }
+
+    Dialog.confirm({
+      title,
+      content,
+      onOk: () => {
+        goEdit();
+      },
+    });
   }
 
   function handleQuitEdit() {
@@ -125,7 +144,7 @@ export default ({
         </>
       ) : (
         <>
-          <Button className="ml2n" size="large" onClick={handleEdit} disabled={!editable}>
+          <Button className="ml2n" size="large" onClick={handleEdit} disabled={editInfo.disabled}>
             编 辑
           </Button>
         </>
