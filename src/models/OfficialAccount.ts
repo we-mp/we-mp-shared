@@ -62,6 +62,7 @@ export interface IOfficeAccountItem {
   activityFansNum: number;
   fansNum: number;
   interactionRate: number;
+  keywordSwitch: boolean;
 }
 
 /** 公众号列表 */

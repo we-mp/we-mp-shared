@@ -4,21 +4,21 @@ import React, { PropsWithChildren } from 'react';
 import Right from './Right';
 
 import styles from './index.module.scss';
-import { IAddPushPlanBody } from '@/subtree/shared/src/models/PushPlan';
+import { IAddPushPlanBody, IPushPlanItem } from '@/subtree/shared/src/models/PushPlan';
 
 export default ({
   isEditing,
   children,
-  editable,
   previewOfficialAccountId,
   postState,
+  planStatus,
   onSave,
   onPreview,
 }: PropsWithChildren<{
   isEditing: boolean;
-  editable: boolean;
   previewOfficialAccountId: number;
   postState: IAddPushPlanBody;
+  planStatus: IPushPlanItem['status'];
   onSave: () => void;
   onPreview: (callback: () => void) => void;
 }>) => {
@@ -28,9 +28,9 @@ export default ({
 
       <Right
         isEditing={isEditing}
-        editable={editable}
         officialAccountId={previewOfficialAccountId}
         postState={postState}
+        planStatus={planStatus}
         onSave={onSave}
         onPreview={onPreview}
       />

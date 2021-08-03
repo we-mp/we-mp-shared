@@ -3,5 +3,6 @@ export interface IUserInfo {
   headImgUrl: string;
   nickname: string;
   isAdmin: boolean;
+  isAdminMode: boolean;
   experienceFunctions: string[];
 }

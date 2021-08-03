@@ -69,7 +69,7 @@ export default ({
       default:
         break;
     }
-  }, [rangeDateMode]);
+  }, [containToday, rangeDateMode]);
 
   useEffect(() => {
     onChange?.(rangeDate);
