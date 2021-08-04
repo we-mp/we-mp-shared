@@ -37,7 +37,7 @@ const PushPlanTableController = ({
   });
 
   return (
-    <div>
+    <div style={{ display: 'flex', flexWrap: 'nowrap', alignItems: 'center' }}>
       <Balloon.Tooltip
         className="next-tooltip-black"
         align="t"
@@ -68,27 +68,6 @@ const PushPlanTableController = ({
           <Button
             type="primary"
             style={{ fontWeight: 'normal' }}
-            text
-            onClick={() => {
-              history.push(`/plan/create?copy_id=${id}`);
-            }}
-          >
-            复制
-          </Button>
-        }
-      >
-        复制计划
-      </Balloon.Tooltip>
-
-      <Divider direction="ver" />
-
-      <Balloon.Tooltip
-        className="next-tooltip-black"
-        align="t"
-        trigger={
-          <Button
-            type="primary"
-            style={{ fontWeight: 'normal' }}
             disabled={editInfo.disabled}
             text
             onClick={() => {
@@ -103,6 +82,27 @@ const PushPlanTableController = ({
         }
       >
         {editInfo.message}
+      </Balloon.Tooltip>
+
+      <Divider direction="ver" />
+
+      <Balloon.Tooltip
+        className="next-tooltip-black"
+        align="t"
+        trigger={
+          <Button
+            type="primary"
+            style={{ fontWeight: 'normal' }}
+            text
+            onClick={() => {
+              history.push(`/plan/create?copy_id=${id}`);
+            }}
+          >
+            复制
+          </Button>
+        }
+      >
+        复制计划
       </Balloon.Tooltip>
 
       <Divider direction="ver" />
