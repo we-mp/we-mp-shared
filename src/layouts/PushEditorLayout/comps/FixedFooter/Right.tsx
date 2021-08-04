@@ -25,10 +25,15 @@ export default ({
   onPreview: (callback: () => void) => void;
 }) => {
   const history = useHistory();
-  const [query, setQuery] = useSearchQuery({
-    type: 'plan',
-    mode: 'preview',
-  });
+  const [query, setQuery] = useSearchQuery(
+    {
+      type: 'plan',
+      mode: 'preview',
+    },
+    {
+      navigateMode: 'replace',
+    },
+  );
   const {
     placeholder: PreviewPlaceholder,
     LinkMiniPopPlaceholder,
@@ -39,16 +44,11 @@ export default ({
 
   const editInfo = PushPlanModel.getPlanEditInfo({ status: planStatus });
 
-  const goEdit = usePersistFn(() => {
-    setQuery(
-      {
-        mode: 'edit',
-      },
-      {
-        navigateMode: 'replace',
-      },
-    );
-  });
+  function goEdit() {
+    setQuery({
+      mode: 'edit',
+    });
+  }
 
   function handleEdit() {
     const { title, content } = editInfo;
@@ -66,21 +66,16 @@ export default ({
     });
   }
 
-  const handleQuitEdit = usePersistFn(() => {
+  function handleQuitEdit() {
     if (history.location.pathname === '/plan/create') {
       history.go(-1);
       return;
     }
 
-    setQuery(
-      {
-        mode: 'preview',
-      },
-      {
-        navigateMode: 'replace',
-      },
-    );
-  });
+    setQuery({
+      mode: 'preview',
+    });
+  }
 
   const handleSplitButtonTap = usePersistFn((key: string) => {
     switch (key) {
