@@ -3,11 +3,11 @@ import {
   IGetReplyFollowLastOfiicialAccountsActivedTime,
   IGetReplyFollowSettingRes,
   IMessageIntervalItem,
-  TimeToTypeObj,
   TimeType,
 } from '../models/Subscribe';
 import { IMiniProgramCheckResult } from '@/subtree/shared/src/models/MiniProgram';
 import { Wechat } from 'wechat-mp-specs/typings/message';
+import { getDelayMessageList } from '../libs/messageInterval';
 
 export default class {
   async getList(id: number) {
@@ -46,26 +46,7 @@ export default class {
       },
     ];
     if (isInterval) {
-      const tempList: IGetReplyFollowSettingRes['delayReplyList'] = [];
-      intervalList.forEach((item, index) => {
-        if (item.value <= 0 && tempList.length > 0) {
-          tempList[tempList.length - 1].replyList = tempList[tempList.length - 1].replyList.concat(replyList[index]);
-        } else {
-          const preExecTime = intervalList.reduce((execTime, currentValue, currentIndex) => {
-            if (currentIndex >= index) {
-              return execTime;
-            } else {
-              return execTime + currentValue.type * currentValue.value;
-            }
-          }, 0);
-          tempList.push({
-            execTime: item.value * item.type + preExecTime,
-            replyList: [replyList[index]],
-            unit: TimeToTypeObj[item.type],
-          });
-        }
-      });
-      messageList = tempList;
+      messageList = getDelayMessageList(replyList, intervalList);
     }
 
     const res = await request.post('/api/subscription/insert', {
