@@ -1,13 +1,15 @@
+/* eslint-disable @typescript-eslint/indent */
 import request from '@/libs/request';
 import {
   IGetReplyKeywordsPlan,
   IGetReplyKeywordsPlanListRes,
+  IKeywordDetailPostObj,
   IReplyKeywordsPlanSyncRepeat,
 } from '@/subtree/shared/src/models/keyword';
 import { Wechat } from 'wechat-mp-specs/typings/message';
-import { getDelayMessageList, getMessageList } from '../libs/messageInterval';
+import { getDelayMessageList, getIntervalList, getIntervalType, getMessageList } from '../libs/messageInterval';
+import { EMessageIntervalType, TimeToSeconds, TimeType } from '../models/MessageInterval';
 import { IMiniProgramCheckResult } from '../models/MiniProgram';
-import { IMessageIntervalItem, TimeType } from '../models/Subscribe';
 
 export default class {
   async getPlanList(id: number, page: number, pageSize: number) {
@@ -29,15 +31,26 @@ export default class {
     return res.data;
   }
 
-  async getPlanDetail(id: number) {
-    const res = await request.get<IResponse<IGetReplyKeywordsPlan>>(`/api/keyword/get/${id}`);
-    return res.data;
-  }
-
-  async getPlanReplyList(id: number): Promise<Wechat.Message.IMessageItem[]> {
-    const res = await request.get<IResponse<IGetReplyKeywordsPlan>>(`/api/keyword/get/${id}`);
-    const { replyList, delayReplyList } = res.data.data;
-    return replyList.length > 0 ? replyList : getMessageList(delayReplyList);
+  async getPlanDetail(planId: number): Promise<IKeywordDetailPostObj> {
+    const res = await request.get<IResponse<IGetReplyKeywordsPlan>>(`/api/keyword/get/${planId}`);
+    const { id, name, unTagIds, tagIds, state, keywordList, replyList, delayReplyList } = res.data.data;
+    return {
+      id,
+      name,
+      unTagIds,
+      tagIds,
+      state,
+      keywordList,
+      replyList: replyList.length > 0 ? replyList : getMessageList(delayReplyList),
+      intervalList: replyList.length
+        ? replyList.map((item, index) => ({
+            value: 0,
+            type: TimeToSeconds.SECOND,
+            id: index,
+          }))
+        : getIntervalList(delayReplyList),
+      intervalType: replyList.length ? EMessageIntervalType.ALL : getIntervalType(delayReplyList),
+    };
   }
 
   async checkMessage(officialIds: number[], messageList: Wechat.Message.IMessageItem[]) {
@@ -48,13 +61,9 @@ export default class {
     return res.data;
   }
 
-  async addNewPlan(
-    plan: IGetReplyKeywordsPlan,
-    id: number,
-    extraOptions: { isInterval?: boolean; intervalList?: IMessageIntervalItem[] } = {},
-  ) {
-    const isInterval = extraOptions.isInterval ?? false;
-    const intervalList = extraOptions.intervalList ?? [];
+  async addNewPlan(plan: IKeywordDetailPostObj, officialId: number) {
+    const isInterval = plan.intervalType === EMessageIntervalType.Interval;
+
     let messageList: IGetReplyKeywordsPlan['delayReplyList'] = [
       {
         execTime: 0,
@@ -64,26 +73,21 @@ export default class {
     ];
 
     if (isInterval) {
-      messageList = getDelayMessageList(plan.replyList, intervalList);
+      messageList = getDelayMessageList(plan.replyList, plan.intervalList);
     }
 
     const res = await request.post('/api/keyword/insert', {
       ...plan,
       replyList: [],
       delayReplyList: messageList,
-      targetOfficialAccountId: Number(id),
+      targetOfficialAccountId: Number(officialId),
     });
 
     return res.data;
   }
 
-  async putPlan(
-    plan: IGetReplyKeywordsPlan,
-    id: number,
-    extraOptions: { isInterval?: boolean; intervalList?: IMessageIntervalItem[] } = {},
-  ) {
-    const isInterval = extraOptions.isInterval ?? false;
-    const intervalList = extraOptions.intervalList ?? [];
+  async putPlan(plan: IKeywordDetailPostObj, id: number) {
+    const isInterval = plan.intervalType === EMessageIntervalType.Interval;
     let messageList: IGetReplyKeywordsPlan['delayReplyList'] = [
       {
         execTime: 0,
@@ -93,7 +97,7 @@ export default class {
     ];
 
     if (isInterval) {
-      messageList = getDelayMessageList(plan.replyList, intervalList);
+      messageList = getDelayMessageList(plan.replyList, plan.intervalList);
     }
 
     const res = await request.put('/api/keyword/update', {
