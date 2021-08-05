@@ -25,9 +25,9 @@ const NavList: INavItem[] = [
     layout: PageLayout,
     child: [
       {
-        name: '数据总览',
+        name: '数据概览',
         path: '/data/overview',
-        desc: '查看公众号粉丝数据',
+        desc: '查看公众号数据概览',
         icon: 'data-overview',
       },
     ],
