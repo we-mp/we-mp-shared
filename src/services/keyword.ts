@@ -5,7 +5,9 @@ import {
   IReplyKeywordsPlanSyncRepeat,
 } from '@/subtree/shared/src/models/keyword';
 import { Wechat } from 'wechat-mp-specs/typings/message';
+import { getDelayMessageList } from '../libs/messageInterval';
 import { IMiniProgramCheckResult } from '../models/MiniProgram';
+import { IMessageIntervalItem, TimeType } from '../models/Subscribe';
 
 export default class {
   async getPlanList(id: number, page: number, pageSize: number) {
@@ -40,18 +42,58 @@ export default class {
     return res.data;
   }
 
-  async addNewPlan(plan: IGetReplyKeywordsPlan, id: number) {
+  async addNewPlan(
+    plan: IGetReplyKeywordsPlan,
+    id: number,
+    extraOptions: { isInterval?: boolean; intervalList?: IMessageIntervalItem[] } = {},
+  ) {
+    const isInterval = extraOptions.isInterval ?? false;
+    const intervalList = extraOptions.intervalList ?? [];
+    let messageList: IGetReplyKeywordsPlan['delayReplyList'] = [
+      {
+        execTime: 0,
+        unit: TimeType.SECOND,
+        replyList: plan.replyList,
+      },
+    ];
+
+    if (isInterval) {
+      messageList = getDelayMessageList(plan.replyList, intervalList);
+    }
+
     const res = await request.post('/api/keyword/insert', {
       ...plan,
+      replyList: [],
+      delayReplyList: messageList,
       targetOfficialAccountId: Number(id),
     });
 
     return res.data;
   }
 
-  async putPlan(plan: IGetReplyKeywordsPlan, id: number) {
+  async putPlan(
+    plan: IGetReplyKeywordsPlan,
+    id: number,
+    extraOptions: { isInterval?: boolean; intervalList?: IMessageIntervalItem[] } = {},
+  ) {
+    const isInterval = extraOptions.isInterval ?? false;
+    const intervalList = extraOptions.intervalList ?? [];
+    let messageList: IGetReplyKeywordsPlan['delayReplyList'] = [
+      {
+        execTime: 0,
+        unit: TimeType.SECOND,
+        replyList: plan.replyList,
+      },
+    ];
+
+    if (isInterval) {
+      messageList = getDelayMessageList(plan.replyList, intervalList);
+    }
+
     const res = await request.put('/api/keyword/update', {
       ...plan,
+      replyList: [],
+      delayReplyList: messageList,
       targetOfficialAccountId: Number(id),
     });
 
