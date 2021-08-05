@@ -1,7 +1,7 @@
-import { IMessageIntervalItem, TimeToSeconds, EMessageIntervalType } from '@/subtree/shared/src/models/Subscribe';
 import { Checkbox, Input } from '@alifd/next';
 import { Select } from '@cool/cool-ui/lib/form';
 import React from 'react';
+import { EMessageIntervalType, IMessageIntervalItem, TimeToSeconds } from '../../models/MessageInterval';
 import styles from './index.module.scss';
 
 function IntervalItem({

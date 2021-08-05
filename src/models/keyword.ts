@@ -1,5 +1,5 @@
 import { Wechat } from 'wechat-mp-specs/typings/message';
-import { TimeType } from './Subscribe';
+import { IDelayMessageItem } from './MessageInterval';
 
 /** 关键词回复计划关键词触发类型 */
 export type IReplyKeywordsPlanKeywordTriggerType =
@@ -56,11 +56,7 @@ export interface IGetReplyKeywordsPlan extends IGetReplyKeywordsPlanListItemBase
   replyList: Wechat.Message.IMessageItem[];
   tagIds: number[];
   unTagIds: number[];
-  delayReplyList: Array<{
-    execTime: number;
-    unit: TimeType;
-    replyList: Wechat.Message.IMessageItem[];
-  }>;
+  delayReplyList: IDelayMessageItem[];
 }
 
 /** 获取关键词回复计划列表响应主体 */

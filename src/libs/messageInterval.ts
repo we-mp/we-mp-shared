@@ -1,14 +1,14 @@
 import { Wechat } from 'wechat-mp-specs/typings/message';
 import {
   EMessageIntervalType,
-  IGetReplyFollowSettingRes,
+  IDelayMessageItem,
   IMessageIntervalItem,
   TimeToSecondObj,
   TimeToSeconds,
   TimeToTypeObj,
-} from '../models/Subscribe';
+} from '../models/MessageInterval';
 
-export function getMessageList(list: IGetReplyFollowSettingRes['delayReplyList']) {
+export function getMessageList(list: IDelayMessageItem[]) {
   let listResult: Wechat.Message.IMessageItem[] = [];
   list.forEach((item) => {
     listResult = listResult.concat(item.replyList);
@@ -17,7 +17,7 @@ export function getMessageList(list: IGetReplyFollowSettingRes['delayReplyList']
 }
 
 export function getDelayMessageList(replyList: Wechat.Message.IMessageItem[], intervalList: IMessageIntervalItem[]) {
-  const tempList: IGetReplyFollowSettingRes['delayReplyList'] = [];
+  const tempList: IDelayMessageItem[] = [];
   intervalList.forEach((item, index) => {
     if (item.value <= 0 && tempList.length > 0) {
       tempList[tempList.length - 1].replyList = tempList[tempList.length - 1].replyList.concat(replyList[index]);
@@ -40,7 +40,7 @@ export function getDelayMessageList(replyList: Wechat.Message.IMessageItem[], in
   return tempList;
 }
 
-export function getIntervalList(list: IGetReplyFollowSettingRes['delayReplyList']) {
+export function getIntervalList(list: IDelayMessageItem[]) {
   const listResult: IMessageIntervalItem[] = [];
   let currentId = 0;
   list.forEach((item) => {
@@ -77,7 +77,7 @@ export function getIntervalList(list: IGetReplyFollowSettingRes['delayReplyList'
   return listResult;
 }
 
-export function getIntervalType(list: IGetReplyFollowSettingRes['delayReplyList']) {
+export function getIntervalType(list: IDelayMessageItem[]) {
   let type: EMessageIntervalType = EMessageIntervalType.ALL;
   for (let i = 0, len = list.length; i < len; i += 1) {
     if (list[i].execTime > 0) {
