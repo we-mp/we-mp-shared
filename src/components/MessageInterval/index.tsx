@@ -5,12 +5,14 @@ import React from 'react';
 import styles from './index.module.scss';
 
 function IntervalItem({
+  timeOptions,
   item,
   index,
   onPutItem,
 }: {
   item: IMessageIntervalItem;
   index: number;
+  timeOptions: Array<{ label: string; value: TimeToSeconds }>;
   onPutItem: (item: IMessageIntervalItem) => void;
 }) {
   return (
@@ -50,9 +52,13 @@ function IntervalItem({
                   });
                 }}
               >
-                {/* <Select.Option value={TimeToSeconds.HOUR}>小时</Select.Option>
-                <Select.Option value={TimeToSeconds.MINUTE}>分钟</Select.Option> */}
-                <Select.Option value={TimeToSeconds.SECOND}>秒</Select.Option>
+                {timeOptions.map((timeItem) => {
+                  return (
+                    <Select.Option key={timeItem.label} value={timeItem.value}>
+                      {timeItem.label}
+                    </Select.Option>
+                  );
+                })}
               </Select>
             }
           />
@@ -65,11 +71,13 @@ function IntervalItem({
 function MessageInterval({
   list,
   type,
+  timeOptions = [{ label: '秒', value: TimeToSeconds.SECOND }],
   onTypeChange,
   onIntervalPutItem,
 }: {
   list: IMessageIntervalItem[];
   type: EMessageIntervalType;
+  timeOptions?: Array<{ label: string; value: TimeToSeconds }>;
   onTypeChange: (value: EMessageIntervalType) => void;
   onIntervalPutItem: (itemIdx: number, item: IMessageIntervalItem) => void;
 }) {
@@ -92,6 +100,7 @@ function MessageInterval({
               key={item.id}
               item={item}
               index={index}
+              timeOptions={timeOptions}
               onPutItem={(intervalItem) => onIntervalPutItem(index, intervalItem)}
             />
           );
