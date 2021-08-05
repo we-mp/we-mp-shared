@@ -5,7 +5,7 @@ import {
   IReplyKeywordsPlanSyncRepeat,
 } from '@/subtree/shared/src/models/keyword';
 import { Wechat } from 'wechat-mp-specs/typings/message';
-import { getDelayMessageList } from '../libs/messageInterval';
+import { getDelayMessageList, getMessageList } from '../libs/messageInterval';
 import { IMiniProgramCheckResult } from '../models/MiniProgram';
 import { IMessageIntervalItem, TimeType } from '../models/Subscribe';
 
@@ -32,6 +32,12 @@ export default class {
   async getPlanDetail(id: number) {
     const res = await request.get<IResponse<IGetReplyKeywordsPlan>>(`/api/keyword/get/${id}`);
     return res.data;
+  }
+
+  async getPlanReplyList(id: number): Promise<Wechat.Message.IMessageItem[]> {
+    const res = await request.get<IResponse<IGetReplyKeywordsPlan>>(`/api/keyword/get/${id}`);
+    const { replyList, delayReplyList } = res.data.data;
+    return replyList.length > 0 ? replyList : getMessageList(delayReplyList);
   }
 
   async checkMessage(officialIds: number[], messageList: Wechat.Message.IMessageItem[]) {
