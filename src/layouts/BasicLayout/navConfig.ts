@@ -60,7 +60,7 @@ const NavList: INavItem[] = [
             name: '默认回复',
             path: '/reply/default',
             desc: '默认回复设置',
-            icon: 'follow',
+            icon: 'default-message',
           },
         ],
       },
