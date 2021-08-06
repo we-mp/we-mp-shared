@@ -154,7 +154,7 @@ export default class OfficialAccountModel {
   static get defaultItem(): IOfficeAccountItem {
     const baseInfo: Omit<IOfficeAccountItem, 'masterInfo'> = {
       id: -1,
-      appID: '',
+      appId: '',
       headImg: '',
       nickname: '',
       serviceTypeInfo: OfficeAccountServiceType.SERVICE,
@@ -163,6 +163,9 @@ export default class OfficialAccountModel {
       haveRelation: false,
       activityFansNum: 0,
       fansNum: 0,
+      qrcodeUrl: '',
+      interactionRate: 0,
+      keywordSwitch: true,
     };
 
     return {

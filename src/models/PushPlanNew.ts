@@ -265,4 +265,44 @@ export default class PushPlanModel {
 
     return pauseInfo;
   }
+
+  static getPlanEditInfo({ status }: { status: EPushPlanStatus }) {
+    const editInfo = {
+      disabled: true,
+      title: '',
+      content: '',
+      message: '编辑计划',
+    };
+
+    switch (status) {
+      case EPushPlanStatus.PLANNING:
+        editInfo.disabled = false;
+        editInfo.title = '计划进行中';
+        editInfo.content = '当前计划正在运行中，是否继续进行修改';
+        break;
+
+      case EPushPlanStatus.PUSHING:
+        editInfo.title = '计划推送中';
+        editInfo.content = '当前计划正在推送中，是否继续进行修改';
+        editInfo.message = '计划正在推送中';
+        break;
+
+      case EPushPlanStatus.SUCCESS:
+        editInfo.message = '计划已经结束';
+        break;
+
+      case EPushPlanStatus.FAIL:
+        editInfo.message = '计划已经结束';
+        break;
+
+      case EPushPlanStatus.PAUSE:
+        editInfo.disabled = false;
+        break;
+
+      default:
+        break;
+    }
+
+    return editInfo;
+  }
 }

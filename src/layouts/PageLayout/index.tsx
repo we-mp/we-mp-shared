@@ -1,18 +1,10 @@
+/* eslint-disable @typescript-eslint/indent */
 import { Breadcrumb, Message, MessageProps, Tab, TabProps } from '@cool/cool-ui';
-import React, { PropsWithChildren, ReactElement } from 'react';
+import React, { CSSProperties, PropsWithChildren, ReactElement } from 'react';
 
 import styles from './index.module.scss';
 
-export default ({
-  right,
-  desc,
-  title,
-  children,
-  tabProps,
-  breadcrumbList,
-  tabHide = false,
-  messageProps,
-}: PropsWithChildren<{
+interface IHeaderProps {
   title?: string | ReactElement;
   desc?: string | ReactElement;
   right?: string | ReactElement;
@@ -20,33 +12,53 @@ export default ({
     link?: string;
     name: string;
   }>;
-  tabProps?: TabProps;
-  tabHide?: boolean;
-  messageProps?: MessageProps;
-}>) => {
-  return (
-    <div className={styles.PageLayout}>
-      <Message visible={false} closeable type="warning" {...messageProps} />
-      <header className={styles.Header}>
-        {breadcrumbList && (
-          <Breadcrumb className={styles.Breadcrumb}>
-            {breadcrumbList.map((item) => (
-              <Breadcrumb.Item key={item.name} link={item.link}>
-                {item.name}
-              </Breadcrumb.Item>
-            ))}
-          </Breadcrumb>
-        )}
+  headerStyle?: CSSProperties;
+}
 
-        <div className={styles.Main}>
-          <div className={styles.MainLeft} />
-          <div className={styles.MainCenter}>
-            <b className={styles.Title}>{title}</b>
-            <div className={styles.CenterDesc}>{desc}</div>
-          </div>
-          <div className={styles.HeaderMainRight}>{right}</div>
+const Header = ({ right, desc, title, breadcrumbList, headerStyle }: IHeaderProps) => {
+  return (
+    <header className={styles.Header} style={headerStyle}>
+      {breadcrumbList && (
+        <Breadcrumb className={styles.Breadcrumb}>
+          {breadcrumbList.map((item) => (
+            <Breadcrumb.Item key={item.name} link={item.link}>
+              {item.name}
+            </Breadcrumb.Item>
+          ))}
+        </Breadcrumb>
+      )}
+
+      <div className={styles.Main}>
+        <div className={styles.MainLeft} />
+        <div className={styles.MainCenter}>
+          <b className={styles.Title}>{title}</b>
+          <div className={styles.CenterDesc}>{desc}</div>
         </div>
-      </header>
+        <div className={styles.HeaderMainRight}>{right}</div>
+      </div>
+    </header>
+  );
+};
+
+const PageLayout = ({
+  children,
+  tabProps,
+  tabHide = false,
+  messageProps,
+  style,
+  ...headerProps
+}: PropsWithChildren<
+  {
+    tabProps?: TabProps;
+    tabHide?: boolean;
+    messageProps?: MessageProps;
+    style?: CSSProperties;
+  } & IHeaderProps
+>) => {
+  return (
+    <div className={styles.PageLayout} style={style}>
+      <Message visible={false} closeable type="warning" {...messageProps} />
+      <Header {...headerProps} />
       {tabHide ? (
         children
       ) : (
@@ -63,3 +75,6 @@ export default ({
     </div>
   );
 };
+
+PageLayout.Header = Header;
+export default PageLayout;
