@@ -53,6 +53,21 @@ export default class {
     };
   }
 
+  async getPlanReplyIntervalSeconds(id: number): Promise<number> {
+    const res = await request.get<IResponse<IGetReplyKeywordsPlan>>(`/api/keyword/get/${id}`);
+    const { replyList, delayReplyList } = res.data.data;
+    const intervalList = getIntervalList(delayReplyList);
+    return replyList.length > 0 ? 0 : intervalList.reduce((total, item) => total + item.type * Number(item.value), 0);
+  }
+
+  async batchGetPlanReplyIntervalSeconds(ids: number[]) {
+    return await Promise.all(
+      ids.map(async (id) => {
+        return await this.getPlanReplyIntervalSeconds(id);
+      }),
+    );
+  }
+
   async checkMessage(officialIds: number[], messageList: Wechat.Message.IMessageItem[]) {
     const res = await request.post<IResponse<IMiniProgramCheckResult>>('/api/mini_program/check_msg', {
       officialIds,
