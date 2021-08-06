@@ -33,7 +33,7 @@ export default class {
 
   async getPlanDetail(planId: number): Promise<IKeywordDetailPostObj> {
     const res = await request.get<IResponse<IGetReplyKeywordsPlan>>(`/api/keyword/get/${planId}`);
-    const { id, name, unTagIds, tagIds, state, keywordList, replyList, delayReplyList } = res.data.data;
+    const { id, name, unTagIds, tagIds, state, keywordList, replyList, delayReplyList = [] } = res.data.data;
     return {
       id,
       name,
@@ -55,13 +55,13 @@ export default class {
 
   async getPlanReplyList(id: number): Promise<Wechat.Message.IMessageItem[]> {
     const res = await request.get<IResponse<IGetReplyKeywordsPlan>>(`/api/keyword/get/${id}`);
-    const { replyList, delayReplyList } = res.data.data;
+    const { replyList, delayReplyList = [] } = res.data.data;
     return replyList.length > 0 ? replyList : getMessageList(delayReplyList);
   }
 
   async getPlanReplyIntervalSeconds(id: number): Promise<number> {
     const res = await request.get<IResponse<IGetReplyKeywordsPlan>>(`/api/keyword/get/${id}`);
-    const { replyList, delayReplyList } = res.data.data;
+    const { replyList, delayReplyList = [] } = res.data.data;
     const intervalList = getIntervalList(delayReplyList);
     return replyList.length > 0 ? 0 : intervalList.reduce((total, item) => total + item.type * Number(item.value), 0);
   }
