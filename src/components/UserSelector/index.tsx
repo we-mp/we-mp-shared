@@ -17,7 +17,7 @@ interface IProps {
 
 const { Radio } = form;
 const adminRequest = axios.create({
-  baseURL: 'http://we-mp-admin.pmlife.work/',
+  baseURL: 'https://we-mp-admin.pmlife.work/',
   // baseURL: 'http://127.0.0.1:7003',
 });
 
