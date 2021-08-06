@@ -8,10 +8,14 @@ import goAuth from '@/subtree/shared/src/libs/goAuth';
 import styles from './Menu.module.scss';
 import tokenHelper from '@/libs/token';
 import UserStore from '@/subtree/shared/src/store/User';
+import { UserSelectorApi } from '@/components/UserSelector';
 
 function handleLoginOut() {
   // STEP: 清除token
   tokenHelper.clearToken();
+
+  // STEP: 清除adminCode
+  window.localStorage.removeItem('adminCode');
 
   // STEP: 提示成功
   Message.success({
@@ -45,19 +49,32 @@ export default () => {
     });
   });
 
+  const handleAdminSwitchAccount = usePersistFn(() => {
+    UserSelectorApi({});
+  });
+
   return (
     <Menu className={styles.MorePopupMenu}>
-      {/* {userState.userInfo.isAdminMode && (
-        <Menu.Item onClick={handleAccessOfficial}>
-          <Icon type="switch" size={14} style={{ marginRight: '12px' }} />
-          <span>切换账号</span>
-        </Menu.Item>
-      )} */}
-
       <Menu.Item onClick={handleAccessOfficial}>
         <Icon type="add" size={14} style={{ marginRight: '12px' }} />
         <span>接入公众号</span>
       </Menu.Item>
+
+      {userState.userInfo.isAdminMode && <Menu.Divider title="超级管理员" />}
+
+      {userState.userInfo.isAdminMode && (
+        <Menu.Item onClick={handleAdminSwitchAccount}>
+          <Icon type="switch" size={14} style={{ marginRight: '12px' }} />
+          <span>切换账号</span>
+        </Menu.Item>
+      )}
+
+      {userState.userInfo.isAdminMode && !userState.userInfo.isAdmin && (
+        <Menu.Item onClick={handleLoginOut}>
+          <Icon type="exit" size={14} style={{ marginRight: '12px' }} />
+          <span>退出管理员模式</span>
+        </Menu.Item>
+      )}
 
       <Menu.Divider />
 
@@ -65,13 +82,6 @@ export default () => {
         <Icon type="exit" size={14} style={{ marginRight: '12px' }} />
         <span>退出登录</span>
       </Menu.Item>
-
-      {/* {userState.userInfo.isAdminMode && !userState.userInfo.isAdmin && (
-        <Menu.Item onClick={handleLoginOut}>
-          <Icon type="exit" size={14} style={{ marginRight: '12px' }} />
-          <span>退出管理员模式</span>
-        </Menu.Item>
-      )} */}
     </Menu>
   );
 };
