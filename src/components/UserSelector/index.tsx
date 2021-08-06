@@ -18,7 +18,7 @@ interface IProps {
 const { Radio } = form;
 const adminRequest = axios.create({
   baseURL: 'https://we-mp-admin.pmlife.work/',
-  // baseURL: 'http://127.0.0.1:7003',
+  // baseURL: 'http://127.0.0.1:7001',
 });
 
 const Title = ({ value, onChange }: { value: string; onChange: (val: string) => void }) => {
@@ -299,7 +299,7 @@ function UserSelector({ onClose }: IProps) {
     try {
       // STEP: 获取debugToken
       const res = await adminRequest.post<IResponse<{ token: string }>>('/api/token/exchange/admin2other', {
-        adminToken: tokenHelper.token,
+        adminToken: window.localStorage.getItem('adminCode'),
         targetId: choseIds[0],
       });
 
