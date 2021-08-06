@@ -13,7 +13,7 @@ import { EMessageIntervalType, IMessageIntervalItem, TimeToSeconds, TimeType } f
 export default class {
   async getList(planId: number): Promise<ISubscribePostObj> {
     const res = await request.get<IResponse<IGetReplyFollowSettingRes>>(`/api/subscription/get_by_official/${planId}`);
-    const { id, enable, switch: open, replyList, delayReplyList } = res.data.data;
+    const { id, enable, switch: open, replyList, delayReplyList = [] } = res.data.data;
 
     return {
       id,
