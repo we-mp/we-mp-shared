@@ -1,5 +1,5 @@
 import { Dialog, Button, DialogProps } from '@cool/cool-ui';
-import React, { PropsWithChildren, ReactElement, useCallback } from 'react';
+import React, { CSSProperties, PropsWithChildren, ReactElement, useCallback } from 'react';
 
 import styles from './index.module.scss';
 
@@ -25,6 +25,7 @@ function SelectorDialog({
   headerRight,
   dialogProps,
   visible = true,
+  selectorStyle,
   onSubmit,
   onCancel,
   afterClose,
@@ -36,6 +37,7 @@ function SelectorDialog({
   footerRight?: ReactElement;
   headerRight?: ReactElement;
   dialogProps?: DialogProps;
+  selectorStyle?: CSSProperties;
   onSubmit?: () => void;
   onCancel?: () => void;
   afterClose?: () => void;
@@ -70,16 +72,21 @@ function SelectorDialog({
       animation={{ in: 'zoomIn', out: 'zoomOut' }}
       {...dialogProps}
     >
-      <div className={styles.Selector} ref={selectorRef}>
-        <div className={styles.Aside}>
-          {asideTop !== undefined ? <div className={styles.AsideTop}>{asideTop}</div> : null}
-          <div className={`${styles.AsideContent} scroll-bar-pretty`}>{aside}</div>
-        </div>
+      <div className={styles.Selector} style={selectorStyle} ref={selectorRef}>
+        {asideTop === undefined && aside === undefined ? null : (
+          <div className={styles.Aside}>
+            {asideTop !== undefined ? <div className={styles.AsideTop}>{asideTop}</div> : null}
+            <div className={`${styles.AsideContent} scroll-bar-pretty`}>{aside}</div>
+          </div>
+        )}
+
         <div className={styles.Container}>
-          <header className={styles.Header}>
-            <b className={styles.HeaderTitle}>{title}</b>
-            {headerRight}
-          </header>
+          {title === undefined && headerRight === undefined ? null : (
+            <header className={styles.Header}>
+              <b className={styles.HeaderTitle}>{title}</b>
+              {headerRight}
+            </header>
+          )}
           <div className={styles.Content}>{children}</div>
         </div>
       </div>
