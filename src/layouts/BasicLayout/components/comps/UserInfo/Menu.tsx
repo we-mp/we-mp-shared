@@ -61,20 +61,20 @@ export default () => {
       </Menu.Item>
 
       {userState.userInfo.isAdminMode && <Menu.Divider title="超级管理员" />}
-
+{/* 
       {userState.userInfo.isAdminMode && (
         <Menu.Item onClick={handleAdminSwitchAccount}>
           <Icon type="switch" size={14} style={{ marginRight: '12px' }} />
           <span>切换账号</span>
         </Menu.Item>
-      )}
+      )} */}
 
-      {userState.userInfo.isAdminMode && !userState.userInfo.isAdmin && (
+      {/* {userState.userInfo.isAdminMode && !userState.userInfo.isAdmin && (
         <Menu.Item onClick={handleLoginOut}>
           <Icon type="exit" size={14} style={{ marginRight: '12px' }} />
           <span>退出管理员模式</span>
         </Menu.Item>
-      )}
+      )} */}
 
       <Menu.Divider />
 
