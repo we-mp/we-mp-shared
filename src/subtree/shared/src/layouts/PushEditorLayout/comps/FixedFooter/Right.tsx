@@ -1,33 +1,39 @@
 import React, { useEffect } from 'react';
 import { useHistory } from 'ice';
 import { usePersistFn, useSearchQuery } from 'cool-hooks';
-import { Button, SplitButton, Divider } from '@cool/cool-ui';
+import { Button, SplitButton, Divider, Dialog } from '@cool/cool-ui';
 
 import usePreview from './usePreview';
 import { IAddPushPlanBody } from '@/subtree/shared/src/models/PushPlan';
+import PushPlanModel, { IPushPlanItem } from '@/subtree/shared/src/models/PushPlanNew';
 
 const { Item } = SplitButton;
 
 export default ({
   isEditing,
-  editable,
-  onSave,
   officialAccountId,
   postState,
+  planStatus,
+  onSave,
   onPreview,
 }: {
   isEditing: boolean;
-  editable: boolean;
   officialAccountId: number;
   postState: IAddPushPlanBody;
+  planStatus: IPushPlanItem['status'];
   onSave: () => void;
   onPreview: (callback: () => void) => void;
 }) => {
   const history = useHistory();
-  const [query, setQuery] = useSearchQuery({
-    type: 'plan',
-    mode: 'preview',
-  });
+  const [query, setQuery] = useSearchQuery(
+    {
+      type: 'plan',
+      mode: 'preview',
+    },
+    {
+      navigateMode: 'replace',
+    },
+  );
   const {
     placeholder: PreviewPlaceholder,
     LinkMiniPopPlaceholder,
@@ -36,15 +42,28 @@ export default ({
     initScanStatus,
   } = usePreview();
 
+  const editInfo = PushPlanModel.getPlanEditInfo({ status: planStatus });
+
+  function goEdit() {
+    setQuery({
+      mode: 'edit',
+    });
+  }
+
   function handleEdit() {
-    setQuery(
-      {
-        mode: 'edit',
+    const { title, content } = editInfo;
+    if (!title && !content) {
+      goEdit();
+      return;
+    }
+
+    Dialog.confirm({
+      title,
+      content,
+      onOk: () => {
+        goEdit();
       },
-      {
-        navigateMode: 'replace',
-      },
-    );
+    });
   }
 
   function handleQuitEdit() {
@@ -53,14 +72,9 @@ export default ({
       return;
     }
 
-    setQuery(
-      {
-        mode: 'preview',
-      },
-      {
-        navigateMode: 'replace',
-      },
-    );
+    setQuery({
+      mode: 'preview',
+    });
   }
 
   const handleSplitButtonTap = usePersistFn((key: string) => {
@@ -125,7 +139,7 @@ export default ({
         </>
       ) : (
         <>
-          <Button className="ml2n" size="large" onClick={handleEdit} disabled={!editable}>
+          <Button className="ml2n" size="large" onClick={handleEdit} disabled={editInfo.disabled}>
             编 辑
           </Button>
         </>

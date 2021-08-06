@@ -257,6 +257,16 @@
   }
 }
 
+.next-table-theme-2 {
+  @extend .next-table-theme-1;
+
+  background: #fff;
+
+  .next-table-wrapper-footer {
+    background: #f8f7fb;
+  }
+}
+
 .next-table-wrapper-header {
   display: flex;
   align-items: center;
@@ -521,12 +531,24 @@
 
 // Icon
 @font-face {
-  font-family: 'next';  /* Project id 2413764 */
-  src: url('//at.alicdn.com/t/font_2413764_vr11dgutexg.woff2?t=1626062366553') format('woff2'),
-       url('//at.alicdn.com/t/font_2413764_vr11dgutexg.woff?t=1626062366553') format('woff'),
-       url('//at.alicdn.com/t/font_2413764_vr11dgutexg.ttf?t=1626062366553') format('truetype');
+  font-family: 'next'; /* Project id 2413764 */
+  src: url('//at.alicdn.com/t/font_2413764_so64wn0tuqf.woff2?t=1627977231190') format('woff2'),
+    url('//at.alicdn.com/t/font_2413764_so64wn0tuqf.woff?t=1627977231190') format('woff'),
+    url('//at.alicdn.com/t/font_2413764_so64wn0tuqf.ttf?t=1627977231190') format('truetype');
+}
+.next-icon-trend-upgrade {
+  &:before {
+    font-family: 'next';
+    content: '\e601';
+  }
 }
 
+.next-icon-sort {
+  &:before {
+    font-family: 'next';
+    content: '\e6b5';
+  }
+}
 
 .next-icon-manage {
   &:before {
@@ -534,7 +556,6 @@
     content: '\e62b';
   }
 }
-
 
 .next-icon-timing {
   &:before {

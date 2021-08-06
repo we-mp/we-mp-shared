@@ -1,5 +1,6 @@
 import { Button } from '@cool/cool-ui';
 import { Input, Radio, Select } from '@cool/cool-ui/lib/form';
+import { useDebounceFn } from 'cool-hooks';
 import React from 'react';
 import { IOfficialAccountCommonMiniProgramItem } from '../../models/OfficialAccount';
 
@@ -40,6 +41,15 @@ function SubscribeLink({
   onUrlChange?: (url: string) => void;
   onSetRedLink?: () => void;
 }) {
+  const { run: handleInputAppid } = useDebounceFn(
+    (inputAppid: string) => {
+      onAppidChange?.(inputAppid);
+    },
+    {
+      wait: 500,
+    },
+  );
+
   return (
     <>
       <Radio.Group
@@ -66,6 +76,14 @@ function SubscribeLink({
               value: item.appid,
             }))}
             placeholder="请选择小程序appId"
+            menuProps={{
+              footer: (
+                <div className="pl3n mt1n" style={{ borderTop: '1px solid #e9e7eb', opacity: 0.5 }}>
+                  仅展示已关联的小程序
+                </div>
+              ),
+            }}
+            onSearch={handleInputAppid}
             onChange={onAppidChange}
           />
 

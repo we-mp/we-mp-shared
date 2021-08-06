@@ -42,13 +42,13 @@ const Provider = ({ children }: PropsWithChildren<{}>) => {
         setState((draft) => {
           draft.userInfo = res.data;
 
-          if (res.data.isAdmin) {
-            // STEP: 储存adminCode
-            window.localStorage.setItem('adminCode', tokenHelper.token);
+          //          if (res.data.isAdmin) {
+          // STEP: 获取adminCode
+          window.localStorage.setItem('adminCode', tokenHelper.token);
 
-            // STEP: 标记为管理员模式
-            draft.userInfo.isAdminMode = true;
-          }
+          // STEP: 标记为管理员模式
+          draft.userInfo.isAdminMode = true;
+          // }
         });
       } catch (err) {
         catchAndShowError(err);
