@@ -21,6 +21,15 @@ const adminRequest = axios.create({
   // baseURL: 'http://127.0.0.1:7001',
 });
 
+adminRequest.interceptors.request.use((draft) => {
+  // STEP: 获取token
+  draft.headers = {
+    ...draft.headers,
+    Authorization: draft.headers.Authorization ?? `Bearer ${window.localStorage.getItem('adminCode')}`,
+  };
+  return draft;
+});
+
 const Title = ({ value, onChange }: { value: string; onChange: (val: string) => void }) => {
   return (
     <div className="flex flex-y-center">
@@ -43,16 +52,20 @@ const Account = ({ title, setChoseIds }: { title: ReactNode; setChoseIds: (val: 
 
   const loadList = usePersistFn(
     async ({ page = 0, searchInfos: currentSearchInfos }: { page?: number; searchInfos?: { name?: string } } = {}) => {
-      const res = await adminRequest.get<
-        IResponse<IPage<{ id: string; name: string; avatar: string; officialsNum: number; fansNum: number }>>
-      >('/api/user/list', {
-        params: {
-          page,
-          page_size: 5,
-          search_infos: currentSearchInfos,
-        },
-      });
-      setListInfo(res.data.data);
+      try {
+        const res = await adminRequest.get<
+          IResponse<IPage<{ id: string; name: string; avatar: string; officialsNum: number; fansNum: number }>>
+        >('/api/user/list', {
+          params: {
+            page,
+            page_size: 5,
+            search_infos: currentSearchInfos,
+          },
+        });
+        setListInfo(res.data.data);
+      } catch (err) {
+        catchAndShowError(err);
+      }
     },
   );
 
@@ -161,28 +174,32 @@ const Official = ({ title, setChoseIds }: { title: ReactNode; setChoseIds: (val:
 
   const loadList = usePersistFn(
     async ({ page = 0, searchInfos: currentSearchInfos }: { page?: number; searchInfos?: { name?: string } } = {}) => {
-      const res = await adminRequest.get<
-        IResponse<
-          IPage<{
-            id: string;
-            name: string;
-            avatar: string;
-            fansNum: number;
-            owner: {
+      try {
+        const res = await adminRequest.get<
+          IResponse<
+            IPage<{
               id: string;
               name: string;
               avatar: string;
-            };
-          }>
-        >
-      >('/api/official/list', {
-        params: {
-          page,
-          page_size: 5,
-          search_infos: currentSearchInfos,
-        },
-      });
-      setListInfo(res.data.data);
+              fansNum: number;
+              owner: {
+                id: string;
+                name: string;
+                avatar: string;
+              };
+            }>
+          >
+        >('/api/official/list', {
+          params: {
+            page,
+            page_size: 5,
+            search_infos: currentSearchInfos,
+          },
+        });
+        setListInfo(res.data.data);
+      } catch (err) {
+        catchAndShowError(err);
+      }
     },
   );
 
@@ -299,7 +316,6 @@ function UserSelector({ onClose }: IProps) {
     try {
       // STEP: 获取debugToken
       const res = await adminRequest.post<IResponse<{ token: string }>>('/api/token/exchange/admin2other', {
-        adminToken: window.localStorage.getItem('adminCode'),
         targetId: choseIds[0],
       });
 

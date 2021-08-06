@@ -30,6 +30,23 @@ function handleLoginOut() {
   }, 1200);
 }
 
+function handleLoginOutAdmin() {
+  // STEP: 清除adminCode
+  window.localStorage.removeItem('adminCode');
+
+  // STEP: 提示成功
+  Message.success({
+    title: '退出管理员模式成功',
+    className: 'message-filled',
+    duration: 1200,
+  });
+
+  // STEP: 刷新页面
+  setTimeout(() => {
+    window.location.reload();
+  }, 1200);
+}
+
 export default () => {
   const userState = UserStore.useState();
 
@@ -70,7 +87,7 @@ export default () => {
       )}
 
       {userState.userInfo.isAdminMode && !userState.userInfo.isAdmin && (
-        <Menu.Item onClick={handleLoginOut}>
+        <Menu.Item onClick={handleLoginOutAdmin}>
           <Icon type="exit" size={14} style={{ marginRight: '12px' }} />
           <span>退出管理员模式</span>
         </Menu.Item>
