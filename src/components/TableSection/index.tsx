@@ -1,5 +1,5 @@
 import { Pagination, PaginationProps, Table, TableProps } from '@cool/cool-ui';
-import React, { PropsWithChildren } from 'react';
+import React, { CSSProperties, PropsWithChildren, ReactNode } from 'react';
 
 function TableSection({
   title,
@@ -7,16 +7,21 @@ function TableSection({
   tableProps,
   paginationProps,
   tableTheme = 1,
+  style,
+  headerRight,
 }: PropsWithChildren<{
-  title: string;
+  title: string | ReactNode;
   paginationProps?: PaginationProps;
   tableProps: TableProps;
   tableTheme?: 1 | 2;
+  style?: CSSProperties;
+  headerRight?: ReactNode;
 }>) {
   return (
-    <div className={`next-table-theme-${tableTheme}`}>
+    <div className={`next-table-theme-${tableTheme}`} style={style}>
       <header className="next-table-wrapper-header">
         <b className="next-table-wrapper-header-title">{title}</b>
+        <div>{headerRight}</div>
       </header>
       <Table {...tableProps}>{children}</Table>
 
