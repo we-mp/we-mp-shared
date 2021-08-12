@@ -478,6 +478,15 @@
   }
 }
 
+.next-tabs-no-scroll {
+  & .next-tabs-nav-scroll {
+    scrollbar-width: none;
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+}
+
 .next-tabs-pretty {
   & > .next-tabs-bar .next-tabs-nav-container .next-tabs-tab {
     color: $color-text1-6;
