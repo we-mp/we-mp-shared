@@ -70,6 +70,13 @@ export default () => {
     UserSelectorApi({});
   });
 
+  const handleMemberSetting = usePersistFn(() => {
+    event.emit('appHistory', {
+      method: 'push',
+      path: '/child_account/list',
+    });
+  });
+
   return (
     <Menu className={styles.MorePopupMenu}>
       <Menu.Item onClick={handleAccessOfficial}>
@@ -92,6 +99,13 @@ export default () => {
           <span>退出管理员模式</span>
         </Menu.Item>
       )}
+
+      <Menu.Divider />
+
+      <Menu.Item onClick={handleMemberSetting}>
+        <Icon type="account" size={14} style={{ marginRight: '12px' }} />
+        <span>成员管理</span>
+      </Menu.Item>
 
       <Menu.Divider />
 

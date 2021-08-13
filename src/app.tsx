@@ -176,6 +176,18 @@ const apps = [
           `${baseUrl}/we_mp_channel_qrcode/css/index.css?ver=${version}`,
         ],
   },
+  {
+    path: '/child_account/list',
+    title: '成员管理',
+    sandbox: true,
+    umd: true,
+    url: isDev
+      ? ['http://localhost:3053/js/index.js', 'http://localhost:3053/css/index.css']
+      : [
+          `${baseUrl}/we_mp_child_account_list/js/index.js?ver=${version}`,
+          `${baseUrl}/we_mp_child_account_list/css/index.css?ver=${version}`,
+        ],
+  },
 ];
 
 const appConfig: IAppConfig = {
