@@ -8,6 +8,7 @@ export interface INavItem {
   name: string;
   path: string;
   desc: string;
+  key: string;
   layout?: ComponentType<any>;
   nav?: {
     visible?: boolean;
@@ -18,6 +19,7 @@ export interface INavItem {
 
 const NavList: INavItem[] = [
   {
+    key: 'dataCenter',
     name: '数据中心',
     path: '/data/overview',
     desc: '',
@@ -25,6 +27,7 @@ const NavList: INavItem[] = [
     layout: PageLayout,
     child: [
       {
+        key: 'dataCenter/dataOverview',
         name: '数据概览',
         path: '/data/overview',
         desc: '查看公众号数据概览',
@@ -33,6 +36,7 @@ const NavList: INavItem[] = [
     ],
   },
   {
+    key: 'officialSetting',
     name: '公众号设置',
     path: '/reply/keyword',
     desc: '',
@@ -40,23 +44,27 @@ const NavList: INavItem[] = [
     layout: OfficialAccountHelperLayout,
     child: [
       {
+        key: 'officialSetting/messageReply',
         name: '自动回复',
         path: '/reply/keyword',
         desc: '',
         child: [
           {
+            key: 'officialSetting/messageReply/keywordReply',
             name: '关键词回复',
             path: '/reply/keyword',
             desc: '关键词回复设置',
             icon: 'keyword',
           },
           {
+            key: 'officialSetting/messageReply/subscribeReply',
             name: '关注回复',
             path: '/reply/subscribe',
             desc: '关注回复设置',
             icon: 'follow',
           },
           {
+            key: 'officialSetting/messageReply/defaultReply',
             name: '默认回复',
             path: '/reply/default',
             desc: '默认回复设置',
@@ -65,11 +73,13 @@ const NavList: INavItem[] = [
         ],
       },
       {
+        key: 'officialSetting/customMenu',
         name: '自定义菜单',
         path: '/menu/setting',
         desc: '',
         child: [
           {
+            key: 'officialSetting/customMenu/customMenuSetting',
             name: '配置自定义菜单',
             path: '/menu/setting',
             desc: '支持丰富的触发效果',
@@ -80,6 +90,7 @@ const NavList: INavItem[] = [
     ],
   },
   {
+    key: 'fansCenter',
     name: '粉丝运营',
     path: '/fans/list',
     desc: '',
@@ -87,17 +98,20 @@ const NavList: INavItem[] = [
     layout: OfficialAccountHelperLayout,
     child: [
       {
+        key: 'fansCenter/fansSetting',
         name: '粉丝管理',
         path: '/tags/list',
         desc: '',
         child: [
           {
+            key: 'fansCenter/fansSetting/fansList',
             name: '粉丝列表',
             path: '/fans/list',
             desc: '查找粉丝和打标签',
             icon: 'fan',
           },
           {
+            key: 'fansCenter/fansSetting/tagList',
             name: '标签管理',
             path: '/tags/list',
             desc: '管理粉丝标签',
@@ -106,11 +120,13 @@ const NavList: INavItem[] = [
         ],
       },
       {
+        key: 'fansCenter/fansActivity',
         name: '粉丝营销',
         path: '/qrcode/channel',
         desc: '',
         child: [
           {
+            key: 'fansCenter/fansActivity/channelQRCode',
             name: '渠道二维码',
             path: '/qrcode/channel',
             desc: '管理渠道二维码',
@@ -119,11 +135,13 @@ const NavList: INavItem[] = [
         ],
       },
       {
+        key: 'fansCenter/fansRelation',
         name: '粉丝维系',
         path: '/qrcode/channel',
         desc: '',
         child: [
           {
+            key: 'fansCenter/fansRelation/fansMessage',
             name: '粉丝消息',
             path: '/fans/message',
             desc: '与粉丝进行互动',
@@ -134,6 +152,7 @@ const NavList: INavItem[] = [
     ],
   },
   {
+    key: 'messagePush',
     name: '消息推送',
     path: '/message_push/push',
     desc: '',
@@ -141,18 +160,21 @@ const NavList: INavItem[] = [
     layout: PageLayout,
     child: [
       {
+        key: 'messagePush/push',
         name: '智能推送',
         path: '/message_push/push',
         desc: '不限次数及推送内容',
         icon: 'ai',
       },
       {
+        key: 'messagePush/massPush',
         name: '群发推送',
         path: '/message_push/mass',
         desc: '微信默认推送方式',
         icon: 'push',
       },
       {
+        key: 'messagePush/subscribePush',
         name: '订阅推送',
         path: '/message_push/subscribe',
         desc: '微信默认推送方式',
@@ -161,6 +183,7 @@ const NavList: INavItem[] = [
     ],
   },
   {
+    key: 'applicationCenter',
     name: '应用中心',
     desc: '',
     path: '/application/list',
@@ -168,6 +191,7 @@ const NavList: INavItem[] = [
     layout: PageLayout,
     child: [
       {
+        key: 'applicationCenter/applicationList',
         name: '应用市场',
         path: '/application/list',
         desc: '满足多样运营活动需求',
@@ -176,6 +200,7 @@ const NavList: INavItem[] = [
     ],
   },
   {
+    key: 'systemSetting',
     name: '系统管理',
     desc: '',
     icon: 'material',
@@ -183,6 +208,7 @@ const NavList: INavItem[] = [
     layout: PageLayout,
     child: [
       {
+        key: 'systemSetting/officialManage',
         name: '公众号管理',
         path: '/official_account/list',
         desc: '支持分组和自动同步',

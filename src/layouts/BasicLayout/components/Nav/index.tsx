@@ -3,9 +3,8 @@ import { appHistory } from '@ice/stark-app';
 
 import style from './index.module.scss';
 import { Icon } from '@cool/cool-ui';
-import { INavItem, NavList, useNavFilter } from '../../navConfig';
+import { findNavIdx, INavItem, useNavFilter } from '../../navConfig';
 import queryString from 'querystring';
-import OfficialAccountHelperLayout from '@/subtree/shared/src/layouts/OfficialAccountHelperLayout';
 import { usePersistFn } from 'ahooks';
 
 const SubNavItem = ({ item, onNavigateTo }: { item: INavItem; onNavigateTo: (item: INavItem) => void }) => {
@@ -60,12 +59,25 @@ function Nav({ activeIdx }: { activeIdx: number }) {
 
   const handleNavigateTo = usePersistFn((item: INavItem) => {
     let path = `${item.path}`;
-    if (NavList[activeIdx].layout === OfficialAccountHelperLayout && item.layout === OfficialAccountHelperLayout) {
+
+    // 从非nav跳转到nav 直接跳
+    if (activeIdx === -1) {
+      appHistory.push(path);
+      return;
+    }
+
+    // 公众号设置 与 粉丝运营之间 跳转保留公众号id
+    const goNavIdx = findNavIdx(item.path, navList);
+    if (
+      (navList[activeIdx].key === 'officialSetting' && navList[goNavIdx].key === 'fansCenter') ||
+      (navList[activeIdx].key === 'fansCenter' && navList[goNavIdx].key === 'officialSetting')
+    ) {
       const { id } = queryString.parse(location.search.replace('?', ''));
       if (!id) return;
       path = `${item.path}?id=${id}`;
     }
 
+    // 跳转的是自己 拦截
     if (location.pathname.indexOf(item.path) === 0) return;
     appHistory.push(path);
   });
