@@ -22,5 +22,5 @@ export interface ILoginAccountItem {
 
 export interface ILoginQRCodeCheckStatusData {
   token?: string;
-  replyList?: ILoginAccountItem[];
+  list?: ILoginAccountItem[];
 }
