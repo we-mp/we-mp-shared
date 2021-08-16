@@ -55,20 +55,20 @@ const LoginPopup = ({ onClose, onSuccess }: PropsWithChildren<IProps>) => {
       if (res.data.token) {
         stopInterval();
         handleSuccess(res.data.token);
-      } else if (res.data.replyList && res.data.replyList.length > 0) {
+      } else if (res.data.list && res.data.list.length > 0) {
         // 新登录模式 拿到主体账户列表
         // 结束轮询
         stopInterval();
 
         // 主体账户只有一个 自动跳转
-        if (res.data.replyList.length === 1) {
-          selectLoginAccount(QRCodeInfo.key, res.data.replyList[0].role.accountId);
+        if (res.data.list.length === 1) {
+          selectLoginAccount(QRCodeInfo.key, res.data.list[0].role.accountId);
           return;
         }
 
         // 选择后跳转
         const { close } = LoginSelectPopApi({
-          list: res.data.replyList,
+          list: res.data.list,
           onSuccess: (item) => {
             selectLoginAccount(QRCodeInfo.key, item.role.accountId);
             close();
