@@ -62,7 +62,7 @@ const LoginPopup = ({ onClose, onSuccess }: PropsWithChildren<IProps>) => {
 
         // 主体账户只有一个 自动跳转
         if (res.data.list.length === 1) {
-          selectLoginAccount(QRCodeInfo.key, res.data.list[0].role.accountId);
+          selectLoginAccount(QRCodeInfo.key, res.data.list[0].account.id);
           return;
         }
 
@@ -70,7 +70,7 @@ const LoginPopup = ({ onClose, onSuccess }: PropsWithChildren<IProps>) => {
         const { close } = LoginSelectPopApi({
           list: res.data.list,
           onSuccess: (item) => {
-            selectLoginAccount(QRCodeInfo.key, item.role.accountId);
+            selectLoginAccount(QRCodeInfo.key, item.account.id);
             close();
           },
         });
