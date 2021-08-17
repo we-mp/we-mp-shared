@@ -5,7 +5,7 @@ import useAppHistory from './hooks/useAppHistory';
 import useAppNotification from './hooks/useAppNotification';
 import useAppWorker from './hooks/useAppWorker';
 
-import { findNavIdx, NavList, useNavFilter } from './navConfig';
+import { findNavIdx, useNavFilter } from './navConfig';
 
 // Comps
 import Header from './components/Header';
@@ -18,18 +18,18 @@ const DefaultLayout = ({ children }: PropsWithChildren<any>) => {
 
 export default function BasicLayout({ children, pathname }: { children: React.ReactNode; pathname: string }) {
   const [activeIdx, setActiveIdx] = useState(-1);
+  const { navList } = useNavFilter();
+
   const PageLayout = useMemo(() => {
-    return activeIdx !== -1 && NavList[activeIdx].layout ? NavList[activeIdx].layout! : DefaultLayout;
-  }, [activeIdx]);
+    return activeIdx !== -1 && navList[activeIdx].layout ? navList[activeIdx].layout! : DefaultLayout;
+  }, [activeIdx, navList]);
   useAppHistory();
   useAppNotification();
   useAppWorker();
 
-  const { navList } = useNavFilter();
-
   useEffect(() => {
-    setActiveIdx(findNavIdx(pathname, NavList));
-  }, [pathname]);
+    setActiveIdx(findNavIdx(pathname, navList));
+  }, [navList, pathname]);
 
   return (
     <div className={style.BasicLayout}>
