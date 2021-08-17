@@ -3,10 +3,13 @@ import services from '@/services';
 import { usePersistFn } from 'cool-hooks';
 import catchAndShowError from '../libs/catchAndShowError';
 import { IGetRoleTableItem } from '../models/Member';
+import UserStore from '../store/User';
 
 const usePermission = () => {
-  const checkPermission = usePersistFn(async (roleId: number, key: string) => {
-    const permissionList = await getPermissionList(roleId);
+  const userState = UserStore.useState();
+
+  const checkPermission = usePersistFn((key: string) => {
+    const permissionList = userState.permissionInfo.list;
     let open = false;
     for (let i = 0, len = permissionList.length; i < len; i += 1) {
       const item = permissionList[i];
