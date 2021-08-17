@@ -1,8 +1,10 @@
-import { ComponentType, useMemo } from 'react';
+import { ComponentType, useEffect, useState } from 'react';
 
 import PageLayout from '../PageLayout';
 import OfficialAccountHelperLayout from '@/subtree/shared/src/layouts/OfficialAccountHelperLayout';
 import UserStore from '@/subtree/shared/src/store/User';
+import { usePersistFn } from 'cool-hooks';
+import usePermission from '@/subtree/shared/src/hooks/usePermission';
 
 export interface INavItem {
   name: string;
@@ -239,21 +241,103 @@ function findNavIdx(pathname: string, list: INavItem[]) {
 
 function useNavFilter() {
   const userState = UserStore.useState();
+  const { getPermissionList } = usePermission();
+  const [navConfig, setNavConfig] = useState<{
+    init: boolean;
+    data: INavItem[];
+  }>({
+    init: false,
+    data: [],
+  });
+  const [navList, setNavList] = useState<INavItem[]>([]);
 
-  const navList = useMemo(
-    () =>
-      NavList.map((item) => {
-        if (item.name !== '消息推送') return item;
-        return {
-          ...item,
-          child:
-            userState.userInfo.experienceFunctions.indexOf('subscribePush') > -1
-              ? item.child
-              : item.child?.filter((itemItem) => itemItem.name !== '订阅推送'),
-        };
-      }),
-    [userState.userInfo.experienceFunctions],
-  );
+  const filterExperienceNavList = usePersistFn((rawNavList: INavItem[]) => {
+    if (!navConfig.init) return;
+    const newNavList = rawNavList.map((item) => {
+      if (item.name !== '消息推送') return item;
+      return {
+        ...item,
+        child:
+          userState.userInfo.experienceFunctions.indexOf('subscribePush') > -1
+            ? item.child
+            : item.child?.filter((itemItem) => itemItem.name !== '订阅推送'),
+      };
+    });
+    setNavList(newNavList);
+  });
+
+  const filterPermissionNavList = usePersistFn(async () => {
+    // userInfo还没初始化
+    if (!userState.userInfo.id) return;
+    // userInf初始化完毕 但是没有权限信息
+    if (!userState.userInfo.roleInfo) {
+      setNavConfig({
+        init: true,
+        data: NavList,
+      });
+      return;
+    }
+
+    // 生成配置模块的开放情况对象{ dataCenter: true}
+    const permissionList = await getPermissionList(userState.userInfo.roleInfo.id);
+    const permissionObj = {};
+    permissionList.forEach((item) => {
+      permissionObj[item.key] = item.open;
+      item.child?.forEach((itemItem) => {
+        permissionObj[itemItem.key] = itemItem.open;
+      });
+    });
+
+    const newNavList: INavItem[] = [];
+
+    NavList.forEach((item) => {
+      // 一级模块都不开放
+      if (!permissionObj[item.key]) return;
+      const newNavItem: INavItem = {
+        ...item,
+        child: [],
+      };
+
+      // 开始遍历二级模块
+      item.child?.forEach((itemItem) => {
+        // 没有三级模块 就看二级
+        if (!itemItem.child) {
+          // 自身开放
+          if (permissionObj[itemItem.key]) {
+            const { child, ...newItemItem } = itemItem;
+            newNavItem.child?.push(newItemItem);
+          }
+          return;
+        }
+
+        // 有三级模块 不看二级自身 先查看三级有多少个开放
+        const itemItemChild = itemItem.child.filter((itemItemItem) => permissionObj[itemItemItem.key]);
+        // 没有三级模块开放 二级也不开放
+        if (itemItemChild.length <= 0) return;
+        // 有三级模块开放 二级也开放
+        newNavItem.child?.push({
+          ...itemItem,
+          child: itemItemChild,
+        });
+      });
+
+      const { child: newNavItemChild, ...newNavNoChildItem } = newNavItem;
+      newNavList.push(newNavItemChild && newNavItemChild.length > 0 ? newNavItem : newNavNoChildItem);
+    });
+
+    setNavConfig({
+      init: true,
+      data: newNavList,
+    });
+  });
+
+  useEffect(() => {
+    filterPermissionNavList();
+  }, [userState.userInfo.id, userState.userInfo.roleInfo, filterPermissionNavList]);
+
+  useEffect(() => {
+    filterExperienceNavList(navConfig.data);
+  }, [filterExperienceNavList, navConfig.data, navConfig.init]);
 
   return { navList };
 }

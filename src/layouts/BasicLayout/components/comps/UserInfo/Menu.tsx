@@ -1,6 +1,6 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { event } from '@ice/stark-data';
-import { usePersistFn } from 'cool-hooks';
+import { useMount, usePersistFn } from 'cool-hooks';
 import { Menu, Icon, Message } from '@cool/cool-ui';
 
 import goAuth from '@/subtree/shared/src/libs/goAuth';
@@ -9,6 +9,7 @@ import styles from './Menu.module.scss';
 import tokenHelper from '@/libs/token';
 import UserStore from '@/subtree/shared/src/store/User';
 import { UserSelectorApi } from '@/components/UserSelector';
+import usePermission from '@/subtree/shared/src/hooks/usePermission';
 
 function handleLoginOut() {
   // STEP: 清除token
@@ -49,6 +50,8 @@ function handleLoginOutAdmin() {
 
 export default () => {
   const userState = UserStore.useState();
+  const [memberManageVisible, setMemberManageVisible] = useState(false);
+  const { checkPermission } = usePermission();
 
   const handleAccessOfficial = usePersistFn(() => {
     goAuth({
@@ -77,6 +80,16 @@ export default () => {
     });
   });
 
+  const initManageVisible = usePersistFn(async () => {
+    if (!userState.userInfo.roleInfo) return;
+    const res = await checkPermission(userState.userInfo.roleInfo.id, 'systemSetting/memberManage');
+    setMemberManageVisible(res);
+  });
+
+  useMount(() => {
+    initManageVisible();
+  });
+
   return (
     <Menu className={styles.MorePopupMenu}>
       <Menu.Item onClick={handleAccessOfficial}>
@@ -100,12 +113,13 @@ export default () => {
         </Menu.Item>
       )}
 
-      <Menu.Divider />
-
-      <Menu.Item onClick={handleMemberSetting}>
-        <Icon type="account" size={14} style={{ marginRight: '12px' }} />
-        <span>成员管理</span>
-      </Menu.Item>
+      {memberManageVisible && <Menu.Divider />}
+      {memberManageVisible && (
+        <Menu.Item onClick={handleMemberSetting}>
+          <Icon type="account" size={14} style={{ marginRight: '12px' }} />
+          <span>成员管理</span>
+        </Menu.Item>
+      )}
 
       <Menu.Divider />
 
