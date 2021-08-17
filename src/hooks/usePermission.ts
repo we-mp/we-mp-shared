@@ -2,34 +2,37 @@ import { UserPermissionPopApi } from '@/subtree/shared/src/components/UserPermis
 import services from '@/services';
 import { usePersistFn } from 'cool-hooks';
 import catchAndShowError from '../libs/catchAndShowError';
-import { IGetRoleTableItem } from '../models/Member';
+import { IGetRoleTableItem, IRolePermissionItem } from '../models/Member';
 import UserStore from '../store/User';
+
+function loop(list: IRolePermissionItem[], key: string): boolean {
+  let result = false;
+
+  for (let j = 0, jLen = list.length; j < jLen; j += 1) {
+    const item = list[j];
+
+    if (item.key === key) {
+      if (item.open) {
+        result = true;
+      }
+    } else if (item.child) {
+      result = loop(item.child, key);
+    }
+
+    // STEP: 结束条件
+    if (result) break;
+  }
+
+  return result;
+}
 
 const usePermission = () => {
   const userState = UserStore.useState();
 
   const checkPermission = usePersistFn((key: string) => {
     const permissionList = userState.permissionInfo.list;
-    let open = false;
-    for (let i = 0, len = permissionList.length; i < len; i += 1) {
-      const item = permissionList[i];
-      if (item.key === key) {
-        open = item.open;
-        break;
-      }
 
-      if (!item.child || item.child.length <= 0) continue;
-
-      for (let j = 0, jLen = item.child?.length; j < jLen; j += 1) {
-        const itemItem = item.child[j];
-        if (itemItem.key === key) {
-          open = itemItem.open;
-          break;
-        }
-      }
-    }
-
-    return open;
+    return loop(permissionList, key);
   });
 
   const getPermissionList = usePersistFn(async (roleId: number) => {
