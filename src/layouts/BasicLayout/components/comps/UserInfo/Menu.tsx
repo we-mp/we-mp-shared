@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { event } from '@ice/stark-data';
-import { useMount, usePersistFn } from 'cool-hooks';
+import { usePersistFn } from 'cool-hooks';
 import { Menu, Icon, Message } from '@cool/cool-ui';
 
 import goAuth from '@/subtree/shared/src/libs/goAuth';
@@ -9,7 +9,7 @@ import styles from './Menu.module.scss';
 import tokenHelper from '@/libs/token';
 import UserStore from '@/subtree/shared/src/store/User';
 import { UserSelectorApi } from '@/components/UserSelector';
-import usePermission from '@/subtree/shared/src/hooks/usePermission';
+import usePermissionState from '@/layouts/BasicLayout/hooks/usePermissionState';
 
 function handleLoginOut() {
   // STEP: 清除token
@@ -50,8 +50,7 @@ function handleLoginOutAdmin() {
 
 export default () => {
   const userState = UserStore.useState();
-  const [memberManageVisible, setMemberManageVisible] = useState(false);
-  const { checkPermission } = usePermission();
+  const { open: memberManageVisible } = usePermissionState({ key: 'systemSetting/memberManage' });
 
   const handleAccessOfficial = usePersistFn(() => {
     goAuth({
@@ -78,15 +77,6 @@ export default () => {
       method: 'push',
       path: '/child_account/list',
     });
-  });
-
-  const initManageVisible = usePersistFn(async () => {
-    const res = checkPermission('systemSetting/memberManage');
-    setMemberManageVisible(res);
-  });
-
-  useMount(() => {
-    initManageVisible();
   });
 
   return (
