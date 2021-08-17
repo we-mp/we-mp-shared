@@ -5,6 +5,30 @@ import catchAndShowError from '../libs/catchAndShowError';
 import { IGetRoleTableItem } from '../models/Member';
 
 const usePermission = () => {
+  const checkPermission = usePersistFn(async (roleId: number, key: string) => {
+    const permissionList = await getPermissionList(roleId);
+    let open = false;
+    for (let i = 0, len = permissionList.length; i < len; i += 1) {
+      const item = permissionList[i];
+      if (item.key === key) {
+        open = item.open;
+        break;
+      }
+
+      if (!item.child || item.child.length <= 0) continue;
+
+      for (let j = 0, jLen = item.child?.length; j < jLen; j += 1) {
+        const itemItem = item.child[j];
+        if (itemItem.key === key) {
+          open = itemItem.open;
+          break;
+        }
+      }
+    }
+
+    return open;
+  });
+
   const getPermissionList = usePersistFn(async (roleId: number) => {
     try {
       const res = await services.member.getRolePermissionList(roleId);
@@ -24,6 +48,7 @@ const usePermission = () => {
   });
 
   return {
+    checkPermission,
     getPermissionList,
     handleViewPermission,
   };
