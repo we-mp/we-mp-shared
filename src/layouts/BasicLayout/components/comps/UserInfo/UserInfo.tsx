@@ -8,8 +8,14 @@ export default () => {
 
   return (
     <div className={styles.UserInfo}>
-      <b className={styles.UserInfoNickname}>{userState.userInfo.nickname}</b>
-      <p className={styles.UserInfoId}>ID: {userState.userInfo.id}</p>
+      <b className={styles.UserInfoNickname}>
+        {userState.userInfo.accountInfo
+          ? `${userState.userInfo.accountInfo.nickname}(${userState.userInfo.roleInfo?.name})`
+          : userState.userInfo.nickname}
+      </b>
+      <p className={styles.UserInfoId}>
+        ID: {userState.userInfo.accountInfo ? userState.userInfo.accountInfo.id : userState.userInfo.id}
+      </p>
     </div>
   );
 };
