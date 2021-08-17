@@ -6,6 +6,7 @@ import {
   IGetRoleTableItem,
   IRolePermissionItem,
 } from '@/subtree/shared/src/models/Member';
+import { IGetUserInfoData } from '../models/User';
 
 export default class {
   async getQrCode() {
@@ -67,6 +68,31 @@ export default class {
         role_id: roleId,
       },
     });
+
+    // CONDI: 当前用户的roleName是超级管理员
+    const userInfo = await request.get<IResponse<IGetUserInfoData>>('/api/user/info');
+    if (userInfo.data.data.roleInfo.name === '超级管理员') {
+      res.data.data.list.push({
+        key: 'setting',
+        name: '账号管理',
+        open: true,
+        child: [
+          {
+            key: 'setting/account',
+            name: '账号设置',
+            open: true,
+            child: [
+              {
+                key: 'setting/account/edit',
+                name: '账号编辑',
+                open: true,
+              },
+            ],
+          },
+        ],
+      });
+    }
+
     return res.data;
   }
 
