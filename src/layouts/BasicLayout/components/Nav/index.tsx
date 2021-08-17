@@ -54,9 +54,7 @@ const SubNav = ({ list, onNavigateTo }: { list: INavItem[]; onNavigateTo: (item:
   </div>
 );
 
-function Nav({ activeIdx }: { activeIdx: number }) {
-  const { navList } = useNavFilter();
-
+function Nav({ navList, activeIdx }: { navList: INavItem[]; activeIdx: number }) {
   const handleNavigateTo = usePersistFn((item: INavItem) => {
     let path = `${item.path}`;
 

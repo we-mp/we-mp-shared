@@ -11,6 +11,7 @@ import { findNavIdx, useNavFilter } from './navConfig';
 import Header from './components/Header';
 
 import style from './index.module.scss';
+import UserStore from '@/subtree/shared/src/store/User';
 
 const DefaultLayout = ({ children }: PropsWithChildren<any>) => {
   return <>{children}</>;
@@ -18,7 +19,8 @@ const DefaultLayout = ({ children }: PropsWithChildren<any>) => {
 
 export default function BasicLayout({ children, pathname }: { children: React.ReactNode; pathname: string }) {
   const [activeIdx, setActiveIdx] = useState(-1);
-  const { navList } = useNavFilter();
+  const { navList, initList } = useNavFilter();
+  const userState = UserStore.useState();
 
   const PageLayout = useMemo(() => {
     return activeIdx !== -1 && navList[activeIdx].layout ? navList[activeIdx].layout! : DefaultLayout;
@@ -31,9 +33,16 @@ export default function BasicLayout({ children, pathname }: { children: React.Re
     setActiveIdx(findNavIdx(pathname, navList));
   }, [navList, pathname]);
 
+  useEffect(() => {
+    const permissionList = userState.permissionInfo.list;
+    const { experienceFunctions } = userState.userInfo;
+
+    initList(permissionList, experienceFunctions);
+  }, [initList, userState.permissionInfo.list, userState.userInfo]);
+
   return (
     <div className={style.BasicLayout}>
-      <Header activeIdx={activeIdx} />
+      <Header activeIdx={activeIdx} navList={navList} />
       <PageLayout nav={navList[activeIdx]} navList={activeIdx > -1 ? navList[activeIdx].child : []} pathname={pathname}>
         {children}
       </PageLayout>

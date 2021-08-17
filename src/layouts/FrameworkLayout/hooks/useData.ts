@@ -28,8 +28,15 @@ export default () => {
       await Promise.all([
         // STEP: 同步所有小程序
         handleSyncOfficialAccountsLinkMiniProgram(),
-        // STEP: 初始化用户信息
-        userStoreDispatcher.initUserInfo(),
+        (async () => {
+          // STEP: 初始化用户信息
+          const userInfo = await userStoreDispatcher.initUserInfo();
+
+          // STEP: 加载权限信息
+          if (userInfo.roleInfo) {
+            userStoreDispatcher.initPermissionInfo(userInfo.roleInfo.id);
+          }
+        })(),
         // STEP: 初始化公众号信息
         officialAccountDispatcher.initData(),
       ]);

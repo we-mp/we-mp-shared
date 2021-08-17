@@ -81,8 +81,7 @@ export default () => {
   });
 
   const initManageVisible = usePersistFn(async () => {
-    if (!userState.userInfo.roleInfo) return;
-    const res = await checkPermission(userState.userInfo.roleInfo.id, 'systemSetting/memberManage');
+    const res = checkPermission('systemSetting/memberManage');
     setMemberManageVisible(res);
   });
 
