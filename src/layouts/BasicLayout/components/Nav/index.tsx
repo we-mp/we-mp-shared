@@ -67,8 +67,10 @@ function Nav({ navList, activeIdx }: { navList: INavItem[]; activeIdx: number })
     // 公众号设置 与 粉丝运营之间 跳转保留公众号id
     const goNavIdx = findNavIdx(item.path, navList);
     if (
-      (navList[activeIdx].key === 'officialSetting' && navList[goNavIdx].key === 'fansCenter') ||
-      (navList[activeIdx].key === 'fansCenter' && navList[goNavIdx].key === 'officialSetting')
+      (navList[activeIdx].key === 'officialSetting' &&
+        (navList[goNavIdx].key === 'fansCenter' || navList[goNavIdx].key === 'officialSetting')) ||
+      (navList[activeIdx].key === 'fansCenter' &&
+        (navList[goNavIdx].key === 'officialSetting' || navList[goNavIdx].key === 'fansCenter'))
     ) {
       const { id } = queryString.parse(location.search.replace('?', ''));
       if (!id) return;
