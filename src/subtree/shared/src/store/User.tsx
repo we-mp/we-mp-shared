@@ -8,13 +8,18 @@ import { IUserInfo } from '@/subtree/shared/src/models/User';
 import catchAndShowError from '../libs/catchAndShowError';
 import tokenHelper from '@/libs/token';
 import axios from 'axios';
+import { IRolePermissionItem } from '../models/Member';
 
 interface IStoreState {
   userInfo: IUserInfo;
+  permissionInfo: {
+    list: IRolePermissionItem[];
+  };
 }
 
 interface IStoreDispatcher {
-  initUserInfo: () => void;
+  initUserInfo: () => Promise<IUserInfo>;
+  initPermissionInfo: (roleId: number) => void;
 }
 
 const initialState: IStoreState = {
@@ -26,10 +31,14 @@ const initialState: IStoreState = {
     isAdminMode: false,
     experienceFunctions: [],
   },
+  permissionInfo: {
+    list: [],
+  },
 };
 
 const initialDispatcher: IStoreDispatcher = {
-  initUserInfo: () => {},
+  initUserInfo: async () => ({ ...initialState.userInfo }),
+  initPermissionInfo: () => {},
 };
 
 const stateCtx = createContext<IStoreState>(initialState);
@@ -38,6 +47,8 @@ const Provider = ({ children }: PropsWithChildren<{}>) => {
   const [state, setState] = useImmerState(initialState);
   const dispatcher = useMemo(() => {
     async function initUserInfo() {
+      let result: IUserInfo = { ...initialState.userInfo };
+
       try {
         const res = await services.user.getUserInfo();
 
@@ -66,6 +77,20 @@ const Provider = ({ children }: PropsWithChildren<{}>) => {
         setState((draft) => {
           draft.userInfo = res.data;
         });
+
+        result = res.data;
+      } catch (err) {
+        catchAndShowError(err);
+      }
+      return result;
+    }
+
+    async function initPermissionInfo(roleId: number) {
+      try {
+        const res = await services.member.getRolePermissionList(roleId);
+        setState((draft) => {
+          draft.permissionInfo.list = res.data.list;
+        });
       } catch (err) {
         catchAndShowError(err);
       }
@@ -73,6 +98,7 @@ const Provider = ({ children }: PropsWithChildren<{}>) => {
 
     return {
       initUserInfo,
+      initPermissionInfo,
     };
   }, [setState]);
 
