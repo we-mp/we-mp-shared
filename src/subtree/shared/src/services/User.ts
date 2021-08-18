@@ -1,18 +1,31 @@
 import request from '@/libs/request';
 import { IGetUserInfoData, IUserInfo } from '../models/User';
 
+const defaultRoleInfo = {
+  headImgUrl: '',
+  id: 0,
+  name: '',
+};
+
+const defaultAccountInfo = {
+  headImgUrl: '',
+  id: 0,
+  nickname: '',
+};
+
 export default class {
   async getUserInfo(): Promise<IResponse<IUserInfo>> {
     const res = await request.get<IResponse<IGetUserInfoData>>('/api/user/info');
-    const result = {
+    const result: IResponse<IUserInfo> = {
       ...res.data,
       data: {
         ...res.data.data.userInfo,
-        roleInfo: res.data.data.roleInfo,
-        accountInfo: res.data.data.accountInfo,
+        roleInfo: res.data.data.roleInfo ? res.data.data.roleInfo : defaultRoleInfo,
+        accountInfo: res.data.data.accountInfo ? res.data.data.accountInfo : defaultAccountInfo,
       },
     };
     result.data.experienceFunctions = result.data.experienceFunctions || [];
+    result.data.isSuperAdmin = result.data.roleInfo.name === '超级管理员';
 
     // STEP: 管理员开放一些特殊功能
     if (result.data.isAdmin) {
