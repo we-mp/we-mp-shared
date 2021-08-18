@@ -4,9 +4,10 @@ export interface IUserInfo {
   nickname: string;
   isAdmin: boolean;
   isAdminMode: boolean;
+  isSuperAdmin: boolean;
   experienceFunctions: string[];
-  accountInfo?: IUserAccountInfo;
-  roleInfo?: IUserRoleInfo;
+  accountInfo: IUserAccountInfo;
+  roleInfo: IUserRoleInfo;
 }
 
 export interface IUserAccountInfo {
@@ -16,7 +17,6 @@ export interface IUserAccountInfo {
 }
 
 export interface IUserRoleInfo {
-  accountId: number;
   headImgUrl: string;
   id: number;
   name: string;
