@@ -33,7 +33,7 @@ export default () => {
           const userInfo = await userStoreDispatcher.initUserInfo();
 
           // STEP: 加载权限信息
-          if (userInfo.roleInfo.id) {
+          if (userInfo.roleInfo && userInfo.roleInfo.id) {
             userStoreDispatcher.initPermissionInfo(userInfo.roleInfo.id);
           }
         })(),
