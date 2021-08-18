@@ -38,4 +38,11 @@ export default class {
 
     return result;
   }
+
+  async putNickname(nickname: string) {
+    const res = await request.post('/api/account/change_name', {
+      name: nickname,
+    });
+    return res.data;
+  }
 }
