@@ -3,7 +3,7 @@
 }
 
 .MorePopup {
-  width: 200px;
+  min-width: 200px;
   padding: 0 !important;
   box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06) !important;
   &::after {
