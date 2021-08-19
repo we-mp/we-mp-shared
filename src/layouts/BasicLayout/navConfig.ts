@@ -215,6 +215,13 @@ const NavList: INavItem[] = [
         desc: '支持分组和自动同步',
         icon: 'wechat',
       },
+      {
+        key: 'systemSetting/memberManage',
+        name: '成员管理',
+        path: '/child_account/list',
+        desc: '支持成员管理',
+        icon: 'wechat',
+      },
     ],
   },
 ];
@@ -304,6 +311,7 @@ const filterPermissionNavList = (list: IRolePermissionItem[]) => {
 };
 
 function useNavFilter() {
+  const [init, setInit] = useState(false);
   const [navList, setNavList] = useState<INavItem[]>([]);
 
   /**
@@ -320,9 +328,10 @@ function useNavFilter() {
 
     // STEP: 保存值
     setNavList(result);
+    setInit(true);
   });
 
-  return { navList, initList };
+  return { init, navList, initList };
 }
 
 export { NavList, useNavFilter, findNavIdx };

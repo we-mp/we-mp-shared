@@ -19,7 +19,7 @@ const DefaultLayout = ({ children }: PropsWithChildren<any>) => {
 
 export default function BasicLayout({ children, pathname }: { children: React.ReactNode; pathname: string }) {
   const [activeIdx, setActiveIdx] = useState(-1);
-  const { navList, initList } = useNavFilter();
+  const { init, navList, initList } = useNavFilter();
   const userState = UserStore.useState();
 
   const PageLayout = useMemo(() => {
@@ -34,18 +34,19 @@ export default function BasicLayout({ children, pathname }: { children: React.Re
   }, [navList, pathname]);
 
   useEffect(() => {
+    if (!userState.userInfo.id) return;
     const permissionList = userState.permissionInfo.list;
     const { experienceFunctions } = userState.userInfo;
 
     initList(permissionList, experienceFunctions);
   }, [initList, userState.permissionInfo.list, userState.userInfo]);
 
-  return (
+  return init ? (
     <div className={style.BasicLayout}>
       <Header activeIdx={activeIdx} navList={navList} />
       <PageLayout nav={navList[activeIdx]} navList={activeIdx > -1 ? navList[activeIdx].child : []} pathname={pathname}>
         {children}
       </PageLayout>
     </div>
-  );
+  ) : null;
 }
