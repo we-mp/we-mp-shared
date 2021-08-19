@@ -51,6 +51,7 @@ function handleLoginOutAdmin() {
 export default () => {
   const userState = UserStore.useState();
   const { open: memberManageVisible } = usePermissionState({ key: 'systemSetting/memberManage' });
+  const { open: accessOfficialVisible } = usePermissionState({ key: 'systemSetting/officialManage/accessOfficial' });
 
   const handleAccessOfficial = usePersistFn(() => {
     goAuth({
@@ -81,10 +82,12 @@ export default () => {
 
   return (
     <Menu className={styles.MorePopupMenu}>
-      <Menu.Item onClick={handleAccessOfficial}>
-        <Icon type="add" size={14} style={{ marginRight: '12px' }} />
-        <span>接入公众号</span>
-      </Menu.Item>
+      {accessOfficialVisible && (
+        <Menu.Item onClick={handleAccessOfficial}>
+          <Icon type="add" size={14} style={{ marginRight: '12px' }} />
+          <span>接入公众号</span>
+        </Menu.Item>
+      )}
 
       {userState.userInfo.isAdminMode && <Menu.Divider title="超级管理员" />}
 
@@ -110,7 +113,7 @@ export default () => {
         </Menu.Item>
       )}
 
-      <Menu.Divider />
+      {accessOfficialVisible && <Menu.Divider />}
 
       <Menu.Item onClick={handleLoginOut}>
         <Icon type="exit" size={14} style={{ marginRight: '12px' }} />
