@@ -1,6 +1,7 @@
 import useLoginPopup from '@/hooks/useLoginPopup';
 import useReloadOfficialList from '@/hooks/useReloadOfficialList';
 import useUnauthorized from '@/hooks/useUnauthorized';
+import useNoAccessPage from './useNoAccessPage';
 
 export const useCool = () => {
   // STEP: 登录
@@ -11,4 +12,7 @@ export const useCool = () => {
 
   // STEP: 刷新公众号列表
   useReloadOfficialList();
+
+  // STEP: 监听不可访问页面
+  useNoAccessPage();
 };
