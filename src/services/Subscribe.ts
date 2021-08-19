@@ -31,6 +31,11 @@ export default class {
     };
   }
 
+  async getSwitch(planId: number): Promise<boolean> {
+    const res = await request.get<IResponse<IGetReplyFollowSettingRes>>(`/api/subscription/get_by_official/${planId}`);
+    return res.data.data.switch;
+  }
+
   async checkMessage(officialIds: number[], messageList: Wechat.Message.IMessageItem[]) {
     const res = await request.post<IResponse<IMiniProgramCheckResult>>('/api/mini_program/check_msg', {
       officialIds,

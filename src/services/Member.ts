@@ -71,7 +71,7 @@ export default class {
 
     // CONDI: 当前用户的roleName是超级管理员
     const userInfo = await request.get<IResponse<IGetUserInfoData>>('/api/user/info');
-    if (userInfo.data.data.roleInfo.name === '超级管理员') {
+    if (userInfo.data.data.roleInfo.name === '超级管理员' && userInfo.data.data.roleInfo.id === roleId) {
       res.data.data.list.push({
         key: 'setting',
         name: '账号管理',
