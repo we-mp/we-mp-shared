@@ -13,6 +13,7 @@ import Header from './components/Header';
 import style from './index.module.scss';
 import UserStore from '@/subtree/shared/src/store/User';
 import useCheckAccessPage from './hooks/useCheckAccessPage';
+import useIgnoreAuthPath from '@/subtree/shared/src/hooks/useIgnoreAuthPath';
 
 const DefaultLayout = ({ children }: PropsWithChildren<any>) => {
   return <>{children}</>;
@@ -21,6 +22,7 @@ const DefaultLayout = ({ children }: PropsWithChildren<any>) => {
 export default function BasicLayout({ children, pathname }: { children: React.ReactNode; pathname: string }) {
   const [activeIdx, setActiveIdx] = useState(-1);
   const { init, navList, initList } = useNavFilter();
+  const [isInIgnoreAuthPath] = useIgnoreAuthPath();
   const { checkPass, checkAccessPage } = useCheckAccessPage();
   const userState = UserStore.useState();
 
@@ -45,17 +47,17 @@ export default function BasicLayout({ children, pathname }: { children: React.Re
   }, [initList, userState.permissionInfo.list, userState.userInfo]);
 
   // 拦截不可访问的路由
-  // useEffect(() => {
-  //   if (!init) return;
-  //   checkAccessPage(window.location.pathname, navList);
-  // }, [checkAccessPage, init, navList]);
+  useEffect(() => {
+    if (!init) return;
+    checkAccessPage(window.location.pathname, navList);
+  }, [checkAccessPage, init, navList]);
 
-  return (
+  return (init && checkPass) || isInIgnoreAuthPath ? (
     <div className={style.BasicLayout}>
       <Header activeIdx={activeIdx} navList={navList} />
       <PageLayout nav={navList[activeIdx]} navList={activeIdx > -1 ? navList[activeIdx].child : []} pathname={pathname}>
         {children}
       </PageLayout>
     </div>
-  );
+  ) : null;
 }
