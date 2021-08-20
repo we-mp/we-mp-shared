@@ -32,6 +32,11 @@ export default () => {
   const [checkPass, setCheckPass] = useState(false);
 
   const checkAccessPage = usePersistFn((pathname: string, navList: INavItem[]) => {
+    if (pathname.indexOf('qrcode/channel/share') >= 0) {
+      setCheckPass(true);
+      return;
+    }
+
     if (navList.length <= 0) return;
     // STEP: 查找pathname对应的nav
     const navItem = findNavItem(pathname, navList);
