@@ -37,6 +37,21 @@ export default class {
         account_id: accountId,
       },
     });
+
+    const result: IResponse<{
+      list: IGetMemberTableItem[];
+    }> = {
+      ...res.data,
+      data: {
+        ...res.data.data,
+      },
+    };
+
+    const superAdminItemIdx = result.data.list.findIndex((item) => item.roleName === '超级管理员');
+    if (superAdminItemIdx >= 0) {
+      result.data.list.unshift(result.data.list.splice(superAdminItemIdx, 1)[0]);
+    }
+
     return res.data;
   }
 
