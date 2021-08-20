@@ -1,6 +1,6 @@
 /* eslint-disable no-confusing-arrow */
 /* eslint-disable @typescript-eslint/indent */
-import { Button, Icon } from '@cool/cool-ui';
+import { Button, ButtonProps, Icon } from '@cool/cool-ui';
 import { Select } from '@cool/cool-ui/lib/form';
 import React, { useState } from 'react';
 
@@ -8,13 +8,14 @@ interface ISearchOfficialProps {
   baseBtnStyle?: React.CSSProperties;
   baseBtnIconStyle?: React.CSSProperties;
   list?: Array<{ label: string; value: string }>;
+  buttonProps?: ButtonProps;
   onItemTap?: (id: string) => void;
 }
 
 export default (props: ISearchOfficialProps) => {
   const [isActive, setActive] = useState(false);
   const [searchValue, setSearchValue] = useState('');
-  const { baseBtnStyle, baseBtnIconStyle, list, onItemTap } = props;
+  const { baseBtnStyle, baseBtnIconStyle, list, buttonProps, onItemTap } = props;
 
   return isActive ? (
     <Select.AutoComplete
@@ -40,7 +41,7 @@ export default (props: ISearchOfficialProps) => {
       }}
     />
   ) : (
-    <Button size="small" style={baseBtnStyle} onClick={() => setActive(true)}>
+    <Button size="small" style={baseBtnStyle} {...buttonProps} onClick={() => setActive(true)}>
       <Icon type="search" style={baseBtnIconStyle} />
     </Button>
   );

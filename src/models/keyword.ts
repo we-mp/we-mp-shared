@@ -1,4 +1,5 @@
 import { Wechat } from 'wechat-mp-specs/typings/message';
+import { EMessageIntervalType, IDelayMessageItem, IMessageIntervalItem } from './MessageInterval';
 
 /** 关键词回复计划关键词触发类型 */
 export type IReplyKeywordsPlanKeywordTriggerType =
@@ -55,6 +56,15 @@ export interface IGetReplyKeywordsPlan extends IGetReplyKeywordsPlanListItemBase
   replyList: Wechat.Message.IMessageItem[];
   tagIds: number[];
   unTagIds: number[];
+  delayReplyList: IDelayMessageItem[];
+}
+
+export interface IKeywordDetailPostObj extends IGetReplyKeywordsPlanListItemBase {
+  replyList: Wechat.Message.IMessageItem[];
+  tagIds: number[];
+  unTagIds: number[];
+  intervalList: IMessageIntervalItem[];
+  intervalType: EMessageIntervalType;
 }
 
 /** 获取关键词回复计划列表响应主体 */

@@ -1,10 +1,14 @@
+/* eslint-disable @typescript-eslint/indent */
 import request from '@/libs/request';
 import {
   IGetReplyKeywordsPlan,
   IGetReplyKeywordsPlanListRes,
+  IKeywordDetailPostObj,
   IReplyKeywordsPlanSyncRepeat,
 } from '@/subtree/shared/src/models/keyword';
 import { Wechat } from 'wechat-mp-specs/typings/message';
+import { getDelayMessageList, getIntervalList, getIntervalType, getMessageList } from '../libs/messageInterval';
+import { EMessageIntervalType, TimeToSeconds, TimeType } from '../models/MessageInterval';
 import { IMiniProgramCheckResult } from '../models/MiniProgram';
 
 export default class {
@@ -27,9 +31,47 @@ export default class {
     return res.data;
   }
 
-  async getPlanDetail(id: number) {
+  async getPlanDetail(planId: number): Promise<IKeywordDetailPostObj> {
+    const res = await request.get<IResponse<IGetReplyKeywordsPlan>>(`/api/keyword/get/${planId}`);
+    const { id, name, unTagIds, tagIds, state, keywordList, replyList, delayReplyList = [] } = res.data.data;
+    return {
+      id,
+      name,
+      unTagIds,
+      tagIds,
+      state,
+      keywordList,
+      replyList: replyList.length > 0 ? replyList : getMessageList(delayReplyList),
+      intervalList: replyList.length
+        ? replyList.map((item, index) => ({
+            value: 0,
+            type: TimeToSeconds.SECOND,
+            id: index,
+          }))
+        : getIntervalList(delayReplyList),
+      intervalType: replyList.length ? EMessageIntervalType.ALL : getIntervalType(delayReplyList),
+    };
+  }
+
+  async getPlanReplyList(id: number): Promise<Wechat.Message.IMessageItem[]> {
     const res = await request.get<IResponse<IGetReplyKeywordsPlan>>(`/api/keyword/get/${id}`);
-    return res.data;
+    const { replyList, delayReplyList = [] } = res.data.data;
+    return replyList.length > 0 ? replyList : getMessageList(delayReplyList);
+  }
+
+  async getPlanReplyIntervalSeconds(id: number): Promise<number> {
+    const res = await request.get<IResponse<IGetReplyKeywordsPlan>>(`/api/keyword/get/${id}`);
+    const { replyList, delayReplyList = [] } = res.data.data;
+    const intervalList = getIntervalList(delayReplyList);
+    return replyList.length > 0 ? 0 : intervalList.reduce((total, item) => total + item.type * Number(item.value), 0);
+  }
+
+  async batchGetPlanReplyIntervalSeconds(ids: number[]) {
+    return await Promise.all(
+      ids.map(async (id) => {
+        return await this.getPlanReplyIntervalSeconds(id);
+      }),
+    );
   }
 
   async checkMessage(officialIds: number[], messageList: Wechat.Message.IMessageItem[]) {
@@ -40,18 +82,49 @@ export default class {
     return res.data;
   }
 
-  async addNewPlan(plan: IGetReplyKeywordsPlan, id: number) {
+  async addNewPlan(plan: IKeywordDetailPostObj, officialId: number) {
+    const isInterval = plan.intervalType === EMessageIntervalType.Interval;
+
+    let messageList: IGetReplyKeywordsPlan['delayReplyList'] = [
+      {
+        execTime: 0,
+        unit: TimeType.SECOND,
+        replyList: plan.replyList,
+      },
+    ];
+
+    if (isInterval) {
+      messageList = getDelayMessageList(plan.replyList, plan.intervalList);
+    }
+
     const res = await request.post('/api/keyword/insert', {
       ...plan,
-      targetOfficialAccountId: Number(id),
+      replyList: [],
+      delayReplyList: messageList,
+      targetOfficialAccountId: Number(officialId),
     });
 
     return res.data;
   }
 
-  async putPlan(plan: IGetReplyKeywordsPlan, id: number) {
+  async putPlan(plan: IKeywordDetailPostObj, id: number) {
+    const isInterval = plan.intervalType === EMessageIntervalType.Interval;
+    let messageList: IGetReplyKeywordsPlan['delayReplyList'] = [
+      {
+        execTime: 0,
+        unit: TimeType.SECOND,
+        replyList: plan.replyList,
+      },
+    ];
+
+    if (isInterval) {
+      messageList = getDelayMessageList(plan.replyList, plan.intervalList);
+    }
+
     const res = await request.put('/api/keyword/update', {
       ...plan,
+      replyList: [],
+      delayReplyList: messageList,
       targetOfficialAccountId: Number(id),
     });
 

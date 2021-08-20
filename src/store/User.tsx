@@ -7,13 +7,19 @@ import { IUserInfo } from '@/subtree/shared/src/models/User';
 // Libs
 import catchAndShowError from '../libs/catchAndShowError';
 import tokenHelper from '@/libs/token';
+import axios from 'axios';
+import { IRolePermissionItem } from '../models/Member';
 
 interface IStoreState {
   userInfo: IUserInfo;
+  permissionInfo: {
+    list: IRolePermissionItem[];
+  };
 }
 
 interface IStoreDispatcher {
-  initUserInfo: () => void;
+  initUserInfo: () => Promise<IUserInfo>;
+  initPermissionInfo: (roleId: number) => void;
 }
 
 const initialState: IStoreState = {
@@ -25,10 +31,14 @@ const initialState: IStoreState = {
     isAdminMode: false,
     experienceFunctions: [],
   },
+  permissionInfo: {
+    list: [],
+  },
 };
 
 const initialDispatcher: IStoreDispatcher = {
-  initUserInfo: () => {},
+  initUserInfo: async () => ({ ...initialState.userInfo }),
+  initPermissionInfo: () => {},
 };
 
 const stateCtx = createContext<IStoreState>(initialState);
@@ -37,18 +47,49 @@ const Provider = ({ children }: PropsWithChildren<{}>) => {
   const [state, setState] = useImmerState(initialState);
   const dispatcher = useMemo(() => {
     async function initUserInfo() {
+      let result: IUserInfo = { ...initialState.userInfo };
+
       try {
         const res = await services.user.getUserInfo();
+
+        if (res.data.isAdmin) {
+          // STEP: 获取adminCode
+          window.localStorage.setItem('adminCode', tokenHelper.token);
+        }
+
+        // STEP: 显示管理员
+        const localAdminCode = window.localStorage.getItem('adminCode');
+        if (localAdminCode) {
+          // STEP: 临时请求接口进行校验
+          const { data: isAdminModeRes } = await axios.get<IResponse<IUserInfo>>('/api/user/info', {
+            headers: {
+              Authorization: `Bearer ${localAdminCode}`,
+            },
+          });
+
+          if (isAdminModeRes.data.isAdmin) {
+            // STEP: 标记为管理员模式
+            // eslint-disable-next-line require-atomic-updates
+            res.data.isAdminMode = true;
+          }
+        }
+
         setState((draft) => {
           draft.userInfo = res.data;
+        });
 
-          if (res.data.isAdmin) {
-            // STEP: 储存adminCode
-            window.localStorage.setItem('adminCode', tokenHelper.token);
+        result = res.data;
+      } catch (err) {
+        catchAndShowError(err);
+      }
+      return result;
+    }
 
-            // STEP: 标记为管理员模式
-            draft.userInfo.isAdminMode = true;
-          }
+    async function initPermissionInfo(roleId: number) {
+      try {
+        const res = await services.member.getRolePermissionList(roleId);
+        setState((draft) => {
+          draft.permissionInfo.list = res.data.list;
         });
       } catch (err) {
         catchAndShowError(err);
@@ -57,6 +98,7 @@ const Provider = ({ children }: PropsWithChildren<{}>) => {
 
     return {
       initUserInfo,
+      initPermissionInfo,
     };
   }, [setState]);
 

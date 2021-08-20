@@ -1,18 +1,39 @@
+/* eslint-disable @typescript-eslint/indent */
 import request from '@/libs/request';
 import {
   IGetReplyFollowLastOfiicialAccountsActivedTime,
   IGetReplyFollowSettingRes,
-  IMessageIntervalItem,
-  TimeToTypeObj,
-  TimeType,
+  ISubscribePostObj,
 } from '../models/Subscribe';
 import { IMiniProgramCheckResult } from '@/subtree/shared/src/models/MiniProgram';
 import { Wechat } from 'wechat-mp-specs/typings/message';
+import { getDelayMessageList, getIntervalList, getIntervalType, getMessageList } from '../libs/messageInterval';
+import { EMessageIntervalType, IMessageIntervalItem, TimeToSeconds, TimeType } from '../models/MessageInterval';
 
 export default class {
-  async getList(id: number) {
-    const res = await request.get<IResponse<IGetReplyFollowSettingRes>>(`/api/subscription/get_by_official/${id}`);
-    return res.data;
+  async getList(planId: number): Promise<ISubscribePostObj> {
+    const res = await request.get<IResponse<IGetReplyFollowSettingRes>>(`/api/subscription/get_by_official/${planId}`);
+    const { id, enable, switch: open, replyList, delayReplyList = [] } = res.data.data;
+
+    return {
+      id,
+      enable,
+      switch: open,
+      replyList: replyList.length > 0 ? replyList : getMessageList(delayReplyList),
+      intervalList: replyList.length
+        ? replyList.map((item, index) => ({
+            value: 0,
+            type: TimeToSeconds.SECOND,
+            id: index,
+          }))
+        : getIntervalList(delayReplyList),
+      intervalType: replyList.length ? EMessageIntervalType.ALL : getIntervalType(delayReplyList),
+    };
+  }
+
+  async getSwitch(planId: number): Promise<boolean> {
+    const res = await request.get<IResponse<IGetReplyFollowSettingRes>>(`/api/subscription/get_by_official/${planId}`);
+    return res.data.data.switch;
   }
 
   async checkMessage(officialIds: number[], messageList: Wechat.Message.IMessageItem[]) {
@@ -46,26 +67,7 @@ export default class {
       },
     ];
     if (isInterval) {
-      const tempList: IGetReplyFollowSettingRes['delayReplyList'] = [];
-      intervalList.forEach((item, index) => {
-        if (item.value <= 0 && tempList.length > 0) {
-          tempList[tempList.length - 1].replyList = tempList[tempList.length - 1].replyList.concat(replyList[index]);
-        } else {
-          const preExecTime = intervalList.reduce((execTime, currentValue, currentIndex) => {
-            if (currentIndex >= index) {
-              return execTime;
-            } else {
-              return execTime + currentValue.type * currentValue.value;
-            }
-          }, 0);
-          tempList.push({
-            execTime: item.value * item.type + preExecTime,
-            replyList: [replyList[index]],
-            unit: TimeToTypeObj[item.type],
-          });
-        }
-      });
-      messageList = tempList;
+      messageList = getDelayMessageList(replyList, intervalList);
     }
 
     const res = await request.post('/api/subscription/insert', {
