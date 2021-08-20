@@ -1,6 +1,6 @@
 import { Dialog } from '@cool/cool-ui';
 import { appHistory } from '@ice/stark';
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 
 // Comps
 import BasicLayout from '../BasicLayout';
@@ -10,6 +10,7 @@ import officialAccountStore from '@/subtree/shared/src/store/OfficialAccount';
 import useIgnoreAuthPath from '@/subtree/shared/src/hooks/useIgnoreAuthPath';
 import useData from './hooks/useData';
 import { useCool } from '@/hooks/useCool';
+import { history } from 'ice';
 
 export default function FrameworkLayout({
   pathname,
@@ -23,17 +24,22 @@ export default function FrameworkLayout({
   const userState = UserStore.useState();
   const [isInIgnoreAuthPath] = useIgnoreAuthPath();
   const { hasInit, initData } = useData();
+  const [dialogVisible, setDialogVisible] = useState(false);
   const officialAccountState = officialAccountStore.useState();
 
   useEffect(() => {
+    const currentPathname = pathname !== '' ? pathname : history.location.pathname;
+
     if (
       !hasInit ||
-      pathname.indexOf('/official_account/list') === 0 ||
       !userState.userInfo.id ||
-      officialAccountState.list.length
+      officialAccountState.list.length ||
+      currentPathname.indexOf('/official_account/list') === 0
     ) {
       return;
     }
+
+    if (dialogVisible) return;
 
     Dialog.alert({
       title: '无已接入公众号',
@@ -43,10 +49,12 @@ export default function FrameworkLayout({
       },
       onOk: () => {
         appHistory.replace('/official_account/list');
+        setDialogVisible(false);
       },
       closeMode: [],
     });
-  }, [pathname, hasInit, officialAccountState.list, userState.userInfo.id]);
+    setDialogVisible(true);
+  }, [dialogVisible, hasInit, officialAccountState.list, pathname, userState.userInfo.id]);
 
   useEffect(() => {
     //  console.log('== app leave ==');
