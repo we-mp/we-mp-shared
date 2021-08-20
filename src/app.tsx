@@ -7,7 +7,7 @@ import PageLoading from '@/components/PageLoading';
 
 const isDev = process.env.NODE_ENV === 'development';
 const isUseDevUrl = true;
-const version = process.env.ASSER_VERSION || '20210801002';
+const version = process.env.ASSER_VERSION || '20210820001';
 
 const baseUrl =
   process.env.CDN_ENV === 'development' ? 'https://dev-static.isairdrop.top' : 'https://open-static.isairdrop.top';
