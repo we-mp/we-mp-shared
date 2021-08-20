@@ -50,12 +50,12 @@ export default function BasicLayout({ children, pathname }: { children: React.Re
   //   checkAccessPage(window.location.pathname, navList);
   // }, [checkAccessPage, init, navList]);
 
-  return init ? (
+  return (
     <div className={style.BasicLayout}>
       <Header activeIdx={activeIdx} navList={navList} />
       <PageLayout nav={navList[activeIdx]} navList={activeIdx > -1 ? navList[activeIdx].child : []} pathname={pathname}>
         {children}
       </PageLayout>
     </div>
-  ) : null;
+  );
 }
