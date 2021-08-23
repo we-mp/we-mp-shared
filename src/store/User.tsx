@@ -2,7 +2,7 @@ import { useImmerState } from 'cool-hooks';
 import React, { createContext, PropsWithChildren, useContext, useMemo } from 'react';
 
 import services from '@/services';
-import { IUserInfo } from '@/subtree/shared/src/models/User';
+import { IGetUserInfoData, IUserInfo } from '@/subtree/shared/src/models/User';
 
 // Libs
 import catchAndShowError from '../libs/catchAndShowError';
@@ -30,6 +30,17 @@ const initialState: IStoreState = {
     isAdmin: false,
     isAdminMode: false,
     experienceFunctions: [],
+    isSuperAdmin: false,
+    roleInfo: {
+      id: 0,
+      name: '',
+      headImgUrl: '',
+    },
+    accountInfo: {
+      id: 0,
+      nickname: '',
+      headImgUrl: '',
+    },
   },
   permissionInfo: {
     list: [],
@@ -61,13 +72,13 @@ const Provider = ({ children }: PropsWithChildren<{}>) => {
         const localAdminCode = window.localStorage.getItem('adminCode');
         if (localAdminCode) {
           // STEP: 临时请求接口进行校验
-          const { data: isAdminModeRes } = await axios.get<IResponse<IUserInfo>>('/api/user/info', {
+          const { data: isAdminModeRes } = await axios.get<IResponse<IGetUserInfoData>>('/api/user/info', {
             headers: {
               Authorization: `Bearer ${localAdminCode}`,
             },
           });
 
-          if (isAdminModeRes.data.isAdmin) {
+          if (isAdminModeRes.data.userInfo.isAdmin) {
             // STEP: 标记为管理员模式
             // eslint-disable-next-line require-atomic-updates
             res.data.isAdminMode = true;
