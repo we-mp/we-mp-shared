@@ -90,6 +90,8 @@ const Provider = ({ children }: PropsWithChildren<{}>) => {
         });
 
         result = res.data;
+
+        console.log('2', res.data);
       } catch (err) {
         catchAndShowError(err);
       }
