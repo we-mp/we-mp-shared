@@ -27,7 +27,7 @@ const SubNavItem = ({ item, onNavigateTo }: { item: INavItem; onNavigateTo: (ite
       </i>
       <p style={{ margin: '0' }}>
         <b className={style.SubNavItemName}>{item.name}</b>
-        <span className={style.SubNavItemDesc}>{item.desc}</span>
+        <span className={style.SubNavItemDesc}>{item.desc}</span>
       </p>
     </li>
   );

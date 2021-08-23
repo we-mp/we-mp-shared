@@ -117,7 +117,7 @@ export default () => {
 
       <Menu.Item onClick={handleLoginOut}>
         <Icon type="exit" size={14} style={{ marginRight: '12px' }} />
-        <span>退出登录</span>
+        <span>退出登录</span>
       </Menu.Item>
     </Menu>
   );
