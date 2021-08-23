@@ -7,9 +7,6 @@ import services from '@/services';
 import { IMediaImageItem } from '../../models/Media';
 import { IOfficeAccountItem } from '../../models/OfficialAccount';
 
-// Libs
-import catchAndShowError from '../../libs/catchAndShowError';
-
 // Comps
 import Gallery from './Gallery';
 import Manager from '../Manager';
@@ -44,12 +41,8 @@ const ImageManager = forwardRef<{ close: () => void }, PropsWithChildren<IImageM
     const GalleryRef = useRef<{ reloadData: () => void }>({ reloadData: () => {} });
 
     async function uploadPhoto(file: File) {
-      try {
-        await services.media.postLocalImage(file);
-        await GalleryRef.current?.reloadData();
-      } catch (err) {
-        catchAndShowError(err);
-      }
+      await services.media.postLocalImage(file);
+      await GalleryRef.current?.reloadData();
     }
 
     useImperativeHandle(ref, () => ({
