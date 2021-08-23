@@ -37,8 +37,6 @@ const UserAvatar = () => {
 export default () => {
   const userState = UserStore.useState();
 
-  console.log('1', userState);
-
   return (
     <div className={styles.UserInfoWrapper}>
       {userState.userInfo.id ? (
