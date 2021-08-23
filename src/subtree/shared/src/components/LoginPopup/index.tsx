@@ -51,13 +51,11 @@ const LoginPopup = ({ onClose, onSuccess }: PropsWithChildren<IProps>) => {
   const checkStatus = usePersistFn(async () => {
     try {
       const res = await services.login.getQRCodeStatus(QRCodeInfo.callback.replace('http://dev.isairdrop.top', ''));
-      console.log('checklogin', res);
       // 旧登录模式 拿到token直接结束
       if (res.data.token) {
         stopInterval();
         handleSuccess(res.data.token);
       } else if (res.data.list && res.data.list.length > 0) {
-        console.log('checkList', res.data.list, res.data.list.length);
         // 新登录模式 拿到主体账户列表
         // 结束轮询
         stopInterval();
@@ -67,8 +65,6 @@ const LoginPopup = ({ onClose, onSuccess }: PropsWithChildren<IProps>) => {
           selectLoginAccount(QRCodeInfo.key, res.data.list[0].account.id);
           return;
         }
-
-        console.log('账号大于一个');
 
         // 选择后跳转
         const { close } = LoginSelectPopApi({
