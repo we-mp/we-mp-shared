@@ -34,6 +34,7 @@ export default class {
       result.data.experienceFunctions.push('push/customerService');
       result.data.experienceFunctions.push('keyword/autoCancelTag');
       result.data.experienceFunctions.push('subscribePush');
+      result.data.experienceFunctions.push('templatePush');
     }
 
     return result;
