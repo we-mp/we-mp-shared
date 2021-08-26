@@ -181,6 +181,13 @@ const NavList: INavItem[] = [
         desc: '微信默认推送方式',
         icon: 'push',
       },
+      {
+        key: 'messagePush/templatePush',
+        name: '模板推送',
+        path: '/message_push/template',
+        desc: '模板消息推送',
+        icon: 'push',
+      },
     ],
   },
   {
@@ -248,13 +255,26 @@ function findNavIdx(pathname: string, list: INavItem[]) {
 const filterExperienceNavList = (rawNavList: INavItem[], experienceFunctions: string[]) => {
   const newNavList = rawNavList.map((item) => {
     if (item.name !== '消息推送') return item;
-    return {
+
+    const resultItem: INavItem = {
       ...item,
-      child:
-        experienceFunctions.indexOf('subscribePush') > -1
-          ? item.child
-          : item.child?.filter((itemItem) => itemItem.name !== '订阅推送'),
+      child: [],
     };
+
+    const subscribePushVisible = experienceFunctions.indexOf('subscribePush') > -1;
+    const templatePushVisible = experienceFunctions.indexOf('templatePush') > -1;
+
+    if (subscribePushVisible && templatePushVisible) {
+      resultItem.child = item.child;
+    } else if (!subscribePushVisible && templatePushVisible) {
+      resultItem.child = item.child?.filter((itemItem) => itemItem.name !== '订阅推送');
+    } else if (subscribePushVisible && !templatePushVisible) {
+      resultItem.child = item.child?.filter((itemItem) => itemItem.name !== '模板推送');
+    } else {
+      resultItem.child = item.child?.filter((itemItem) => itemItem.name !== '订阅推送' && itemItem.name !== '模板推送');
+    }
+
+    return resultItem;
   });
 
   return newNavList;
