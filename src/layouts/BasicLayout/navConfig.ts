@@ -255,26 +255,13 @@ function findNavIdx(pathname: string, list: INavItem[]) {
 const filterExperienceNavList = (rawNavList: INavItem[], experienceFunctions: string[]) => {
   const newNavList = rawNavList.map((item) => {
     if (item.name !== '消息推送') return item;
-
-    const resultItem: INavItem = {
+    return {
       ...item,
-      child: [],
+      child:
+        experienceFunctions.indexOf('subscribePush') > -1
+          ? item.child
+          : item.child?.filter((itemItem) => itemItem.name !== '订阅推送'),
     };
-
-    const subscribePushVisible = experienceFunctions.indexOf('subscribePush') > -1;
-    const templatePushVisible = experienceFunctions.indexOf('templatePush') > -1;
-
-    if (subscribePushVisible && templatePushVisible) {
-      resultItem.child = item.child;
-    } else if (!subscribePushVisible && templatePushVisible) {
-      resultItem.child = item.child?.filter((itemItem) => itemItem.name !== '订阅推送');
-    } else if (subscribePushVisible && !templatePushVisible) {
-      resultItem.child = item.child?.filter((itemItem) => itemItem.name !== '模板推送');
-    } else {
-      resultItem.child = item.child?.filter((itemItem) => itemItem.name !== '订阅推送' && itemItem.name !== '模板推送');
-    }
-
-    return resultItem;
   });
 
   return newNavList;
