@@ -111,6 +111,18 @@ const apps = [
         ],
   },
   {
+    path: '/message_push/dialog',
+    title: '对话能力',
+    sandbox: true,
+    umd: true,
+    url: isDev
+      ? ['http://localhost:3035/js/index.js', 'http://localhost:3035/css/index.css']
+      : [
+          `${baseUrl}/we_mp_shopping_guide/js/index.js?ver=${version}`,
+          `${baseUrl}/we_mp_shopping_guide/css/index.css?ver=${version}`,
+        ],
+  },
+  {
     path: '/reply/keyword',
     title: '关键词回复',
     sandbox: true,
