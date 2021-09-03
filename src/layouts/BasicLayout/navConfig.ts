@@ -188,6 +188,13 @@ const NavList: INavItem[] = [
         desc: '模板消息推送',
         icon: 'push',
       },
+      {
+        key: 'messagePush/dialogPush',
+        name: '对话能力',
+        path: '/message_push/dialog',
+        desc: '对话能力推送',
+        icon: 'push',
+      },
     ],
   },
   {
@@ -317,25 +324,6 @@ const filterPermissionNavList = (list: IRolePermissionItem[]) => {
   return newNavList;
 };
 
-const addNoPermissionNav = (rawNavList: INavItem[], experienceFunctions: string[]) => {
-  if (experienceFunctions.indexOf('dialogPush') < 0) return rawNavList;
-  const newNavList: INavItem[] = rawNavList.map((item) => {
-    if (item.name !== '消息推送') return item;
-    return {
-      ...item,
-      child: item.child?.concat({
-        key: 'messagePush/dialogPush',
-        name: '对话能力',
-        path: '/message_push/dialog',
-        desc: '对话能力推送',
-        icon: 'push',
-      }),
-    };
-  });
-
-  return newNavList;
-};
-
 function useNavFilter() {
   const [init, setInit] = useState(false);
   const [navList, setNavList] = useState<INavItem[]>([]);
@@ -351,9 +339,6 @@ function useNavFilter() {
 
     // STEP: 根据体验功能配置过滤NavList
     result = filterExperienceNavList(result, experienceFunctions);
-
-    // STEP: 添加不在权限的体验功能
-    result = addNoPermissionNav(result, experienceFunctions);
 
     // STEP: 保存值
     setNavList(result);
