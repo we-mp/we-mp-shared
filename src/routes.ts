@@ -3,12 +3,12 @@ import Redirect from './pages/Redirect';
 
 const routes = [
   {
-    path: '/',
-    redirect: '/data/overview',
-  },
-  {
     path: '/redirect',
     component: Redirect,
+  },
+  {
+    path: '/',
+    redirect: '/data/overview',
   },
   {
     component: NotFound,
