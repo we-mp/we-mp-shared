@@ -1,4 +1,4 @@
-import { INavItem, getNavInfo, findNavIdx } from '@/layouts/BasicLayout/navConfig';
+import { INavItem, findNavIdx } from '@/layouts/BasicLayout/navConfig';
 import { appHistory } from '@ice/stark';
 import React, { useEffect, useState } from 'react';
 import { Icon } from '@cool/cool-ui';

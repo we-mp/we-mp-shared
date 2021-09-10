@@ -37,6 +37,37 @@ const NavList: INavItem[] = [
     ],
   },
   {
+    key: 'distributionChannel',
+    name: '分销管理',
+    desc: '',
+    icon: 'material',
+    path: '/distribution/channel/overview',
+    layout: PageLayout,
+    child: [
+      {
+        key: 'distributionChannel/overview',
+        name: '数据概览',
+        path: '/distribution/channel/overview',
+        desc: '分销数据概览',
+        icon: 'data-overview',
+      },
+      {
+        key: 'distributionChannel/detail',
+        name: '分销详情',
+        path: '/distribution/channel/detail',
+        desc: '收入及订单详细',
+        icon: 'data-overview',
+      },
+      {
+        key: 'distributionChannel/manager',
+        name: '账号管理',
+        path: '/distribution/channel/manager',
+        desc: '分销账号概览',
+        icon: 'data-overview',
+      },
+    ],
+  },
+  {
     key: 'officialSetting',
     name: '公众号设置',
     path: '/reply/keyword',

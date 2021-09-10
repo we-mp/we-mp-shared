@@ -3,7 +3,7 @@ import { appHistory } from '@ice/stark-app';
 
 import style from './index.module.scss';
 import { Icon } from '@cool/cool-ui';
-import { findNavIdx, INavItem, useNavFilter } from '../../navConfig';
+import { findNavIdx, INavItem } from '../../navConfig';
 import queryString from 'querystring';
 import { usePersistFn } from 'ahooks';
 
