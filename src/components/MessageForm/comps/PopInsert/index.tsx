@@ -183,31 +183,34 @@ function InteractiveLink({ onInsert }: { onInsert: (insert: string) => void }) {
   }, [input]);
 
   return (
-    <div className={styles.Container}>
-      <div className={styles.LeftInput}>
-        {InteractiveLinkConfigList.map((item) => {
-          return (
-            <InsertInput
-              key={item.id}
-              label={item.label}
-              tip={item.tip}
-              value={input[item.key]}
-              placeholder={item.placeholder}
-              onChange={(value) => {
-                setInput((preInput) => ({
-                  ...preInput,
-                  [item.key]: value,
-                }));
-              }}
-            />
-          );
-        })}
-      </div>
+    <div>
+      <div className={styles.Tips}>点击后可触发关键词回复效果，已无促活效果</div>
+      <div style={{ display: 'flex' }}>
+        <div className={styles.LeftInput}>
+          {InteractiveLinkConfigList.map((item) => {
+            return (
+              <InsertInput
+                key={item.id}
+                label={item.label}
+                tip={item.tip}
+                value={input[item.key]}
+                placeholder={item.placeholder}
+                onChange={(value) => {
+                  setInput((preInput) => ({
+                    ...preInput,
+                    [item.key]: value,
+                  }));
+                }}
+              />
+            );
+          })}
+        </div>
 
-      <div className={styles.RightBtn}>
-        <Button size="medium" type="primary" onClick={() => onInsert(resultLink)}>
-          插入
-        </Button>
+        <div className={styles.RightBtn}>
+          <Button size="medium" type="primary" onClick={() => onInsert(resultLink)}>
+            插入
+          </Button>
+        </div>
       </div>
     </div>
   );
