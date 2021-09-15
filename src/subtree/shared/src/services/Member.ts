@@ -121,28 +121,28 @@ export default class {
         };
       }
 
-      res.data.data.list.push({
-        key: 'distributionChannel',
-        name: '分销管理',
-        open: true,
-        child: [
-          {
-            key: 'distributionChannel/overview',
-            name: '数据概览',
-            open: true,
-          },
-          {
-            key: 'distributionChannel/detail',
-            name: '收入及订单详细',
-            open: true,
-          },
-          {
-            key: 'distributionChannel/manager',
-            name: '账号管理',
-            open: true,
-          },
-        ],
-      });
+      // res.data.data.list.push({
+      //   key: 'distributionChannel',
+      //   name: '分销管理',
+      //   open: true,
+      //   child: [
+      //     {
+      //       key: 'distributionChannel/overview',
+      //       name: '数据概览',
+      //       open: true,
+      //     },
+      //     {
+      //       key: 'distributionChannel/detail',
+      //       name: '收入及订单详细',
+      //       open: true,
+      //     },
+      //     {
+      //       key: 'distributionChannel/manager',
+      //       name: '账号管理',
+      //       open: true,
+      //     },
+      //   ],
+      // });
     }
 
     return res.data;
