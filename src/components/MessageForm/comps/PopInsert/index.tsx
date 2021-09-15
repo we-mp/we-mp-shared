@@ -284,13 +284,12 @@ function PopInsert({ insertType = 'link', onInsert, ...props }: PropsWithChildre
       closable={false}
       visible={visible}
       needAdjust
-      followTrigger
       onVisibleChange={(isVisible) => {
         setVisible(isVisible);
       }}
       align="t"
       offset={[0, -12]}
-      popupStyle={{ maxWidth: '400px', zIndex: 999 }}
+      popupStyle={{ maxWidth: '400px' }}
       {...props}
     >
       {insertType === 'link' && (
