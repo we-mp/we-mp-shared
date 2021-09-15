@@ -160,6 +160,15 @@ export default ({
                   </Button>
                 );
 
+              case 'activeLink':
+                return (
+                  <Button key={insertItem}>
+                    <PopInsert insertType="activeLink" onInsert={handleInsert}>
+                      激活链
+                    </PopInsert>
+                  </Button>
+                );
+
               default:
                 return <></>;
             }
