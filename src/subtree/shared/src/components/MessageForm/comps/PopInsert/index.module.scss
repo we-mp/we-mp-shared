@@ -1,7 +1,14 @@
 .Container {
   display: flex;
 }
+.Tips {
+  font-size: 14px;
+  color: #18171c;
+  font-weight: normal;
+  line-height: 1.5;
+}
 .LeftInput {
+  width: 100%;
   .LeftInputLine:nth-of-type(1) {
     margin-top: 0;
   }

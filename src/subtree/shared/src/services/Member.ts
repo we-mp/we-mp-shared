@@ -8,6 +8,8 @@ import {
 } from '@/subtree/shared/src/models/Member';
 import { IGetUserInfoData } from '../models/User';
 
+const isDev = process.env.NODE_ENV === 'development';
+
 export default class {
   async getQrCode() {
     const res = await request.get<IResponse<IGetMemberAddQrCodeResData>>('/api/account/auth/wx_qr_code');
@@ -121,28 +123,30 @@ export default class {
         };
       }
 
-      // res.data.data.list.push({
-      //   key: 'distributionChannel',
-      //   name: '分销管理',
-      //   open: true,
-      //   child: [
-      //     {
-      //       key: 'distributionChannel/overview',
-      //       name: '数据概览',
-      //       open: true,
-      //     },
-      //     {
-      //       key: 'distributionChannel/detail',
-      //       name: '收入及订单详细',
-      //       open: true,
-      //     },
-      //     {
-      //       key: 'distributionChannel/manager',
-      //       name: '账号管理',
-      //       open: true,
-      //     },
-      //   ],
-      // });
+     if(isDev){
+      res.data.data.list.push({
+        key: 'distributionChannel',
+        name: '分销管理',
+        open: true,
+        child: [
+          {
+            key: 'distributionChannel/overview',
+            name: '数据概览',
+            open: true,
+          },
+          {
+            key: 'distributionChannel/detail',
+            name: '收入及订单详细',
+            open: true,
+          },
+          {
+            key: 'distributionChannel/manager',
+            name: '账号管理',
+            open: true,
+          },
+        ],
+      });
+     }
     }
 
     return res.data;
