@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/indent */
 import { Button, CascaderSelect, Grid, Icon, Select } from '@alifd/next';
-import { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import styles from './index.module.scss';
 
 const { Row, Col } = Grid;
@@ -29,12 +29,14 @@ export default ({
   filters,
   isEditing,
   value,
+  closeable = true,
   onChange,
   onDelete,
 }: {
   filters: IFilters;
   isEditing: boolean;
   value: { type: string; condition: string; result: string[] };
+  closeable?: boolean;
   onChange: (payload: { type: string; condition: string; result: string[] }) => void;
   onDelete: () => void;
 }) => {
@@ -150,7 +152,7 @@ export default ({
         </Col>
         <Col span={10}>{ResultComp}</Col>
         <Col span={2}>
-          {isEditing && (
+          {isEditing && closeable && (
             <Button onClick={onDelete} className="ml2n" text warning>
               <Icon
                 type="close"
