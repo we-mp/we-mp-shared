@@ -59,12 +59,19 @@ export interface IGetReplyKeywordsPlan extends IGetReplyKeywordsPlanListItemBase
   delayReplyList: IDelayMessageItem[];
 }
 
+export interface IKeywordCustomReplyItem {
+  tagId: number;
+  replyList: Wechat.Message.IMessageItem[];
+}
+
 export interface IKeywordDetailPostObj extends IGetReplyKeywordsPlanListItemBase {
   replyList: Wechat.Message.IMessageItem[];
   tagIds: number[];
   unTagIds: number[];
   intervalList: IMessageIntervalItem[];
   intervalType: EMessageIntervalType;
+  customStatus: boolean;
+  customReplyList: IKeywordCustomReplyItem[];
 }
 
 /** 获取关键词回复计划列表响应主体 */
