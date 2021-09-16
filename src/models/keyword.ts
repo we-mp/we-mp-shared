@@ -57,6 +57,8 @@ export interface IGetReplyKeywordsPlan extends IGetReplyKeywordsPlanListItemBase
   tagIds: number[];
   unTagIds: number[];
   delayReplyList: IDelayMessageItem[];
+  individualizationStatus: IReplyKeywordsPlanStatus;
+  tagReplyList: IKeywordCustomReplyItem[];
 }
 
 export interface IKeywordCustomReplyItem {
