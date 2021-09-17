@@ -21,7 +21,7 @@ function TagSelect({
     avatar: string;
   }>;
   mode: 'add' | 'delete';
-  tagList: Array<{ value: number; label: string }>;
+  tagList: Array<{ value: number; label: string; disabled?: boolean }>;
   initialTagsIds: number[];
   selectTagsIds: number[];
   onTargetTagsIdsChange: (ids: number[]) => void;
