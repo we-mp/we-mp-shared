@@ -1,0 +1,247 @@
+/* eslint-disable @typescript-eslint/indent */
+import { Field } from '@alifd/next';
+import React, { ReactNode, useState } from 'react';
+import { TableProps, Table, Box, Pagination, PaginationProps, Button, Icon, form, MenuButton } from '@cool/cool-ui';
+
+import { MainAxisAlignment, CrossAxisAlignment, Axis } from '@/subtree/shared/src/const';
+
+const { Form, DatePicker, Select } = form;
+
+interface IFormItemBase<COMP extends new (...args: any) => any> {
+  Component: COMP;
+  props: ConstructorParameters<COMP>[0] & {
+    name: string;
+  };
+  dataSourceKey?: string;
+}
+
+interface IFormItem {
+  key: string;
+  label: string;
+  hideLabel?: boolean;
+  required?: boolean;
+  children: Array<IFormItemBase<typeof DatePicker.RangePicker> | IFormItemBase<typeof Select>>;
+}
+
+export type ITableTheme2FormItem = IFormItem;
+
+type IPaginationProps = Omit<PaginationProps, 'type'> & {
+  type?: PaginationProps['type'];
+};
+
+const Footer = ({ paginationProps }: { paginationProps: IPaginationProps }) => {
+  return (
+    <Box direction={Axis.horizontal} justify={MainAxisAlignment.end} align={CrossAxisAlignment.center} padding={24}>
+      <span className="next-pagination-size-selector-title" style={{ fontSize: '12px' }}>
+        共 {paginationProps.total} 条记录，
+      </span>
+      <Pagination
+        pageSizeSelector="dropdown"
+        shape="no-border"
+        className="hide-display theme-2"
+        {...paginationProps}
+        type={paginationProps.type ?? 'normal'}
+      />
+    </Box>
+  );
+};
+
+interface IFilterToolbarProps {
+  field: Field;
+  filterValue: string[];
+  formItems: ITableTheme2FormItem[];
+  initValues: object;
+  dataSources: object;
+  filterOptions: IFilterOption[];
+  onDelete: (key: string) => void;
+  onDeleteAll: () => void;
+  onFilterSelect: (selectedKeys: any[], item: any, extra: any) => void;
+}
+
+const FilterToolbar = ({
+  field,
+  filterValue,
+  formItems,
+  initValues,
+  dataSources,
+  filterOptions,
+  onFilterSelect,
+  onDelete,
+  onDeleteAll,
+}: IFilterToolbarProps) => {
+  const [btnAddPopupVisible, setBtnAddPopupVisible] = useState(false);
+
+  return (
+    <div
+      style={{
+        borderTop: '1px solid #edeff2',
+        background: '#f8fafb',
+        display: filterValue.length === 0 ? 'none' : 'block',
+      }}
+    >
+      <Box direction={Axis.horizontal} justify={MainAxisAlignment.spaceBetween} align={CrossAxisAlignment.center}>
+        <Box direction={Axis.horizontal} align={CrossAxisAlignment.center} padding={[12, 24, 0, 24]}>
+          <Icon type="filter" size="small" style={{ opacity: 0.8, margin: '0 8px 12px 0' }} />
+
+          <Form labelTextAlign="left" className="table-filter" field={field} colon inline>
+            {formItems.map((item) => (
+              <Form.Item
+                key={item.key}
+                label={item.hideLabel ? '' : item.label}
+                style={{ display: filterValue.includes(item.key) ? 'inline-block' : 'none' }}
+              >
+                {item.children.map((childItem) => (
+                  <childItem.Component
+                    key={childItem.props.name}
+                    {...field.init(
+                      childItem.props.name,
+                      {
+                        initValue: initValues[childItem.props.name],
+                      },
+                      childItem.props,
+                    )}
+                    {...(childItem.dataSourceKey
+                      ? {
+                          dataSource: dataSources[childItem.dataSourceKey],
+                        }
+                      : {})}
+                  />
+                ))}
+
+                {item.required ? (
+                  <div style={{ width: '8px', display: 'inline-block' }} />
+                ) : (
+                  <Icon
+                    type="close"
+                    className="table-filter-item-del"
+                    onClick={() => {
+                      onDelete(item.key);
+                    }}
+                  />
+                )}
+              </Form.Item>
+            ))}
+          </Form>
+
+          <MenuButton
+            label={
+              <>
+                <Icon type="add" size={12} style={{ height: 'auto' }} />
+                <span
+                  style={{
+                    verticalAlign: 'middle',
+                    marginLeft: '4px',
+                  }}
+                >
+                  添加筛选项
+                </span>
+              </>
+            }
+            autoWidth={false}
+            selectMode="multiple"
+            className="no-arrow-down"
+            selectedKeys={filterValue}
+            style={{ margin: '0 8px 12px', border: '1px dashed #d7dbe1', borderRadius: '100px', fontWeight: 'normal' }}
+            onSelect={onFilterSelect}
+            onClick={() => {
+              setBtnAddPopupVisible(true);
+            }}
+            visible={btnAddPopupVisible}
+            onItemClick={() => {
+              setBtnAddPopupVisible(false);
+            }}
+          >
+            {filterOptions.map((item) => (
+              <MenuButton.Item {...item}>{item.label}</MenuButton.Item>
+            ))}
+          </MenuButton>
+        </Box>
+        <Button
+          className="default"
+          style={{
+            marginRight: '4px',
+          }}
+          iconSize={12}
+          onClick={onDeleteAll}
+        >
+          <Icon type="close" />
+        </Button>
+      </Box>
+    </div>
+  );
+};
+
+interface IToolbarProps {
+  right: ReactNode;
+  filterValue: string[];
+  filterOptions: IFilterOption[];
+  onFilterSelect: (selectedKeys: any[], item: any, extra: any) => void;
+}
+
+const Toolbar = ({ right, filterValue, filterOptions, onFilterSelect }: IToolbarProps) => {
+  return (
+    <Box direction={Axis.horizontal} justify={MainAxisAlignment.spaceBetween} padding={[16, 12]}>
+      <div />
+      <Box direction={Axis.horizontal} justify={MainAxisAlignment.end} align={CrossAxisAlignment.center}>
+        {right}
+
+        <MenuButton
+          label={
+            <>
+              <Icon type="filter" size="small" style={{ marginRight: '4px' }} />
+              <span className="next-btn-helper">筛选</span>
+            </>
+          }
+          autoWidth={false}
+          selectMode="multiple"
+          size="large"
+          className="default no-border no-arrow-down"
+          selectedKeys={filterValue}
+          onSelect={onFilterSelect}
+        >
+          {filterOptions.map((item) => (
+            <MenuButton.Item {...item}>{item.label}</MenuButton.Item>
+          ))}
+        </MenuButton>
+      </Box>
+    </Box>
+  );
+};
+
+interface IFilterOption {
+  label: string;
+  value: string;
+  disabled: boolean | undefined;
+  title: string;
+  key: string;
+}
+function Theme2({
+  tableProps,
+  paginationProps,
+  field,
+  filterProps,
+  toolbarProps,
+}: {
+  tableProps: TableProps;
+  paginationProps: IPaginationProps;
+  field: Field;
+  filterProps: Omit<IFilterToolbarProps, 'field'>;
+  toolbarProps: Omit<IToolbarProps, 'filterValue' | 'filterOptions' | 'onFilterSelect'>;
+}) {
+  return (
+    <>
+      <Toolbar
+        onFilterSelect={filterProps.onFilterSelect}
+        filterValue={filterProps.filterValue}
+        filterOptions={filterProps.filterOptions}
+        {...toolbarProps}
+      />
+      <FilterToolbar field={field} {...filterProps} />
+      <div style={{ borderTop: '1px solid #edeff2 ' }} />
+      <Table className="theme-2" isZebra {...tableProps} />
+      <Footer paginationProps={paginationProps} />
+    </>
+  );
+}
+
+export default Theme2;
