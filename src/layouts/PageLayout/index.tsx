@@ -13,28 +13,40 @@ interface IHeaderProps {
     name: string;
   }>;
   headerStyle?: CSSProperties;
+  headerContainerStyle?: CSSProperties;
+  headerContainerClassName?: string;
 }
 
-const Header = ({ right, desc, title, breadcrumbList, headerStyle }: IHeaderProps) => {
+const Header = ({
+  right,
+  desc,
+  title,
+  breadcrumbList,
+  headerStyle,
+  headerContainerStyle,
+  headerContainerClassName,
+}: IHeaderProps) => {
   return (
     <header className={styles.Header} style={headerStyle}>
-      {breadcrumbList && (
-        <Breadcrumb className={styles.Breadcrumb}>
-          {breadcrumbList.map((item) => (
-            <Breadcrumb.Item key={item.name} link={item.link}>
-              {item.name}
-            </Breadcrumb.Item>
-          ))}
-        </Breadcrumb>
-      )}
+      <div className={headerContainerClassName} style={headerContainerStyle}>
+        {breadcrumbList && (
+          <Breadcrumb className={styles.Breadcrumb}>
+            {breadcrumbList.map((item) => (
+              <Breadcrumb.Item key={item.name} link={item.link}>
+                {item.name}
+              </Breadcrumb.Item>
+            ))}
+          </Breadcrumb>
+        )}
 
-      <div className={styles.Main}>
-        <div className={styles.MainLeft} />
-        <div className={styles.MainCenter}>
-          <b className={styles.Title}>{title}</b>
-          <div className={styles.CenterDesc}>{desc}</div>
+        <div className={styles.Main}>
+          <div className={styles.MainLeft} />
+          <div className={styles.MainCenter}>
+            <b className={styles.Title}>{title}</b>
+            <div className={styles.CenterDesc}>{desc}</div>
+          </div>
+          <div className={styles.HeaderMainRight}>{right}</div>
         </div>
-        <div className={styles.HeaderMainRight}>{right}</div>
       </div>
     </header>
   );
