@@ -1,9 +1,16 @@
 /* eslint-disable @typescript-eslint/indent */
-import { Button, CascaderSelect, Grid, Icon, Select } from '@alifd/next';
+import { Button, CascaderSelect, DatePicker2, Grid, Icon, NumberPicker, Select } from '@alifd/next';
 import React, { useEffect, useMemo, useState } from 'react';
 import styles from './index.module.scss';
+import dayjs from 'dayjs';
 
 const { Row, Col } = Grid;
+
+const renderTimeMenuItems = (list: Array<{ value: number }>) =>
+  list.map(({ value }) => ({
+    value,
+    label: value > 9 ? String(value) : `0${value}`,
+  }));
 
 export type IFilters = Array<{
   type: {
@@ -17,10 +24,14 @@ export type IFilters = Array<{
     }>;
   };
   result: {
-    type?: 'select' | 'multipleSelect';
+    type?: 'select' | 'multipleSelect' | 'cascade' | 'date' | 'number';
     list: Array<{
       value: string;
       label: string;
+      children?: Array<{
+        value: string;
+        label: string;
+      }>;
     }>;
   };
 }>;
@@ -83,6 +94,61 @@ export default ({
               onChange({
                 ...value,
                 result: val,
+              });
+            }}
+          />
+        );
+      case 'date':
+        return (
+          <DatePicker2
+            isPreview={!isEditing}
+            value={result.length > 0 ? Number(result[0]) : +new Date()}
+            style={{ width: '100%' }}
+            showTime
+            format="YYYY-MM-DD HH:mm"
+            timePanelProps={{
+              renderTimeMenuItems,
+              format: 'HH:mm',
+            }}
+            onChange={(val) => {
+              const date = dayjs(val).valueOf();
+              setResult([String(date)]);
+              onChange({
+                ...value,
+                result: [String(date)],
+              });
+            }}
+          />
+        );
+      case 'cascade':
+        return (
+          <CascaderSelect
+            dataSource={resultList}
+            // @ts-ignore 类型缺失
+            isPreview={!isEditing}
+            style={{ width: '100%' }}
+            value={result}
+            onChange={(val: string) => {
+              setResult([val]);
+              onChange({
+                ...value,
+                result: [val],
+              });
+            }}
+          />
+        );
+      case 'number':
+        return (
+          <NumberPicker
+            // @ts-ignore 类型缺失
+            isPreview={!isEditing}
+            style={{ width: '100%' }}
+            value={result.length > 0 ? Number(result[0]) : undefined}
+            onChange={(val: number) => {
+              setResult(val ? [String(val)] : []);
+              onChange({
+                ...value,
+                result: val ? [String(val)] : [],
               });
             }}
           />
