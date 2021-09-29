@@ -102,7 +102,7 @@ export default ({
         return (
           <DatePicker2
             isPreview={!isEditing}
-            value={result.length > 0 ? Number(result[0]) : +new Date()}
+            value={result.length > 0 ? Number(result[0]) : undefined}
             style={{ width: '100%' }}
             showTime
             format="YYYY-MM-DD HH:mm"
