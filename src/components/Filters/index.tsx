@@ -188,6 +188,7 @@ export default ({
             isPreview={!isEditing}
             value={type}
             dataSource={typeList}
+            autoWidth={false}
             onChange={(val) => {
               setType(val);
 
