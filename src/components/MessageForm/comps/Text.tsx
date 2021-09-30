@@ -169,6 +169,15 @@ export default ({
                   </Button>
                 );
 
+              case 'iosActiveLink':
+                return (
+                  <Button key={insertItem}>
+                    <PopInsert insertType="iosActiveLink" onInsert={handleInsert}>
+                      IOS互动链
+                    </PopInsert>
+                  </Button>
+                );
+
               default:
                 return <></>;
             }
