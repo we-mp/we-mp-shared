@@ -3,8 +3,9 @@ import React, { useState } from 'react';
 
 import styles from './index.module.scss';
 import FormDialogStyles from '@/subtree/shared/src/components/FormDialog/index.module.scss';
-import { CascaderSelect } from '@alifd/next';
-import { useMount } from 'ahooks';
+import { useMount } from 'cool-hooks';
+
+const { CascaderSelect } = form;
 
 function TagSelect({
   userList = [],

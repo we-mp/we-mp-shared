@@ -1,6 +1,5 @@
-import { ConfigProvider } from '@alifd/next';
-import { CardProps } from '@alifd/next/types/card';
-import { DialogProps, TableProps } from '@cool/cool-ui';
+import { CardProps, ConfigProvider, DialogProps, TableProps } from '@cool/cool-ui';
+
 import React, { PropsWithChildren } from 'react';
 
 const config: {

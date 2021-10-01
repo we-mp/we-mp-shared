@@ -1,4 +1,4 @@
-import { Icon } from '@cool/cool-ui';
+import { Icon, Badge } from '@cool/cool-ui';
 import queryString from 'querystring';
 import { event } from '@ice/stark-data';
 import React, { PropsWithChildren, useEffect, useMemo, useState } from 'react';
@@ -10,7 +10,6 @@ import officialAccountStore from '@/subtree/shared/src/store/OfficialAccount';
 import Tab from './comps/Tab';
 
 import styles from './index.module.scss';
-import { Badge } from '@alifd/next';
 import useBadge from './useBadge';
 import useIgnoreAuthPath from '../../hooks/useIgnoreAuthPath';
 

@@ -1,5 +1,5 @@
 import { usePersistFn } from 'cool-hooks';
-import { Field } from '@alifd/next';
+import { Field } from '@cool/cool-ui';
 import { Message } from '@cool/cool-ui';
 
 export default (formField: Field) => {

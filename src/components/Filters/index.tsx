@@ -1,10 +1,11 @@
 /* eslint-disable @typescript-eslint/indent */
-import { Button, CascaderSelect, DatePicker2, Grid, Icon, NumberPicker, Select } from '@alifd/next';
+import { Button, Grid, Icon, form } from '@cool/cool-ui';
 import React, { useEffect, useMemo, useState } from 'react';
 import styles from './index.module.scss';
 import dayjs from 'dayjs';
 
 const { Row, Col } = Grid;
+const { NumberPicker, Select, CascaderSelect, DatePicker } = form;
 
 const renderTimeMenuItems = (list: Array<{ value: number }>) =>
   list.map(({ value }) => ({
@@ -100,7 +101,7 @@ export default ({
         );
       case 'date':
         return (
-          <DatePicker2
+          <DatePicker
             isPreview={!isEditing}
             value={result.length > 0 ? Number(result[0]) : undefined}
             style={{ width: '100%' }}

@@ -1,8 +1,9 @@
-import { Checkbox } from '@alifd/next';
 import { SelectProps } from '@alifd/next/types/select';
 import { form, Menu } from '@cool/cool-ui';
 import { useImmerState, usePersistFn } from 'cool-hooks';
 import React, { useEffect, useMemo } from 'react';
+
+const { Checkbox } = form;
 
 type ISelectMultipleProps = SelectProps & {
   onChange: (value: Array<number | string>) => void;

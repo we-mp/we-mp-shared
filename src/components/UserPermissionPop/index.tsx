@@ -1,9 +1,11 @@
 import FormDialog from '@/subtree/shared/src/components/FormDialog';
 import { IRolePermissionItem } from '@/subtree/shared/src/models/Member';
-import { Checkbox, Tree } from '@alifd/next';
+import { form, Tree } from '@cool/cool-ui';
 import { createComponentApi, usePersistFn } from 'cool-hooks';
 import { forwardRef, PropsWithChildren, useEffect, useState } from 'react';
 import styles from './index.module.scss';
+
+const { Checkbox } = form;
 
 interface IProps {
   title?: string;
