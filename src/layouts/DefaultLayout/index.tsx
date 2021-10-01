@@ -4,6 +4,7 @@ import React, { PropsWithChildren, useState } from 'react';
 
 // Libs
 import tokenHelper from '@/libs/token';
+import UiConfigProvider from '../UiConfigProvider';
 
 export default (props: PropsWithChildren<{}>) => {
   const [hasInitToken, setHasInitToken] = useState(false);
@@ -18,5 +19,5 @@ export default (props: PropsWithChildren<{}>) => {
     Message.hide();
   });
 
-  return <>{hasInitToken ? props.children : null}</>;
+  return <>{hasInitToken ? <UiConfigProvider>{props.children}</UiConfigProvider> : null}</>;
 };
