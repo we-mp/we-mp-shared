@@ -1506,3 +1506,8 @@
 .next-nav.next-normal .next-nav-item.next-menu-item {
   color: $color-sub-title;
 }
+
+// Breadcrumb
+.next-breadcrumb .next-breadcrumb-text.activated {
+  color: $color-sub-title;
+}
