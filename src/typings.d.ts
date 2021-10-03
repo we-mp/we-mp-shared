@@ -67,6 +67,16 @@ interface IPage<T> {
   list: T[];
 }
 
+interface IPaginatedParams {
+  current: number;
+  pageSize: number;
+  sorter?: {
+    field: string;
+    order: 'desc' | 'asc' | 'default';
+  };
+  filters?: any;
+}
+
 // function mixinStore<T extends Array<{ initialState: any }>>(storeArray: T) {
 //   const a = storeArray.map((item) => item.initialState);
 //   const b = a.reduce((prev, current) => ({ ...prev, ...current })) as UnionToIntersection<T[number]['initialState']>;

@@ -15,6 +15,7 @@ import {
 
 import { MainAxisAlignment, CrossAxisAlignment, Axis } from '@/subtree/shared/src/const';
 import { SelectProps } from '@alifd/next/types/select';
+import { usePersistFn } from 'cool-hooks';
 
 const { Form, DatePicker, Select } = form;
 
@@ -262,6 +263,37 @@ function TableSection({
     return result;
   }, [tableProps.dataSource, tableProps.summary]);
 
+  const [sortState, setSortState] = useState({});
+  const tableColumn = useMemo(() => {
+    const result: any[] = [];
+
+    // 排序增加样式
+    tableProps.columns?.forEach((item, itemIdx) => {
+      let className: string = item.className;
+      if (item.sortable) {
+        className += ' with-sort';
+        if (sortState[item.dataIndex]) {
+          className += ` sort-${sortState[item.dataIndex]}`;
+        } else {
+          className += ` sort-default`;
+        }
+      }
+      result.push({
+        ...item,
+        className,
+      });
+    });
+
+    return result;
+  }, [tableProps.columns, sortState]);
+
+  const onTableSort = usePersistFn((dataIndex: string, order: string) => {
+    // STEP: 增加样式
+    setSortState((prev) => ({ ...prev, [dataIndex]: order }));
+
+    tableProps.onSort?.(dataIndex, order);
+  });
+
   return (
     <>
       {showToolbar && (
@@ -277,8 +309,14 @@ function TableSection({
       <Table
         className="theme-2"
         isZebra
+        sortIcons={{
+          desc: <Icon style={{ top: '-3px', left: 0, fontSize: '16px' }} type={'descending'} />,
+          asc: <Icon style={{ top: '-3px', left: 0, fontSize: '16px' }} type={'ascending'} />,
+        }}
         {...tableProps}
+        columns={tableColumn}
         dataSource={tableDataSource}
+        onSort={onTableSort}
         rowProps={(record, index) => {
           return tableProps.summary && index === tableDataSource.length - 1
             ? { className: 'next-table-tfoot-row' }

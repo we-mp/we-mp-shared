@@ -566,11 +566,18 @@
   }
 }
 
+.next-table-header-icon {
+  margin-left: 0;
+}
 .next-table-sort .next-icon {
   top: -4px;
   left: -5px;
   transform: scale(0.8);
   color: #98979b;
+}
+.next-table-sort .next-icon:before {
+  width: inherit;
+  font-size: inherit;
 }
 
 .next-table-tfoot-row {
@@ -587,11 +594,47 @@
     font-weight: 400;
     color: $color-caption;
     background: #fff;
-    border-right-color: #fff;
+    // border-right-color: #fff;
+    border-right-width: 0;
     border-bottom-color: #e3e5eb;
   }
   td {
     border-bottom-color: #edeff2;
+  }
+
+  // sort图标
+  .next-table-sort {
+    position: absolute;
+    right: 10px;
+
+    a {
+      opacity: 0;
+    }
+
+    .current {
+      opacity: 1;
+    }
+
+    .next-icon {
+      color: $color-caption;
+    }
+  }
+  /* stylelint-disable-next-line no-duplicate-selectors */
+  th {
+    &.sort-default {
+      &:hover {
+        .next-table-sort a:nth-of-type(1) {
+          opacity: 1;
+        }
+      }
+    }
+
+    &.with-sort {
+      cursor: pointer;
+      &:hover {
+        background: #f6f8f9;
+      }
+    }
   }
 }
 
@@ -1459,8 +1502,8 @@
   }
 
   .next-menu-item:before {
-    right: 20px;
-    left: 20px;
+    right: 16px;
+    left: 16px;
     border-radius: 1.5px;
   }
 
