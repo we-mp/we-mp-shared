@@ -101,20 +101,24 @@ const FilterToolbar = ({
                 label={item.hideLabel ? '' : item.label}
                 style={{ display: filterValue?.includes(item.key) ? 'inline-block' : 'none' }}
               >
-                {item.children.map((childItem) => (
-                  // @ts-ignore comp
-                  <childItem.Component
-                    key={childItem.props.name}
-                    {...field?.init(
-                      childItem.props.name,
-                      {
-                        initValue: initValues?.[childItem.props.name],
-                      },
-                      childItem.props,
-                    )}
-                    dataSource={(childItem.props as SelectProps).dataSource || dataSources?.[childItem.props.name]}
-                  />
-                ))}
+                {item.children.map((childItem) => {
+                  const dataSource = (childItem.props as SelectProps).dataSource || dataSources?.[childItem.props.name];
+
+                  return (
+                    // @ts-ignore comp
+                    <childItem.Component
+                      key={childItem.props.name}
+                      {...field?.init(
+                        childItem.props.name,
+                        {
+                          initValue: initValues?.[childItem.props.name],
+                        },
+                        childItem.props,
+                      )}
+                      {...(dataSource ? { dataSource } : {})}
+                    />
+                  );
+                })}
 
                 {item.required ? (
                   <div style={{ width: '8px', display: 'inline-block' }} />
@@ -268,14 +272,14 @@ function TableSection({
     const result: any[] = [];
 
     // 排序增加样式
-    tableProps.columns?.forEach((item, itemIdx) => {
-      let className: string = item.className;
+    tableProps.columns?.forEach((item) => {
+      let { className } = item;
       if (item.sortable) {
         className += ' with-sort';
         if (sortState[item.dataIndex]) {
           className += ` sort-${sortState[item.dataIndex]}`;
         } else {
-          className += ` sort-default`;
+          className += ' sort-default';
         }
       }
       result.push({
