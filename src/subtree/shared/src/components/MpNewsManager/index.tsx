@@ -32,7 +32,7 @@ const MpNewsManager = forwardRef<{ close: () => void }, PropsWithChildren<IMpNew
           <div
             style={{
               padding: '0 24px',
-               width: 717+48,
+              width: 717 + 48,
             }}
           >
             <Tab className="next-tabs-pretty next-tabs-theme2" animation={false} excessMode="slide">
@@ -47,6 +47,7 @@ const MpNewsManager = forwardRef<{ close: () => void }, PropsWithChildren<IMpNew
       />
     );
   },
+  // eslint-disable-next-line function-paren-newline
 );
 
 export default MpNewsManager;

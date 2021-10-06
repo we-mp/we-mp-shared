@@ -8,12 +8,11 @@ import { IPushSchedule, IPushScheduleType } from '@/subtree/shared/src/models/Pu
 
 import styles from './index.module.scss';
 import getPrevOrNextDateText from '@/subtree/shared/src/libs/getPrevOrNextDateText';
-import { Checkbox } from '@alifd/next';
 import { useImmerState, usePersistFn } from 'cool-hooks';
 import { WEEK_OPTIONS } from '@/subtree/shared/src/models/PushPlanNew';
 
 // dayjs.extend(relativeTime);
-const { DatePicker, Radio, TimePicker } = form;
+const { DatePicker, Radio, TimePicker, Checkbox } = form;
 interface Props {
   pushSchedule: IPushSchedule;
   isEditing: boolean;
@@ -70,11 +69,9 @@ const today = dayjs(dayjs().format('YYYY-MM-DD'));
 export default ({ pushSchedule, isEditing, radioOptions, onChange }: PropsWithChildren<Props>) => {
   // STEP: 如果原来没有值就设置一个默认的
 
-  const [pushTimeState, setPushTimeState] = useImmerState<
-    {
-      [key in IPushSchedule['type']]: number;
-    }
-  >({
+  const [pushTimeState, setPushTimeState] = useImmerState<{
+    [key in IPushSchedule['type']]: number;
+  }>({
     immediately: -1,
     once: -1,
     everyday: -1,

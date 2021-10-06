@@ -33,7 +33,18 @@ export default class {
 
   async getPlanDetail(planId: number): Promise<IKeywordDetailPostObj> {
     const res = await request.get<IResponse<IGetReplyKeywordsPlan>>(`/api/keyword/get/${planId}`);
-    const { id, name, unTagIds, tagIds, state, keywordList, replyList, delayReplyList = [] } = res.data.data;
+    const {
+      id,
+      name,
+      unTagIds,
+      tagIds,
+      state,
+      keywordList,
+      replyList,
+      delayReplyList = [],
+      individualizationStatus,
+      tagReplyList,
+    } = res.data.data;
     return {
       id,
       name,
@@ -50,6 +61,8 @@ export default class {
           }))
         : getIntervalList(delayReplyList),
       intervalType: replyList.length ? EMessageIntervalType.ALL : getIntervalType(delayReplyList),
+      customStatus: individualizationStatus === 'runing',
+      customReplyList: tagReplyList,
     };
   }
 
@@ -102,6 +115,8 @@ export default class {
       replyList: [],
       delayReplyList: messageList,
       targetOfficialAccountId: Number(officialId),
+      individualizationStatus: plan.customStatus ? 'runing' : 'pause',
+      tagReplyList: plan.customReplyList,
     });
 
     return res.data;
@@ -126,6 +141,8 @@ export default class {
       replyList: [],
       delayReplyList: messageList,
       targetOfficialAccountId: Number(id),
+      individualizationStatus: plan.customStatus ? 'runing' : 'pause',
+      tagReplyList: plan.customReplyList,
     });
 
     return res.data;

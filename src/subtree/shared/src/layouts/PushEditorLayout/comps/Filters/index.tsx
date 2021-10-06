@@ -13,9 +13,8 @@ import { Sex } from '@/subtree/shared/src/enum';
 import { usePersistFn } from 'cool-hooks';
 import services from '@/services';
 import catchAndShowError from '@/subtree/shared/src/libs/catchAndShowError';
-import { CascaderSelect } from '@alifd/next';
 
-const { Radio, Select } = form;
+const { Radio, Select, CascaderSelect } = form;
 const TARGET_OPTIONS = [
   {
     label: '全部粉丝',

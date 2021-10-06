@@ -1,8 +1,9 @@
-import { Checkbox, Input } from '@alifd/next';
-import { Select } from '@cool/cool-ui/lib/form';
+import { form } from '@cool/cool-ui';
 import React from 'react';
 import { EMessageIntervalType, IMessageIntervalItem, TimeToSeconds } from '../../models/MessageInterval';
 import styles from './index.module.scss';
+
+const { Select, Input, Checkbox } = form;
 
 function IntervalItem({
   timeOptions,

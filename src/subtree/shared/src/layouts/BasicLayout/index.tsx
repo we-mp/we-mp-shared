@@ -7,6 +7,8 @@ import officialAccountStore from '@/subtree/shared/src/store/OfficialAccount';
 // Libs
 import tokenHelper from '@/libs/token';
 
+import UiConfigProvider from '../UiConfigProvider';
+
 const Container = ({ children }: PropsWithChildren<{}>) => {
   const officialAccountDispatcher = officialAccountStore.useDispatcher();
 
@@ -30,13 +32,11 @@ export default (props: PropsWithChildren<{}>) => {
     Message.hide();
   });
 
-  return (
-    <>
-      {hasInitToken ? (
-        <officialAccountStore.Provider>
-          <Container>{props.children}</Container>
-        </officialAccountStore.Provider>
-      ) : null}
-    </>
-  );
+  return hasInitToken ? (
+    <UiConfigProvider>
+      <officialAccountStore.Provider>
+        <Container>{props.children}</Container>
+      </officialAccountStore.Provider>
+    </UiConfigProvider>
+  ) : null;
 };
