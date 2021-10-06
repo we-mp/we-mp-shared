@@ -1,7 +1,8 @@
+import { RouteItemProps } from '.ice/router/types/base';
 import NotFound from '@/components/NotFound';
 import Redirect from './pages/Redirect';
 
-const routes = [
+const routes: RouteItemProps[] = [
   {
     path: '/',
     children: [
