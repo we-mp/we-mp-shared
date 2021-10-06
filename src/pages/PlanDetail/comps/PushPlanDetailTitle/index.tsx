@@ -7,7 +7,7 @@ import { OfficialErrorsPopupApi } from '@/subtree/shared/src/components/Official
 import { IPushSchedule } from '@/subtree/shared/src/models/PushSchedule';
 import { IPushPlanDetail } from '@/subtree/shared/src/models/PushPlan';
 import { EPushPlanStatus } from '@/subtree/shared/src/models/PushPlanNew';
-import { usePersistFn } from 'ahooks';
+import { usePersistFn } from 'cool-hooks';
 import services from '@/services';
 
 export default ({

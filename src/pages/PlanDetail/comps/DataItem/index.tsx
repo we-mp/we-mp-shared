@@ -1,4 +1,4 @@
-import { Balloon, Icon } from '@alifd/next';
+import { Balloon, Icon } from '@cool/cool-ui';
 import React, { PropsWithChildren } from 'react';
 
 import styles from './index.module.scss';

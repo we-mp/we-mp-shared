@@ -3,8 +3,9 @@ import React, { useState } from 'react';
 
 import styles from './index.module.scss';
 import FormDialogStyles from '@/subtree/shared/src/components/FormDialog/index.module.scss';
-import { CascaderSelect } from '@alifd/next';
-import { useMount } from 'ahooks';
+import { useMount } from 'cool-hooks';
+
+const { CascaderSelect } = form;
 
 function TagSelect({
   userList = [],
@@ -21,7 +22,7 @@ function TagSelect({
     avatar: string;
   }>;
   mode: 'add' | 'delete';
-  tagList: Array<{ value: number; label: string }>;
+  tagList: Array<{ value: number; label: string; disabled?: boolean }>;
   initialTagsIds: number[];
   selectTagsIds: number[];
   onTargetTagsIdsChange: (ids: number[]) => void;

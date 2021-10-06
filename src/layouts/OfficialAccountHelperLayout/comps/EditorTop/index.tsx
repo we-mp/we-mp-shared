@@ -15,6 +15,7 @@ function EditorTop({
   showBack,
   editorHistory = {},
   moreMenu = [],
+  backFunc,
 }: PropsWithChildren<{
   moreMenu?: Array<
     ItemProps & {
@@ -29,6 +30,7 @@ function EditorTop({
     onUndo?: () => void;
     unRedo?: () => void;
   };
+  backFunc?: () => void;
 }>) {
   const { canRedo, canUndo, onUndo, unRedo } = editorHistory;
   return (
@@ -39,7 +41,7 @@ function EditorTop({
             <div
               className={styles.LeftBtn}
               onClick={() => {
-                history.go(-1);
+                backFunc ? backFunc() : history.go(-1);
               }}
             >
               <Icon type="back-arrow" size={18} className={styles.LeftBtnIcon} />

@@ -1,11 +1,10 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Button, Dialog, Message } from '@cool/cool-ui';
 import services from '@/services';
-import { useDebounceFn } from 'ahooks';
 import catchAndShowError from '@/subtree/shared/src/libs/catchAndShowError';
 import { Wechat } from 'wechat-mp-specs/typings/message';
 import useLinkMiniGuide from '@/subtree/shared/src/hooks/useLinkMiniGuide';
-import { usePersistFn } from 'cool-hooks';
+import { usePersistFn, useDebounceFn } from 'cool-hooks';
 import editorStore from '@/pages/PlanEditor/editorStore';
 import { ICustomerServiceItem } from '@/models/CustomerService';
 
