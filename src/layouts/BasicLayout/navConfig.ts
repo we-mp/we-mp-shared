@@ -29,9 +29,16 @@ const NavList: INavItem[] = [
     child: [
       {
         key: 'dataCenter/dataOverview',
-        name: '数据概览',
+        name: '数据总览',
         path: '/data/overview',
-        desc: '查看公众号数据概览',
+        desc: '查看数据总览',
+        icon: 'data-overview',
+      },
+      {
+        key: 'union/order',
+        name: '订单明细',
+        path: '/union/order',
+        desc: '查看订单明细',
         icon: 'data-overview',
       },
     ],

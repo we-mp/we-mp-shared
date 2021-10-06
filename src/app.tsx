@@ -26,6 +26,15 @@ const apps = [
         ],
   },
   {
+    path: '/union',
+    title: '数据中心',
+    sandbox: true,
+    umd: true,
+    url: isDev
+      ? ['http://localhost:3080/js/index.js', 'http://localhost:3080/css/index.css']
+      : [`${baseUrl}/we_mp_union/js/index.js?ver=${version}`, `${baseUrl}/we_mp_union/css/index.css?ver=${version}`],
+  },
+  {
     path: '/distribution/channel',
     title: '分销管理',
     sandbox: true,
