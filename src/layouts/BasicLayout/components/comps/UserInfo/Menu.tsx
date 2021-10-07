@@ -5,18 +5,12 @@ import { Menu, Icon, Message } from '@cool/cool-ui';
 
 import goAuth from '@/subtree/shared/src/libs/goAuth';
 
-import styles from './Menu.module.scss';
 import tokenHelper from '@/libs/token';
-import UserStore from '@/subtree/shared/src/store/User';
-import { UserSelectorApi } from '@/components/UserSelector';
 import usePermissionState from '@/layouts/BasicLayout/hooks/usePermissionState';
 
 function handleLoginOut() {
   // STEP: 清除token
   tokenHelper.clearToken();
-
-  // STEP: 清除adminCode
-  window.localStorage.removeItem('adminCode');
 
   // STEP: 提示成功
   Message.success({
@@ -31,25 +25,7 @@ function handleLoginOut() {
   }, 1200);
 }
 
-function handleLoginOutAdmin() {
-  // STEP: 清除adminCode
-  window.localStorage.removeItem('adminCode');
-
-  // STEP: 提示成功
-  Message.success({
-    title: '退出管理员模式成功',
-    className: 'message-filled',
-    duration: 1200,
-  });
-
-  // STEP: 刷新页面
-  setTimeout(() => {
-    window.location.reload();
-  }, 1200);
-}
-
 export default () => {
-  const userState = UserStore.useState();
   const { open: memberManageVisible } = usePermissionState({ key: 'systemSetting/memberManage' });
   const { open: accessOfficialVisible } = usePermissionState({ key: 'systemSetting/officialManage/accessOfficial' });
 
@@ -69,10 +45,6 @@ export default () => {
     });
   });
 
-  const handleAdminSwitchAccount = usePersistFn(() => {
-    UserSelectorApi({});
-  });
-
   const handleMemberSetting = usePersistFn(() => {
     event.emit('appHistory', {
       method: 'push',
@@ -81,41 +53,24 @@ export default () => {
   });
 
   return (
-    <Menu className={styles.MorePopupMenu}>
+    <Menu style={{ border: 'none', padding: '4px', background: 'transparent' }}>
       {accessOfficialVisible && (
-        <Menu.Item onClick={handleAccessOfficial}>
+        <Menu.Item onClick={handleAccessOfficial} style={{ borderRadius: '4px' }}>
           <Icon type="add" size={14} style={{ marginRight: '12px' }} />
           <span>接入公众号</span>
         </Menu.Item>
       )}
 
-      {userState.userInfo.isAdminMode && <Menu.Divider title="超级管理员" />}
-
-      {userState.userInfo.isAdminMode && (
-        <Menu.Item onClick={handleAdminSwitchAccount}>
-          <Icon type="switch" size={14} style={{ marginRight: '12px' }} />
-          <span>切换账号</span>
-        </Menu.Item>
-      )}
-
-      {userState.userInfo.isAdminMode && !userState.userInfo.isAdmin && (
-        <Menu.Item onClick={handleLoginOutAdmin}>
-          <Icon type="exit" size={14} style={{ marginRight: '12px' }} />
-          <span>退出管理员模式</span>
-        </Menu.Item>
-      )}
-
-      {memberManageVisible && <Menu.Divider />}
       {memberManageVisible && (
-        <Menu.Item onClick={handleMemberSetting}>
+        <Menu.Item onClick={handleMemberSetting} style={{ borderRadius: '4px' }}>
           <Icon type="account" size={14} style={{ marginRight: '12px' }} />
           <span>成员管理</span>
         </Menu.Item>
       )}
 
-      {accessOfficialVisible && <Menu.Divider />}
+      {accessOfficialVisible && <Menu.Divider style={{ margin: '4px 0', opacity: '0.8' }} />}
 
-      <Menu.Item onClick={handleLoginOut}>
+      <Menu.Item onClick={handleLoginOut} style={{ borderRadius: '4px' }}>
         <Icon type="exit" size={14} style={{ marginRight: '12px' }} />
         <span>退出登录</span>
       </Menu.Item>

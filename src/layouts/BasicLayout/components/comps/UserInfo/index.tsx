@@ -24,7 +24,6 @@ const UserAvatar = () => {
         </div>
       }
       popupClassName={styles.MorePopup}
-      // visible
     >
       <>
         <UserInfo />

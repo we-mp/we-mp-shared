@@ -14,18 +14,18 @@ export default () => {
   return (
     <div className={styles.UserInfo}>
       <div className={styles.UserInfoTop}>
-        <b className={styles.UserInfoNickname}>
-          {`${userState.userInfo.accountInfo.nickname}${
-            userState.userInfo.roleInfo.name ? `(${userState.userInfo.roleInfo.name})` : ''
-          }`}
-        </b>
+        <b className={styles.UserInfoNickname}>{userState.userInfo.accountInfo.nickname}</b>
+        {userState.userInfo.roleInfo.name && (
+          <span className={styles.RoleName}>{userState.userInfo.roleInfo.name}</span>
+        )}
+
         {editVisible && (
           <Icon
-            className="ml1n"
-            style={{ transform: 'translate3d(0,-5%,0)', cursor: 'pointer' }}
-            type="edit"
-            size="small"
+            className={`ml1n ${styles.EditIcon}`}
+            type="edit-pen"
+            size={12}
             onClick={handleEditUserInfo}
+            title="修改昵称"
           />
         )}
       </div>
