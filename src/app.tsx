@@ -45,18 +45,6 @@ const apps = [
       : [`${baseUrl}/we-mp-union/js/index.js?ver=${version}`, `${baseUrl}/we-mp-union/css/index.css?ver=${version}`],
   },
   {
-    path: '/distribution/channel',
-    title: '分销管理',
-    sandbox: true,
-    umd: true,
-    url: isDev
-      ? ['http://localhost:3111/js/index.js', 'http://localhost:3111/css/index.css']
-      : [
-          `${baseUrl}/we_mp_distribution_channel/js/index.js?ver=${version}`,
-          `${baseUrl}/we_mp_distribution_channel/css/index.css?ver=${version}`,
-        ],
-  },
-  {
     path: '/fans/list',
     title: '粉丝列表',
     sandbox: true,
