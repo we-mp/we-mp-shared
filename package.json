@@ -36,8 +36,9 @@
     "stylelint": "^13.13.1"
   },
   "scripts": {
-    "start": "cross-env ASSER_VERSION=$ASSER_VERSION CDN_ENV=$CDN_ENV icejs start --config ./build.config.js",
-    "build": "cross-env ASSER_VERSION=$ASSER_VERSION CDN_ENV=$CDN_ENV icejs build --config ./build.config.js",
+    "start": "npm run changeFusionSideEffect && cross-env ASSER_VERSION=$ASSER_VERSION CDN_ENV=$CDN_ENV icejs start --config ./build.config.js",
+    "build": "npm run changeFusionSideEffect && cross-env ASSER_VERSION=$ASSER_VERSION CDN_ENV=$CDN_ENV icejs build --config ./build.config.js",
+    "changeFusionSideEffect": "node src/subtree/shared/scripts/changeFusionSideEffect.js && ",
     "lint": "npm run eslint && npm run stylelint",
     "eslint": "eslint --cache --ext .js,.jsx,.ts,.tsx ./",
     "eslint:fix": "npm run eslint -- --fix",
