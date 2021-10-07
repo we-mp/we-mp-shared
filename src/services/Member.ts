@@ -145,6 +145,31 @@ export default class {
           };
         }
 
+        // STEP: 新增账号授权类入口
+        const findSettingIdx = res.data.data.list.findIndex((item) => item.name === '系统管理');
+        if (findSettingIdx >= 0) {
+          res.data.data.list[findSettingIdx] = {
+            ...res.data.data.list[findSettingIdx],
+            child: [
+              ...(res.data.data.list[findSettingIdx].child || []),
+              ...[
+                {
+                  child: [],
+                  key: 'auth/account',
+                  name: '账户授权',
+                  open: true,
+                },
+                {
+                  child: [],
+                  key: 'union/ad/manage',
+                  name: '渠道管理',
+                  open: true,
+                },
+              ],
+            ],
+          };
+        }
+
         res.data.data.list.push({
           key: 'distributionChannel',
           name: '分销管理',
