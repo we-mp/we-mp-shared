@@ -1083,9 +1083,37 @@
 // Icon
 @font-face {
   font-family: 'next'; /* Project id 2413764 */
-  src: url('//at.alicdn.com/t/font_2413764_wkfob966w2.woff2?t=1632993258001') format('woff2'),
-    url('//at.alicdn.com/t/font_2413764_wkfob966w2.woff?t=1632993258001') format('woff'),
-    url('//at.alicdn.com/t/font_2413764_wkfob966w2.ttf?t=1632993258001') format('truetype');
+  src: url('//at.alicdn.com/t/font_2413764_3clos4okv4j.woff2?t=1633615023169') format('woff2'),
+    url('//at.alicdn.com/t/font_2413764_3clos4okv4j.woff?t=1633615023169') format('woff'),
+    url('//at.alicdn.com/t/font_2413764_3clos4okv4j.ttf?t=1633615023169') format('truetype');
+}
+
+.next-icon-order {
+  &:before {
+    font-family: 'next';
+    content: '\e64e';
+  }
+}
+
+.next-icon-channel {
+  &:before {
+    font-family: 'next';
+    content: '\e634';
+  }
+}
+
+.next-icon-member-manage {
+  &:before {
+    font-family: 'next';
+    content: '\e608';
+  }
+}
+
+.next-icon-auth-account {
+  &:before {
+    font-family: 'next';
+    content: '\e64f';
+  }
 }
 
 .next-icon-edit-pen {
