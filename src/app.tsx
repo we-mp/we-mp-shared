@@ -33,7 +33,7 @@ const apps = [
     umd: true,
     url: isDev
       ? ['http://localhost:3080/js/index.js', 'http://localhost:3080/css/index.css']
-      : [`${baseUrl}/we_mp_union/js/index.js?ver=${version}`, `${baseUrl}/we_mp_union/css/index.css?ver=${version}`],
+      : [`${baseUrl}/we-mp-union/js/index.js?ver=${version}`, `${baseUrl}/we-mp-union/css/index.css?ver=${version}`],
   },
   {
     path: '/auth',
@@ -42,7 +42,7 @@ const apps = [
     umd: true,
     url: isDev
       ? ['http://localhost:3080/js/index.js', 'http://localhost:3080/css/index.css']
-      : [`${baseUrl}/we_mp_union/js/index.js?ver=${version}`, `${baseUrl}/we_mp_union/css/index.css?ver=${version}`],
+      : [`${baseUrl}/we-mp-union/js/index.js?ver=${version}`, `${baseUrl}/we-mp-union/css/index.css?ver=${version}`],
   },
   {
     path: '/distribution/channel',
