@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/indent */
 import request from '@/libs/request';
-import { IAuthAccount } from '@/models/Auth';
+import { IAuthAccount } from '@/subtree/shared/src/models/Auth';
 import { AxiosResponse } from '@ice/runtime/node_modules/axios';
 import type Union from './Union';
 
