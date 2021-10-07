@@ -15,9 +15,6 @@ export default () => {
     // STEP: 清除本地token
     tokenHelper.clearToken();
 
-    // STEP: 清除adminCode
-    window.localStorage.removeItem('adminCode');
-
     // STEP: 显示登录
     LoginPopupApi({
       onSuccess: () => {
