@@ -247,7 +247,7 @@ const NavList: INavItem[] = [
             key: 'auth/account',
             name: '账户授权管理',
             path: '/auth/auth/account',
-            desc: '管理和授权第三方平台账号',
+            desc: '管理第三方平台账号',
             icon: 'auth-account',
           },
         ],
