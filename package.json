@@ -11,7 +11,7 @@
     "@icedesign/container": "^1.x",
     "@types/react": "^17.0.16",
     "@types/react-dom": "^17.0.9",
-    "axios": "^0.21.1",
+    "axios": "^0.22.0",
     "build-plugin-fusion": "^0.1.15",
     "classnames": "^2.3.1",
     "cool-common-css": "git+https://e.coding.net/frontend-git/frontend/common-css.git",
@@ -32,7 +32,7 @@
     "build-plugin-icestark": "^2.1.0",
     "cross-env": "^7.0.3",
     "eslint": "^7.32.0",
-    "ice.js": "^1.18.3",
+    "ice.js": "^2.0.1",
     "stylelint": "^13.13.1"
   },
   "scripts": {
