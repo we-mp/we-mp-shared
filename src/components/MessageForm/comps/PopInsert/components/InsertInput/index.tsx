@@ -1,8 +1,10 @@
-import { Balloon, Icon } from '@alifd/next';
+import { Balloon, Icon, form } from '@cool/cool-ui';
 import { InputProps } from '@alifd/next/types/input';
-import { Input } from '@cool/cool-ui/lib/form';
+
 import React from 'react';
 import styles from './index.module.scss';
+
+const { Input } = form;
 
 function InsertInput({
   label,

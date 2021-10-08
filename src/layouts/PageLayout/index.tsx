@@ -1,18 +1,10 @@
+/* eslint-disable @typescript-eslint/indent */
 import { Breadcrumb, Message, MessageProps, Tab, TabProps } from '@cool/cool-ui';
-import React, { PropsWithChildren, ReactElement } from 'react';
+import React, { CSSProperties, PropsWithChildren, ReactElement } from 'react';
 
 import styles from './index.module.scss';
 
-export default ({
-  right,
-  desc,
-  title,
-  children,
-  tabProps,
-  breadcrumbList,
-  tabHide = false,
-  messageProps,
-}: PropsWithChildren<{
+interface IHeaderProps {
   title?: string | ReactElement;
   desc?: string | ReactElement;
   right?: string | ReactElement;
@@ -20,14 +12,23 @@ export default ({
     link?: string;
     name: string;
   }>;
-  tabProps?: TabProps;
-  tabHide?: boolean;
-  messageProps?: MessageProps;
-}>) => {
+  headerStyle?: CSSProperties;
+  headerContainerStyle?: CSSProperties;
+  headerContainerClassName?: string;
+}
+
+const Header = ({
+  right,
+  desc,
+  title,
+  breadcrumbList,
+  headerStyle,
+  headerContainerStyle,
+  headerContainerClassName,
+}: IHeaderProps) => {
   return (
-    <div className={styles.PageLayout}>
-      <Message visible={false} closeable type="warning" {...messageProps} />
-      <header className={styles.Header}>
+    <header className={styles.Header} style={headerStyle}>
+      <div className={headerContainerClassName} style={headerContainerStyle}>
         {breadcrumbList && (
           <Breadcrumb className={styles.Breadcrumb}>
             {breadcrumbList.map((item) => (
@@ -46,7 +47,30 @@ export default ({
           </div>
           <div className={styles.HeaderMainRight}>{right}</div>
         </div>
-      </header>
+      </div>
+    </header>
+  );
+};
+
+const PageLayout = ({
+  children,
+  tabProps,
+  tabHide = false,
+  messageProps,
+  style,
+  ...headerProps
+}: PropsWithChildren<
+  {
+    tabProps?: TabProps;
+    tabHide?: boolean;
+    messageProps?: MessageProps;
+    style?: CSSProperties;
+  } & IHeaderProps
+>) => {
+  return (
+    <div className={styles.PageLayout} style={style}>
+      <Message visible={false} closeable type="warning" {...messageProps} />
+      <Header {...headerProps} />
       {tabHide ? (
         children
       ) : (
@@ -63,3 +87,6 @@ export default ({
     </div>
   );
 };
+
+PageLayout.Header = Header;
+export default PageLayout;

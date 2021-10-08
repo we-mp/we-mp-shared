@@ -1,14 +1,14 @@
 import Img from '@icedesign/img';
-import { Select } from '@alifd/next';
 import { Button, form } from '@cool/cool-ui';
 import React, { PropsWithChildren, useContext, useMemo } from 'react';
 
 import { messageFormStoreState, messageFormStoreDispatcher } from '../store';
 import { Wechat } from 'wechat-mp-specs/typings/message';
+import { useDebounceFn, usePersistFn } from 'cool-hooks';
 
 type IMessageItem = Wechat.Message.IMessageMiniItem;
 
-const { Input } = form;
+const { Input, Select } = form;
 
 export default ({
   item,
@@ -44,7 +44,7 @@ export default ({
     return visible;
   }, [item.data.pagePath, item.msgType]);
 
-  function handleChange(key: keyof IMessageItem['data'], val: string) {
+  const handleChange = usePersistFn((key: keyof IMessageItem['data'], val: string) => {
     onPutItem<IMessageItem>(itemIdx, {
       ...item,
       data: {
@@ -52,7 +52,24 @@ export default ({
         [key]: val,
       },
     });
-  }
+  });
+
+  const { run: handleInputMiniAppid } = useDebounceFn(
+    (appid: string) => {
+      onPutItem<IMessageItem>(itemIdx, {
+        ...item,
+        data: {
+          ...item.data,
+          appid,
+          logo: '',
+          name: '',
+        },
+      });
+    },
+    {
+      wait: 500,
+    },
+  );
 
   return (
     <div>
@@ -93,43 +110,40 @@ export default ({
       </form.Article>
 
       <form.Article label="小程序appId">
-        {/* <Input
-          {...inputBaseProps}
-          name="miniAppid"
-          value={item.data.appid}
-          defaultValue={item.data.appid}
-          placeholder="请输入小程序appId，需先关联小程序"
-          autoComplete="on"
-          onChange={(val) => {
-            handleChange('appid', val);
-          }}
-        /> */}
         <Select
           {...inputBaseProps}
+          dataSource={miniProgramList.map((miniItem) => ({
+            label: `${miniItem.nickname} (${miniItem.appid})`,
+            value: miniItem.appid,
+            appid: miniItem.appid,
+            name: miniItem.nickname,
+            logo: miniItem.headImgUrl,
+          }))}
+          fillProps="value"
           showSearch
+          followTrigger
           value={item.data.appid}
           placeholder="请选择小程序appId，需先关联小程序"
-          onChange={(miniAppid) => {
-            const miniItem = miniProgramList.find((miniProgramItem) => miniProgramItem.appid === miniAppid);
+          menuProps={{
+            footer: (
+              <div className="pl3n mt1n" style={{ borderTop: '1px solid #e9e7eb', opacity: 0.5 }}>
+                仅展示已关联的小程序
+              </div>
+            ),
+          }}
+          onSearch={handleInputMiniAppid}
+          onChange={(miniAppid, actionType, miniItem) => {
             onPutItem<IMessageItem>(itemIdx, {
               ...item,
               data: {
                 ...item.data,
-                appid: miniItem?.appid ?? '',
-                logo: miniItem?.headImgUrl ?? '',
-                name: miniItem?.nickname ?? '',
+                appid: miniItem.appid,
+                logo: miniItem.logo,
+                name: miniItem.name,
               },
             });
           }}
-        >
-          {miniProgramList.map((miniProgramItem) => {
-            return (
-              <Select.Option key={miniProgramItem.appid} value={miniProgramItem.appid}>
-                {miniProgramItem.nickname}（{miniProgramItem.appid}）
-              </Select.Option>
-            );
-          })}
-        </Select>
+        />
       </form.Article>
 
       <form.Article label="小程序路径">

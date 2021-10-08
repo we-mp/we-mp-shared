@@ -1,4 +1,4 @@
-import { Progress } from '@alifd/next';
+import { Progress } from '@cool/cool-ui';
 import React, { CSSProperties } from 'react';
 
 import getThousandText from '@/subtree/shared/src/libs/getThousandText';

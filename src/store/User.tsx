@@ -7,12 +7,18 @@ import { IUserInfo } from '@/subtree/shared/src/models/User';
 // Libs
 import catchAndShowError from '../libs/catchAndShowError';
 
+import { IRolePermissionItem } from '../models/Member';
+
 interface IStoreState {
   userInfo: IUserInfo;
+  permissionInfo: {
+    list: IRolePermissionItem[];
+  };
 }
 
 interface IStoreDispatcher {
-  initUserInfo: () => void;
+  initUserInfo: () => Promise<IUserInfo>;
+  initPermissionInfo: (roleId: number) => void;
 }
 
 const initialState: IStoreState = {
@@ -21,12 +27,28 @@ const initialState: IStoreState = {
     headImgUrl: '',
     nickname: '',
     isAdmin: false,
+    isAdminMode: false,
     experienceFunctions: [],
+    isSuperAdmin: false,
+    roleInfo: {
+      id: 0,
+      name: '',
+      headImgUrl: '',
+    },
+    accountInfo: {
+      id: 0,
+      nickname: '',
+      headImgUrl: '',
+    },
+  },
+  permissionInfo: {
+    list: [],
   },
 };
 
 const initialDispatcher: IStoreDispatcher = {
-  initUserInfo: () => {},
+  initUserInfo: async () => ({ ...initialState.userInfo }),
+  initPermissionInfo: () => {},
 };
 
 const stateCtx = createContext<IStoreState>(initialState);
@@ -35,10 +57,27 @@ const Provider = ({ children }: PropsWithChildren<{}>) => {
   const [state, setState] = useImmerState(initialState);
   const dispatcher = useMemo(() => {
     async function initUserInfo() {
+      let result: IUserInfo = { ...initialState.userInfo };
+
       try {
         const res = await services.user.getUserInfo();
+
         setState((draft) => {
           draft.userInfo = res.data;
+        });
+
+        result = res.data;
+      } catch (err) {
+        catchAndShowError(err);
+      }
+      return result;
+    }
+
+    async function initPermissionInfo(roleId: number) {
+      try {
+        const res = await services.member.getRolePermissionList(roleId);
+        setState((draft) => {
+          draft.permissionInfo.list = res.data.list;
         });
       } catch (err) {
         catchAndShowError(err);
@@ -47,6 +86,7 @@ const Provider = ({ children }: PropsWithChildren<{}>) => {
 
     return {
       initUserInfo,
+      initPermissionInfo,
     };
   }, [setState]);
 

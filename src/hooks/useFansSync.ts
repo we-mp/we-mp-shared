@@ -3,7 +3,7 @@ import { isInIcestark } from '@ice/stark-app';
 import MyWorker from '../workers/fans_sync.worker';
 import { event } from '@ice/stark-data';
 import { useState } from 'react';
-import { Dialog, Notification } from '@alifd/next';
+import { Dialog, Notification } from '@cool/cool-ui';
 import catchAndShowError from '@/subtree/shared/src/libs/catchAndShowError';
 import tokenHelper from '@/libs/token';
 import services from '@/services';

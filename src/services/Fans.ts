@@ -39,6 +39,7 @@ export enum EGetFansListSortCode {
   QrSceneStr,
   LastTime,
   State,
+  LastActiveTime,
 }
 
 export enum EGetFansMessageListSortCode {
@@ -74,6 +75,7 @@ const sortKeyToSortCode = (sortKey: string) => {
   return {
     lastTime: EGetFansListSortCode.LastTime,
     subscribeTime: EGetFansListSortCode.SubscribeTime,
+    activeTime: EGetFansListSortCode.LastActiveTime,
   }[sortKey];
 };
 

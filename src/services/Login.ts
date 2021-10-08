@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/indent */
 import request from '@/libs/request';
-import { ILoginQRCodeResData } from '../models/login';
+import { ILoginQRCodeCheckStatusData, ILoginQRCodeResData } from '../models/login';
 
 export default class {
   async getQRCode() {
@@ -9,12 +9,21 @@ export default class {
   }
 
   async getQRCodeStatus(url: string) {
+    const res = await request.get<IResponse<ILoginQRCodeCheckStatusData>>(url);
+    return res.data;
+  }
+
+  async getAccountToken(code: string, accountId: number) {
     const res = await request.get<
       IResponse<{
         token: string;
-        token_expire: number;
       }>
-    >(url);
+    >('/api/login/second', {
+      params: {
+        code,
+        accountId,
+      },
+    });
     return res.data;
   }
 }

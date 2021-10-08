@@ -19,12 +19,22 @@ export interface IPushTargetFilterTagsItem {
 }
 
 /** 推送对象筛选 - 性别 */
-interface IPushTargetFilterSexItem {
+export interface IPushTargetFilterSexItem {
   /** 筛选类型 */
   type: 'sex';
   /** 是否包含条件 */
   isInclude: boolean;
   /** 性别的ids  */
+  data: number[];
+}
+
+/** 推送对象筛选 - 标签 */
+export interface IPushTargetFilterActiveTimeItem {
+  /** 筛选类型 */
+  type: 'activeTime';
+  /** 是否包含条件 */
+  isInclude: boolean;
+  /** 包含时间  */
   data: number[];
 }
 
@@ -42,7 +52,8 @@ interface IPushTargetFilterAbstractItem {
 export type IPushTargetFilterItem =
   | IPushTargetFilterTagsItem
   | IPushTargetFilterSexItem
-  | IPushTargetFilterAbstractItem;
+  | IPushTargetFilterAbstractItem
+  | IPushTargetFilterActiveTimeItem;
 
 const PUSH_TARGET_TYPE_INFO: Record<EPushTargetType, { text: string; color: string }> = {
   all: {

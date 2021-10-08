@@ -14,6 +14,8 @@ export enum EInsertModeType {
   LINK = 'link',
   MINIPROGRAM = 'miniprogram',
   INTERACTIVE_LINK = 'interactiveLink',
+  ACTIVE_LINE = 'activeLink',
+  IOS_ACTIVE_LINK = 'iosActiveLink',
 }
 
 export type InsertMode = EInsertModeType[];
