@@ -2,24 +2,11 @@ import { usePersistFn, useSearchQuery } from 'cool-hooks';
 import { useMemo, useCallback } from 'react';
 
 // Libs
-
-import { parse } from 'query-string';
-import { useHistory } from 'ice';
-
-const parseConfig = {
-  skipNull: true,
-  skipEmptyString: true,
-  parseNumbers: false,
-  parseBooleans: false,
-};
+import useCurrentQuery from './useCurrentQuery';
 
 function useQueryFilters<IState extends any[]>(initialData: IState) {
-  const history = useHistory();
   const [query, setQuery] = useSearchQuery({ filters: initialData });
-
-  const getCurrentQuery = usePersistFn(() => {
-    return parse(history.location.search, parseConfig);
-  });
+  const { getCurrentQuery } = useCurrentQuery();
 
   const getCurrentValue = usePersistFn(() => {
     const { filters } = getCurrentQuery();
