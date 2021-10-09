@@ -57,6 +57,13 @@ export interface IGetReplyKeywordsPlan extends IGetReplyKeywordsPlanListItemBase
   tagIds: number[];
   unTagIds: number[];
   delayReplyList: IDelayMessageItem[];
+  individualizationStatus: IReplyKeywordsPlanStatus;
+  tagReplyList: IKeywordCustomReplyItem[];
+}
+
+export interface IKeywordCustomReplyItem {
+  tagId: number;
+  replyList: Wechat.Message.IMessageItem[];
 }
 
 export interface IKeywordDetailPostObj extends IGetReplyKeywordsPlanListItemBase {
@@ -65,6 +72,8 @@ export interface IKeywordDetailPostObj extends IGetReplyKeywordsPlanListItemBase
   unTagIds: number[];
   intervalList: IMessageIntervalItem[];
   intervalType: EMessageIntervalType;
+  customStatus: boolean;
+  customReplyList: IKeywordCustomReplyItem[];
 }
 
 /** 获取关键词回复计划列表响应主体 */

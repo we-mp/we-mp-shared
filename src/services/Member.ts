@@ -8,6 +8,9 @@ import {
 } from '@/subtree/shared/src/models/Member';
 import { IGetUserInfoData } from '../models/User';
 
+const isDev = process.env.NODE_ENV === 'development';
+const isBuildDev = process.env.CDN_ENV === 'development'; // TODO: 判断条件并不安全，需尽量避免该行为
+
 export default class {
   async getQrCode() {
     const res = await request.get<IResponse<IGetMemberAddQrCodeResData>>('/api/account/auth/wx_qr_code');
@@ -106,6 +109,90 @@ export default class {
           },
         ],
       });
+    }
+    if (userInfo.data.data.userInfo.isAdmin) {
+      const findIdx = res.data.data.list.findIndex((item) => item.name === '消息推送');
+      if (findIdx >= 0) {
+        res.data.data.list[findIdx] = {
+          ...res.data.data.list[findIdx],
+          child: res.data.data.list[findIdx].child?.concat({
+            // TODO: 行为不合理，如果原先没有child就会出现没有追加的情况
+            child: [],
+            key: 'messagePush/dialogPush',
+            name: '对话能力',
+            open: true,
+          }),
+        };
+      }
+
+      if (isDev || isBuildDev) {
+        // STEP: 新增分销类入口
+        const findTargetIdx = res.data.data.list.findIndex((item) => item.name === '数据中心');
+        if (findTargetIdx >= 0) {
+          res.data.data.list[findTargetIdx] = {
+            ...res.data.data.list[findTargetIdx],
+            child: [
+              ...(res.data.data.list[findTargetIdx].child || []),
+              ...[
+                {
+                  child: [],
+                  key: 'union/order',
+                  name: '订单明细',
+                  open: true,
+                },
+              ],
+            ],
+          };
+        }
+
+        // STEP: 新增账号授权类入口
+        const findSettingIdx = res.data.data.list.findIndex((item) => item.name === '系统管理');
+        if (findSettingIdx >= 0) {
+          res.data.data.list[findSettingIdx] = {
+            ...res.data.data.list[findSettingIdx],
+            child: [
+              ...(res.data.data.list[findSettingIdx].child || []),
+              ...[
+                {
+                  child: [],
+                  key: 'auth/account',
+                  name: '账户授权',
+                  open: true,
+                },
+                {
+                  child: [],
+                  key: 'union/ad/manage',
+                  name: '渠道管理',
+                  open: true,
+                },
+              ],
+            ],
+          };
+        }
+
+        res.data.data.list.push({
+          key: 'distributionChannel',
+          name: '分销管理',
+          open: true,
+          child: [
+            {
+              key: 'distributionChannel/overview',
+              name: '数据概览',
+              open: true,
+            },
+            {
+              key: 'distributionChannel/detail',
+              name: '收入及订单详细',
+              open: true,
+            },
+            {
+              key: 'distributionChannel/manager',
+              name: '账号管理',
+              open: true,
+            },
+          ],
+        });
+      }
     }
 
     return res.data;

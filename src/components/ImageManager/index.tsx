@@ -1,14 +1,11 @@
 import { Tab } from '@cool/cool-ui';
-import { createComponentApi } from 'cool-hooks';
+import { createComponentApi, usePersistFn } from 'cool-hooks';
 import { Wechat } from 'wechat-mp-specs/typings/message';
 import React, { PropsWithChildren, useState, forwardRef, useImperativeHandle, useRef } from 'react';
 
 import services from '@/services';
 import { IMediaImageItem } from '../../models/Media';
 import { IOfficeAccountItem } from '../../models/OfficialAccount';
-
-// Libs
-import catchAndShowError from '../../libs/catchAndShowError';
 
 // Comps
 import Gallery from './Gallery';
@@ -43,14 +40,10 @@ const ImageManager = forwardRef<{ close: () => void }, PropsWithChildren<IImageM
 
     const GalleryRef = useRef<{ reloadData: () => void }>({ reloadData: () => {} });
 
-    async function uploadPhoto(file: File) {
-      try {
-        await services.media.postLocalImage(file);
-        await GalleryRef.current?.reloadData();
-      } catch (err) {
-        catchAndShowError(err);
-      }
-    }
+    const uploadPhoto = usePersistFn(async (file: File) => {
+      await services.media.postLocalImage(file);
+      await GalleryRef.current?.reloadData();
+    });
 
     useImperativeHandle(ref, () => ({
       close: () => {
@@ -92,6 +85,7 @@ const ImageManager = forwardRef<{ close: () => void }, PropsWithChildren<IImageM
       />
     );
   },
+  // eslint-disable-next-line function-paren-newline
 );
 
 export default ImageManager;

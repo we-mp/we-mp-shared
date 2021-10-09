@@ -1,5 +1,4 @@
 import Img from '@icedesign/img';
-import { Select } from '@alifd/next';
 import { Button, form } from '@cool/cool-ui';
 import React, { PropsWithChildren, useContext, useMemo } from 'react';
 
@@ -9,7 +8,7 @@ import { useDebounceFn, usePersistFn } from 'cool-hooks';
 
 type IMessageItem = Wechat.Message.IMessageMiniItem;
 
-const { Input } = form;
+const { Input, Select } = form;
 
 export default ({
   item,

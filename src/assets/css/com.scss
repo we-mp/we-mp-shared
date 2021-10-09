@@ -8,6 +8,16 @@ $menu-item-padding-ver-padding-l: $s-6;
 $menu-item-padding-ver-padding-r: $s-6;
 $menu-line-height: $s-9;
 $menu-font-size: $font-size-body-1;
+$menu-color-selected: $brand-primary;
+$menu-background-selected: transparent;
+$menu-color-hover: $color-sub-title;
+$menu-background-hover: #f7f9fc;
+$menu-color: $color-sub-title;
+$select-item-active-bgcolor: #f2f4f7;
+$menu-font-size: 13px;
+$input-label-color: #626366;
+$form-label-color: $input-label-color;
+
 $btn-pure-normal-bg: $color-white;
 $btn-pure-normal-bg-hover: $color-white;
 $btn-pure-normal-bg-active: $color-white;
@@ -16,6 +26,9 @@ $tab-wrapped-border-line-color: $color-fill1-3;
 $tab-wrapped-border-line-color-hover: $color-fill1-3;
 $color-text1-5: #33323b;
 $color-fill1-4: #18171c;
+
+$card-border-color: #e6e8ed;
+$card-corner: 8px;
 
 // 分页
 $pagination-large-item-corner: $corner-1;

@@ -1,11 +1,11 @@
-import { Checkbox } from '@alifd/next';
 import { createComponentApi } from 'cool-hooks';
-import { Message } from '@cool/cool-ui';
+import { Message, form } from '@cool/cool-ui';
 import React, { forwardRef, PropsWithChildren, useState } from 'react';
 import { ILoginAccountItem } from '../../models/login';
 import FormDialog from '../FormDialog';
 import styles from './index.module.scss';
 
+const { Checkbox } = form;
 interface IProps {
   list: ILoginAccountItem[];
   onSuccess?: (item: ILoginAccountItem) => void;

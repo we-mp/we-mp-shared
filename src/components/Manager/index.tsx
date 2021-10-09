@@ -1,4 +1,4 @@
-import { Overlay } from '@alifd/next';
+import { Overlay } from '@cool/cool-ui';
 import { useMount } from 'cool-hooks';
 import React, { PropsWithChildren, useState } from 'react';
 import styles from './index.module.scss';

@@ -4,7 +4,7 @@ import { EPushPlanItemType } from '../models/PushPlanNew';
 import { EGetPushPlanListFiltersCode, IGetPushPlanListFilters } from '../services/Push';
 import useQueryFilters from './useQueryFilters';
 import useQueryPageInfo from './useQueryPageInfo';
-import { usePersistFn } from 'ahooks';
+import { usePersistFn } from 'cool-hooks';
 
 const usePushTab = () => {
   const [filters, setFilters] = useQueryFilters<IGetPushPlanListFilters[]>([]);

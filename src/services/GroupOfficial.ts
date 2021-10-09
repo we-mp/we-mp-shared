@@ -7,8 +7,10 @@ import {
 } from '../models/OfficialAccount';
 
 export default class {
-  async getList({ hideEmptyGroup }: { hideEmptyGroup?: boolean } = {}) {
-    const res = await request.get<IResponse<IGroupOfficeAccountList>>('/api/group_official/page?page=0&page_size=100');
+  async getList({ hideEmptyGroup, hideFansNum }: { hideEmptyGroup?: boolean; hideFansNum?: boolean } = {}) {
+    const res = await request.get<IResponse<IGroupOfficeAccountList>>(
+      `/api/group_official/page?page=0&page_size=100&fans=${hideFansNum ?? false}`,
+    );
     const result: IGroupOfficeAccountList = res.data.data;
 
     // 临时兼容影子组

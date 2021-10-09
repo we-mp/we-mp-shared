@@ -9,6 +9,8 @@ const STATUS_CODE_TO_MESSAGE = {
 };
 
 export default function catchAndShowError(err: any) {
+  window.Raven?.captureException(err);
+
   let message = '';
 
   if (err.isAxiosError && err.response) {

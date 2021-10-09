@@ -36,6 +36,8 @@ const Article: FC<{
     EInsertModeType.LINK,
     EInsertModeType.MINIPROGRAM,
     EInsertModeType.INTERACTIVE_LINK,
+    EInsertModeType.ACTIVE_LINE,
+    EInsertModeType.IOS_ACTIVE_LINK,
   ],
   maxTextLength = undefined,
 }) => {

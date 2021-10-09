@@ -26,6 +26,12 @@ export interface IFansItem {
   activityDay: number;
   /** 近30天互动天数 */
   recent30: number;
+  /** 上次活跃时间 */
+  activeTime: number;
+  /** 总活跃天数 */
+  activeDay: number;
+  /** 近30天活跃时间 */
+  recentActive30: number;
 }
 
 export interface IFansMessageItem {
