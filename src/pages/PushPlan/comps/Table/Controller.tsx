@@ -1,8 +1,8 @@
 import React from 'react';
-import { history } from 'ice';
 import { Balloon, Button, Dialog, Divider, Icon, Menu } from '@cool/cool-ui';
 import PushPlanModel, { EPushPlanStatus, IPushPlanItem } from '@/subtree/shared/src/models/PushPlanNew';
 import { usePersistFn } from 'cool-hooks';
+import { useHistory } from 'ice';
 
 const TODAY_DATE = +new Date();
 
@@ -17,6 +17,7 @@ const PushPlanTableController = ({
   handleDelete: () => void;
   handleEdit: () => void;
 }) => {
+  const history = useHistory();
   const { status, pushSchedule, id } = item; // NOTICE: 不是nextPushTime是因为暂停后的计划没有下次推送时间
   const pushTime = pushSchedule.type === 'once' || pushSchedule.type === 'immediately' ? item.pushTime : TODAY_DATE * 2; // 如果是单次任务根据推送时间进行判断
   const pauseInfo = PushPlanModel.getPlanPauseInfo({ status, pushTime });
