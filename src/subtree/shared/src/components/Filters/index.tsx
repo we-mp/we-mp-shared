@@ -209,6 +209,7 @@ export default ({
             isPreview={!isEditing}
             value={condition}
             dataSource={conditionList}
+            autoWidth={false}
             onChange={(val) => {
               setCondition(val);
               onChange({

@@ -2,10 +2,11 @@ import { usePersistFn, useSearchQuery } from 'cool-hooks';
 import { useMemo, useCallback } from 'react';
 
 // Libs
-import getCurrentQuery from '../libs/getCurrentQuery';
+import useCurrentQuery from './useCurrentQuery';
 
 function useQueryFilters<IState extends any[]>(initialData: IState) {
   const [query, setQuery] = useSearchQuery({ filters: initialData });
+  const { getCurrentQuery } = useCurrentQuery();
 
   const getCurrentValue = usePersistFn(() => {
     const { filters } = getCurrentQuery();

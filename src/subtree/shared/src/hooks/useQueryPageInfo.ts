@@ -1,6 +1,6 @@
-import { useSearchQuery } from 'cool-hooks';
+import { usePersistFn, useSearchQuery } from 'cool-hooks';
 import { useMemo, useCallback } from 'react';
-import getCurrentQuery from '../libs/getCurrentQuery';
+import useCurrentQuery from './useCurrentQuery';
 
 interface IState {
   page: number;
@@ -9,20 +9,22 @@ interface IState {
 
 const INITIAL_VALUE: IState = { page: 0, page_size: 10 };
 
-const getCurrentValue = () => {
-  const { page, page_size: pageSize } = getCurrentQuery();
-  const result: IState = {
-    page: page === undefined ? INITIAL_VALUE.page : Number(page),
-    page_size: pageSize === undefined ? INITIAL_VALUE.page_size : Number(pageSize),
-  };
-
-  return result;
-};
-
 export default () => {
   const [query, setQuery] = useSearchQuery<IState>(INITIAL_VALUE);
 
-  const state = useMemo<IState>(getCurrentValue, [query.page, query.page_size]);
+  const { getCurrentQuery } = useCurrentQuery();
+
+  const getCurrentValue = usePersistFn(() => {
+    const { page, page_size: pageSize } = getCurrentQuery();
+    const result: IState = {
+      page: page === undefined ? INITIAL_VALUE.page : Number(page),
+      page_size: pageSize === undefined ? INITIAL_VALUE.page_size : Number(pageSize),
+    };
+
+    return result;
+  });
+
+  const state = useMemo<IState>(getCurrentValue, [query.page, query.page_size, getCurrentValue]);
   // const stateRef = useRef<Partial<IState>>(state);
 
   const setState = useCallback(
@@ -41,7 +43,7 @@ export default () => {
         page_size: typeof result.page_size === 'undefined' ? undefined : String(result.page_size),
       });
     },
-    [setQuery],
+    [getCurrentValue, setQuery],
   );
 
   return [state, setState, getCurrentValue] as const;
