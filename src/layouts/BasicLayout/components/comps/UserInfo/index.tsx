@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Balloon, Button } from '@cool/cool-ui';
 
 import UserStore from '@/subtree/shared/src/store/User';
@@ -10,8 +10,16 @@ import UserInfo from './UserInfo';
 
 import styles from './index.module.scss';
 import cool from '@/subtree/shared/src/libs/cool';
+import useLoginRole from '@/layouts/BasicLayout/hooks/useLoginAccount';
 
 const UserAvatar = () => {
+  const userState = UserStore.useState();
+  const { accountList, initData: initRoleList, changeAccount } = useLoginRole();
+
+  useEffect(() => {
+    initRoleList();
+  }, [initRoleList, userState.userInfo.accountInfo.nickname]);
+
   return (
     <Balloon
       align="bl"
@@ -26,7 +34,7 @@ const UserAvatar = () => {
       popupClassName={styles.MorePopup}
     >
       <>
-        <UserInfo />
+        <UserInfo accountList={accountList} onAccountChange={changeAccount} />
         <Menu />
       </>
     </Balloon>

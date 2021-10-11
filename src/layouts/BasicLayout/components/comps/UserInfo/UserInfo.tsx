@@ -1,12 +1,21 @@
 import usePermissionState from '@/layouts/BasicLayout/hooks/usePermissionState';
 import useUserInfoEdit from '@/layouts/BasicLayout/hooks/useUserInfoEdit';
+import { IUserAccountInfo, IUserRoleInfo } from '@/subtree/shared/src/models/User';
 import UserStore from '@/subtree/shared/src/store/User';
-import { Icon } from '@cool/cool-ui';
+import { Icon, form } from '@cool/cool-ui';
 import React from 'react';
 
 import styles from './UserInfo.module.scss';
 
-export default () => {
+const { Select } = form;
+
+export default ({
+  accountList,
+  onAccountChange,
+}: {
+  accountList: Array<{ account: IUserAccountInfo; role: IUserRoleInfo }>;
+  onAccountChange: (accountId: number) => void;
+}) => {
   const userState = UserStore.useState();
   const { open: editVisible } = usePermissionState({ key: 'setting/account/edit' });
   const { handleEditUserInfo } = useUserInfoEdit();
@@ -33,6 +42,32 @@ export default () => {
       <p className={styles.UserInfoId}>
         ID: {userState.userInfo.accountInfo.id ? userState.userInfo.accountInfo.id : userState.userInfo.id}
       </p>
+
+      <Select
+        size="medium"
+        label="当前账号:"
+        style={{ width: '100%' }}
+        className="mt2n"
+        value={userState.userInfo.accountInfo.id}
+        dataSource={accountList.map((item) => ({
+          label: item.account.nickname,
+          value: item.account.id,
+          roleName: item.role.name,
+        }))}
+        itemRender={(item) => {
+          return (
+            <span style={{ display: 'flex', alignItems: 'center' }}>
+              <span>{item.label}</span>
+              {item.roleName && <span className={styles.RoleName}>{item.roleName}</span>}
+            </span>
+          );
+        }}
+        autoWidth={false}
+        autoFocus={false}
+        onChange={(val) => {
+          onAccountChange(val);
+        }}
+      />
     </div>
   );
 };
