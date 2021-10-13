@@ -145,3 +145,8 @@ export type ITargetFilterItem =
   | ITargetFilterLast30ActiveDayItem
   | ITargetFilterUserIsActiveItem
   | ITargetFilterLastActiveTimeFromTodayItem;
+
+export interface IGetNewTargetFilterItem {
+  code: number;
+  operates: Array<{ msg: string; op: string; time: number }>;
+}
