@@ -293,7 +293,7 @@ function TableSection({
 
   const onTableSort = usePersistFn((dataIndex: string, order: string) => {
     // STEP: 增加样式
-    setSortState((prev) => ({ ...prev, [dataIndex]: order }));
+    setSortState({[dataIndex]: order});
 
     tableProps.onSort?.(dataIndex, order);
   });
