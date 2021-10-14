@@ -3,7 +3,7 @@ import useUserInfoEdit from '@/layouts/BasicLayout/hooks/useUserInfoEdit';
 import { IUserAccountInfo, IUserRoleInfo } from '@/subtree/shared/src/models/User';
 import UserStore from '@/subtree/shared/src/store/User';
 import { Icon, form } from '@cool/cool-ui';
-import React from 'react';
+import React, { useMemo } from 'react';
 
 import styles from './UserInfo.module.scss';
 
@@ -12,13 +12,35 @@ const { Select } = form;
 export default ({
   accountList,
   onAccountChange,
+  onAccountCreate,
 }: {
   accountList: Array<{ account: IUserAccountInfo; role: IUserRoleInfo }>;
   onAccountChange: (accountId: number) => void;
+  onAccountCreate: () => void;
 }) => {
   const userState = UserStore.useState();
   const { open: editVisible } = usePermissionState({ key: 'setting/account/edit' });
   const { handleEditUserInfo } = useUserInfoEdit();
+
+  const accountDataSource = useMemo(() => {
+    const result = accountList.map((item) => ({
+      label: item.account.nickname,
+      value: item.account.id,
+      roleName: item.role.name,
+      isExist: true,
+    }));
+    const findIndex = accountList.findIndex((item) => item.role.name === '超级管理员');
+    if (findIndex < 0) {
+      result.push({
+        label: userState.userInfo.nickname,
+        value: 0,
+        roleName: '超级管理员',
+        isExist: false,
+      });
+    }
+
+    return result;
+  }, [accountList, userState.userInfo.nickname]);
 
   return (
     <div className={styles.UserInfo}>
@@ -49,11 +71,7 @@ export default ({
         style={{ width: '100%' }}
         className="mt2n"
         value={userState.userInfo.accountInfo.id}
-        dataSource={accountList.map((item) => ({
-          label: item.account.nickname,
-          value: item.account.id,
-          roleName: item.role.name,
-        }))}
+        dataSource={accountDataSource}
         itemRender={(item) => {
           return (
             <span style={{ display: 'flex', alignItems: 'center' }}>
@@ -64,8 +82,17 @@ export default ({
         }}
         autoWidth={false}
         autoFocus={false}
-        onChange={(val) => {
-          onAccountChange(val);
+        onChange={(
+          val: number,
+          actionType: string,
+          item: { label: string; value: number; roleName: string; isExist: boolean },
+        ) => {
+          if (item.isExist) {
+            onAccountChange(val);
+            return;
+          }
+
+          onAccountCreate();
         }}
       />
     </div>

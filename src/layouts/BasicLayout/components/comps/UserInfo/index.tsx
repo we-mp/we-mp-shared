@@ -10,11 +10,11 @@ import UserInfo from './UserInfo';
 
 import styles from './index.module.scss';
 import cool from '@/subtree/shared/src/libs/cool';
-import useLoginRole from '@/layouts/BasicLayout/hooks/useLoginAccount';
+import useLoginAccount from '@/layouts/BasicLayout/hooks/useLoginAccount';
 
 const UserAvatar = () => {
   const userState = UserStore.useState();
-  const { accountList, initData: initRoleList, changeAccount } = useLoginRole();
+  const { accountList, initData: initRoleList, changeAccount, createAccount } = useLoginAccount();
 
   useEffect(() => {
     initRoleList();
@@ -34,7 +34,7 @@ const UserAvatar = () => {
       popupClassName={styles.MorePopup}
     >
       <>
-        <UserInfo accountList={accountList} onAccountChange={changeAccount} />
+        <UserInfo accountList={accountList} onAccountChange={changeAccount} onAccountCreate={createAccount} />
         <Menu />
       </>
     </Balloon>

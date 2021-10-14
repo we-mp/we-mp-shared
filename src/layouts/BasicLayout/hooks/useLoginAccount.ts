@@ -28,9 +28,21 @@ export default () => {
     }
   });
 
+  const createAccount = usePersistFn(async () => {
+    try {
+      const res = await services.login.createAccount();
+      tokenHelper.clearToken();
+      tokenHelper.saveToken(res.data.token);
+      history.go(0);
+    } catch (err) {
+      catchAndShowError(err);
+    }
+  });
+
   return {
     accountList,
     initData,
     changeAccount,
+    createAccount,
   };
 };
