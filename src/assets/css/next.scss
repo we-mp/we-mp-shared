@@ -431,9 +431,10 @@
     border-bottom-color: #edeff2;
   }
 
-  // td {
-  //   border-bottom-color: #edeff2;
-  // }
+  .next-table-cell-wrapper {
+    position: relative;
+  }
+
 
   td.col-action {
     position: relative;
