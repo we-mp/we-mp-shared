@@ -44,4 +44,11 @@ export default class {
     });
     return (res as unknown as AxiosResponse<IRes>).data;
   }
+
+  async createAccount() {
+    type IRes = IResponse<{ token: string }>;
+
+    const res = await request.post<{ accountId: number }, IRes>('/api/account/create');
+    return (res as unknown as AxiosResponse<IRes>).data;
+  }
 }

@@ -63,6 +63,14 @@ const RADIO_OPTIONS: Array<{
     label: '每周',
     value: 'week',
   },
+  {
+    label: '手动',
+    value: 'manual',
+  },
+  {
+    label: '事件触发',
+    value: 'event',
+  },
 ];
 
 const today = dayjs(dayjs().format('YYYY-MM-DD'));
@@ -76,6 +84,8 @@ export default ({ pushSchedule, isEditing, radioOptions, onChange }: PropsWithCh
     once: -1,
     everyday: -1,
     week: -1,
+    manual: -1,
+    event: -1,
   });
 
   const currentTime = useMemo(() => today.add(pushSchedule.data, 'second').format('HH:mm:ss'), [pushSchedule.data]);
@@ -107,6 +117,8 @@ export default ({ pushSchedule, isEditing, radioOptions, onChange }: PropsWithCh
       everyday: dayjs(new Date()).diff(today.format('YYYY-MM-DD'), 'second'),
       week: dayjs(new Date()).diff(today.format('YYYY-MM-DD'), 'second'),
       immediately: +new Date(),
+      manual: +new Date(),
+      event: +new Date(),
     };
 
     const data = pushTimeState[type] === -1 ? typeTime[type] : pushTimeState[type];

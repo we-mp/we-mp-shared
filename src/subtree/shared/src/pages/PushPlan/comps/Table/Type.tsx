@@ -6,10 +6,27 @@ import TableText from '@/subtree/shared/src/components/Table/Text';
 const PushPlanTableType = ({ pushSchedule }: { pushSchedule: IPushPlanItem['pushSchedule'] }) => {
   const info = useMemo(() => PushPlanModel.getPlanTypeInfo(pushSchedule), [pushSchedule]); // 其实没有任何效果
 
+  const icon = useMemo(() => {
+    let result = '';
+
+    switch (pushSchedule.type) {
+      case 'event':
+        result = 'set';
+        break;
+      case 'manual':
+        result = 'account';
+        break;
+      default:
+        result = 'timing';
+        break;
+    }
+    return result;
+  }, [pushSchedule.type]);
+
   return (
     <div className="flex">
       <Icon
-        type="timing"
+        type={icon}
         size={12}
         style={{
           marginTop: '1px',
