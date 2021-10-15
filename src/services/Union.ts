@@ -1,6 +1,12 @@
 /* eslint-disable @typescript-eslint/indent */
 import request from '@/libs/request';
-import { IReport, IUnionChannelItem, IUnionOrder, UnionTimeDimension } from '@/subtree/shared/src/models/Union';
+import {
+  IReport,
+  IReportTotalInfo,
+  IUnionChannelItem,
+  IUnionOrder,
+  UnionTimeDimension,
+} from '@/subtree/shared/src/models/Union';
 import { AxiosResponse } from 'axios';
 import { Dayjs } from 'dayjs';
 
@@ -15,20 +21,8 @@ interface IAddChannelData {
   key: string;
 }
 
-interface ITotalInfo {
-  commission: number;
-  orderNum: number;
-  refundCommission: number;
-  refundOrderNum: number;
-  refundTurnover: number;
-  totalCommission: number;
-  totalOrderNum: number;
-  totalTurnover: number;
-  turnover: number;
-}
-
 type IGetReportRes = IPage<IReport> & {
-  totalInfo: ITotalInfo;
+  totalInfo: IReportTotalInfo;
 };
 
 export default class {
@@ -81,18 +75,8 @@ export default class {
       promotionId: formData.adId === -1 ? undefined : formData.adId,
       page: (pagination?.current ?? 1) - 1,
       pageSize: pagination.pageSize,
-      groupBy: formData.showTotal ? 1 : 0,
+      groupBy: formData.showTotal ?? true ? 1 : 0,
     });
-
-    // STEP: 临时添加失效率
-    (res as unknown as AxiosResponse<IResponse<IGetReportRes>>).data.data.list.forEach(
-      ({ refundOrderNum, totalOrderNum }, itemIdx) => {
-        const radio = (Number(refundOrderNum) / Number(totalOrderNum)) * 100;
-        (res as unknown as AxiosResponse<IResponse<IGetReportRes>>).data.data.list[itemIdx].refundRadio = (
-          Number.isNaN(radio) ? 0 : radio
-        ).toFixed(2);
-      },
-    );
 
     return (res as unknown as AxiosResponse<IResponse<IGetReportRes>>).data.data;
   }
