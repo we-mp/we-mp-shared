@@ -57,6 +57,7 @@ body {
 
   // Color
   --color-line1-1: #e6e8ed;
+  --color-line1-2: #dcdde6;
   --color-line1-3: #d2d4d9;
   --color-line1-4: #c4c7cc;
 
@@ -93,6 +94,8 @@ body {
   --input-m-icon-padding-right: 12px;
   --input-border-color: var(--element-border-color);
   --input-hover-border-color: var(--element-hover-border-color);
+  --input-s-padding: 8px;
+  --input-s-icon-padding-right: 8px;
 
   // From
   --form-element-medium-height: var(--element-height);
@@ -106,6 +109,8 @@ body {
   --form-element-small-height: var(--element-small-height);
   --form-element-small-preview-height: var(--element-small-height);
   --form-element-small-corner: var(--element-corner);
+
+  --form-item-m-margin-b: 20px;
 
   // Menu
   --popup-local-shadow: 0 2px 5px rgba(84, 85, 88, 0.08);
