@@ -1,0 +1,42 @@
+.PageLayoutNav.next-nav.next-icon-only {
+  margin: 0 auto;
+  max-width: 48px;
+
+  .next-menu-item-inner {
+    text-align: center;
+  }
+
+  .next-icon {
+    vertical-align: middle;
+  }
+
+  &.next-normal {
+    .next-nav-item.next-menu-item.next-child-selected {
+      border-radius: 8px;
+      background: #eeeff4;
+    }
+  }
+
+  .next-nav-item .next-menu-item-text > span {
+    display: none;
+  }
+
+  &.next-ver {
+    .next-menu-item-inner {
+      height: 48px;
+    }
+    .next-menu-item.next-nav-item {
+      padding: 0;
+      margin: 12px 0;
+      &:hover {
+        border-radius: 8px;
+        background: #eeeff4;
+      }
+    }
+  }
+}
+
+.PageLayoutNav.next-nav {
+  border-radius: 8px;
+  overflow: hidden;
+}

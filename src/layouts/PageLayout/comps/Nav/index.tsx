@@ -3,35 +3,64 @@ import { appHistory } from '@ice/stark';
 import React, { useEffect, useState } from 'react';
 import { Icon } from '@cool/cool-ui';
 
-import style from '../Side/index.module.scss';
+import './index.scss';
+import { Nav } from '@alifd/next';
+import { usePersistFn } from 'cool-hooks';
 
-function Nav({ pathname, isFold, navList }: { navList: INavItem[]; isFold: boolean; pathname: string }) {
-  const [activeIdx, setActiveIdx] = useState(-1);
+export default ({ pathname, isFold, navList }: { navList: INavItem[]; isFold: boolean; pathname: string }) => {
+  const [selectKeys, setSelectKeys] = useState<string[]>([]);
+
+  const updateSelectKeys = usePersistFn(() => {
+    const navIdx = findNavIdx(pathname, navList);
+    if (navIdx < 0) {
+      setSelectKeys([]);
+      return;
+    }
+
+    const subNavIdx = findNavIdx(pathname, navList[navIdx].child ?? []);
+    if (subNavIdx < 0) {
+      setSelectKeys([navList[navIdx].key]);
+      return;
+    }
+
+    setSelectKeys([navList[navIdx].child![subNavIdx].key]);
+  });
 
   useEffect(() => {
-    setActiveIdx(findNavIdx(pathname, navList));
-  }, [pathname, navList]);
+    updateSelectKeys();
+  }, [pathname, navList, updateSelectKeys]);
 
   return (
-    <nav className={`${style.Nav} ${style.NavFold}`}>
-      {navList.map((item, itemIdx) => (
-        <div key={item.name}>
-          <div
-            className={`${style.NavItem} ${itemIdx === activeIdx ? style.NavItemActive : ''}`}
-            onClick={() => {
-              appHistory.push(item.path);
-            }}
-          >
-            <i className={style.NavItemIcon}>
-              <Icon type={item.icon} size={22} className={style.NavItemIconContent} />
-            </i>
-            <span className={style.NavItemName}>{item.name}</span>
-          </div>
-          {/* <span className={style.NavItemBottomName}>{item.shortName}</span> */}
-        </div>
-      ))}
-    </nav>
+    <Nav
+      className="PageLayoutNav"
+      embeddable
+      iconOnly={isFold}
+      hasArrow={!isFold}
+      triggerType="hover"
+      mode="popup"
+      popupAutoWidth={false}
+      popupProps={{ className: 'PageLayoutSubNav' }}
+      selectedKeys={selectKeys}
+    >
+      {navList.map((item) => {
+        return (
+          <Nav.SubNav className="test" key={item.key} icon={<Icon type={item.icon} size={22} />} label={item.name}>
+            {item.child?.map((itemItem) => {
+              return (
+                <Nav.Item
+                  key={itemItem.key}
+                  icon={itemItem.icon}
+                  onClick={() => {
+                    appHistory.push(itemItem.path);
+                  }}
+                >
+                  {itemItem.name}
+                </Nav.Item>
+              );
+            })}
+          </Nav.SubNav>
+        );
+      })}
+    </Nav>
   );
-}
-
-export default Nav;
+};

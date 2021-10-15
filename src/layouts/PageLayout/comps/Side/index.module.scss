@@ -15,6 +15,7 @@ $width: 240px;
   width: $width;
   // position: fixed;
   // height: 100%;
+  padding: 8px 0;
   height: 100%;
   background-color: #f8f9fb;
   border-top: 1px solid #f1f2f3;
@@ -23,9 +24,12 @@ $width: 240px;
 
 .SideFold {
   width: 64px;
+  // width: $width;
 
   .SideContainer {
     width: 64px;
+    // width: $width;
+
     transition: width 0.1s ease-in;
   }
 
@@ -35,15 +39,15 @@ $width: 240px;
     // transform: translate3d(0, 0, 0);
     //  will-change: width;
     // will-change: auto;
-    .SideContainer {
-      width: $width;
-      will-change: width;
-      transition: width 0.3s 0.2s ease-out;
-    }
-    .NavItemBottomName {
-      opacity: 0;
-      transition: opacity 0s;
-    }
+    // .SideContainer {
+    //   width: $width;
+    //   will-change: width;
+    //   transition: width 0.3s 0.2s ease-out;
+    // }
+    // .NavItemBottomName {
+    //   opacity: 0;
+    //   transition: opacity 0s;
+    // }
   }
 }
 

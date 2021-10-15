@@ -10,14 +10,6 @@
     lodash.debounce "^4.0.8"
     lodash.throttle "^4.1.1"
 
-"@alifd/field@~1.4.1":
-  version "1.4.6"
-  resolved "https://registry.npmjs.org/@alifd/field/-/field-1.4.6.tgz#74797bb9f640adf83507aa39283eb89bc1f00830"
-  integrity sha512-xIAm9f0Fh+TbuBasJ5StJPfh2BxIwT9QTs5JoGN41rW8/+RhxhVV1b70vnepb4+YRMAQrDnFEE6uWBDZTSOJIA==
-  dependencies:
-    "@alifd/validate" "^1.2.0"
-    prop-types "^15.5.8"
-
 "@alifd/field@~1.5.0":
   version "1.5.5"
   resolved "https://registry.npmjs.org/@alifd/field/-/field-1.5.5.tgz#251c83c4816c7ece5f3e94005ea9392746b729d5"
@@ -43,31 +35,6 @@
     react-transition-group "^2.2.1"
     resize-observer-polyfill "^1.5.1"
     shallow-element-equals "^1.0.1"
-
-"@alifd/next@~1.22.x":
-  version "1.22.26"
-  resolved "https://registry.npmjs.org/@alifd/next/-/next-1.22.26.tgz#c6078def12b66e10ae3bab2436d3b79ae6ff4eca"
-  integrity sha512-Ia7m7ja8NEZP1s2t7BAlMYGUhrRPAgWcIC3DCpeMSZ9c7Ung4F9JxxnP0ZP7A3hmMb+1Pig3RA25FTKotPserg==
-  dependencies:
-    "@alifd/field" "~1.4.1"
-    "@alifd/validate" "~1.2.0"
-    babel-runtime "^6.26.0"
-    classnames "^2.2.3"
-    dayjs "^1.9.6"
-    hoist-non-react-statics "^2.1.0"
-    lodash.clonedeep "^4.5.0"
-    prop-types "^15.6.0"
-    react-lifecycles-compat "^3.0.4"
-    react-transition-group "^2.2.1"
-    resize-observer-polyfill "^1.5.1"
-    shallow-element-equals "^1.0.1"
-
-"@alifd/theme-white@^0.5.8":
-  version "0.5.8"
-  resolved "https://registry.npmjs.org/@alifd/theme-white/-/theme-white-0.5.8.tgz#5370c8e73d1971ff37bf3f0eb0c498d7ae8ae701"
-  integrity sha512-m4E4d/fbzRjMSSERNZxm7EKe+ORmanHe4tnl1RqsMOGQmeUriBm0FnAQiNL7GVUEJRvsWDTmK91TPJq6DgTIxQ==
-  dependencies:
-    "@alifd/next" "~1.22.x"
 
 "@alifd/validate@^1.2.0":
   version "1.3.1"
@@ -1402,7 +1369,7 @@
 
 "@cool/cool-ui@git+https://e.coding.net/frontend-git/cool-ui/Cool-UI.git":
   version "1.0.0"
-  resolved "git+https://e.coding.net/frontend-git/cool-ui/Cool-UI.git#adb052fca7b77a91951a1f1795fcad2fc7df5d21"
+  resolved "git+https://e.coding.net/frontend-git/cool-ui/Cool-UI.git#70535d2801725e4e4ba23feab0dd252f56491c36"
   dependencies:
     prop-types "^15.5.8"
 
@@ -5044,11 +5011,6 @@ history@^5.0.0:
   integrity sha512-5qC/tFUKfVci5kzgRxZxN5Mf1CV8NmJx9ByaPX0YTLx5Vz3Svh7NYp6eA4CpDq4iA9D0C1t8BNIfvQIrUI3mVw==
   dependencies:
     "@babel/runtime" "^7.7.6"
-
-hoist-non-react-statics@^2.1.0:
-  version "2.5.5"
-  resolved "https://registry.npmjs.org/hoist-non-react-statics/-/hoist-non-react-statics-2.5.5.tgz#c5903cf409c0dfd908f388e619d86b9c1174cb47"
-  integrity sha512-rqcy4pJo55FTTLWt+bU8ukscqHeE/e9KWvsOW2b/a3afxQZhwkQdT1rPPCJ0rYXdj4vNcasY8zHTH+jF/qStxw==
 
 hoist-non-react-statics@^3.0.0, hoist-non-react-statics@^3.1.0, hoist-non-react-statics@^3.3.0, hoist-non-react-statics@^3.3.1, hoist-non-react-statics@^3.3.2:
   version "3.3.2"

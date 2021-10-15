@@ -4,7 +4,6 @@
   "description": "微前端方案 icestark 的框架应用模板，用于快速初始化框架应用",
   "dependencies": {
     "@alifd/next": "^1.23.22",
-    "@alifd/theme-white": "^0.5.8",
     "@cool/cool-ui": "git+https://e.coding.net/frontend-git/cool-ui/Cool-UI.git",
     "@ice/stark-app": "^1.4.0",
     "@ice/stark-data": "^0.1.2",
@@ -36,9 +35,8 @@
     "stylelint": "^13.13.1"
   },
   "scripts": {
-    "start": "npm run changeFusionSideEffect && cross-env ASSER_VERSION=$ASSER_VERSION CDN_ENV=$CDN_ENV icejs start --config ./build.config.js",
-    "build": "npm run changeFusionSideEffect && cross-env ASSER_VERSION=$ASSER_VERSION CDN_ENV=$CDN_ENV icejs build --config ./build.config.js",
-    "changeFusionSideEffect": "node src/subtree/shared/scripts/changeFusionSideEffect.js",
+    "start": "cross-env ASSER_VERSION=$ASSER_VERSION CDN_ENV=$CDN_ENV icejs start --config ./build.config.js",
+    "build": "cross-env ASSER_VERSION=$ASSER_VERSION CDN_ENV=$CDN_ENV icejs build --config ./build.config.js",
     "lint": "npm run eslint && npm run stylelint",
     "eslint": "eslint --cache --ext .js,.jsx,.ts,.tsx ./",
     "eslint:fix": "npm run eslint -- --fix",
