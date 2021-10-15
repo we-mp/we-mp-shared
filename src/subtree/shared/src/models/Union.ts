@@ -18,6 +18,9 @@ export enum ReportDataProperty {
   REFUND_TURNOVER = 'refundTurnover',
   REFUND_ORDER_NUM = 'refundOrderNum',
   REFUND_COMMISSION = 'refundCommission',
+  PAYMENT_COMMISSION = 'paymentCommission',
+  PAYMENT_ORDER_NUM = 'paymentOrderNum',
+  PAYMENT_TURNOVER = 'paymentTurnover',
 }
 
 export interface IReport {
@@ -73,13 +76,13 @@ export const ReportDataProperties: Array<{
   {
     label: '总销售额',
     value: ReportDataProperty.TOTAL_TURNOVER,
-    // desc: '除已失效以外(已付款、已结算)的订单下单金额总和',
+    // desc: '除已失效以外(待结算、已结算)的订单下单金额总和',
     desc: '所有订单的下单金额总和，包含已失效订单',
   },
   {
-    label: '有效销售额',
-    value: ReportDataProperty.TURNOVER,
-    desc: '已结算的订单下单金额总和',
+    label: '付款销售额',
+    value: ReportDataProperty.PAYMENT_TURNOVER,
+    desc: '已付款的订单下单金额总和，包含待结算和已结算订单',
   },
   {
     label: '总佣金',
@@ -87,9 +90,9 @@ export const ReportDataProperties: Array<{
     desc: '所有订单的佣金总和，包含已失效订单',
   },
   {
-    label: '有效佣金',
-    value: ReportDataProperty.COMMISSION,
-    desc: '已结算的订单佣金总和',
+    label: '付款佣金',
+    value: ReportDataProperty.PAYMENT_COMMISSION,
+    desc: '已付款的订单佣金总和，包含待结算和已结算订单',
   },
   {
     label: '总订单量',
@@ -97,9 +100,9 @@ export const ReportDataProperties: Array<{
     desc: '所有状态订单的数量，包含已失效订单',
   },
   {
-    label: '有效订单量',
-    value: ReportDataProperty.ORDER_NUM,
-    desc: '已结算的订单数量',
+    label: '付款订单量',
+    value: ReportDataProperty.PAYMENT_ORDER_NUM,
+    desc: '已付款的订单数量，包含待结算和已结算订单',
   },
   {
     label: '无效订单销售额',
@@ -132,7 +135,7 @@ export enum UnionPlatform {
 export enum UnionOrderStatus {
   ALL = 0, // 全部
   SETTLED = 1, // 已结算
-  PAID = 2, // 已支付
+  UNSETTLED = 2, // 待结算
   EXPIRED = 3, // 已失效
 }
 
@@ -153,9 +156,9 @@ const UnionOrderStatusInfo = {
       color: 'green',
     },
   },
-  [UnionOrderStatus.PAID]: {
-    label: '已付款',
-    value: UnionOrderStatus.PAID,
+  [UnionOrderStatus.UNSETTLED]: {
+    label: '待结算',
+    value: UnionOrderStatus.UNSETTLED,
     style: {
       color: 'blue',
     },
@@ -169,158 +172,22 @@ const UnionOrderStatusInfo = {
   },
 };
 
-// const UnionEleOrderStatusInfo = {
-//   3: {
-//     label: '已结算',
-//     value: UnionOrderStatus.SETTLED,
-//   },
-//   12: {
-//     label: '已付款',
-//     value: UnionOrderStatus.PAID,
-//   },
-//   13: {
-//     label: '已失效',
-//     value: UnionOrderStatus.EXPIRED,
-//   },
-//   14: {
-//     label: '确认收货',
-//     value: UnionOrderStatus.PAID,
-//   },
-// };
-
-// const UnionMeituanUnionOrderStatusInfo = {
-//   8: {
-//     label: '已结算',
-//     value: UnionOrderStatus.SETTLED,
-//   },
-//   1: {
-//     label: '已付款',
-//     value: UnionOrderStatus.PAID,
-//   },
-//   9: {
-//     label: '已失效',
-//     value: UnionOrderStatus.EXPIRED,
-//   },
-// };
-
-// const UnionMeituanFenxiaoOrderStatusInfo = {
-//   3: {
-//     label: '已结算',
-//     value: UnionOrderStatus.SETTLED,
-//   },
-//   1: {
-//     label: '已付款',
-//     value: UnionOrderStatus.PAID,
-//   },
-//   2: {
-//     label: '已付款',
-//     value: UnionOrderStatus.PAID,
-//   },
-//   9: {
-//     label: '已失效',
-//     value: UnionOrderStatus.EXPIRED,
-//   },
-//   999: {
-//     label: '已失效',
-//     value: UnionOrderStatus.EXPIRED,
-//   },
-// };
-
 export const getOrderStatusInfo = (status: number) => {
   return UnionOrderStatusInfo[status];
 };
 
-// export const getOrderStatusByPlatform = (status: number, platform: UnionPlatform) => {
-//   let result: {
-//     label: string;
-//     value: UnionOrderStatus | undefined;
-//   } = {
-//     label: '',
-//     value: undefined,
-//   };
-
-//   switch (platform) {
-//     case UnionPlatform.ELE:
-//       result = UnionEleOrderStatusInfo[status];
-//       break;
-
-//     case UnionPlatform.MEITUAN_UNION:
-//       result = UnionMeituanUnionOrderStatusInfo[status];
-//       break;
-
-//     case UnionPlatform.MEITUAN_FENXIAO:
-//       result = UnionMeituanFenxiaoOrderStatusInfo[status];
-//       break;
-
-//     default:
-//       break;
-//   }
-
-//   return result;
-// };
-
-// export const getPlatformOrderStatus = (status: number, platform: UnionPlatform) => {
-//   let result: {
-//     label: string;
-//     value: number | undefined;
-//   } = {
-//     label: '',
-//     value: undefined,
-//   };
-
-//   let keys: string[] = [];
-//   switch (platform) {
-//     case UnionPlatform.ELE:
-//       keys = Object.keys(UnionEleOrderStatusInfo);
-//       for (let i = 0; i < Object.keys(UnionEleOrderStatusInfo).length; i += 1) {
-//         if (UnionEleOrderStatusInfo[keys[i]].value === status) {
-//           result = {
-//             value: Number(keys[i]),
-//             label: UnionEleOrderStatusInfo[keys[i]].label,
-//           };
-//           break;
-//         }
-//       }
-//       break;
-
-//     case UnionPlatform.MEITUAN_UNION:
-//       keys = Object.keys(UnionMeituanUnionOrderStatusInfo);
-//       for (let i = 0; i < Object.keys(UnionMeituanUnionOrderStatusInfo).length; i += 1) {
-//         if (UnionMeituanUnionOrderStatusInfo[keys[i]].value === status) {
-//           result = {
-//             value: Number(keys[i]),
-//             label: UnionMeituanUnionOrderStatusInfo[keys[i]].label,
-//           };
-
-//           break;
-//         }
-//       }
-//       break;
-
-//     case UnionPlatform.MEITUAN_FENXIAO:
-//       keys = Object.keys(UnionMeituanFenxiaoOrderStatusInfo);
-//       for (let i = 0; i < Object.keys(UnionMeituanFenxiaoOrderStatusInfo).length; i += 1) {
-//         if (UnionMeituanFenxiaoOrderStatusInfo[keys[i]].value === status) {
-//           result = {
-//             value: Number(keys[i]),
-//             label: UnionMeituanFenxiaoOrderStatusInfo[keys[i]].label,
-//           };
-//           break;
-//         }
-//       }
-//       break;
-
-//     default:
-//       break;
-//   }
-
-//   return result;
-// };
-
+export enum EUnionPlatform {
+  UNKNOWN = 1,
+  ELE = 1,
+  MEITUAN_UNION,
+  MEITUAN_DIST,
+}
 export interface IUnionChannelItem {
   id: number;
   name: string;
   key: string;
-  platformId: number;
+  platformId: EUnionPlatform;
   platformName: string;
+  confId: number;
+  confName: number;
 }

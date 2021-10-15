@@ -121,25 +121,24 @@ export default class {
     return res.data.data;
   }
 
-  async getChannelList(pagination: { current?: number; pageSize?: number }, formData: { platformId: number }) {
-    const { platformId } = formData;
+  async getChannelList(
+    pagination: { current?: number; pageSize?: number },
+    formData: { platformId: number; accountId?: number },
+  ) {
+    const { platformId, accountId } = formData;
+    let currentAccountId;
+    if (accountId) {
+      currentAccountId = accountId - platformId * 1000;
+    }
+
     const res = await request.get<IResponse<IPage<IUnionChannelItem>>>('/api/cps_polymerization/channel', {
       params: {
         platform_id: platformId,
+        conf_id: currentAccountId,
         page: pagination.current ? pagination.current - 1 : 0,
         page_size: pagination.pageSize,
       },
     });
-
-    // TODO: 临时加上平台信息
-    const platformList = await this.getPlatformList({ current: 0, pageSize: 999 });
-    res.data.data.list = res.data.data.list.map((item) => {
-      const platformInfo = platformList.list.find((childItem) => childItem.id === platformId);
-
-      return { ...item, platformId: platformInfo?.id || -1, platformName: platformInfo?.name || '' };
-    });
-
-    // TODO: 平台名称
 
     return res.data.data;
   }

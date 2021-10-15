@@ -35,6 +35,7 @@ export default class {
       result.data.experienceFunctions.push('keyword/autoCancelTag');
       result.data.experienceFunctions.push('keyword/customReply');
       result.data.experienceFunctions.push('subscribePush');
+      result.data.experienceFunctions.push('dataOverview/TradeData');
     }
 
     return result;
