@@ -125,26 +125,26 @@ export default class {
         };
       }
 
-      if (isDev || isBuildDev) {
-        // STEP: 新增分销类入口
-        const findTargetIdx = res.data.data.list.findIndex((item) => item.name === '数据中心');
-        if (findTargetIdx >= 0) {
-          res.data.data.list[findTargetIdx] = {
-            ...res.data.data.list[findTargetIdx],
-            child: [
-              ...(res.data.data.list[findTargetIdx].child || []),
-              ...[
-                {
-                  child: [],
-                  key: 'union/order',
-                  name: '订单明细',
-                  open: true,
-                },
-              ],
+      // STEP: 新增订单入口入口
+      const findTargetIdx = res.data.data.list.findIndex((item) => item.name === '数据中心');
+      if (findTargetIdx >= 0) {
+        res.data.data.list[findTargetIdx] = {
+          ...res.data.data.list[findTargetIdx],
+          child: [
+            ...(res.data.data.list[findTargetIdx].child || []),
+            ...[
+              {
+                child: [],
+                key: 'union/order',
+                name: '订单明细',
+                open: true,
+              },
             ],
-          };
-        }
+          ],
+        };
+      }
 
+      if (isDev || isBuildDev) {
         // STEP: 新增账号授权类入口
         const findSettingIdx = res.data.data.list.findIndex((item) => item.name === '系统管理');
         if (findSettingIdx >= 0) {
@@ -169,29 +169,6 @@ export default class {
             ],
           };
         }
-
-        res.data.data.list.push({
-          key: 'distributionChannel',
-          name: '分销管理',
-          open: true,
-          child: [
-            {
-              key: 'distributionChannel/overview',
-              name: '数据概览',
-              open: true,
-            },
-            {
-              key: 'distributionChannel/detail',
-              name: '收入及订单详细',
-              open: true,
-            },
-            {
-              key: 'distributionChannel/manager',
-              name: '账号管理',
-              open: true,
-            },
-          ],
-        });
       }
     }
 
