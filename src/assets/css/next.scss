@@ -195,7 +195,10 @@
   }
 }
 
+
+ // select的勾选按钮位置
 .next-menu.next-ver {
+ 
   .next-menu-icon-selected.next-icon {
     top: 50%;
     left: 0;
@@ -203,17 +206,6 @@
     transform: translate3d(0, -50%, 0);
   }
 }
-
-.next-menu-item.next-disabled,
-.next-menu-item.next-disabled .next-menu-item-text > a {
-  color: #c8d1da;
-}
-
-.next-menu .next-menu-icon-arrow.next-icon {
-  top: 50%;
-  transform: translate3d(0, -50%, 0) scale(0.5);
-}
-
 .next-menu.next-menu-selectable-multiple,
 .next-menu.next-menu-selectable-single {
   .next-menu-item {
@@ -228,6 +220,18 @@
     }
   }
 }
+
+// .next-menu-item.next-disabled,
+// .next-menu-item.next-disabled .next-menu-item-text > a {
+//   color: #c8d1da;
+// }
+
+// .next-menu .next-menu-icon-arrow.next-icon {
+//   top: 50%;
+//   transform: translate3d(0, -50%, 0) scale(0.5);
+// }
+
+
 
 // Overlay
 .next-overlay-inner.next-select-single-menu {
@@ -1056,6 +1060,34 @@
   src: url('//at.alicdn.com/t/font_2413764_wkfob966w2.woff2?t=1632993258001') format('woff2'),
     url('//at.alicdn.com/t/font_2413764_wkfob966w2.woff?t=1632993258001') format('woff'),
     url('//at.alicdn.com/t/font_2413764_wkfob966w2.ttf?t=1632993258001') format('truetype');
+}
+
+.next-icon-order {
+  &:before {
+    font-family: 'next';
+    content: '\e64e';
+  }
+}
+
+.next-icon-channel {
+  &:before {
+    font-family: 'next';
+    content: '\e634';
+  }
+}
+
+.next-icon-member-manage {
+  &:before {
+    font-family: 'next';
+    content: '\e608';
+  }
+}
+
+.next-icon-auth-account {
+  &:before {
+    font-family: 'next';
+    content: '\e64f';
+  }
 }
 
 .next-icon-edit-pen {
