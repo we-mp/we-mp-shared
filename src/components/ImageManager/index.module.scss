@@ -1,0 +1,78 @@
+.ImageManager {
+  display: flex;
+  justify-content: space-between;
+  background: #fff;
+  border-radius: 8px;
+  width: 1000px;
+  // height: 70vh;
+  overflow: hidden;
+}
+
+.Left {
+  flex-shrink: 0;
+  width: 240px;
+  background-color: #eef0f2;
+  padding: 12px 12px;
+  box-sizing: border-box;
+}
+.Nav {
+  margin: -14px 0 0 0;
+  // padding: 8px 0 0 0;
+}
+
+.NavItem {
+  display: block;
+  margin: 24px 0;
+  font-size: 16px;
+  color: $color-sub-title;
+  font-weight: 500;
+  padding: 16px 24px;
+  border-radius: 6px;
+  cursor: pointer;
+  &:hover {
+    background-color: rgba(#fff, 0.5);
+  }
+}
+
+.NavItemActive {
+  background-color: #fff;
+  color: $color-brand1-6;
+}
+
+.Right {
+  position: relative;
+  width: 100%;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+.BtnUpload {
+  // position: absolute;
+  position: relative;
+  // right: 24px;
+  // top: 24px;
+}
+
+.BtnUploadInput {
+  position: absolute;
+  z-index: 0;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.RightHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 0 16px;
+}
+
+.RightTitle {
+  display: block;
+  font-size: 24px;
+  color: $color-title;
+}

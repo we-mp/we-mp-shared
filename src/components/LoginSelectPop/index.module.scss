@@ -1,0 +1,65 @@
+.PopContainer {
+  margin: 0 16px 16px;
+  max-height: 600px;
+  // border: 1px solid #ebeced;
+  // border-radius: 8px;
+  // box-shadow: 0 2px 4px rgb(0 0 0 / 3%);
+  overflow-y: auto;
+}
+
+.List {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.Item {
+  display: flex;
+  align-items: center;
+  margin-right: 12px;
+  margin-bottom: 12px;
+  padding: 16px;
+  border: 1px solid #ebeced;
+  border-radius: 4px;
+  cursor: pointer;
+  &:active {
+    background: #f2f3f4;
+  }
+}
+
+.Avatar {
+  flex-shrink: 0;
+  margin-right: 16px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #fff no-repeat center;
+  background-size: contain;
+}
+
+.Middle {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.AccountNickname {
+  width: 100px;
+  font-size: 14px;
+  color: #333;
+  font-weight: bold;
+  line-height: 1.5;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.RoleName {
+  font-size: 12px;
+  color: #666;
+  font-weight: normal;
+  line-height: 1.5;
+}
+
+.Right {
+  margin-left: 16px;
+}
