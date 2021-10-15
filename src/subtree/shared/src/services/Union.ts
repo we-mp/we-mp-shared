@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/indent */
 import request from '@/libs/request';
-import { IReport, IUnionChannelItem, IUnionOrder, UnionTimeDimension } from '@/subtree/shared/src/models/Union';
+import { IReport, IUnionChannelItem, IUnionOrder, UnionTimeDimension,   IReportTotalInfo, } from '../models/Union';
 import { AxiosResponse } from 'axios';
 import { Dayjs } from 'dayjs';
 
@@ -28,7 +28,7 @@ interface ITotalInfo {
 }
 
 type IGetReportRes = IPage<IReport> & {
-  totalInfo: ITotalInfo;
+  totalInfo: IReportTotalInfo;
 };
 
 export default class {

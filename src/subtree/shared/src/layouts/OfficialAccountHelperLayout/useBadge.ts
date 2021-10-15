@@ -10,7 +10,6 @@ export default () => {
   const [badgeList, setBadgeList] = useState<number[][]>([]);
 
   const initBadgeList = usePersistFn((navList: INavItem[]) => {
-    setBadgeInit(false);
     const result: number[][] = [];
     navList.forEach((item) => {
       if (!item.child) {
