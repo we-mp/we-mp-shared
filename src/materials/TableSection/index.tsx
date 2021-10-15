@@ -50,6 +50,7 @@ const Footer = ({ paginationProps }: { paginationProps?: IPaginationProps }) => 
         pageSizeSelector="dropdown"
         shape="no-border"
         className="hide-display theme-2"
+        size="small"
         {...paginationProps}
         type={paginationProps?.type ?? 'normal'}
       />
@@ -94,7 +95,7 @@ const FilterToolbar = ({
         <Box direction={Axis.horizontal} align={CrossAxisAlignment.center} padding={[12, 24, 0, 24]}>
           <Icon type="filter" size="small" style={{ opacity: 0.8, margin: '0 8px 12px 0' }} />
 
-          <Form labelTextAlign="left" className="table-filter" field={field} colon inline>
+          <Form labelTextAlign="left" className="table-filter" size="small" field={field} colon inline>
             {formItems?.map((item) => (
               <Form.Item
                 key={item.key}
@@ -149,6 +150,7 @@ const FilterToolbar = ({
                 </span>
               </>
             }
+            size="small"
             autoWidth={false}
             selectMode="multiple"
             className="no-arrow-down"
@@ -212,7 +214,6 @@ const Toolbar = ({ left, right, filterValue, filterOptions, onFilterSelect }: IT
             }
             autoWidth={false}
             selectMode="multiple"
-            size="large"
             className="next-btn-default no-border no-arrow-down"
             selectedKeys={filterValue}
             onSelect={onFilterSelect}
@@ -293,7 +294,7 @@ function TableSection({
 
   const onTableSort = usePersistFn((dataIndex: string, order: string) => {
     // STEP: 增加样式
-    setSortState({[dataIndex]: order});
+    setSortState((prev) => ({ ...prev, [dataIndex]: order }));
 
     tableProps.onSort?.(dataIndex, order);
   });
