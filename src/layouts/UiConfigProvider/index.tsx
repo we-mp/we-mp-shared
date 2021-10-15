@@ -17,14 +17,6 @@ const config: {
     },
   },
   Dialog: {
-    okProps: {
-      className: 'big',
-    },
-    cancelProps: {
-      className: 'big',
-
-      // type: 'secondary',
-    },
     footerActions: ['cancel', 'ok'],
   },
 };
