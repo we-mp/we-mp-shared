@@ -43,8 +43,16 @@ export default ({ pathname, isFold, navList }: { navList: INavItem[]; isFold: bo
       selectedKeys={selectKeys}
     >
       {navList.map((item) => {
-        return (
-          <Nav.SubNav className="test" key={item.key} icon={<Icon type={item.icon} size={22} />} label={item.name}>
+        return item.child ? (
+          <Nav.SubNav
+            key={item.key}
+            icon={<Icon type={item.icon} size={22} />}
+            label={item.name}
+            onClick={() => {
+              if (item.child) return;
+              appHistory.push(item.path);
+            }}
+          >
             {item.child?.map((itemItem) => {
               return (
                 <Nav.Item
@@ -59,6 +67,15 @@ export default ({ pathname, isFold, navList }: { navList: INavItem[]; isFold: bo
               );
             })}
           </Nav.SubNav>
+        ) : (
+          <Nav.Item
+            key={item.key}
+            icon={<Icon type={item.icon} size={22} />}
+            onClick={() => {
+              if (item.child) return;
+              appHistory.push(item.path);
+            }}
+          />
         );
       })}
     </Nav>

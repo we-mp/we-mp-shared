@@ -11,9 +11,12 @@
   }
 
   &.next-normal {
-    .next-nav-item.next-menu-item.next-child-selected {
-      border-radius: 8px;
-      background: #eeeff4;
+    .next-nav-item.next-menu-item {
+      &.next-child-selected,
+      &.next-selected {
+        border-radius: 8px;
+        background: #eeeff4;
+      }
     }
   }
 
