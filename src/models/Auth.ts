@@ -1,10 +1,15 @@
+export enum EAuthAccountPlatformId {
+  ELE = 1,
+  MEITUAN_UNION,
+  MEITUAN_DIST,
+}
+
 export interface IAuthAccount {
   appKey: string;
   appSecret: string;
-  // code: string;
   id: number;
   name: string;
-  // url: string;
-  platformId: number;
+  platformId: EAuthAccountPlatformId;
   platformName: string;
+  extraConfig?: Record<string, any>;
 }

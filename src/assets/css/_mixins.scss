@@ -1,0 +1,16 @@
+@import '~cool-common-css/src/mixins/hairline';
+@import '~cool-common-css/src/mixins/response';
+
+@function rgb($r, $g: null, $b: null) {
+  @if ($g == null) {
+    @return unquote('rgb(#{$r})');
+  }
+
+  @if ($g and $b) {
+    @return unquote('rgb(#{$r}, #{$g}, #{$b})');
+  }
+
+  @error "wrong number of arguments";
+}
+
+$n: 8px;
