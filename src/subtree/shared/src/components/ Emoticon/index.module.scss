@@ -1,0 +1,7 @@
+.Emoticon {
+  cursor: pointer;
+  color: $color-caption;
+  &:hover {
+    color: $color-sub-title;
+  }
+}
