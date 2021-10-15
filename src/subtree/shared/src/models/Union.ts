@@ -77,7 +77,6 @@ export interface IReport extends IReportBase {
 // eslint-disable-next-line @typescript-eslint/no-empty-interface
 export interface IReportTotalInfo extends IReportBase {}
 
-
 export const getDefaultUnionReport = () => {
   const result: IReport = {
     channelId: 0,
