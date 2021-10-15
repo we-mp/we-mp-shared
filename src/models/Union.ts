@@ -21,38 +21,9 @@ export enum ReportDataProperty {
   PAYMENT_COMMISSION = 'paymentCommission',
   PAYMENT_ORDER_NUM = 'paymentOrderNum',
   PAYMENT_TURNOVER = 'paymentTurnover',
-
-  CP_TO_PREV_DAY_COMMISSION = 'cpToPrevDyCommission',
-  CP_TO_PREV_DAY_ORDER_NUM = 'cpToPrevDyOrderNum',
-  CP_TO_PREV_REFUND_COMMISSION = 'cpToPrevDyRefundCommission',
-  CP_TO_PREV_DAY_REFUND_ORDER_NUM = 'cpToPrevDyRefundOrderNum',
-  CP_TO_PREV_DAY_REFUND_TURNOVER = 'cpToPrevDyRefundTurnover',
-  CP_TO_PREV_DAY_TOTAL_COMMISSION = 'cpToPrevDyTotalCommission',
-  CP_TO_PREV_DAY_TOTAL_ORDER_NUM = 'cpToPrevDyTotalOrderNum',
-  CP_TO_PREV_DAY_TOTAL_TURNOVER = 'cpToPrevDyTotalTurnover',
-  CP_TO_PREV_DAY_TURNOVER = 'cpToPrevDyTurnover',
-  CP_TO_PREV_DAY_PAYMENT_COMMISSION = 'cpToPrevDyPaymentCommission',
-  CP_TO_PREV_DAY_PAYMENT_ORDER_NUM = 'cpToPrevDyPaymentOrderNum',
-
-  CP_TO_PREV_24_HOUR_PAYMENT_COMMISSION = 'cpToPrev24HourPaymentCommission',
 }
 
-export interface IReportBase {
-  [ReportDataProperty.COMMISSION]: string;
-  [ReportDataProperty.ORDER_NUM]: number;
-  [ReportDataProperty.REFUND_COMMISSION]: string;
-  [ReportDataProperty.REFUND_ORDER_NUM]: number;
-  [ReportDataProperty.REFUND_RADIO]: string;
-  [ReportDataProperty.REFUND_TURNOVER]: string;
-  [ReportDataProperty.TOTAL_COMMISSION]: string;
-  [ReportDataProperty.TOTAL_ORDER_NUM]: number;
-  [ReportDataProperty.TOTAL_TURNOVER]: string;
-  [ReportDataProperty.TURNOVER]: string;
-  [ReportDataProperty.PAYMENT_COMMISSION]: string;
-  [ReportDataProperty.PAYMENT_ORDER_NUM]: number;
-  [ReportDataProperty.PAYMENT_TURNOVER]: string;
-}
-export interface IReport extends IReportBase {
+export interface IReport {
   channelId: number;
   channelName: string;
   endTime: number;
@@ -61,20 +32,17 @@ export interface IReport extends IReportBase {
   platformName: string;
   promotionId: number;
   promotionName: string;
-
-  [ReportDataProperty.CP_TO_PREV_DAY_COMMISSION]: number;
-  [ReportDataProperty.CP_TO_PREV_DAY_ORDER_NUM]: number;
-  [ReportDataProperty.CP_TO_PREV_REFUND_COMMISSION]: number;
-  [ReportDataProperty.CP_TO_PREV_DAY_REFUND_ORDER_NUM]: number;
-  [ReportDataProperty.CP_TO_PREV_DAY_REFUND_TURNOVER]: number;
-  [ReportDataProperty.CP_TO_PREV_DAY_TOTAL_COMMISSION]: number;
-  [ReportDataProperty.CP_TO_PREV_DAY_TOTAL_ORDER_NUM]: number;
-  [ReportDataProperty.CP_TO_PREV_DAY_TOTAL_TURNOVER]: number;
-  [ReportDataProperty.CP_TO_PREV_DAY_TURNOVER]: number;
+  [ReportDataProperty.COMMISSION]: string;
+  [ReportDataProperty.ORDER_NUM]: string;
+  [ReportDataProperty.REFUND_COMMISSION]: string;
+  [ReportDataProperty.REFUND_ORDER_NUM]: string;
+  [ReportDataProperty.REFUND_RADIO]: string;
+  [ReportDataProperty.REFUND_TURNOVER]: string;
+  [ReportDataProperty.TOTAL_COMMISSION]: string;
+  [ReportDataProperty.TOTAL_ORDER_NUM]: string;
+  [ReportDataProperty.TOTAL_TURNOVER]: string;
+  [ReportDataProperty.TURNOVER]: string;
 }
-
-// eslint-disable-next-line @typescript-eslint/no-empty-interface
-export interface IReportTotalInfo extends IReportBase {}
 
 export const getDefaultUnionReport = () => {
   const result: IReport = {
@@ -82,32 +50,20 @@ export const getDefaultUnionReport = () => {
     channelName: '',
     commission: '0',
     endTime: 0,
-    orderNum: 0,
+    orderNum: '0',
     platformId: 0,
     platformName: '',
     promotionId: 0,
     promotionName: '',
     refundCommission: '0',
-    refundOrderNum: 0,
+    refundOrderNum: '0',
     refundRadio: '0',
     refundTurnover: '0',
     startTime: 0,
     totalCommission: '0',
-    totalOrderNum: 0,
+    totalOrderNum: '0',
     totalTurnover: '0',
     turnover: '0',
-    paymentCommission: '0',
-    paymentOrderNum: 0,
-    paymentTurnover: '0',
-    cpToPrevDyCommission: 0,
-    cpToPrevDyOrderNum: 0,
-    cpToPrevDyRefundCommission: 0,
-    cpToPrevDyRefundOrderNum: 0,
-    cpToPrevDyRefundTurnover: 0,
-    cpToPrevDyTotalCommission: 0,
-    cpToPrevDyTotalOrderNum: 0,
-    cpToPrevDyTotalTurnover: 0,
-    cpToPrevDyTurnover: 0,
   };
   return result;
 };
@@ -216,20 +172,21 @@ const UnionOrderStatusInfo = {
   },
 };
 
-
-
 export const getOrderStatusInfo = (status: number) => {
   return UnionOrderStatusInfo[status];
 };
 
-
-
-
+export enum EUnionPlatform {
+  UNKNOWN = 1,
+  ELE = 1,
+  MEITUAN_UNION,
+  MEITUAN_DIST,
+}
 export interface IUnionChannelItem {
   id: number;
   name: string;
   key: string;
-  platformId: number;
+  platformId: EUnionPlatform;
   platformName: string;
   confId: number;
   confName: number;
