@@ -24,7 +24,7 @@
   padding-left: 0;
   padding-right: 0;
   border: none;
-  color: $color-text1-5 !important;
+  color: $color-sub-title !important;
 }
 
 // Input - 文本状态
@@ -36,7 +36,7 @@
 }
 
 .InputTextInput {
-  color: $color-text1-4 !important;
+  color: $color-title !important;
 }
 
 .AddArticleBtn {
@@ -56,7 +56,7 @@
 }
 
 .AddArticleBtnDisabled {
-  border: 1px solid $color-text1-1;
-  color: $color-text1-1;
+  border: 1px solid $color-placeholder;
+  color: $color-placeholder;
   cursor: not-allowed;
 }

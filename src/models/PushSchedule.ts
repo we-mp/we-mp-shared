@@ -31,11 +31,27 @@ export interface IPushScheduleUseEveryWeek {
   weekList: number[];
 }
 
+export interface IPushScheduleUseManual {
+  /** 类型 */
+  type: 'manual';
+  /** 定时时间戳(仅做类型兼容，无实际用处) */
+  data: number;
+}
+
+export interface IPushScheduleUseEvent {
+  /** 类型 */
+  type: 'event';
+  /** 定时时间戳(仅做类型兼容，无实际用处) */
+  data: number;
+}
+
 /** 推送时间安排 */
 export type IPushSchedule =
   | IPushScheduleUseEveryWeek
   | IPushScheduleUseEveryday
   | IPushScheduleUseImmediately
-  | IPushScheduleUseTiming;
+  | IPushScheduleUseTiming
+  | IPushScheduleUseManual
+  | IPushScheduleUseEvent;
 
 export type IPushScheduleType = IPushSchedule['type'];
