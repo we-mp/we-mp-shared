@@ -1,27 +1,175 @@
-@function rgb($r, $g: null, $b: null) {
-  @if ($g == null) {
-    @return unquote('rgb(#{$r})');
-  }
+@import 'cool-common-css/src/normalize.scss';
+@import 'cool-common-css/src/atom.scss';
+@import 'cool-common-css/src/responsive.scss';
+@import 'cool-common-css/src/fonts/Roboto.scss';
 
-  @if ($g and $b) {
-    @return unquote('rgb(#{$r}, #{$g}, #{$b})');
-  }
+// next
 
-  @error "wrong number of arguments";
-}
-
-$n: 8px;
-
-@import '~cool-common-css/src/normalize.scss';
-@import '~cool-common-css/src/atom.scss';
-@import '~cool-common-css/src/responsive.scss';
-@import '~cool-common-css/src/fonts/Roboto.scss';
-@import '~@alifd/theme-white/dist/next.css';
 @import './next.scss';
 
 body {
   font-family: Roboto, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, 'Noto Sans', 'sans-serif',
     'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji' !important;
+}
+
+// 全局加载的
+// 1. css变量
+
+:root {
+  // Default
+  --color-title: #21242a;
+  --color-sub-title: #37352f;
+  --color-paragraph: #4e565d;
+  --color-caption: #7b838a;
+  --color-secondary: #9ca0a9;
+  --color-placeholder: #bac3cc;
+
+  --border-color-base: #eef0f2;
+
+  --brand-primary-light: #3c67f5;
+  --brand-primary: #2254f4;
+  --brand-primary-tap: #1948e3;
+  --brand-primary-shadow: transparent;
+
+  --button-primary-fill: #fff;
+  --button-border-radius: 100rpx;
+
+  --element-height: 36px;
+  --element-font-size: 14px;
+  --element-corner: 6px;
+  --element-border-color: var(--color-line1-2);
+  --element-hover-border-color: var(--color-line1-3);
+  --element-hover-border-bg: #f7f9fb;
+  --element-color: var(--color-sub-title);
+  --element-disabled-color: var(--color-secondary);
+
+  --element-small-height: 30px;
+
+  // 如果改了fusion记得也要映射com里的内容
+
+  // Text
+  --color-text1-4: var(--color-title);
+  --color-text1-5: var(--color-sub-title);
+  --color-text1-3: var(--color-paragraph);
+  --color-text1-6: var(--color-caption);
+  --color-text1-2: var(--color-secondary);
+  --color-text1-1: var(--color-placeholder);
+
+  // Color
+  --color-line1-1: #e6e8ed;
+  --color-line1-2: #dcdde6;
+  --color-line1-3: #d2d4d9;
+  --color-line1-4: #c4c7cc;
+
+  // Button
+  --btn-size-m-font: var(--element-font-size);
+  --btn-size-m-icon-size: var(--element-font-size);
+  --btn-size-m-height: var(--element-height);
+  --btn-size-m-padding: 14px;
+  --btn-size-m-corner: var(--element-corner);
+
+  --btn-pure-normal-bg-hover: #f7f9fc;
+  --btn-pure-normal-bg-active: #f7f9fc;
+  --btn-pure-normal-border-color: var(--color-line1-3);
+  --btn-pure-normal-border-color-hover: var(--color-line1-4);
+  --btn-pure-normal-border-color-active: var(--color-line1-4);
+
+  --btn-size-s-corner: var(--element-corner);
+  --btn-size-s-height: var(--element-small-height);
+
+  --btn-text-secondary-color: var(--color-paragraph);
+  --btn-text-disabled-color: var(--element-disabled-color);
+
+  // Ballon
+  --balloon-size-header-margin-bottom: 4px;
+  --balloon-title-font-size: var(--element-font-size);
+  --balloon-title-font-weight: 500;
+  --balloon-normal-shadow: 0 10px 36px rgb(0 0 0 / 10%), 0 6px 15px rgb(0 0 0 / 1%);
+  --balloon-normal-color-border: var(--color-line1-1);
+
+  // Input
+  --input-placeholder-color: var(--color-placeholder);
+  --input-m-padding: 12px;
+  --input-m-label-padding-left: 12px;
+  --input-m-icon-padding-right: 12px;
+  --input-border-color: var(--element-border-color);
+  --input-hover-border-color: var(--element-hover-border-color);
+  --input-s-padding: 8px;
+  --input-s-icon-padding-right: 8px;
+
+  // From
+  --form-element-medium-height: var(--element-height);
+  --form-element-medium-font-size: var(--element-font-size);
+  --form-element-medium-preview-height: var(--element-height);
+  --form-element-medium-preview-label-font-size: var(--element-font-size);
+  --form-element-medium-preview-font-size: var(--element-font-size);
+  --form-element-medium-icon-size: var(--element-font-size);
+  --form-element-medium-corner: var(--element-corner);
+
+  --form-element-small-height: var(--element-small-height);
+  --form-element-small-preview-height: var(--element-small-height);
+  --form-element-small-corner: var(--element-corner);
+
+  --form-item-m-margin-b: 20px;
+
+  // Menu
+  --popup-local-shadow: 0 2px 5px rgba(84, 85, 88, 0.08);
+  --popup-local-corner: var(--element-corner);
+  --menu-item-padding-ver-padding-r: 16px;
+  --menu-item-padding-ver-padding-l: 16px;
+  --menu-line-height: var(--element-height);
+  --menu-font-size: 13px;
+  --menu-color-disabled: --color-placeholder;
+
+  // typography
+  --typography-title-h1-font-size: 26px;
+  --typography-title-h2-font-size: 22px;
+  --typography-title-h3-font-size: 20px;
+  --typography-title-h4-font-size: 18px;
+  --typography-title-h5-font-size: 16px;
+  --typography-title-h6-font-size: 14px;
+  --typography-title-font-weight: 500;
+
+  // Popup
+  --popup-local-border-color: var(--element-border-color);
+
+  // Pagination
+  --pagination-small-item-corner: var(--element-corner);
+  --pagination-small-item-border-width: 0;
+
+  // Step
+  --step-circle-item-node-wait-border-color: var(--color-line1-2);
+  --step-circle-item-node-wait-color: var(--color-caption);
+  --step-circle-item-tail-process-color: var(--color-line1-2);
+
+  // Message
+  --message-size-m-border-radius-toast: var(--element-corner);
+  --message-shadow-toast: 0 4px 10px 0 rgba(0, 0, 0, 0.08);
+
+  // Radio
+  --radio-button-height-medium: 36px;
+  --radio-button-font-size-medium: var(--element-font-size);
+  --radio-button-corner-medium: var(--element-corner);
+  --radio-button-border-color: var(--element-border-color);
+  --radio-button-padding-medium: 16px;
+  --radio-button-border-color-hovered: var(--element-hover-border-color);
+  --radio-button-bg-color-hovered: var(--element-hover-border-bg);
+
+  // Drawer
+  --drawer-title-padding-top: 22px;
+  --drawer-title-padding-left-right: 30px;
+  --drawer-title-padding-bottom: 21px;
+  --drawer-title-border-color: var(--color-line1-1);
+  --drawer-title-color: var(--color-title);
+  --drawer-title-font-size: 18px;
+  --drawer-content-padding-top: 0;
+  --drawer-content-padding-left-right: 0;
+  --drawer-content-padding-bottom: 0;
+  --drawer-close-width: 50px;
+  --drawer-close-right: auto;
+  --drawer-close-top: 5px;
+  --drawer-close-color: var(--drawer-title-color);
+  --drawer-close-size: 14px;
 }
 
 .icestark-child-app {
@@ -45,6 +193,13 @@ body {
   p {
     margin: 0;
   }
+}
+
+a {
+  cursor: pointer;
+}
+a:active {
+  text-decoration: none;
 }
 
 .scroll-bar-pretty {
@@ -96,5 +251,5 @@ body {
 }
 
 .c-sec {
-  color: $color-text1-2;
+  color: $color-secondary;
 }

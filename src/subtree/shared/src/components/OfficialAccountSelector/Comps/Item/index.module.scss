@@ -121,7 +121,7 @@
     border: 1px solid $color-fill1-3;
   }
   .ItemName {
-    color: $color-text1-1;
+    color: $color-placeholder;
   }
   .ItemAvatar {
     opacity: 0.7;
@@ -132,14 +132,14 @@
 
   &:hover {
     .ItemName {
-      color: $color-text1-1;
+      color: $color-placeholder;
     }
   }
 
   &.ItemChose {
     .ItemRadioIcon {
       opacity: 1;
-      color: $color-text1-1;
+      color: $color-placeholder;
     }
   }
 }
