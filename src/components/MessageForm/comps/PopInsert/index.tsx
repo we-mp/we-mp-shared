@@ -240,7 +240,7 @@ function ActiveLink({ onInsert }: { onInsert: (insert: string) => void }) {
   });
 
   const resultLink = useMemo(() => {
-    return `<a href='weixin://kefumenu?kefumenucontent=${input.replyText}&kefumenuid=0'>${input.text}</a>`;
+    return `<a href='weixin://bizmsgmenu?msgmenucontent=${input.replyText}&msgmenuid=+++'>${input.text}</a>`;
   }, [input]);
 
   return (
@@ -309,7 +309,7 @@ function IOSActiveLink({ onInsert }: { onInsert: (insert: string) => void }) {
       <div className={styles.Tips}>仅对IOS用户有效，点击后可触发关键词回复及促活效果</div>
       <div style={{ display: 'flex' }}>
         <div className={styles.LeftInput}>
-          {ActiveLinkConfigList.map((item) => {
+          {IOSActiveLinkConfigList.map((item) => {
             return (
               <InsertInput
                 key={item.id}
