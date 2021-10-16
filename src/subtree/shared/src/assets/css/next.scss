@@ -1056,11 +1056,64 @@
 
 // Icon
 @font-face {
-  font-family: 'next'; /* Project id 2413764 */
-  src: url('//at.alicdn.com/t/font_2413764_3clos4okv4j.woff2?t=1633615023169') format('woff2'),
-    url('//at.alicdn.com/t/font_2413764_3clos4okv4j.woff?t=1633615023169') format('woff'),
-    url('//at.alicdn.com/t/font_2413764_3clos4okv4j.ttf?t=1633615023169') format('truetype');
+  font-family: 'next';  /* Project id 2413764 */
+  src: url('//at.alicdn.com/t/font_2413764_smgfzn7urt.woff2?t=1634364554469') format('woff2'),
+       url('//at.alicdn.com/t/font_2413764_smgfzn7urt.woff?t=1634364554469') format('woff'),
+       url('//at.alicdn.com/t/font_2413764_smgfzn7urt.ttf?t=1634364554469') format('truetype');
 }
+
+.next-icon--right-triangle {
+  &:before {
+    font-family: 'next';
+    content: '\e61d';
+  }
+}
+
+.next-icon--right-triangle-copy {
+  &:before {
+    font-family: 'next';
+    content: '\e680';
+  }
+}
+
+.next-icon-back-arrow {
+  &:before {
+    font-family: 'next';
+    content: '\e6ca';
+  }
+}
+
+.next-icon-redo {
+  &:before {
+    font-family: 'next';
+    content: '\e646';
+  }
+}
+
+.next-icon-undo {
+  &:before {
+    font-family: 'next';
+    content: '\e647';
+  }
+}
+
+.next-icon-wechat-keyboard-fold {
+  &:before {
+    font-family: 'next';
+    content: '\e643';
+  }
+}
+
+.next-icon-wechat-setting {
+  &:before {
+    font-family: 'next';
+    content: '\e642';
+  }
+}
+
+
+
+
 
 .next-icon-order {
   &:before {
