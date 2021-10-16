@@ -8,13 +8,21 @@ import { Wechat } from 'wechat-mp-specs/typings/message';
 
 type IMessageItem = Wechat.Message.IMessageItem;
 export enum EInsertModeType {
+  /** 表情 */
   EMOJI = 'emoji',
+  /** 昵称 */
   NICKNAME = 'nickname',
+  /** 日期 */
   DATE = 'date',
+  /** 链接 */
   LINK = 'link',
+  /** 小程序 */
   MINIPROGRAM = 'miniprogram',
+  /** 互动链 */
   INTERACTIVE_LINK = 'interactiveLink',
+  /** 安卓互动链 */
   ACTIVE_LINE = 'activeLink',
+  /** ios互动链 */
   IOS_ACTIVE_LINK = 'iosActiveLink',
 }
 
