@@ -142,7 +142,6 @@ export default ({ pushSchedule, isEditing, radioOptions, onChange }: PropsWithCh
       <Radio.Group
         shape="button"
         dataSource={options}
-        size="large"
         value={pushSchedule.type}
         // @ts-ignore Fusion类型错误
         isPreview={!isEditing}
@@ -152,7 +151,6 @@ export default ({ pushSchedule, isEditing, radioOptions, onChange }: PropsWithCh
 
       {pushSchedule.type === 'everyday' && (
         <TimePicker
-          size="large"
           // @ts-ignore Fusion类型错误
           isPreview={!isEditing}
           format="HH:mm"
@@ -177,7 +175,6 @@ export default ({ pushSchedule, isEditing, radioOptions, onChange }: PropsWithCh
         <div className={styles.DatePicker}>
           <DatePicker
             type="date"
-            size="large"
             preset={datePreset}
             value={pushSchedule.data}
             format="YYYY-MM-DD HH:mm"
@@ -227,7 +224,6 @@ export default ({ pushSchedule, isEditing, radioOptions, onChange }: PropsWithCh
           <div style={{ marginTop: 16 }}>
             <TimePicker
               placeholder="选择推送时间"
-              size="large"
               format="HH:mm"
               value={dayjs(currentTime, 'HH:mm:ss')}
               // @ts-ignore Fusion类型错误
