@@ -196,9 +196,9 @@
 }
 
 
- // select的勾选按钮位置
+// select的勾选按钮位置
 .next-menu.next-ver {
- 
+
   .next-menu-icon-selected.next-icon {
     top: 50%;
     left: 0;
@@ -816,6 +816,12 @@
       background: #fff;
       border-color: #e6e8ed;
     }
+  }
+}
+
+.next-balloon-normal {
+  .next-balloon-close {
+    top: 0;
   }
 }
 
