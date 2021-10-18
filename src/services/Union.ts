@@ -1,34 +1,19 @@
 /* eslint-disable @typescript-eslint/indent */
 import request from '@/libs/request';
-import { IReport, IUnionChannelItem, IUnionOrder, UnionTimeDimension } from '@/subtree/shared/src/models/Union';
+import {
+  IReport,
+  IUnionChannelItem,
+  IUnionOrder,
+  UnionTimeDimension,
+  IReportTotalInfo,
+  IAddChannelData,
+  IUpdateChannelData,
+} from '../models/Union';
 import { AxiosResponse } from 'axios';
 import { Dayjs } from 'dayjs';
 
-export type IUpdateChannelData = IAddChannelData & {
-  id: number;
-};
-
-interface IAddChannelData {
-  accountId: number;
-  platformId: number;
-  name: string;
-  key: string;
-}
-
-interface ITotalInfo {
-  commission: number;
-  orderNum: number;
-  refundCommission: number;
-  refundOrderNum: number;
-  refundTurnover: number;
-  totalCommission: number;
-  totalOrderNum: number;
-  totalTurnover: number;
-  turnover: number;
-}
-
 type IGetReportRes = IPage<IReport> & {
-  totalInfo: ITotalInfo;
+  totalInfo: IReportTotalInfo;
 };
 
 export default class {
@@ -81,18 +66,8 @@ export default class {
       promotionId: formData.adId === -1 ? undefined : formData.adId,
       page: (pagination?.current ?? 1) - 1,
       pageSize: pagination.pageSize,
-      groupBy: formData.showTotal ? 1 : 0,
+      groupBy: formData.showTotal ?? true ? 1 : 0,
     });
-
-    // STEP: 临时添加失效率
-    (res as unknown as AxiosResponse<IResponse<IGetReportRes>>).data.data.list.forEach(
-      ({ refundOrderNum, totalOrderNum }, itemIdx) => {
-        const radio = (Number(refundOrderNum) / Number(totalOrderNum)) * 100;
-        (res as unknown as AxiosResponse<IResponse<IGetReportRes>>).data.data.list[itemIdx].refundRadio = (
-          Number.isNaN(radio) ? 0 : radio
-        ).toFixed(2);
-      },
-    );
 
     return (res as unknown as AxiosResponse<IResponse<IGetReportRes>>).data.data;
   }
@@ -121,25 +96,21 @@ export default class {
     return res.data.data;
   }
 
-  async getChannelList(pagination: { current?: number; pageSize?: number }, formData: { platformId: number }) {
-    const { platformId } = formData;
+  async getChannelList(
+    pagination: { current?: number; pageSize?: number },
+    formData: { platformId: number; accountId?: number },
+  ) {
+    const { platformId, accountId } = formData;
+    const currentAccountId = accountId ? accountId - platformId * 1000 : undefined;
+
     const res = await request.get<IResponse<IPage<IUnionChannelItem>>>('/api/cps_polymerization/channel', {
       params: {
         platform_id: platformId,
+        conf_id: currentAccountId,
         page: pagination.current ? pagination.current - 1 : 0,
         page_size: pagination.pageSize,
       },
     });
-
-    // TODO: 临时加上平台信息
-    const platformList = await this.getPlatformList({ current: 0, pageSize: 999 });
-    res.data.data.list = res.data.data.list.map((item) => {
-      const platformInfo = platformList.list.find((childItem) => childItem.id === platformId);
-
-      return { ...item, platformId: platformInfo?.id || -1, platformName: platformInfo?.name || '' };
-    });
-
-    // TODO: 平台名称
 
     return res.data.data;
   }

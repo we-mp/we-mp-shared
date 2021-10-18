@@ -27,23 +27,26 @@ export default ({
     data: channelData,
     run: loadChannel,
     mutate: mutateChannel,
-  } = useRequest(services.union.getChannelList.bind(services.union), {
+  } = useRequest(services.union.getChannelList, {
     manual: true,
     onError: catchAndShowError,
   });
-  const { data: platformData } = useRequest(services.union.getPlatformList.bind(services.union), {
-    onSuccess: (res) => {
-      onLoadSuccess?.(
-        'platform',
-        res as IPage<{
-          id: number;
-          name: string;
-        }>,
-      ); // CANDO: 很危险
+  const { data: platformData } = useRequest(
+    services.union.getPlatformList,
+    {
+      onSuccess: (res) => {
+        onLoadSuccess?.(
+          'platform',
+          res as IPage<{
+            id: number;
+            name: string;
+          }>,
+        ); // CANDO: 很危险
+      },
+      onError: catchAndShowError,
+      paginated: true,
     },
-    onError: catchAndShowError,
-    paginated: true,
-  });
+  );
 
   const dataSources = useMemo<
     Record<'platformId' | 'channelId' | 'adId', Array<{ label: string; value: number; disabled?: boolean }>>

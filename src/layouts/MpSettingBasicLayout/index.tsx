@@ -1,7 +1,7 @@
-import { history } from 'ice';
+import { useHistory } from 'ice';
 import { Message } from '@cool/cool-ui';
 import { event } from '@ice/stark-data';
-import { useUpdateEffect, useMount, useSearchQuery, useUnmount } from 'cool-hooks';
+import { useUpdateEffect, useMount, useSearchQuery, useUnmount, usePersistFn } from 'cool-hooks';
 import React, { PropsWithChildren, useCallback, useEffect, useState } from 'react';
 
 import UserStore from '../../store/User';
@@ -54,29 +54,30 @@ const WaitForInit = ({ children }: PropsWithChildren<{}>) => {
   return <>{officialAccountState.list.length ? <Container>{children}</Container> : null}</>;
 };
 
-function onAppHistoryRequestChange(payload: { method: 'push'; path: string; jumpOutside: boolean }) {
-  const { method, path, jumpOutside } = payload;
-
-  if (jumpOutside) {
-    history[method]('/jump', {
-      payload,
-    });
-    return;
-  }
-
-  history[method](path);
-}
-
 export default (props: PropsWithChildren<{}>) => {
+  const history = useHistory();
   const [hasInitToken, setHasInitToken] = useState(false);
   const [isInIgnoreAuthPath] = useIgnoreAuthPath();
+
+  const onAppHistoryRequestChange = usePersistFn((payload: { method: 'push'; path: string; jumpOutside: boolean }) => {
+    const { method, path, jumpOutside } = payload;
+
+    if (jumpOutside) {
+      history[method]('/jump', {
+        payload,
+      });
+      return;
+    }
+
+    history[method](path);
+  });
 
   useEffect(() => {
     event.on('history', onAppHistoryRequestChange);
     return () => {
       event.off('history', onAppHistoryRequestChange);
     };
-  }, []);
+  }, [onAppHistoryRequestChange]);
 
   useMount(() => {
     tokenHelper.initToken().then(() => {

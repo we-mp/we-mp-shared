@@ -213,6 +213,16 @@ export default class PushPlanModel {
           .join(' ')} ${diffSecondsToTime(pushSchedule.data).hh}:${diffSecondsToTime(pushSchedule.data).mm}`;
         break;
 
+      case 'manual':
+        info.name = '手动';
+        info.text = '';
+        break;
+
+      case 'event':
+        info.name = '事件触发';
+        info.text = '';
+        break;
+
       default:
         break;
     }

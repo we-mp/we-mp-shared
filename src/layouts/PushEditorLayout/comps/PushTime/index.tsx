@@ -63,6 +63,14 @@ const RADIO_OPTIONS: Array<{
     label: '每周',
     value: 'week',
   },
+  {
+    label: '手动',
+    value: 'manual',
+  },
+  {
+    label: '事件触发',
+    value: 'event',
+  },
 ];
 
 const today = dayjs(dayjs().format('YYYY-MM-DD'));
@@ -76,6 +84,8 @@ export default ({ pushSchedule, isEditing, radioOptions, onChange }: PropsWithCh
     once: -1,
     everyday: -1,
     week: -1,
+    manual: -1,
+    event: -1,
   });
 
   const currentTime = useMemo(() => today.add(pushSchedule.data, 'second').format('HH:mm:ss'), [pushSchedule.data]);
@@ -107,6 +117,8 @@ export default ({ pushSchedule, isEditing, radioOptions, onChange }: PropsWithCh
       everyday: dayjs(new Date()).diff(today.format('YYYY-MM-DD'), 'second'),
       week: dayjs(new Date()).diff(today.format('YYYY-MM-DD'), 'second'),
       immediately: +new Date(),
+      manual: +new Date(),
+      event: +new Date(),
     };
 
     const data = pushTimeState[type] === -1 ? typeTime[type] : pushTimeState[type];
@@ -130,7 +142,6 @@ export default ({ pushSchedule, isEditing, radioOptions, onChange }: PropsWithCh
       <Radio.Group
         shape="button"
         dataSource={options}
-        size="large"
         value={pushSchedule.type}
         // @ts-ignore Fusion类型错误
         isPreview={!isEditing}
@@ -140,7 +151,6 @@ export default ({ pushSchedule, isEditing, radioOptions, onChange }: PropsWithCh
 
       {pushSchedule.type === 'everyday' && (
         <TimePicker
-          size="large"
           // @ts-ignore Fusion类型错误
           isPreview={!isEditing}
           format="HH:mm"
@@ -165,7 +175,6 @@ export default ({ pushSchedule, isEditing, radioOptions, onChange }: PropsWithCh
         <div className={styles.DatePicker}>
           <DatePicker
             type="date"
-            size="large"
             preset={datePreset}
             value={pushSchedule.data}
             format="YYYY-MM-DD HH:mm"
@@ -215,7 +224,6 @@ export default ({ pushSchedule, isEditing, radioOptions, onChange }: PropsWithCh
           <div style={{ marginTop: 16 }}>
             <TimePicker
               placeholder="选择推送时间"
-              size="large"
               format="HH:mm"
               value={dayjs(currentTime, 'HH:mm:ss')}
               // @ts-ignore Fusion类型错误
