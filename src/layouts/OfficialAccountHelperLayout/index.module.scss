@@ -45,10 +45,10 @@
   cursor: pointer;
   &:hover {
     .MenuItemIcon {
-      color: $color-brand1-6;
+      color: $brand-primary;
     }
     .MenuItemName {
-      color: $color-brand1-6;
+      color: $brand-primary;
     }
   }
 }
@@ -67,12 +67,12 @@
 }
 
 .MenuItemChose {
-  border-right: 2px solid $color-brand1-6;
+  border-right: 2px solid $brand-primary;
   .MenuItemName {
-    color: $color-brand1-6;
+    color: $brand-primary;
   }
   .MenuItemIcon {
-    color: $color-brand1-6;
+    color: $brand-primary;
   }
 }
 
