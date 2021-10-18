@@ -1,31 +1,16 @@
 /* eslint-disable @typescript-eslint/indent */
 import request from '@/libs/request';
-import { IReport, IUnionChannelItem, IUnionOrder, UnionTimeDimension,   IReportTotalInfo, } from '../models/Union';
+import {
+  IReport,
+  IUnionChannelItem,
+  IUnionOrder,
+  UnionTimeDimension,
+  IReportTotalInfo,
+  IAddChannelData,
+  IUpdateChannelData,
+} from '../models/Union';
 import { AxiosResponse } from 'axios';
 import { Dayjs } from 'dayjs';
-
-export type IUpdateChannelData = IAddChannelData & {
-  id: number;
-};
-
-interface IAddChannelData {
-  accountId: number;
-  platformId: number;
-  name: string;
-  key: string;
-}
-
-interface ITotalInfo {
-  commission: number;
-  orderNum: number;
-  refundCommission: number;
-  refundOrderNum: number;
-  refundTurnover: number;
-  totalCommission: number;
-  totalOrderNum: number;
-  totalTurnover: number;
-  turnover: number;
-}
 
 type IGetReportRes = IPage<IReport> & {
   totalInfo: IReportTotalInfo;
@@ -81,18 +66,8 @@ export default class {
       promotionId: formData.adId === -1 ? undefined : formData.adId,
       page: (pagination?.current ?? 1) - 1,
       pageSize: pagination.pageSize,
-      groupBy: formData.showTotal ? 1 : 0,
+      groupBy: formData.showTotal ?? true ? 1 : 0,
     });
-
-    // STEP: 临时添加失效率
-    (res as unknown as AxiosResponse<IResponse<IGetReportRes>>).data.data.list.forEach(
-      ({ refundOrderNum, totalOrderNum }, itemIdx) => {
-        const radio = (Number(refundOrderNum) / Number(totalOrderNum)) * 100;
-        (res as unknown as AxiosResponse<IResponse<IGetReportRes>>).data.data.list[itemIdx].refundRadio = (
-          Number.isNaN(radio) ? 0 : radio
-        ).toFixed(2);
-      },
-    );
 
     return (res as unknown as AxiosResponse<IResponse<IGetReportRes>>).data.data;
   }
@@ -126,10 +101,7 @@ export default class {
     formData: { platformId: number; accountId?: number },
   ) {
     const { platformId, accountId } = formData;
-    let currentAccountId;
-    if (accountId) {
-      currentAccountId = accountId - platformId * 1000;
-    }
+    const currentAccountId = accountId ? accountId - platformId * 1000 : undefined;
 
     const res = await request.get<IResponse<IPage<IUnionChannelItem>>>('/api/cps_polymerization/channel', {
       params: {
