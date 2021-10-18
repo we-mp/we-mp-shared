@@ -1,4 +1,4 @@
-import { ITemplateItem } from '@/models/Template';
+import { ITemplateItem } from '../models/Template';
 import { Wechat } from 'wechat-mp-specs/typings/message';
 
 const baseColor = '#000000';

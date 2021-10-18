@@ -1,5 +1,5 @@
 import request from '@/libs/request';
-import { ITemplateItem } from '@/models/Template';
+import { ITemplateItem } from '../models/Template';
 
 export default class {
   async getList(officialId: number) {
