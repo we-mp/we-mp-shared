@@ -243,13 +243,6 @@ const NavList: INavItem[] = [
             desc: '支持分组和自动同步',
             icon: 'wechat',
           },
-          {
-            key: 'auth/account',
-            name: '账户授权管理',
-            path: '/auth/auth/account',
-            desc: '管理第三方平台账号',
-            icon: 'auth-account',
-          },
         ],
       },
       {
