@@ -155,12 +155,6 @@ export default class {
               ...[
                 {
                   child: [],
-                  key: 'auth/account',
-                  name: '账户授权',
-                  open: true,
-                },
-                {
-                  child: [],
                   key: 'union/ad/manage',
                   name: '渠道管理',
                   open: true,
