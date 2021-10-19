@@ -63,7 +63,7 @@ body {
 
   // Button
   --btn-size-m-font: var(--element-font-size);
-  --btn-size-m-icon-size: var(--element-font-size);
+  --btn-size-m-icon-size: 12px;
   --btn-size-m-height: var(--element-height);
   --btn-size-m-padding: 14px;
   --btn-size-m-corner: var(--element-corner);
@@ -119,7 +119,7 @@ body {
   --menu-item-padding-ver-padding-l: 16px;
   --menu-line-height: var(--element-height);
   --menu-font-size: 13px;
-  --menu-color-disabled: --color-placeholder;
+  --menu-color-disabled: var(--color-placeholder);
 
   // typography
   --typography-title-h1-font-size: 26px;
@@ -170,6 +170,9 @@ body {
   --drawer-close-top: 5px;
   --drawer-close-color: var(--drawer-title-color);
   --drawer-close-size: 14px;
+
+  // Message
+  --message-size-m-border-radius: var(--element-corner);
 }
 
 .icestark-child-app {

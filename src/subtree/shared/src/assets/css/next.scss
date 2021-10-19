@@ -51,11 +51,11 @@
 }
 
 .next-btn.next-btn-normal.next-button-primary-text {
-  color: $color-brand1-6;
-  border-color: $color-brand1-6;
+  color: $brand-primary;
+  border-color: $brand-primary;
   &:hover {
     color: #fff !important;
-    background-color: $color-brand1-6 !important;
+    background-color: $brand-primary !important;
   }
 }
 .next-button-shadow {
@@ -188,17 +188,17 @@
 
 // Menu
 
-.next-menu-item {
-  .next-menu-item-text {
-    // fix 对齐行高
-    display: inline-block;
-  }
-}
+// .next-menu-item {
+//   .next-menu-item-text {
+//     // fix 对齐行高
+//     display: inline-block;
+//   }
+// }
 
 
- // select的勾选按钮位置
+// select的勾选按钮位置
 .next-menu.next-ver {
- 
+
   .next-menu-icon-selected.next-icon {
     top: 50%;
     left: 0;
@@ -372,9 +372,9 @@
 }
 
 .next-time-picker2-menu-item.next-selected {
-  border-top: 1px solid $color-brand1-6;
-  border-bottom: 1px solid $color-brand1-6;
-  color: $color-brand1-6 !important;
+  border-top: 1px solid $brand-primary;
+  border-bottom: 1px solid $brand-primary;
+  color: $brand-primary !important;
   font-weight: 500;
   background: transparent !important;
 }
@@ -757,7 +757,7 @@
 
   &.next-message-loading {
     // background-color: #2196f3 !important;
-    // color: $color-brand1-6;
+    // color: $brand-primary;
     .next-message-title {
       color: $color-sub-title !important;
     }
@@ -816,6 +816,12 @@
       background: #fff;
       border-color: #e6e8ed;
     }
+  }
+}
+
+.next-balloon-normal {
+  .next-balloon-close {
+    top: 0;
   }
 }
 

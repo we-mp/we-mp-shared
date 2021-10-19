@@ -126,6 +126,7 @@ const PushPlanTableController = ({
           padding: 0,
           boxShadow: 'none',
         }}
+        autoFocus={false}
       >
         <Menu style={{ border: 'none', padding: '4px 0' }}>
           <Menu.Item style={{ color: '#ff3000' }} onClick={handleDelete}>
