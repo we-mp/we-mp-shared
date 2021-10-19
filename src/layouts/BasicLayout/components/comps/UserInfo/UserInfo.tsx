@@ -81,7 +81,6 @@ export default ({
           );
         }}
         autoWidth={false}
-        autoFocus={false}
         onChange={(
           val: number,
           actionType: string,
