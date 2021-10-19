@@ -156,7 +156,7 @@ export default class {
                 {
                   child: [],
                   key: 'union/ad/manage',
-                  name: '渠道管理',
+                  name: '推广管理',
                   open: true,
                 },
               ],
