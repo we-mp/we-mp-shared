@@ -1,3 +1,5 @@
+import { IAuthAccount } from './Auth';
+
 export interface IUnionOrder {
   id: string;
   orderId: string;
@@ -76,7 +78,6 @@ export interface IReport extends IReportBase {
 
 // eslint-disable-next-line @typescript-eslint/no-empty-interface
 export interface IReportTotalInfo extends IReportBase {}
-
 
 export const getDefaultUnionReport = () => {
   const result: IReport = {
@@ -234,6 +235,41 @@ export interface IUnionChannelItem {
   key: string;
   platformId: EUnionPlatform;
   platformName: string;
-  confId: number;
-  confName: number;
+  accountId: number;
+  accountName: string;
 }
+
+export interface IAddChannelData {
+  accountId: number;
+  platformId: number;
+  name: string;
+  key: string;
+}
+export interface IUpdateChannelData extends IAddChannelData {
+  id: number;
+}
+
+export interface IUnionAddItem {
+  id: number;
+  name: string;
+  originId: string;
+  platformId: EUnionPlatform;
+  platformName: string;
+  accountId: number;
+  accountName: string;
+  channelId: number;
+  channelName: string;
+}
+
+export interface IAddAddData {
+  accountId: number;
+  platformId: number;
+  channelId: number;
+  name: string;
+  originId: string;
+}
+export interface IUpdateAddData extends IAddAddData {
+  id: number;
+}
+
+export type IUnionAccountItem = IAuthAccount;
