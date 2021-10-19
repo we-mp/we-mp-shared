@@ -114,7 +114,6 @@ export default ({
         <>
           <SplitButton
             label="预览"
-            size="large"
             onItemClick={() => handleSplitButtonTap('rePreview')}
             leftButtonProps={{
               onClick: () => handleSplitButtonTap('preview'),
@@ -128,10 +127,10 @@ export default ({
             <Item key="rePreview">换台手机预览</Item>
           </SplitButton>
           <Divider direction="ver" style={{ height: '40px' }} />
-          <Button size="large" type="secondary" onClick={handleQuitEdit} className="ml1n">
+          <Button type="secondary" onClick={handleQuitEdit} className="ml1n">
             取 消
           </Button>
-          <Button type="primary" size="large" className="ml1n" onClick={onSave}>
+          <Button type="primary" className="ml1n" onClick={onSave}>
             确认并创建
           </Button>
 
@@ -139,7 +138,7 @@ export default ({
         </>
       ) : (
         <>
-          <Button className="ml2n" size="large" onClick={handleEdit} disabled={editInfo.disabled}>
+          <Button className="ml2n" onClick={handleEdit} disabled={editInfo.disabled}>
             编 辑
           </Button>
         </>

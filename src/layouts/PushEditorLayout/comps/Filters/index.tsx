@@ -102,7 +102,6 @@ export default ({
     <div className="mb5n">
       <Radio.Group
         shape="button"
-        size="large"
         value={targetType}
         dataSource={TARGET_OPTIONS}
         isPreview={!isEditing}

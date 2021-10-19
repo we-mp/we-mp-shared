@@ -167,7 +167,6 @@ const Article: FC<{
     <article className={formStyles.Article}>
       <Radio.Group
         shape="button"
-        size="large"
         value={item.msgType}
         dataSource={typeOptions}
         // @ts-ignore Fusion类型错误
@@ -182,18 +181,13 @@ const Article: FC<{
       {Form}
 
       <footer className={formStyles.ArticleFooter} style={{ display: isPreview ? 'none' : 'flex' }}>
-        <Button.Group className="mt2n" size="medium">
-          <Button type="secondary" onClick={() => onMoveUpItem(itemIdx)}>
-            上移
-          </Button>
-          <Button type="secondary" onClick={() => onMoveDownItem(itemIdx)}>
-            下移
-          </Button>
+        <Button.Group className="mt2n" size="small">
+          <Button onClick={() => onMoveUpItem(itemIdx)}>上移</Button>
+          <Button onClick={() => onMoveDownItem(itemIdx)}>下移</Button>
           <Button
             onClick={() => {
               onDeleteItem(itemIdx);
             }}
-            type="secondary"
           >
             <Icon type="ashbin" />
           </Button>

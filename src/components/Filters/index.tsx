@@ -220,9 +220,9 @@ export default ({
           />
         </Col>
         <Col span={10}>{ResultComp}</Col>
-        <Col span={2}>
+        <Col span={2} align="center">
           {isEditing && closeable && (
-            <Button onClick={onDelete} className="ml2n" text warning>
+            <Button onClick={onDelete} className="ml2n" text>
               <Icon
                 type="close"
                 style={{
