@@ -270,9 +270,9 @@ const NavList: INavItem[] = [
         child: [
           {
             key: 'union/ad/manage',
-            name: '渠道管理',
+            name: '推广管理',
             path: '/union/ad/manage',
-            desc: '管理平台渠道推广位',
+            desc: '管理分销平台账号和推广位',
             icon: 'channel',
           },
         ],
