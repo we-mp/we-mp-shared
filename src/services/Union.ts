@@ -10,8 +10,10 @@ import {
   IUpdateChannelData,
   IUnionAddItem,
   IUpdateAddData,
+  IUnionAccountItem,
 } from '../models/Union';
 import { Dayjs } from 'dayjs';
+import { IUnionAddAccountData, IUnionAddAccountPayload, IUnionAddAccountReply } from '@/interface';
 
 type IGetReportRes = IPage<IReport> & {
   totalInfo: IReportTotalInfo;
@@ -80,11 +82,149 @@ export default class {
     return res.data.data;
   }
 
-  async getPlatformList(pagination: { current?: number; pageSize?: number }) {
+  async getPlatformList({ current, pageSize }: IPaginatedParams) {
     const res = await request.get<IResponse<IPage<{ id: number; name: string }>>>('/api/cps_polymerization/platform', {
-      params: { page: pagination.current ? pagination.current - 1 : 0, page_size: pagination.pageSize },
+      params: { page: current ? current - 1 : 0, page_size: pageSize },
     });
     return res.data.data;
+  }
+
+  async addAccount({ name, appKey, appSecret, platformId, extraConfig }: IUnionAddAccountPayload) {
+    let data: IUnionAddAccountData = {
+      name: '',
+      platformId: 1,
+      appKey: '',
+      appSecret: '',
+    };
+
+    switch (platformId) {
+      case 1:
+        if (!appKey || !appSecret) {
+          return Promise.reject(new Error('请填写完整信息'));
+        }
+        data = {
+          name,
+          platformId,
+          appSecret,
+          appKey,
+        };
+        break;
+
+      case 2:
+        if (!appSecret || !appKey) {
+          return Promise.reject(new Error('请填写完整信息'));
+        }
+        data = {
+          name,
+          platformId,
+          appSecret,
+          appKey,
+        };
+
+        break;
+
+      case 3:
+        if (!appKey || !extraConfig?.utmSource) {
+          return Promise.reject(new Error('请填写完整信息'));
+        }
+        data = {
+          name,
+          platformId,
+          appKey,
+          utmSource: extraConfig.utmSource,
+        };
+
+        break;
+
+      default:
+        return Promise.reject(new Error('未传入正确平台id'));
+    }
+
+    const res = await request.post<IUnionAddAccountReply>('/api/cps_polymerization/conf', data);
+    return res.data.data;
+  }
+
+  async updateAccount(payload: Omit<IUnionAccountItem, 'platformName'>) {
+    const data: {
+      id: number;
+      name: string;
+      appKey: string;
+      appSecret: string;
+      platformId: number;
+      utmSource: string;
+      callbackSecret: string;
+    } = {
+      ...payload,
+      utmSource: payload.extraConfig?.utmSource,
+      callbackSecret: payload.extraConfig?.callbackSecret,
+    };
+    const res = await request.put<IResponse<{}>>('/api/cps_polymerization/conf', data);
+    return res.data.data;
+  }
+
+  async deleteAccount({ platformId, id }: { platformId: number; id: number }) {
+    const res = await request.delete<IResponse<{}>>(`/api/cps_polymerization/conf/${platformId}/${id}`);
+    return res.data.data;
+  }
+
+  async getAccountList({ current, pageSize }: IPaginatedParams, { platformId }: { platformId: number }) {
+    interface IItem {
+      id: number;
+      name: string;
+      appKey: string;
+      appSecret: string;
+      platformId: number;
+      platformName: string;
+      utmSource: string;
+      callbackSecret: string;
+      code: string;
+      url: string;
+    }
+
+    const res = await request.get<IResponse<IPage<IItem>>>('/api/cps_polymerization/conf', {
+      params: {
+        pageSize,
+        page: current - 1,
+        platformId,
+        // eslint-disable-next-line @iceworks/best-practices/no-secret-info
+        open_secret: true,
+      },
+    });
+
+    const result: IPage<IUnionAccountItem> = {
+      ...res.data.data,
+      list: res.data.data.list.map(({ id, name, appKey, appSecret, platformId, platformName, ...rest }) => {
+        // STEP: 临时处理extraConfig
+        let extraConfig: object | undefined = {};
+        if (rest) {
+          Object.keys(rest).forEach((key) => {
+            if (rest[key] !== undefined && rest[key] !== '') {
+              // url => callbackUrl
+              if (key === 'url') {
+                extraConfig!['callbackUrl'] = rest[key];
+              } else {
+                extraConfig![key] = rest[key];
+              }
+            }
+          });
+        }
+        if (Object.keys(extraConfig).length === 0) {
+          extraConfig = undefined;
+        }
+
+        // STEP: 合并内容
+        return {
+          id,
+          platformId,
+          platformName,
+          appSecret,
+          appKey,
+          name,
+          extraConfig,
+        };
+      }),
+    };
+    return result;
   }
 
   async updateAd(payload: IUpdateAddData) {
@@ -100,8 +240,8 @@ export default class {
   }
 
   async getAdList(
-    pagination: { current?: number; pageSize?: number },
-    formData: { channelId: number; platformId: number },
+    { current, pageSize }: IPaginatedParams,
+    formData: { channelId?: number; platformId: number; accountId?: number },
   ) {
     const res = await request.get<
       IResponse<
@@ -121,8 +261,9 @@ export default class {
       params: {
         platform_id: formData.platformId === -1 ? 0 : formData.platformId,
         channel_id: formData.channelId === -1 ? 0 : formData.channelId,
-        page: pagination.current ? pagination.current - 1 : 0,
-        page_size: pagination.pageSize,
+        conf_id: formData.accountId === -1 ? 0 : formData.accountId,
+        page: current ? current - 1 : 0,
+        page_size: pageSize,
       },
     });
 
@@ -140,7 +281,7 @@ export default class {
   }
 
   async getChannelList(
-    pagination: { current?: number; pageSize?: number },
+    { current, pageSize }: IPaginatedParams,
     formData: { platformId: number; accountId?: number },
   ): Promise<IPage<IUnionChannelItem>> {
     const { platformId, accountId } = formData;
@@ -159,8 +300,8 @@ export default class {
       params: {
         platform_id: platformId,
         conf_id: currentAccountId,
-        page: pagination.current ? pagination.current - 1 : 0,
-        page_size: pagination.pageSize,
+        page: current ? current - 1 : 0,
+        page_size: pageSize,
       },
     });
 

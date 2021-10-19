@@ -1,3 +1,5 @@
+import { IAuthAccount } from './Auth';
+
 export interface IUnionOrder {
   id: string;
   orderId: string;
@@ -269,3 +271,5 @@ export interface IAddAddData {
 export interface IUpdateAddData extends IAddAddData {
   id: number;
 }
+
+export type IUnionAccountItem = IAuthAccount;
