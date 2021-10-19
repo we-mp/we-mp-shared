@@ -8,29 +8,13 @@ export default ({
   onLoadSuccess,
 }: {
   onLoadSuccess?: (
-    type: 'platform' | 'channel' | 'ad',
+    type: 'platform' | 'account' | 'channel' | 'ad',
     res: IPage<{
       id: number;
       name: string;
     }>,
   ) => void;
 } = {}) => {
-  const {
-    data: adData,
-    run: loadAd,
-    mutate: mutateAd,
-  } = useRequest(services.union.getAdList, {
-    manual: true,
-    onError: catchAndShowError,
-  });
-  const {
-    data: channelData,
-    run: loadChannel,
-    mutate: mutateChannel,
-  } = useRequest(services.union.getChannelList, {
-    manual: true,
-    onError: catchAndShowError,
-  });
   const { data: platformData } = useRequest(services.union.getPlatformList, {
     onSuccess: (res) => {
       onLoadSuccess?.(
@@ -45,13 +29,47 @@ export default ({
     paginated: true,
   });
 
+  const {
+    data: accountData,
+    run: loadAccount,
+    mutate: mutateAccount,
+  } = useRequest(services.union.getAccountList, {
+    manual: true,
+    onError: catchAndShowError,
+  });
+
+  const {
+    data: channelData,
+    run: loadChannel,
+    mutate: mutateChannel,
+  } = useRequest(services.union.getChannelList, {
+    manual: true,
+    onError: catchAndShowError,
+  });
+
+  const {
+    data: adData,
+    run: loadAd,
+    mutate: mutateAd,
+  } = useRequest(services.union.getAdList, {
+    manual: true,
+    onError: catchAndShowError,
+  });
+
   const dataSources = useMemo<
-    Record<'platformId' | 'channelId' | 'adId', Array<{ label: string; value: number; disabled?: boolean }>>
+    Record<
+      'platformId' | 'accountId' | 'channelId' | 'adId',
+      Array<{ label: string; value: number; disabled?: boolean }>
+    >
   >(() => {
     return {
       platformId: [
         { label: '全部平台', value: -1 },
         ...(platformData ? platformData.list.map((item) => ({ label: item.name, value: item.id })) : []),
+      ],
+      accountId: [
+        { label: '全部账号', value: -1 },
+        ...(accountData ? accountData.list.map((item) => ({ label: item.name, value: item.id })) : []),
       ],
       channelId: [
         { label: '全部渠道', value: -1 },
@@ -62,7 +80,7 @@ export default ({
         ...(adData ? adData.list.map((item) => ({ label: item.name, value: item.id })) : []),
       ],
     };
-  }, [channelData, platformData, adData]);
+  }, [channelData, platformData, adData, accountData]);
 
   const handleChange = usePersistFn(
     (
@@ -76,26 +94,44 @@ export default ({
 
       switch (name) {
         case 'platformId':
-          resetKeys = [...resetKeys, 'channelId', 'adId'];
+          resetKeys = [...resetKeys, 'accountId', 'channelId', 'adId'];
 
-          // STEP: 置空广告和渠道
-          mutateAd({ page: 0, pageSize: 10, list: [], total: 0, last: true });
+          // STEP: 置空账号、渠道、推广位
+          mutateAccount({ page: 0, pageSize: 10, list: [], total: 0, last: true });
           mutateChannel({ page: 0, pageSize: 10, list: [], total: 0, last: true });
+          mutateAd({ page: 0, pageSize: 10, list: [], total: 0, last: true });
 
           if (value > 0) {
-            // STEP: 加载渠道
-            loadChannel({ pageSize: 999 }, { platformId: value });
+            // STEP: 加载账号
+            loadAccount({ pageSize: 999, current: 1 }, { platformId: value });
+
+            // // STEP: 加载渠道
+            // loadChannel({ pageSize: 999 }, { platformId: value });
           }
 
           break;
 
-        case 'channelId':
-          resetKeys = [...resetKeys, 'adId'];
+        case 'accountId':
+          resetKeys = [...resetKeys, 'channelId', 'adId'];
 
           // STEP: 加载广告位
-          loadAd({ pageSize: 999 }, { channelId: value, platformId: currentValue.platformId });
+          loadAd(
+            { pageSize: 999, current: 1 },
+            {
+              accountId: value,
+              platformId: currentValue.platformId,
+            },
+          );
 
           break;
+
+        // case 'channelId':
+        //   resetKeys = [...resetKeys, 'adId'];
+
+        //   // STEP: 加载广告位
+        //   loadAd({ pageSize: 999, current: 1 }, { channelId: value, platformId: currentValue.platformId });
+
+        //   break;
 
         default:
           break;
@@ -109,5 +145,6 @@ export default ({
     dataSources,
     handleChange,
     loadChannel,
+    loadAccount,
   };
 };
