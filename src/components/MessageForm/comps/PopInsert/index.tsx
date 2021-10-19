@@ -108,7 +108,9 @@ function MiniProgramLink({ onInsert }: { onInsert: (insert: string) => void }) {
   });
 
   const resultLink = useMemo(() => {
-    return `<a data-miniprogram-appid="${input.appid}" data-miniprogram-path="${input.appPath}" href="${input.url}">${input.text}</a>`;
+    return `<a data-miniprogram-appid="${input.appid.replace(/ /g, '')}" data-miniprogram-path="${
+      input.appPath
+    }" href="${input.url}">${input.text}</a>`;
   }, [input]);
 
   return (
