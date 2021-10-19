@@ -31,22 +31,19 @@ export default ({
     manual: true,
     onError: catchAndShowError,
   });
-  const { data: platformData } = useRequest(
-    services.union.getPlatformList,
-    {
-      onSuccess: (res) => {
-        onLoadSuccess?.(
-          'platform',
-          res as IPage<{
-            id: number;
-            name: string;
-          }>,
-        ); // CANDO: 很危险
-      },
-      onError: catchAndShowError,
-      paginated: true,
+  const { data: platformData } = useRequest(services.union.getPlatformList, {
+    onSuccess: (res) => {
+      onLoadSuccess?.(
+        'platform',
+        res as IPage<{
+          id: number;
+          name: string;
+        }>,
+      ); // CANDO: 很危险
     },
-  );
+    onError: catchAndShowError,
+    paginated: true,
+  });
 
   const dataSources = useMemo<
     Record<'platformId' | 'channelId' | 'adId', Array<{ label: string; value: number; disabled?: boolean }>>
@@ -62,7 +59,7 @@ export default ({
       ],
       adId: [
         { label: '全部推广位', value: -1 },
-        ...(adData ? adData.list.map((item) => ({ label: item.adzoneName, value: item.id })) : []),
+        ...(adData ? adData.list.map((item) => ({ label: item.name, value: item.id })) : []),
       ],
     };
   }, [channelData, platformData, adData]);
