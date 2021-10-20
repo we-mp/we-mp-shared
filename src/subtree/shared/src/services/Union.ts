@@ -144,7 +144,7 @@ export default class {
     return res.data.data;
   }
 
-  async updateAccount(payload: Omit<IUnionAccountItem, 'platformName'>) {
+  async updateAccount(payload: Omit<IUnionAccountItem, 'platformName' | 'adNum'>) {
     const data: {
       id: number;
       name: string;
@@ -162,12 +162,12 @@ export default class {
     return res.data.data;
   }
 
-  async deleteAccount({ platformId, id }: { platformId: number; id: number }) {
-    const res = await request.delete<IResponse<{}>>(`/api/cps_polymerization/conf/${platformId}/${id}`);
+  async deleteAccount(id: number) {
+    const res = await request.delete<IResponse<{}>>(`/api/cps_polymerization/conf/${id}`);
     return res.data.data;
   }
 
-  async getAccountList({ current, pageSize }: IPaginatedParams, { platformId }: { platformId: number }) {
+  async getAccountList({ current, pageSize }: IPaginatedParams, { platformId = 0 }: { platformId?: number } = {}) {
     interface IItem {
       id: number;
       name: string;
@@ -179,13 +179,14 @@ export default class {
       callbackSecret: string;
       code: string;
       url: string;
+      promotionNum: number;
     }
 
     const res = await request.get<IResponse<IPage<IItem>>>('/api/cps_polymerization/conf', {
       params: {
         pageSize,
         page: current - 1,
-        platformId,
+        platformId: Math.max(platformId, 0),
         // eslint-disable-next-line @iceworks/best-practices/no-secret-info
         open_secret: true,
       },
@@ -193,36 +194,39 @@ export default class {
 
     const result: IPage<IUnionAccountItem> = {
       ...res.data.data,
-      list: res.data.data.list.map(({ id, name, appKey, appSecret, platformId, platformName, ...rest }) => {
-        // STEP: 临时处理extraConfig
-        let extraConfig: object | undefined = {};
-        if (rest) {
-          Object.keys(rest).forEach((key) => {
-            if (rest[key] !== undefined && rest[key] !== '') {
-              // url => callbackUrl
-              if (key === 'url') {
-                extraConfig!['callbackUrl'] = rest[key];
-              } else {
-                extraConfig![key] = rest[key];
+      list: res.data.data.list.map(
+        ({ id, name, appKey, appSecret, platformId, platformName, promotionNum: adNum, code, ...rest }) => {
+          // STEP: 临时处理extraConfig
+          let extraConfig: object | undefined = {};
+          if (rest) {
+            Object.keys(rest).forEach((key) => {
+              if (rest[key] !== undefined && rest[key] !== '') {
+                // url => callbackUrl
+                if (key === 'url') {
+                  extraConfig!['callbackUrl'] = rest[key];
+                } else {
+                  extraConfig![key] = rest[key];
+                }
               }
-            }
-          });
-        }
-        if (Object.keys(extraConfig).length === 0) {
-          extraConfig = undefined;
-        }
+            });
+          }
+          if (Object.keys(extraConfig).length === 0) {
+            extraConfig = undefined;
+          }
 
-        // STEP: 合并内容
-        return {
-          id,
-          platformId,
-          platformName,
-          appSecret,
-          appKey,
-          name,
-          extraConfig,
-        };
-      }),
+          // STEP: 合并内容
+          return {
+            id,
+            platformId,
+            platformName,
+            appSecret,
+            appKey,
+            name,
+            adNum,
+            extraConfig,
+          };
+        },
+      ),
     };
     return result;
   }
@@ -239,10 +243,7 @@ export default class {
     return res.data.data;
   }
 
-  async getAdList(
-    { current, pageSize }: IPaginatedParams,
-    formData: { channelId?: number; platformId: number; accountId?: number },
-  ) {
+  async getAdList({ current, pageSize }: IPaginatedParams, formData: { platformId: number; accountId?: number }) {
     const res = await request.get<
       IResponse<
         IPage<{
@@ -250,8 +251,8 @@ export default class {
           adzoneName: string;
           channelId: number;
           channelName: string;
-          confId: number;
-          confName: string;
+          cpsConfId: number;
+          cpsConfName: string;
           id: number;
           platformId: number;
           platformName: string;
@@ -260,8 +261,7 @@ export default class {
     >('/api/cps_polymerization/promotion', {
       params: {
         platform_id: formData.platformId === -1 ? 0 : formData.platformId,
-        channel_id: formData.channelId === -1 ? 0 : formData.channelId,
-        conf_id: formData.accountId === -1 ? 0 : formData.accountId,
+        cps_conf_id: formData.accountId === -1 ? 0 : formData.accountId,
         page: current ? current - 1 : 0,
         page_size: pageSize,
       },
@@ -273,8 +273,8 @@ export default class {
         ...item,
         originId: item.adzoneId,
         name: item.adzoneName,
-        accountId: item.confId,
-        accountName: item.confName,
+        accountId: item.cpsConfId,
+        accountName: item.cpsConfName,
       })),
     };
     return result;
