@@ -4,7 +4,6 @@ import { appHistory } from '@ice/stark-app';
 import style from './index.module.scss';
 import { Icon } from '@cool/cool-ui';
 import { findNavIdx, INavItem } from '../../navConfig';
-import queryString from 'querystring';
 import { usePersistFn } from 'ahooks';
 
 const SubNavItem = ({ item, onNavigateTo }: { item: INavItem; onNavigateTo: (item: INavItem) => void }) => {
@@ -72,7 +71,8 @@ function Nav({ navList, activeIdx }: { navList: INavItem[]; activeIdx: number })
       (navList[activeIdx].key === 'fansCenter' &&
         (navList[goNavIdx].key === 'officialSetting' || navList[goNavIdx].key === 'fansCenter'))
     ) {
-      const { id } = queryString.parse(location.search.replace('?', ''));
+      // eslint-disable-next-line @iceworks/best-practices/recommend-polyfill
+      const id = new URLSearchParams(location.search.replace('?', '')).get('id');
       if (!id) return;
       path = `${item.path}?id=${id}`;
     }

@@ -1,14 +1,14 @@
-import queryString from 'querystring';
 import { usePersistFn } from 'cool-hooks';
 import { useEffect, useState } from 'react';
 import { getBasename, appHistory } from '@ice/stark-app';
 
 function getQuery() {
-  return queryString.parse(location.search.replace('?', ''));
+  // eslint-disable-next-line @iceworks/best-practices/recommend-polyfill
+  return new URLSearchParams(location.search.replace('?', ''));
 }
 
 function getCurrentQueryId() {
-  const getCurrentIdRes = getQuery().id as string | undefined;
+  const getCurrentIdRes = getQuery().get('id');
   const currentId = getCurrentIdRes ? Number(getCurrentIdRes) : -1;
 
   return currentId;
@@ -30,9 +30,10 @@ export default () => {
     setOfficialIdOri(id);
 
     const query = getQuery();
-    query.id = String(id);
+    query.set('id', String(id));
 
-    const search = queryString.stringify(query);
+    // eslint-disable-next-line @iceworks/best-practices/recommend-polyfill
+    const search = query.toString();
     appHistory.push(`${getBasename()}${search ? `?${search}` : ''}`);
   });
 

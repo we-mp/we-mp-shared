@@ -1,18 +1,30 @@
 import axios from 'axios';
-import queryString from 'querystring';
 
 export default class {
   token = '';
+  _searchParams: URLSearchParams;
 
-  get searchArray() {
-    return queryString.parse(location.search.replace('?', ''));
+  get searchParams() {
+    return this._searchParams;
+  }
+
+  set searchParams(payload: URLSearchParams) {
+    this._searchParams = payload;
   }
 
   preInitToken() {
+    const refreshToken = this.searchParams.get('refresh_token');
+    if (refreshToken === 'true') {
+      this.clearToken();
+      this.searchParams.delete('refresh_token');
+      location.search = `?${this.searchParams.toString()}`;
+    }
     return false;
   }
 
   async initToken() {
+    // eslint-disable-next-line @iceworks/best-practices/recommend-polyfill
+    this.searchParams = new URLSearchParams(location.search.replace('?', ''));
     if (this.token) return;
     if (this.preInitToken()) return;
 
@@ -60,7 +72,8 @@ export default class {
   }
 
   private async getDebugToken() {
-    const { debug_id: debugId, debug_code: debugCode } = this.searchArray;
+    const debugId = this.searchParams.get('debug_id');
+    const debugCode = this.searchParams.get('debug_code');
 
     if (!debugId || !debugCode) return '';
 
@@ -80,7 +93,7 @@ export default class {
   }
 
   private getTokenFromSearch() {
-    return this.searchArray.token;
+    return this.searchParams.get('token');
   }
 
   private getTokenFromLocalStorage() {

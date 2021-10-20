@@ -23,6 +23,7 @@ const UserAvatar = () => {
   return (
     <Balloon
       align="bl"
+      autoFocus={false}
       closable={false}
       offset={[-10, 0]}
       triggerType="hover"
