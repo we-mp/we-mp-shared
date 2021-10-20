@@ -40,9 +40,11 @@ const SubNav = ({ list, onNavigateTo }: { list: INavItem[]; onNavigateTo: (item:
           <li className={`${itemIdx === list.length - 1 ? '' : 'mb2n'}`} key={item.name}>
             <b className={style.SubNavSubTitle}>{item.name}</b>
             <ul>
-              {item.child.map((subItem) => (
-                <SubNavItem item={subItem} key={subItem.name} onNavigateTo={onNavigateTo} />
-              ))}
+              {item.child
+                .filter((subItem) => !subItem.hide)
+                .map((subItem) => (
+                  <SubNavItem item={subItem} key={subItem.name} onNavigateTo={onNavigateTo} />
+                ))}
             </ul>
           </li>
         ) : (
