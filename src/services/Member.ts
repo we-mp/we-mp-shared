@@ -155,8 +155,14 @@ export default class {
               ...[
                 {
                   child: [],
-                  key: 'union/ad/manage',
+                  key: 'union/manage/account',
                   name: '推广管理',
+                  open: true,
+                },
+                {
+                  child: [],
+                  key: 'union/manage/ad',
+                  name: '推广管理-推广位',
                   open: true,
                 },
               ],
