@@ -1,0 +1,50 @@
+// .PageLayout {
+
+// }
+
+.Header {
+  padding: 24px 0 16px;
+  background: #f8f9fb;
+}
+
+.HeaderMainRight {
+  flex-shrink: 0;
+}
+
+.Main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+}
+
+.MainCenter {
+  width: 100%;
+}
+
+.Title {
+  display: block;
+  font-size: 24px;
+  color: $color-title;
+  font-weight: 500;
+}
+
+.CenterDesc {
+  margin: 8px 0 0 0;
+  font-size: 13px;
+  color: $color-caption;
+}
+
+.TabNav {
+  padding: 0 24px;
+  background-color: #f8f9fb !important;
+}
+
+// .TabContent {
+//   background: #fff;
+// }
+
+.Breadcrumb {
+  padding: 0 24px;
+  margin: 0 0 12px;
+}
