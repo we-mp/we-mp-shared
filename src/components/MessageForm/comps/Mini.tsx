@@ -60,7 +60,7 @@ export default ({
         ...item,
         data: {
           ...item.data,
-          appid,
+          appid: appid.replace(/ /g, ''),
           logo: '',
           name: '',
         },

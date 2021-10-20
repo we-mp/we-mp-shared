@@ -33,10 +33,13 @@ export enum ReportDataProperty {
   CP_TO_PREV_DAY_TOTAL_ORDER_NUM = 'cpToPrevDyTotalOrderNum',
   CP_TO_PREV_DAY_TOTAL_TURNOVER = 'cpToPrevDyTotalTurnover',
   CP_TO_PREV_DAY_TURNOVER = 'cpToPrevDyTurnover',
+  CP_TO_PREV_DAY_PAYMENT_TURNOVER = 'cpToPrevDyPaymentCommission',
   CP_TO_PREV_DAY_PAYMENT_COMMISSION = 'cpToPrevDyPaymentCommission',
   CP_TO_PREV_DAY_PAYMENT_ORDER_NUM = 'cpToPrevDyPaymentOrderNum',
 
-  CP_TO_PREV_24_HOUR_PAYMENT_COMMISSION = 'cpToPrev24HourPaymentCommission',
+  CP_TO_PREV_24_HOUR_PAYMENT_TURNOVER = 'cpToPrevNowPaymentTurnover',
+  CP_TO_PREV_24_HOUR_PAYMENT_COMMISSION = 'cpToPrevNowPaymentCommission',
+  CP_TO_PREV_24_HOUR_PAYMENT_ORDER_NUM = 'cpToPrevNowPaymentOrderNum',
 }
 
 export interface IReportBase {

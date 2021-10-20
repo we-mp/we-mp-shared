@@ -1,5 +1,4 @@
 import { Icon, Badge } from '@cool/cool-ui';
-import queryString from 'querystring';
 import { event } from '@ice/stark-data';
 import React, { PropsWithChildren, useEffect, useMemo, useState } from 'react';
 
@@ -94,7 +93,8 @@ function OfficialAccountHelper({ children, navList }: PropsWithChildren<Props>) 
   const [isInIgnoreAuthPath] = useIgnoreAuthPath();
 
   useEffect(() => {
-    const { id } = queryString.parse(location.search.replace('?', ''));
+    // eslint-disable-next-line @iceworks/best-practices/recommend-polyfill
+    const id = new URLSearchParams(location.search.replace('?', '')).get('id');
     setActiveId(Number(id));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [location.search]);
