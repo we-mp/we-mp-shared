@@ -275,4 +275,6 @@ export interface IUpdateAddData extends IAddAddData {
   id: number;
 }
 
-export type IUnionAccountItem = IAuthAccount;
+export type IUnionAccountItem = IAuthAccount & {
+  adNum: number;
+};
