@@ -49,7 +49,7 @@ export default class {
       timeDimension?: UnionTimeDimension;
       timeRange: [Dayjs, Dayjs];
       platformId?: number;
-      channelId?: number;
+      accountId?: number;
       adId?: number;
       showTotal?: boolean;
     },
@@ -60,7 +60,7 @@ export default class {
       startTime: number;
       endTime: number;
       platformId?: number;
-      channelId?: number;
+      cpsConfId?: number;
       promotionId?: number;
       page?: number;
       pageSize?: number;
@@ -70,7 +70,7 @@ export default class {
       startTime: +formData.timeRange[0],
       endTime: +formData.timeRange[1],
       platformId: formData.platformId === -1 ? undefined : formData.platformId,
-      channelId: formData.channelId === -1 ? undefined : formData.channelId,
+      cpsConfId: formData.accountId === -1 ? undefined : formData.accountId,
       promotionId: formData.adId === -1 ? undefined : formData.adId,
       page: (pagination?.current ?? 1) - 1,
       pageSize: pagination.pageSize,
