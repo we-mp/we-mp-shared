@@ -23,6 +23,62 @@ const replaceArr = [
     reg: /#999\)/gim,
     value: '#9ca0a9)',
   },
+  {
+    reg: /border:16px solid #f7f8fa;/gim,
+    value: ';',
+  },
+  {
+    reg: /border-right-color:#f7f8fa;/gim,
+    value: ';',
+  },
+  {
+    reg: /border:16px solid transparent;/gim,
+    value: ';',
+  },
+  {
+    reg: /border:16px solid #dee8ff;/gim,
+    value: ';',
+  },
+  {
+    reg: /border-right-color:#dee8ff;/gim,
+    value: ';',
+  },
+  {
+    reg: /border:16px solid #5584ff;/gim,
+    value: ';',
+  },
+  {
+    reg: /border-right-color:#5584ff;/gim,
+    value: ';',
+  },
+  // {
+  //   reg: /border:(.+)px solid #(.+);/gim,
+  //   value: ';',
+  // },
+  // {
+  //   reg: /border-right-color:#(.+);/gim,
+  //   value: ';',
+  // },
+  // {
+  //   reg: /border:(.)px solid (.{7});border:var/gim,
+  //   value: ';border:var',
+  // },
+  // {
+  //   reg: /border:(.)px solid transparent;/gim,
+  //   value: ';',
+  // },
+  // {
+  //   reg: /border-top-color:transparent;/gim,
+  //   value: ';',
+  // },
+  // {
+  //   reg: /border-left-color:transparent\}/gim,
+  //   value: '}',
+  // },
+  // {
+  //   reg: /border-right-color:transparent\}/gim,
+  //   value: '}',
+  // },
 ];
 
 try {
