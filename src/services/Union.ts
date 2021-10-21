@@ -8,8 +8,7 @@ import {
   IReportTotalInfo,
   IAddChannelData,
   IUpdateChannelData,
-  IUnionAddItem,
-  IUpdateAddData,
+  IUnionAdItem,
   IUnionAccountItem,
 } from '../models/Union';
 import { Dayjs } from 'dayjs';
@@ -231,14 +230,11 @@ export default class {
     return result;
   }
 
-  async updateAd(payload: IUpdateAddData) {
+  async updateAd({ id, alias }: { id: number; alias: string }) {
     const data: {
       id: number;
-      channelId: number;
-      adzoneId: string;
-      adzoneName: string;
-      platformId: number;
-    } = { ...payload, adzoneName: payload.name, adzoneId: payload.originId };
+      alias: string;
+    } = { id, alias };
     const res = await request.put<IResponse<{}>>('/api/cps_polymerization/promotion', data);
     return res.data.data;
   }
@@ -256,6 +252,7 @@ export default class {
           id: number;
           platformId: number;
           platformName: string;
+          alias: string;
         }>
       >
     >('/api/cps_polymerization/promotion', {
@@ -267,7 +264,7 @@ export default class {
       },
     });
 
-    const result: IPage<IUnionAddItem> = {
+    const result: IPage<IUnionAdItem> = {
       ...res.data.data,
       list: res.data.data.list.map((item) => ({
         ...item,

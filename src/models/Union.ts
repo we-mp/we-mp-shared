@@ -252,7 +252,7 @@ export interface IUpdateChannelData extends IAddChannelData {
   id: number;
 }
 
-export interface IUnionAddItem {
+export interface IUnionAdItem {
   id: number;
   name: string;
   originId: string;
@@ -262,6 +262,7 @@ export interface IUnionAddItem {
   accountName: string;
   channelId: number;
   channelName: string;
+  alias: string;
 }
 
 export interface IAddAddData {
