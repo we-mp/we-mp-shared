@@ -101,13 +101,8 @@ export default ({
           mutateChannel({ page: 0, pageSize: 10, list: [], total: 0, last: true });
           mutateAd({ page: 0, pageSize: 10, list: [], total: 0, last: true });
 
-          if (value > 0) {
-            // STEP: 加载账号
-            loadAccount({ pageSize: 999, current: 1 }, { platformId: value });
-
-            // // STEP: 加载渠道
-            // loadChannel({ pageSize: 999 }, { platformId: value });
-          }
+          // STEP: 加载账号
+          loadAccount({ pageSize: 999, current: 1 }, { platformId: value });
 
           break;
 
