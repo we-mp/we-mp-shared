@@ -66,10 +66,10 @@ export default ({
       </p>
 
       <Select
-        size="medium"
+        size="small"
         label="当前账号:"
         style={{ width: '100%' }}
-        className="mt2n"
+        className="mt1n"
         value={userState.userInfo.accountInfo.id}
         dataSource={accountDataSource}
         itemRender={(item) => {
