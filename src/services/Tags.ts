@@ -52,10 +52,11 @@ export default class {
   async getList(
     officialAccountId: number,
     page = 0,
-    extraOptions: { pageSize?: number; sort?: { [key: string]: 'asc' | 'desc' } } = {},
+    extraOptions: { pageSize?: number; sort?: { [key: string]: 'asc' | 'desc' }; hasFansNum?: boolean } = {},
   ) {
     const nextPage = page;
     const nextPageSize = extraOptions.pageSize ?? 10;
+    const hasFansNum = extraOptions.hasFansNum ?? false;
     let sortCode = 0;
     if (extraOptions.sort) {
       const key = Object.keys(extraOptions.sort)[0];
@@ -68,6 +69,7 @@ export default class {
         page_size: nextPageSize,
         official_id: officialAccountId,
         sort: sortCode,
+        fans: hasFansNum,
       },
     });
     return res.data;

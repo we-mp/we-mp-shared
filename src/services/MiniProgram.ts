@@ -13,7 +13,7 @@ export default class {
   }
 
   async syncAll() {
-    const list = await request.get<IResponse<IOfficeAccountList>>('/api/official_account/find?page=0&page_size=100');
+    const list = await request.get<IResponse<IOfficeAccountList>>('/api/official_account/find?page=0&page_size=999');
 
     const targetOfficialIds = list.data.data.list.map((item) => item.id);
 
