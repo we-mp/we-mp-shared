@@ -55,7 +55,6 @@ function SubscribeLink({
       <Radio.Group
         shape="button"
         dataSource={radioOptions}
-        size="large"
         value={type}
         // @ts-ignore Fusion类型错误
         isPreview={isPreview}
@@ -67,7 +66,6 @@ function SubscribeLink({
         <>
           <Select
             {...inputBaseProps}
-            size="large"
             showSearch
             isPreview={isPreview}
             value={appid}
@@ -91,7 +89,6 @@ function SubscribeLink({
             {...inputBaseProps}
             // @ts-ignore isPreview 类型缺失
             isPreview={isPreview}
-            size="large"
             value={pagePath}
             placeholder="填写小程序路径"
             onChange={onPagePathChange}
@@ -103,7 +100,6 @@ function SubscribeLink({
         <>
           <Input.TextArea
             {...inputBaseProps}
-            size="large"
             // @ts-ignore isPreview 类型缺失
             isPreview={isPreview}
             value={url}

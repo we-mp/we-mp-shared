@@ -193,7 +193,8 @@ export function getTemplateMessage(template: ITemplateItem): Wechat.Message.IMes
   return {
     msgType: 'template',
     data: {
-      templateId: templateID,
+      // TODO: 兼容延时回复修正templateID问题
+      templateId: templateID ?? template.templateId,
       title,
       content,
       example,
