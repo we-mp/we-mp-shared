@@ -30,16 +30,7 @@ const apps = [
     path: '/union',
     title: '数据中心',
     sandbox: true,
-    umd: true,
-    url: isDev
-      ? ['http://localhost:3080/js/index.js', 'http://localhost:3080/css/index.css']
-      : [`${baseUrl}/we-mp-union/js/index.js?ver=${version}`, `${baseUrl}/we-mp-union/css/index.css?ver=${version}`],
-  },
-  {
-    path: '/auth',
-    title: '授权设置',
-    sandbox: true,
-    umd: true,
+    loadScriptMode: 'import',
     url: isDev
       ? ['http://localhost:3080/js/index.js', 'http://localhost:3080/css/index.css']
       : [`${baseUrl}/we-mp-union/js/index.js?ver=${version}`, `${baseUrl}/we-mp-union/css/index.css?ver=${version}`],
