@@ -115,7 +115,7 @@ export default class {
       replyList: [],
       delayReplyList: messageList,
       targetOfficialAccountId: Number(officialId),
-      individualizationStatus: plan.customStatus ? 'runing' : 'pause',
+      individualizationStatus: 'runing',
       tagReplyList: plan.customReplyList,
     });
 
@@ -141,7 +141,7 @@ export default class {
       replyList: [],
       delayReplyList: messageList,
       targetOfficialAccountId: Number(id),
-      individualizationStatus: plan.customStatus ? 'runing' : 'pause',
+      individualizationStatus: 'runing',
       tagReplyList: plan.customReplyList,
     });
 
