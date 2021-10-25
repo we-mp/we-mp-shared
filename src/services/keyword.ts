@@ -215,6 +215,15 @@ export default class {
     return res.data;
   }
 
+  async getSwitch(id: number) {
+    const res = await request.get<IResponse<{ status: boolean }>>('/api/official_account/keyword_switch', {
+      params: {
+        official_id: id,
+      },
+    });
+    return res.data;
+  }
+
   async changeSwitch(id: number) {
     const res = await request.put('/api/official_account/keyword_switch', {
       id,
