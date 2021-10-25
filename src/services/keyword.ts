@@ -42,7 +42,6 @@ export default class {
       keywordList,
       replyList,
       delayReplyList = [],
-      individualizationStatus,
       tagReplyList,
     } = res.data.data;
     return {
@@ -61,7 +60,7 @@ export default class {
           }))
         : getIntervalList(delayReplyList),
       intervalType: replyList.length ? EMessageIntervalType.ALL : getIntervalType(delayReplyList),
-      customStatus: individualizationStatus === 'runing',
+      customStatus: true,
       customReplyList: tagReplyList,
     };
   }
