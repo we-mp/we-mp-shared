@@ -89,6 +89,19 @@ export default (props: PropsWithChildren<{}>) => {
     Message.hide();
   });
 
+  // TODO:临时修复
+  if (history.location.pathname.indexOf('/share') >= 0) {
+    return (
+      <>
+        {hasInitToken ? (
+          <UserStore.Provider>
+            <OfficialAccountStore.Provider>{props.children}</OfficialAccountStore.Provider>
+          </UserStore.Provider>
+        ) : null}
+      </>
+    );
+  }
+
   return (
     <>
       {hasInitToken ? (
