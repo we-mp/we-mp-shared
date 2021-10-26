@@ -1,9 +1,9 @@
 module.exports = {
+  vite: true,
   define: {
     'process.env.ASSER_VERSION': process.env.ASSER_VERSION,
     'process.env.CDN_ENV': process.env.CDN_ENV,
   },
-  hash: 'contenthash',
   proxy: {
     '/api': {
       enable: true,
@@ -21,6 +21,6 @@ module.exports = {
     ],
   ],
   sassLoaderOptions: {
-    additionalData: "@import '~@/subtree/shared/src/assets/css/com.scss';",
+    additionalData: "@import '@/subtree/shared/src/assets/css/com.scss';",
   },
 };

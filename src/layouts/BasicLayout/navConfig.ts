@@ -11,11 +11,9 @@ export interface INavItem {
   desc: string;
   key: string;
   layout?: ComponentType<any>;
-  nav?: {
-    visible?: boolean;
-  };
   icon?: string;
   child?: INavItem[];
+  hide?: boolean;
 }
 
 const NavList: INavItem[] = [
@@ -264,16 +262,24 @@ const NavList: INavItem[] = [
       {
         key: 'systemSetting/union',
         name: '分销管理',
-        path: '/union/ad/manage',
+        path: '/union/manage/account',
         desc: '',
         icon: 'channel',
         child: [
           {
-            key: 'union/ad/manage',
+            key: 'union/manage/account',
             name: '推广管理',
-            path: '/union/ad/manage',
+            path: '/union/manage/account',
             desc: '管理分销平台账号和推广位',
             icon: 'channel',
+          },
+          {
+            key: 'union/manage/ad',
+            name: '推广管理-推广位',
+            path: '/union/manage/ad',
+            desc: '管理分销平台账号和推广位',
+            icon: 'channel',
+            hide: true,
           },
         ],
       },
@@ -365,6 +371,23 @@ const filterPermissionNavList = (list: IRolePermissionItem[]) => {
   return newNavList;
 };
 
+// function filterHide(list: INavItem[]) {
+//   const handler = (curList: INavItem[]) => {
+//     const result: INavItem[] = [];
+//     curList.forEach((item) => {
+//       if (item.hide) return;
+//       const newItem = item;
+//       if (item.child) {
+//         item.child = handler(item.child || []);
+//       }
+//       result.push(newItem);
+//     });
+//     return result;
+//   };
+
+//   return handler(list);
+// }
+
 function useNavFilter() {
   const [init, setInit] = useState(false);
   const [navList, setNavList] = useState<INavItem[]>([]);
@@ -380,6 +403,9 @@ function useNavFilter() {
 
     // STEP: 根据体验功能配置过滤NavList
     result = filterExperienceNavList(result, experienceFunctions);
+
+    // // STEP: 过滤hide
+    // result = filterHide(result);
 
     // STEP: 保存值
     setNavList(result);
