@@ -42,7 +42,6 @@ export default class {
       keywordList,
       replyList,
       delayReplyList = [],
-      individualizationStatus,
       tagReplyList,
     } = res.data.data;
     return {
@@ -61,7 +60,7 @@ export default class {
           }))
         : getIntervalList(delayReplyList),
       intervalType: replyList.length ? EMessageIntervalType.ALL : getIntervalType(delayReplyList),
-      customStatus: individualizationStatus === 'runing',
+      customStatus: true,
       customReplyList: tagReplyList,
     };
   }
@@ -115,7 +114,7 @@ export default class {
       replyList: [],
       delayReplyList: messageList,
       targetOfficialAccountId: Number(officialId),
-      individualizationStatus: plan.customStatus ? 'runing' : 'pause',
+      individualizationStatus: 'runing',
       tagReplyList: plan.customReplyList,
     });
 
@@ -141,7 +140,7 @@ export default class {
       replyList: [],
       delayReplyList: messageList,
       targetOfficialAccountId: Number(id),
-      individualizationStatus: plan.customStatus ? 'runing' : 'pause',
+      individualizationStatus: 'runing',
       tagReplyList: plan.customReplyList,
     });
 
@@ -213,6 +212,15 @@ export default class {
 
   async checkDelete(id: number) {
     const res = await request.get(`/api/keyword/del/check/${id}`);
+    return res.data;
+  }
+
+  async getSwitch(id: number) {
+    const res = await request.get<IResponse<{ status: boolean }>>('/api/official_account/keyword_switch', {
+      params: {
+        official_id: id,
+      },
+    });
     return res.data;
   }
 

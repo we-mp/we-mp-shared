@@ -73,6 +73,7 @@ export default ({
       case 'multipleSelect':
         return (
           <CascaderSelect
+            style={{ width: '100%' }}
             className={`${styles.ArticleSelect} ${styles.ArticleSelectThird}`}
             dataSource={resultList?.map((item) => ({
               ...item,
@@ -219,9 +220,11 @@ export default ({
             }}
           />
         </Col>
-        <Col span={10}>{ResultComp}</Col>
-        <Col span={2} align="center">
-          {isEditing && closeable && (
+        <Col span={10} style={{ boxSizing: 'border-box' }}>
+          {ResultComp}
+        </Col>
+        {isEditing && closeable && (
+          <Col span={2} align="center">
             <Button onClick={onDelete} className="ml2n" text>
               <Icon
                 type="close"
@@ -230,8 +233,8 @@ export default ({
                 }}
               />
             </Button>
-          )}
-        </Col>
+          </Col>
+        )}
       </Row>
     </>
   );
