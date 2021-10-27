@@ -11,7 +11,7 @@ module.exports = {
     },
   },
   publicPath:
-    process.env.CDN_ENV === 'development' ? 'https://dev-static.isairdrop.top' : 'https://open-static.isairdrop.top',
+    process.env.CDN_ENV === 'development' ? 'https://dev-static.cpshelp.cn' : 'https://open-static.isairdrop.top',
   plugins: [
     [
       'build-plugin-icestark',
