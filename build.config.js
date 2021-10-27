@@ -7,7 +7,7 @@ module.exports = {
   proxy: {
     '/api': {
       enable: true,
-      target: 'https://dev.isairdrop.top',
+      target: 'https://dev-static.cpshelp.cn',
     },
   },
   publicPath:
