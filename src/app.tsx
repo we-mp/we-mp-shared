@@ -11,7 +11,7 @@ const isUseDevUrl = true;
 const version = process.env.ASSER_VERSION || '20210823001';
 
 const baseUrl =
-  process.env.CDN_ENV === 'development' ? 'https://dev-static.cpshelp.cn' : 'https://open-static.isairdrop.top';
+  process.env.CDN_ENV === 'development' ? 'https://dev-static.cpshelp.cn' : 'https://mp-static.cpshelp.cn';
 
 const apps = [
   {
