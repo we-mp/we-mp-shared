@@ -10,7 +10,7 @@ module.exports = {
       target: 'https://dev.cpshelp.cn',
     },
   },
-  publicPath: process.env.CDN_ENV === 'development' ? 'https://dev.cpshelp.cn' : 'https://mp.cpshelp.cn',
+  publicPath: process.env.CDN_ENV === 'development' ? 'https://dev-static.cpshelp.cn' : 'https://mp-static.cpshelp.cn',
   plugins: [
     [
       'build-plugin-icestark',
