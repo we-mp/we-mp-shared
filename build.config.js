@@ -7,10 +7,10 @@ module.exports = {
   proxy: {
     '/api': {
       enable: true,
-      target: 'https://dev-static.cpshelp.cn',
+      target: 'https://dev.cpshelp.cn',
     },
   },
-  publicPath: process.env.CDN_ENV === 'development' ? 'https://dev-static.cpshelp.cn' : 'https://mp-static.cpshelp.cn',
+  publicPath: process.env.CDN_ENV === 'development' ? 'https://dev.cpshelp.cn' : 'https://mp.cpshelp.cn',
   plugins: [
     [
       'build-plugin-icestark',
