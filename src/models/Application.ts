@@ -63,3 +63,10 @@ export default class ApplicationModel {
     return result;
   }
 }
+
+export interface IApplicationItemInfo {
+  name: string;
+  imgUrl: string;
+  accountName: string;
+  status: 'stop' | 'open';
+}

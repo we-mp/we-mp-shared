@@ -1,5 +1,10 @@
 import request from '@/libs/request';
-import { IApplicationInfo, IApplicationItem, ISystemApplicationItem } from '@/subtree/shared/src/models/Application';
+import {
+  IApplicationInfo,
+  IApplicationItem,
+  IApplicationItemInfo,
+  ISystemApplicationItem,
+} from '@/subtree/shared/src/models/Application';
 
 const isDev = process.env.NODE_ENV === 'development';
 
@@ -96,6 +101,11 @@ export default class {
 
   async updateConfig(payload: { id: number; officialIds: number[] }) {
     const res = await request.post('/api/application/update_conf', payload);
+    return res.data;
+  }
+
+  async getItemInfo() {
+    const res = await request.get<IResponse<IApplicationItemInfo>>('/api/application/info');
     return res.data;
   }
 }
