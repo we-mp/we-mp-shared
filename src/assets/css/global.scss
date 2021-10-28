@@ -80,6 +80,16 @@ body {
   --btn-text-secondary-color: var(--color-paragraph);
   --btn-text-disabled-color: var(--element-disabled-color);
 
+  --btn-pure-secondary-color: var(--color-paragraph);
+  --btn-pure-secondary-bg: var(--color-fill1-2);
+  --btn-pure-secondary-border-color: var(--color-fill1-2);
+  --btn-pure-secondary-color-hover: var(--color-paragraph);
+  --btn-pure-secondary-bg-hover: var(--color-fill1-3);
+  --btn-pure-secondary-border-color-hover: var(--color-fill1-3);
+  --btn-pure-secondary-color-active: var(--color-paragraph);
+  --btn-pure-secondary-bg-active: var(--color-fill1-4);
+  --btn-pure-secondary-border-color-active: var(--color-fill1-4);
+
   // Ballon
   --balloon-size-header-margin-bottom: 4px;
   --balloon-title-font-size: var(--element-font-size);
@@ -97,6 +107,7 @@ body {
   --input-hover-border-color: var(--element-hover-border-color);
   --input-s-padding: 8px;
   --input-s-icon-padding-right: 8px;
+  --input-focus-shadow-spread: 0px;
 
   // From
   --form-element-medium-height: var(--element-height);
@@ -165,8 +176,11 @@ body {
   --radio-button-bg-color: transparent;
   --radio-button-font-color: $color-paragraph;
   --radio-button-bg-color-checked: #fff;
+  --radio-button-border-color: transparent;
   --radio-button-border-color-checked: transparent;
+  --radio-button-border-color-hovered: #fff;
   --radio-button-corner-medium: var(--element-corner);
+  --radio-button-bg-color-hovered: #fff;
 
   // Drawer
   --drawer-title-padding-top: 22px;

@@ -278,25 +278,33 @@
 
 // Radio Beta
 .next-radio-button {
-  padding: 2px 3px;
+  padding: 3px;
   background-color: var(--color-fill1-2);
   border-radius: var(--element-corner);
 }
 .next-radio-button > label {
-  border-width: 0;
+  // border-width: 0;
+  margin: 0 3px;
 }
 .next-radio-button > label.checked {
-  border-radius: var(--element-corner);
+  border-radius: calc(var(--element-corner) - 2px);
 }
 .next-radio-button-medium .next-radio-label {
-  line-height: calc(var(--radio-button-height-medium) - 4);
-  height: calc(var(--radio-button-height-medium) - 4);
+  line-height: calc(var(--radio-button-height-medium) - 8px);
+  height: calc(var(--radio-button-height-medium) - 8px);
 }
 .next-radio-button-medium > label {
-  height: calc(var(--radio-button-height-medium) - 4);
+  height: calc(var(--radio-button-height-medium) - 6px);
 }
 .next-radio-button > label:hover {
-  border-radius: var(--element-corner);
+  border-radius: calc(var(--element-corner) - 2px);
+}
+.next-form-item .next-radio-group {
+  height: var(--form-element-medium-height);
+  line-height: calc(var(--form-element-medium-height, 28px) - 8px);
+}
+.next-form-item .next-radio-wrapper {
+  line-height: calc(var(--radio-button-height-medium) - 6px);
 }
 
 // Form
