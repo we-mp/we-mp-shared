@@ -195,10 +195,8 @@
 //   }
 // }
 
-
 // select的勾选按钮位置
 .next-menu.next-ver {
-
   .next-menu-icon-selected.next-icon {
     top: 50%;
     left: 0;
@@ -230,8 +228,6 @@
 //   top: 50%;
 //   transform: translate3d(0, -50%, 0) scale(0.5);
 // }
-
-
 
 // Overlay
 .next-overlay-inner.next-select-single-menu {
@@ -278,8 +274,27 @@
       }
     }
   }
+}
 
-  // .next-radio-button-medium > label
+// Radio Beta
+.next-radio-button {
+  padding: 2px 3px;
+  background-color: var(--color-fill1-1);
+  border-radius: var(--element-corner);
+}
+.next-radio-button > label {
+  border-width: 0;
+}
+.next-radio-button > label.checked {
+  border-radius: var(--element-corner);
+}
+
+.next-radio-button-medium .next-radio-label {
+  line-height: calc(var(--radio-button-height-medium) - 4);
+  height: calc(var(--radio-button-height-medium) - 4);
+}
+.next-radio-button-medium > label {
+  height: calc(var(--radio-button-height-medium) - 4);
 }
 
 // Form
@@ -1062,10 +1077,10 @@
 
 // Icon
 @font-face {
-  font-family: 'next';  /* Project id 2413764 */
+  font-family: 'next'; /* Project id 2413764 */
   src: url('//at.alicdn.com/t/font_2413764_smgfzn7urt.woff2?t=1634364554469') format('woff2'),
-       url('//at.alicdn.com/t/font_2413764_smgfzn7urt.woff?t=1634364554469') format('woff'),
-       url('//at.alicdn.com/t/font_2413764_smgfzn7urt.ttf?t=1634364554469') format('truetype');
+    url('//at.alicdn.com/t/font_2413764_smgfzn7urt.woff?t=1634364554469') format('woff'),
+    url('//at.alicdn.com/t/font_2413764_smgfzn7urt.ttf?t=1634364554469') format('truetype');
 }
 
 .next-icon--right-triangle {
@@ -1116,10 +1131,6 @@
     content: '\e642';
   }
 }
-
-
-
-
 
 .next-icon-order {
   &:before {
@@ -1553,4 +1564,15 @@
 // Breadcrumb
 .next-breadcrumb .next-breadcrumb-text.activated {
   color: $color-sub-title;
+}
+
+// icon
+@font-face {
+  font-family: 'cool'; /* Project id 2900311 */
+  src: url('//at.alicdn.com/t/font_2900311_8xu8dunwr6q.woff2?t=1635422003554') format('woff2'),
+    url('//at.alicdn.com/t/font_2900311_8xu8dunwr6q.woff?t=1635422003554') format('woff'),
+    url('//at.alicdn.com/t/font_2900311_8xu8dunwr6q.ttf?t=1635422003554') format('truetype');
+}
+.next-icon {
+  font-family: cool, NextIcon, next;
 }
