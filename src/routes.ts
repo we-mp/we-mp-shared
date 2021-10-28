@@ -21,5 +21,5 @@ const routes: RouteItemProps[] = [
   },
 ];
 
-export const IGNORE_AUTH_PATHS = ['/qrcode/channel/share/:id', '/redirect'];
+export const IGNORE_AUTH_PATHS = ['/qrcode/channel/share/:id', '/application/list/permission', '/redirect'];
 export default routes;
