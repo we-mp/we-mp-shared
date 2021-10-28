@@ -31,9 +31,14 @@ const apps = [
     title: '数据中心',
     sandbox: true,
     loadScriptMode: 'import',
-    url: isDev
-      ? ['http://localhost:3080/js/index.js', 'http://localhost:3080/css/index.css']
-      : [`${baseUrl}/we-mp-union/js/index.js?ver=${version}`, `${baseUrl}/we-mp-union/css/index.css?ver=${version}`],
+    ...(isDev
+      ? { entry: 'http://localhost:3080' }
+      : {
+          url: [
+            `${baseUrl}/we-mp-union/js/index.js?ver=${version}`,
+            `${baseUrl}/we-mp-union/css/index.css?ver=${version}`,
+          ],
+        }),
   },
   {
     path: '/fans/list',
