@@ -14,6 +14,7 @@ import style from './index.module.scss';
 import UserStore from '@/subtree/shared/src/store/User';
 import useCheckAccessPage from './hooks/useCheckAccessPage';
 import useIgnoreAuthPath from '@/subtree/shared/src/hooks/useIgnoreAuthPath';
+import useAppReport from './hooks/useAppReport';
 
 const DefaultLayout = ({ children }: PropsWithChildren<any>) => {
   return <>{children}</>;
@@ -33,6 +34,7 @@ export default function BasicLayout({ children, pathname }: { children: React.Re
   useAppHistory();
   useAppNotification();
   useAppWorker();
+  useAppReport();
 
   useEffect(() => {
     setActiveIdx(findNavIdx(pathname, navList));

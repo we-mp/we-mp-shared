@@ -8,6 +8,7 @@
     "@ice/stark-app": "^1.4.0",
     "@ice/stark-data": "^0.1.2",
     "@icedesign/container": "^1.x",
+    "@sentry/browser": "^6.13.3",
     "@types/react": "^17.0.32",
     "@types/react-dom": "^17.0.10",
     "axios": "^0.23.0",

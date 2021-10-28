@@ -7,6 +7,7 @@ import UserStore from '@/subtree/shared/src/store/User';
 import officialAccountStore from '@/subtree/shared/src/store/OfficialAccount';
 
 import tokenHelper from '@/libs/token';
+import report from '@/libs/report';
 
 export default () => {
   const [hasInit, setHasInit] = useState(false);
@@ -36,6 +37,9 @@ export default () => {
           if (userInfo.roleInfo && userInfo.roleInfo.id) {
             userStoreDispatcher.initPermissionInfo(userInfo.roleInfo.id);
           }
+
+          // STEP: 设置上报的user信息
+          report.setUserId(userInfo.accountInfo.id);
         })(),
         // STEP: 初始化公众号信息
         officialAccountDispatcher.initData(),
