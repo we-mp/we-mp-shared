@@ -1,4 +1,4 @@
-import { useSearchQuery } from 'cool-hooks';
+import useSearchQuery from '@/subtree/shared/src/libs/useSearchQuery';
 import { useCallback, useMemo, useRef } from 'react';
 
 interface ISort {

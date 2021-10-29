@@ -2,7 +2,8 @@ import dayjs from 'dayjs';
 import { history, Link } from 'ice';
 import React, { useState } from 'react';
 import { Pagination, Button, Table, Balloon, Divider, Icon } from '@cool/cool-ui';
-import { useImmerState, useMount, usePersistFn, useSearchQuery, useUpdateEffect } from 'cool-hooks';
+import { useImmerState, useMount, usePersistFn, useUpdateEffect } from 'cool-hooks';
+import useSearchQuery from '@/subtree/shared/src/libs/useSearchQuery';
 
 import services from '@/services';
 import {

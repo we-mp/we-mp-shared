@@ -255,26 +255,26 @@
   }
 }
 
-.next-radio-group.default {
-  > label {
-    padding: 0 16px;
-    min-width: 80px;
+// .next-radio-group.default {
+//   > label {
+//     padding: 0 16px;
+//     min-width: 80px;
 
-    .next-radio-label {
-      color: $color-sub-title;
-      text-align: center;
-    }
-    &.checked {
-      z-index: 11;
-      border-color: $brand-primary;
-      background-color: #fff;
+//     .next-radio-label {
+//       color: $color-sub-title;
+//       text-align: center;
+//     }
+//     &.checked {
+//       z-index: 11;
+//       border-color: $brand-primary;
+//       background-color: #fff;
 
-      .next-radio-label {
-        color: $brand-primary;
-      }
-    }
-  }
-}
+//       .next-radio-label {
+//         color: $brand-primary;
+//       }
+//     }
+//   }
+// }
 
 // Radio Beta
 .next-radio-button {
