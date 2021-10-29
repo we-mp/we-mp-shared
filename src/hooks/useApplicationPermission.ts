@@ -1,4 +1,4 @@
-import { useMount, usePersistFn } from 'ahooks';
+import { usePersistFn } from 'ahooks';
 import linkApplicationPermission from '../libs/linkApplicationPermission';
 import { IApplicationItemInfo } from '../models/Application';
 
@@ -22,10 +22,6 @@ export default ({
         accountName: '',
       });
     }
-  });
-
-  useMount(() => {
-    initApplicationState();
   });
 
   return {
