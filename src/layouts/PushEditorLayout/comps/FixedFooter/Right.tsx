@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import { useHistory } from 'ice';
 import { usePersistFn } from 'cool-hooks';
-import useSearchQuery from '@/subtree/shared/src/libs/useSearchQuery';
+import useSearchQuery from '@/subtree/shared/src/hooks/useSearchQuery';
 import { Button, SplitButton, Divider, Dialog } from '@cool/cool-ui';
 
 import usePreview from './usePreview';

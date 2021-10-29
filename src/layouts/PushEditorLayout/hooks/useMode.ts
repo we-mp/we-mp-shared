@@ -1,6 +1,6 @@
 import { useHistory } from 'ice';
 import { useMemo } from 'react';
-import useSearchQuery from '@/subtree/shared/src/libs/useSearchQuery';
+import useSearchQuery from '@/subtree/shared/src/hooks/useSearchQuery';
 
 export default () => {
   const history = useHistory();

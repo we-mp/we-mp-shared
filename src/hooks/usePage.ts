@@ -1,4 +1,4 @@
-import useSearchQuery from '@/subtree/shared/src/libs/useSearchQuery';
+import useSearchQuery from '@/subtree/shared/src/hooks/useSearchQuery';
 import { useMemo, useCallback } from 'react';
 
 export default () => {
