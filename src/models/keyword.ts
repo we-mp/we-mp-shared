@@ -62,8 +62,10 @@ export interface IGetReplyKeywordsPlan extends IGetReplyKeywordsPlanListItemBase
 }
 
 export interface IKeywordCustomReplyItem {
+  name: string;
   tagId: number;
   replyList: Wechat.Message.IMessageItem[];
+  status: IReplyKeywordsPlanStatus;
 }
 
 export interface IKeywordDetailPostObj extends IGetReplyKeywordsPlanListItemBase {
