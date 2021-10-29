@@ -18,17 +18,19 @@ const apps = [
     path: '/data/overview',
     title: '数据总览',
     sandbox: true,
-    umd: true,
-    url: isDev
-      ? ['http://localhost:3061/js/index.js', 'http://localhost:3061/css/index.css']
-      : [
-          `${baseUrl}/we_mp_data_overview/js/index.js?ver=${version}`,
-          `${baseUrl}/we_mp_data_overview/css/index.css?ver=${version}`,
-        ],
+    loadScriptMode: 'import',
+    ...(isDev
+      ? { entry: 'http://localhost:3061' }
+      : {
+          url: [
+            `${baseUrl}/we_mp_data_overview/js/index.js?ver=${version}`,
+            `${baseUrl}/we_mp_data_overview/css/index.css?ver=${version}`,
+          ],
+        }),
   },
   {
     path: '/union',
-    title: '数据中心',
+    title: '分销管理',
     sandbox: true,
     loadScriptMode: 'import',
     ...(isDev
