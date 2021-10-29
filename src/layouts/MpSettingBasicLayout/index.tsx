@@ -1,8 +1,9 @@
 import { useHistory } from 'ice';
 import { Message } from '@cool/cool-ui';
 import { event } from '@ice/stark-data';
-import { useUpdateEffect, useMount, useSearchQuery, useUnmount, usePersistFn } from 'cool-hooks';
+import { useUpdateEffect, useMount, useUnmount, usePersistFn } from 'cool-hooks';
 import React, { PropsWithChildren, useCallback, useEffect, useState } from 'react';
+import useSearchQuery from '@/subtree/shared/src/hooks/useSearchQuery';
 
 import UserStore from '../../store/User';
 import OfficialAccountStore from '../../store/OfficialAccount';
