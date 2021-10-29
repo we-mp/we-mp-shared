@@ -18,7 +18,6 @@ const apps = [
     path: '/data/overview',
     title: '数据总览',
     sandbox: true,
-    umd: true,
     loadScriptMode: 'import',
     ...(isDev
       ? { entry: 'http://localhost:3061' }
@@ -33,7 +32,6 @@ const apps = [
     path: '/union',
     title: '分销管理',
     sandbox: true,
-    umd: true,
     loadScriptMode: 'import',
     ...(isDev
       ? { entry: 'http://localhost:3080' }
