@@ -122,29 +122,29 @@ const LoginPopup = ({ onClose, onSuccess }: PropsWithChildren<IProps>) => {
       animation={{ in: 'zoomIn', out: 'zoomOut' }}
       visible
     >
-        <div className={styles.Popup}>
-          <button className={styles.BtnClose} onClick={onClose}>
-            <Icon size={14} type="close" />
-          </button>
-          <aside className={styles.Aside}>
-            <i className={styles.Pic} />
-          </aside>
-          <div className={styles.Left}>
-            <div className={styles.Container}>
-              <div className="pt5n" />
-              <b className={styles.Title}>微信扫码登录注册</b>
-              <Loading style={{ display: 'block' }} visible={false}>
-                <div className={styles.QRCode}>
-                  <img className={styles.QRCodePic} src={QRCodeInfo?.url} />
-                </div>
-              </Loading>
-            </div>
-
-            <footer className={styles.Footer}>
-              登录即表示您已同意<a className={styles.FooterLink}>《服务条款》</a>
-            </footer>
+      <div className={styles.Popup}>
+        <button className={styles.BtnClose} onClick={onClose}>
+          <Icon size={14} type="close" />
+        </button>
+        <aside className={styles.Aside}>
+          <i className={styles.Pic} />
+        </aside>
+        <div className={styles.Left}>
+          <div className={styles.Container}>
+            <div className="pt5n" />
+            <b className={styles.Title}>微信扫码登录注册</b>
+            <Loading style={{ display: 'block' }} visible={false}>
+              <div className={styles.QRCode}>
+                <img className={styles.QRCodePic} src={QRCodeInfo?.url} />
+              </div>
+            </Loading>
           </div>
+
+          <footer className={styles.Footer}>
+            登录即表示您已同意<a className={styles.FooterLink}>《服务条款》</a>
+          </footer>
         </div>
+      </div>
     </Dialog>
   );
 };
