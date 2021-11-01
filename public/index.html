@@ -8,6 +8,17 @@
   <meta name="viewport" content="width=device-width" />
   <title>公众号管理</title>
   <script>
+    var getGlobal = function () {
+      if (typeof self !== 'undefined') { return self; }
+      if (typeof window !== 'undefined') { return window; }
+      if (typeof global !== 'undefined') { return global; }
+      throw new Error('unable to locate global object');
+    };
+
+    var globalThis = getGlobal();
+
+    console.log(globalThis)
+
     function upgradeBrowser() {
       var ua = navigator.userAgent.toLowerCase();
       var isIEBrowser = (!!window.ActiveXObject || "ActiveXObject" in window);
