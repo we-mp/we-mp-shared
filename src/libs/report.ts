@@ -1,8 +1,12 @@
 import * as Sentry from '@sentry/browser';
 
-Sentry.init({
-  dsn: 'https://aa88bba1d4fe4cbcab6e369f2f3a959c@sentry.airdropin.com/17',
-});
+const isDev = process.env.NODE_ENV === 'development';
+
+if (!isDev) {
+  Sentry.init({
+    dsn: 'https://aa88bba1d4fe4cbcab6e369f2f3a959c@sentry.airdropin.com/17',
+  });
+}
 
 class Report {
   user_id: number;
@@ -19,6 +23,9 @@ class Report {
     } else {
       message = err.message;
     }
+
+    // CONDI: 开发环境暂不上报
+    if (isDev) return;
 
     Sentry.captureEvent({
       message,
