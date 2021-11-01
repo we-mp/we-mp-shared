@@ -8,8 +8,8 @@ import PageLoading from '@/components/PageLoading';
 
 const IS_DEV = process.env.NODE_ENV === 'development';
 const APP_VERSION = process.env.ASSER_VERSION || '20210823001';
-// const APP_BASE_URL =
-//   process.env.CDN_ENV === 'development' ? 'https://dev-static.cpshelp.cn' : 'https://mp-static.cpshelp.cn';
+const APP_BASE_URL =
+  process.env.CDN_ENV === 'development' ? 'https://dev-static.cpshelp.cn' : 'https://mp-static.cpshelp.cn';
 const APP_CONFIG_BASE: CompatibleAppConfig = {
   sandbox: true,
   loadScriptMode: 'import',
@@ -21,7 +21,10 @@ function getAppUrl(name: string, localPort: number): CompatibleAppConfig {
         entry: `http://localhost:${localPort}`,
       }
     : {
-        url: [`/${name}/js/index.js?ver=${APP_VERSION}`, `/${name}/css/index.css?ver=${APP_VERSION}`],
+        url: [
+          `${APP_BASE_URL}/${name}/js/index.js?ver=${APP_VERSION}`,
+          `${APP_BASE_URL}/${name}/css/index.css?ver=${APP_VERSION}`,
+        ],
       };
 }
 
