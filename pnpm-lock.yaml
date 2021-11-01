@@ -19,6 +19,7 @@ specifiers:
   history: ^5.0.1
   ice.js: ^2.1.1
   path-to-regexp: ^6.2.0
+  postcss-plugin-rpx2vw: ^0.0.2
   query-string: ^7.0.1
   react: ^17.0.2
   react-dom: ^17.0.2
@@ -50,6 +51,7 @@ devDependencies:
   cross-env: 7.0.3
   eslint: 7.32.0
   ice.js: 2.1.1_d04549eebe4b40629347027d13ddf925
+  postcss-plugin-rpx2vw: 0.0.2
   stylelint: 14.0.1
 
 packages:
@@ -6998,6 +7000,10 @@ packages:
     resolution: {integrity: sha1-Ywn04OX6kT7BxpMHrjZLSzd8nns=, tarball: performance-now/download/performance-now-2.1.0.tgz}
     dev: true
 
+  /picocolors/0.2.1:
+    resolution: {integrity: sha1-VwZw95NkaFHRuhNZlpYqutWHhZ8=, tarball: picocolors/download/picocolors-0.2.1.tgz}
+    dev: true
+
   /picocolors/1.0.0:
     resolution: {integrity: sha1-y1vcdP8/UYkiNur3nWi8RFZKuBw=, tarball: picocolors/download/picocolors-1.0.0.tgz}
     dev: true
@@ -7058,6 +7064,12 @@ packages:
     resolution: {integrity: sha1-J7Ocb02U+Bsac7j3Y1HGCeXO8kQ=, tarball: postcss-media-query-parser/download/postcss-media-query-parser-0.2.3.tgz}
     dev: true
 
+  /postcss-plugin-rpx2vw/0.0.2:
+    resolution: {integrity: sha1-pw4x+6jq5O5x38FGJ+L+Sz4KOg8=, tarball: postcss-plugin-rpx2vw/download/postcss-plugin-rpx2vw-0.0.2.tgz}
+    dependencies:
+      postcss: 7.0.39
+    dev: true
+
   /postcss-resolve-nested-selector/0.1.1:
     resolution: {integrity: sha1-Kcy8fDfe36wwTp//C/FZaz9qDk4=, tarball: postcss-resolve-nested-selector/download/postcss-resolve-nested-selector-0.1.1.tgz}
     dev: true
@@ -7081,6 +7093,14 @@ packages:
 
   /postcss-value-parser/4.1.0:
     resolution: {integrity: sha1-RD9qIM7WSBor2k+oUypuVdeJoss=, tarball: postcss-value-parser/download/postcss-value-parser-4.1.0.tgz}
+    dev: true
+
+  /postcss/7.0.39:
+    resolution: {integrity: sha1-liQ3XZZWMOLh8sAqk1yCpZy0gwk=, tarball: postcss/download/postcss-7.0.39.tgz}
+    engines: {node: '>=6.0.0'}
+    dependencies:
+      picocolors: 0.2.1
+      source-map: 0.6.1
     dev: true
 
   /postcss/8.3.11:
