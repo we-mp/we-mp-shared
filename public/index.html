@@ -43,8 +43,7 @@
 
       function checkChromeMainVersion(version) {
         var chromeVersion = getChromeVersion();
-        var mainVersion = Number(chromeVersion.substr(0, 2));
-        return mainVersion < version;
+        return chromeVersion ? Number(chromeVersion.substr(0, 2)) < version : false;
       }
 
       function upgradeBrowser() {
