@@ -1,5 +1,5 @@
 module.exports = {
-  vite: false,
+  vite: true,
   define: {
     'process.env.ASSER_VERSION': process.env.ASSER_VERSION,
     'process.env.CDN_ENV': process.env.CDN_ENV,

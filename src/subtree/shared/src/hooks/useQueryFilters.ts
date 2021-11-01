@@ -1,4 +1,5 @@
-import { usePersistFn, useSearchQuery } from 'cool-hooks';
+import { usePersistFn } from 'cool-hooks';
+import useSearchQuery from '@/subtree/shared/src/hooks/useSearchQuery';
 import { useMemo, useCallback } from 'react';
 
 // Libs

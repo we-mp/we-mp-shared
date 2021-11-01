@@ -80,12 +80,23 @@ body {
   --btn-text-secondary-color: var(--color-paragraph);
   --btn-text-disabled-color: var(--element-disabled-color);
 
+  --btn-pure-secondary-color: var(--color-paragraph);
+  --btn-pure-secondary-bg: var(--color-fill1-2);
+  --btn-pure-secondary-border-color: var(--color-fill1-2);
+  --btn-pure-secondary-color-hover: var(--color-paragraph);
+  --btn-pure-secondary-bg-hover: var(--color-fill1-3);
+  --btn-pure-secondary-border-color-hover: var(--color-fill1-3);
+  --btn-pure-secondary-color-active: var(--color-paragraph);
+  --btn-pure-secondary-bg-active: var(--color-fill1-4);
+  --btn-pure-secondary-border-color-active: var(--color-fill1-4);
+
   // Ballon
   --balloon-size-header-margin-bottom: 4px;
   --balloon-title-font-size: var(--element-font-size);
   --balloon-title-font-weight: 500;
   --balloon-normal-shadow: 0 10px 36px rgb(0 0 0 / 10%), 0 6px 15px rgb(0 0 0 / 1%);
   --balloon-normal-color-border: var(--color-line1-1);
+  --balloon-corner: var(--element-corner);
 
   // Input
   --input-placeholder-color: var(--color-placeholder);
@@ -96,6 +107,7 @@ body {
   --input-hover-border-color: var(--element-hover-border-color);
   --input-s-padding: 8px;
   --input-s-icon-padding-right: 8px;
+  --input-focus-shadow-spread: 0px;
 
   // From
   --form-element-medium-height: var(--element-height);
@@ -138,9 +150,15 @@ body {
   --pagination-small-item-border-width: 0;
 
   // Step
-  --step-circle-item-node-wait-border-color: var(--color-line1-2);
-  --step-circle-item-node-wait-color: var(--color-caption);
+  --step-circle-item-node-wait-border-color: var(--color-fill1-2);
+  --step-circle-item-node-wait-color: var(--color-paragraph);
+  --step-circle-item-node-wait-background: var(--color-fill1-2);
+
   --step-circle-item-tail-process-color: var(--color-line1-2);
+  --step-circle-item-node-process-size: 28px;
+  --step-circle-item-node-font-size: 16px;
+  --step-circle-item-node-finish-background: rgb(232, 243, 255);
+  --step-circle-item-node-finish-border-color: rgb(232, 243, 255);
 
   // Message
   --message-size-m-border-radius-toast: var(--element-corner);
@@ -154,6 +172,15 @@ body {
   --radio-button-padding-medium: 16px;
   --radio-button-border-color-hovered: var(--element-hover-border-color);
   --radio-button-bg-color-hovered: var(--element-hover-border-bg);
+  // Radio Beta
+  --radio-button-bg-color: transparent;
+  --radio-button-font-color: $color-paragraph;
+  --radio-button-bg-color-checked: #fff;
+  --radio-button-border-color: transparent;
+  --radio-button-border-color-checked: transparent;
+  --radio-button-border-color-hovered: #fff;
+  --radio-button-corner-medium: var(--element-corner);
+  --radio-button-bg-color-hovered: #fff;
 
   // Drawer
   --drawer-title-padding-top: 22px;
@@ -173,6 +200,34 @@ body {
 
   // Message
   --message-size-m-border-radius: var(--element-corner);
+
+  --message-notice-color-bg-inline: #e8f3ff;
+  --message-notice-icon-content: '\e649';
+  --message-notice-color-border-inline: #e8f3ff;
+  --message-notice-color-icon-inline: #165dff;
+
+  --message-success-color-bg-inline: rgb(232, 255, 234);
+  --message-success-color-border-inline: rgb(232, 255, 234);
+  --message-success-color-icon-inline: rgb(0, 180, 42);
+  --message-success-icon-content: '\e64b';
+
+  --message-warning-color-bg-inline: rgb(255, 247, 232);
+  --message-warning-color-border-inline: rgb(255, 247, 232);
+  --message-warning-color-icon-inline: rgb(255, 125, 0);
+  --message-warning-icon-content: '\e64c';
+
+  --message-error-color-bg-inline: rgb(255, 236, 232);
+  --message-error-color-border-inline: rgb(255, 236, 232);
+  --message-error-color-icon-inline: rgb(245, 63, 63);
+  --message-error-icon-content: '\e64d';
+
+  --message-loading-color-icon-inline: var(--brand-primary);
+  --message-loading-icon-content: '\e64f';
+
+  --message-help-icon-content: '\e650';
+
+  // Icon
+  --icon-content-select: '\e61c';
 }
 
 .icestark-child-app {
