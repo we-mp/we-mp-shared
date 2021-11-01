@@ -29,13 +29,13 @@
 
     function getChromeVersion() {
       var ua = navigator.userAgent.toLowerCase();
-      return ua.match(/chrome\/[\d.]+/gi)[0].replace('chrome/', '');
+      const chromeVersionResult = ua.match(/chrome\/[\d.]+/gi);
+      return chromeVersionResult !== null ? chromeVersionResult[0].replace('chrome/', '') : '';
     }
 
     function checkChromeMainVersion(version) {
       var chromeVersion = getChromeVersion();
-      var mainVersion = Number(chromeVersion.substr(0, 2));
-      return mainVersion < version;
+      return chromeVersion ? Number(chromeVersion.substr(0, 2)) < version : false;
     }
 
     function upgradeBrowser() {
