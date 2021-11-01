@@ -19,20 +19,34 @@
       globalThis = getGlobal();
     }
 
-    function upgradeBrowser() {
+    function goUpgradeHtml() {
+      window.location.href = 'https://pig-imgs.inairdrop.top/upgrade.html';
+    }
+
+
+    function isIEBrowser() {
+      return (!!window.ActiveXObject || "ActiveXObject" in window);
+    }
+
+    function getChromeVersion() {
       var ua = navigator.userAgent.toLowerCase();
-      var isIEBrowser = (!!window.ActiveXObject || "ActiveXObject" in window);
-      if (isIEBrowser) {
-        window.open('/upgrade.html', '_self')
-        return;
+      return ua.match(/chrome\/[\d.]+/gi)[0].replace('chrome/', '');
+    }
+
+    function checkChromeMainVersion(version = 55) {
+      var chromeVersion = getChromeVersion();
+      var mainVersion = Number(chromeVersion.substr(0, 2));
+      return mainVersion < version;
+    }
+
+    function upgradeBrowser() {
+      var needUpgrade = false;
+
+      needUpgrade = isIEBrowser() || checkChromeMainVersion()
+
+      if (needUpgrade) {
+        goUpgradeHtml();
       }
-
-      if (ua.indexOf('chrome') < 0) return;
-
-      var chromeVersion = ua.match(/chrome\/[\d.]+/gi)[0].replace('chrome/', '');
-      var mainVersion = Number(chromeVersion.substr(0, 2))
-      if (mainVersion >= 55) return;
-      window.open('/upgrade.html', '_self')
     }
     upgradeBrowser();
 
