@@ -29,13 +29,19 @@ export default class {
 
     // STEP: 管理员开放一些特殊功能
     if (result.data.isAdmin) {
-      result.data.experienceFunctions.push('dataOverview/fansSubscribeRetention');
       result.data.experienceFunctions.push('massPush/isToAllSetting');
+      result.data.experienceFunctions.push('massPush/filters');
       result.data.experienceFunctions.push('push/customerService');
-      result.data.experienceFunctions.push('keyword/autoCancelTag');
-      result.data.experienceFunctions.push('keyword/customReply');
       result.data.experienceFunctions.push('subscribePush');
       result.data.experienceFunctions.push('dataOverview/TradeData');
+    }
+
+    // STEP: 额外的用户开放的特殊功能
+    const currentAccountId = res.data.data.accountInfo.id;
+    const experienceAccountList = [6, 22, 23, 145, 195];
+    if (experienceAccountList.indexOf(currentAccountId) >= 0) {
+      result.data.experienceFunctions.push('massPush/isToAllSetting');
+      result.data.experienceFunctions.push('massPush/filters');
     }
 
     return result;
