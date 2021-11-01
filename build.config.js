@@ -1,5 +1,5 @@
 module.exports = {
-  vite: true,
+  vite: false,
   define: {
     'process.env.ASSER_VERSION': process.env.ASSER_VERSION,
     'process.env.CDN_ENV': process.env.CDN_ENV,
@@ -15,11 +15,17 @@ module.exports = {
     [
       'build-plugin-icestark',
       {
+        type: 'framework',
         uniqueName: 'frameworkJsonp',
       },
     ],
   ],
   sassLoaderOptions: {
     additionalData: "@import '@/subtree/shared/src/assets/css/com.scss';",
+  },
+  postcssOptions: {
+    plugins: {
+      'postcss-plugin-rpx2vw': {},
+    },
   },
 };
