@@ -2,6 +2,7 @@
 @import 'cool-common-css/src/atom.scss';
 @import 'cool-common-css/src/responsive.scss';
 @import 'cool-common-css/src/fonts/Roboto.scss';
+@import '@cool/cool-ui/es/main.scss';
 
 // next
 
@@ -77,18 +78,19 @@ body {
   --btn-size-s-corner: var(--element-corner);
   --btn-size-s-height: var(--element-small-height);
 
-  --btn-text-secondary-color: var(--color-paragraph);
-  --btn-text-disabled-color: var(--element-disabled-color);
 
-  --btn-pure-secondary-color: var(--color-paragraph);
+  --btn-pure-secondary-color: var(--color-sub-title);
   --btn-pure-secondary-bg: var(--color-fill1-2);
   --btn-pure-secondary-border-color: var(--color-fill1-2);
-  --btn-pure-secondary-color-hover: var(--color-paragraph);
+  --btn-pure-secondary-color-hover: var(--btn-pure-secondary-color);
   --btn-pure-secondary-bg-hover: var(--color-fill1-3);
   --btn-pure-secondary-border-color-hover: var(--color-fill1-3);
-  --btn-pure-secondary-color-active: var(--color-paragraph);
+  --btn-pure-secondary-color-active: var(--btn-pure-secondary-color);
   --btn-pure-secondary-bg-active: var(--color-fill1-4);
   --btn-pure-secondary-border-color-active: var(--color-fill1-4);
+
+  --btn-text-secondary-color: var(--btn-pure-secondary-color);
+  --btn-text-disabled-color: var(--element-disabled-color);
 
   // Ballon
   --balloon-size-header-margin-bottom: 4px;
@@ -174,7 +176,7 @@ body {
   --radio-button-bg-color-hovered: var(--element-hover-border-bg);
   // Radio Beta
   --radio-button-bg-color: transparent;
-  --radio-button-font-color: $color-paragraph;
+  --radio-button-font-color: var(--color-paragraph);
   --radio-button-bg-color-checked: #fff;
   --radio-button-border-color: transparent;
   --radio-button-border-color-checked: transparent;
@@ -228,6 +230,9 @@ body {
 
   // Icon
   --icon-content-select: '\e61c';
+
+  // Motion
+  --color-calculate-mask-background: rgba(0, 0, 0, 0.6);
 }
 
 .icestark-child-app {
@@ -309,5 +314,5 @@ a:active {
 }
 
 .c-sec {
-  color: $color-secondary;
+  color: var(--color-secondary);
 }
