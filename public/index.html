@@ -37,7 +37,8 @@
 
       function getChromeVersion() {
         var ua = navigator.userAgent.toLowerCase();
-        return ua.match(/chrome\/[\d.]+/gi)[0].replace('chrome/', '');
+        var chromeVersionResult = ua.match(/chrome\/[\d.]+/gi);
+        return chromeVersionResult !== null ? chromeVersionResult[0].replace('chrome/', '') : '';
       }
 
       function checkChromeMainVersion(version) {
