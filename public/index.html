@@ -15,9 +15,9 @@
       throw new Error('unable to locate global object');
     };
 
-    var globalThis = getGlobal();
-
-    console.log(globalThis)
+    if (typeof globalThis === 'undefined') {
+      globalThis = getGlobal();
+    }
 
     function upgradeBrowser() {
       var ua = navigator.userAgent.toLowerCase();
