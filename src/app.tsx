@@ -1,237 +1,150 @@
-/* eslint-disable @iceworks/best-practices/no-http-url */
 /* eslint-disable @typescript-eslint/indent */
-import { runApp, IAppConfig } from 'ice';
+import { runApp } from 'ice';
+import type { CompatibleAppConfig } from '@ice/stark/lib/AppRoute';
 
 // Comps
 import TopLayout from './layouts/TopLayout';
 import PageLoading from '@/components/PageLoading';
 
-const isDev = process.env.NODE_ENV === 'development';
-const isUseDevUrl = true;
-const version = process.env.ASSER_VERSION || '20210823001';
+const IS_DEV = process.env.NODE_ENV === 'development';
+const APP_VERSION = process.env.ASSER_VERSION || '20210823001';
+// const APP_BASE_URL =
+//   process.env.CDN_ENV === 'development' ? 'https://dev-static.cpshelp.cn' : 'https://mp-static.cpshelp.cn';
+const APP_CONFIG_BASE: CompatibleAppConfig = {
+  sandbox: true,
+  loadScriptMode: 'import',
+};
 
-const baseUrl =
-  process.env.CDN_ENV === 'development' ? 'https://dev-static.cpshelp.cn' : 'https://mp-static.cpshelp.cn';
+function getAppUrl(name: string, localPort: number): CompatibleAppConfig {
+  return IS_DEV
+    ? {
+        entry: `http://localhost:${localPort}`,
+      }
+    : {
+        url: [`/${name}/js/index.js?ver=${APP_VERSION}`, `/${name}/css/index.css?ver=${APP_VERSION}`],
+      };
+}
 
-const apps = [
+const apps: CompatibleAppConfig[] = [
+  // 数据中心
   {
-    path: '/data/overview',
     title: '数据总览',
-    sandbox: true,
-    loadScriptMode: 'import',
-    ...(isDev
-      ? { entry: 'http://localhost:3061' }
-      : {
-          url: [
-            `${baseUrl}/we_mp_data_overview/js/index.js?ver=${version}`,
-            `${baseUrl}/we_mp_data_overview/css/index.css?ver=${version}`,
-          ],
-        }),
+    activePath: '/data/overview',
+    ...getAppUrl('we_mp_data_overview', 3061),
   },
+
+  // 系统管理
   {
-    path: '/union',
-    title: '分销管理',
-    sandbox: true,
-    loadScriptMode: 'import',
-    ...(isDev
-      ? { entry: 'http://localhost:3080' }
-      : {
-          url: [
-            `${baseUrl}/we-mp-union/js/index.js?ver=${version}`,
-            `${baseUrl}/we-mp-union/css/index.css?ver=${version}`,
-          ],
-        }),
-  },
-  {
-    path: '/fans/list',
-    title: '粉丝列表',
-    sandbox: true,
-    umd: true,
-    url: isDev
-      ? ['http://localhost:3042/js/index.js', 'http://localhost:3042/css/index.css']
-      : [
-          `${baseUrl}/we_mp_fans_list/js/index.js?ver=${version}`,
-          `${baseUrl}/we_mp_fans_list/css/index.css?ver=${version}`,
-        ],
-  },
-  {
-    path: '/tags/list',
-    title: '标签列表',
-    sandbox: true,
-    umd: true,
-    url: isDev
-      ? ['http://localhost:3041/js/index.js', 'http://localhost:3041/css/index.css']
-      : [
-          `${baseUrl}/we_mp_tags_list/js/index.js?ver=${version}`,
-          `${baseUrl}/we_mp_tags_list/css/index.css?ver=${version}`,
-        ],
-  },
-  {
-    path: '/fans/message',
-    title: '粉丝消息',
-    sandbox: true,
-    umd: true,
-    url: isDev
-      ? ['http://localhost:3043/js/index.js', 'http://localhost:3043/css/index.css']
-      : [
-          `${baseUrl}/we_mp_fans_message/js/index.js?ver=${version}`,
-          `${baseUrl}/we_mp_fans_message/css/index.css?ver=${version}`,
-        ],
-  },
-  {
-    path: '/message_push/push',
-    title: '智能推送',
-    sandbox: true,
-    umd: true,
-    url: isDev
-      ? [
-          ...(isUseDevUrl
-            ? ['http://localhost:3031/js/index.js', 'http://localhost:3031/css/index.css']
-            : ['http://localhost:3031/js/index.js', 'http://localhost:3031/css/index.css']),
-        ]
-      : [`${baseUrl}/we_mp/js/index.js?ver=${version}`, `${baseUrl}/we_mp/css/index.css?ver=${version}`],
-  },
-  {
-    path: '/message_push/mass',
-    title: '群发推送',
-    sandbox: true,
-    umd: true,
-    url: isDev
-      ? ['http://localhost:3032/js/index.js', 'http://localhost:3032/css/index.css']
-      : [
-          `${baseUrl}/we_mp_mass_push/js/index.js?ver=${version}`,
-          `${baseUrl}/we_mp_mass_push/css/index.css?ver=${version}`,
-        ],
-  },
-  {
-    path: '/message_push/subscribe',
-    title: '订阅推送',
-    sandbox: true,
-    umd: true,
-    url: isDev
-      ? ['http://localhost:3033/js/index.js', 'http://localhost:3033/css/index.css']
-      : [
-          `${baseUrl}/we_mp_subscribe_push/js/index.js?ver=${version}`,
-          `${baseUrl}/we_mp_subscribe_push/css/index.css?ver=${version}`,
-        ],
-  },
-  {
-    path: '/message_push/template',
-    title: '模板推送',
-    sandbox: true,
-    umd: true,
-    url: isDev
-      ? ['http://localhost:3034/js/index.js', 'http://localhost:3034/css/index.css']
-      : [
-          `${baseUrl}/we_mp_template_push/js/index.js?ver=${version}`,
-          `${baseUrl}/we_mp_template_push/css/index.css?ver=${version}`,
-        ],
-  },
-  {
-    path: '/message_push/dialog',
-    title: '对话能力',
-    sandbox: true,
-    umd: true,
-    url: isDev
-      ? ['http://localhost:3035/js/index.js', 'http://localhost:3035/css/index.css']
-      : [
-          `${baseUrl}/we_mp_shopping_guide/js/index.js?ver=${version}`,
-          `${baseUrl}/we_mp_shopping_guide/css/index.css?ver=${version}`,
-        ],
-  },
-  {
-    path: '/reply/keyword',
-    title: '关键词回复',
-    sandbox: true,
-    umd: true,
-    url: isDev
-      ? ['http://localhost:3011/js/index.js', 'http://localhost:3011/css/index.css']
-      : [
-          `${baseUrl}/we_mp_keyword/js/index.js?ver=${version}`,
-          `${baseUrl}/we_mp_keyword/css/index.css?ver=${version}`,
-        ],
-  },
-  {
-    path: '/reply/subscribe',
-    title: '关注回复',
-    sandbox: true,
-    umd: true,
-    url: isDev
-      ? ['http://localhost:3012/js/index.js', 'http://localhost:3012/css/index.css']
-      : [
-          `${baseUrl}/we_mp_subscribe/js/index.js?ver=${version}`,
-          `${baseUrl}/we_mp_subscribe/css/index.css?ver=${version}`,
-        ],
-  },
-  {
-    path: '/reply/default',
-    title: '默认回复',
-    sandbox: true,
-    umd: true,
-    url: isDev
-      ? ['http://localhost:3013/js/index.js', 'http://localhost:3013/css/index.css']
-      : [
-          `${baseUrl}/we_mp_reply_default/js/index.js?ver=${version}`,
-          `${baseUrl}/we_mp_reply_default/css/index.css?ver=${version}`,
-        ],
-  },
-  {
-    path: '/menu/setting',
-    title: '配置自定义菜单',
-    sandbox: true,
-    umd: true,
-    url: isDev
-      ? ['http://localhost:3021/js/index.js', 'http://localhost:3021/css/index.css']
-      : [`${baseUrl}/we_mp_menu/js/index.js?ver=${version}`, `${baseUrl}/we_mp_menu/css/index.css?ver=${version}`],
-  },
-  {
-    path: '/official_account/list',
     title: '公众号列表',
-    sandbox: true,
-    umd: true,
-    url: isDev
-      ? ['http://localhost:3212/js/index.js', 'http://localhost:3212/css/index.css']
-      : [
-          `${baseUrl}/we_mp_official_account_list/js/index.js?ver=${version}`,
-          `${baseUrl}/we_mp_official_account_list/css/index.css?ver=${version}`,
-        ],
+    activePath: '/official_account/list',
+    loadScriptMode: 'script',
+    ...getAppUrl('we_mp_official_account_list', 3212),
   },
   {
-    path: '/application/list',
-    title: '应用市场',
-    sandbox: true,
-    umd: true,
-    url: isDev
-      ? ['http://localhost:3081/js/index.js', 'http://localhost:3081/css/index.css']
-      : [`${baseUrl}/we_mp_app/js/index.js?ver=${version}`, `${baseUrl}/we_mp_app/css/index.css?ver=${version}`],
+    title: '分销管理',
+    activePath: '/union',
+    ...getAppUrl('we-mp-union', 3080),
   },
   {
-    path: '/qrcode/channel',
-    title: '渠道二维码',
-    sandbox: true,
-    umd: true,
-    url: isDev
-      ? ['http://localhost:3071/js/index.js', 'http://localhost:3071/css/index.css']
-      : [
-          `${baseUrl}/we_mp_channel_qrcode/js/index.js?ver=${version}`,
-          `${baseUrl}/we_mp_channel_qrcode/css/index.css?ver=${version}`,
-        ],
-  },
-  {
-    path: '/child_account/list',
     title: '成员管理',
-    sandbox: true,
-    umd: true,
-    url: isDev
-      ? ['http://localhost:3053/js/index.js', 'http://localhost:3053/css/index.css']
-      : [
-          `${baseUrl}/we_mp_child_account_list/js/index.js?ver=${version}`,
-          `${baseUrl}/we_mp_child_account_list/css/index.css?ver=${version}`,
-        ],
+    activePath: '/child_account/list',
+    ...getAppUrl('we_mp_child_account_list', 3053),
+  },
+
+  // 粉丝运营
+  {
+    title: '粉丝列表',
+    activePath: '/fans/list',
+    loadScriptMode: 'script',
+    ...getAppUrl('we_mp_fans_list', 3042),
+  },
+  {
+    title: '标签列表',
+    activePath: '/tags/list',
+    loadScriptMode: 'script',
+    ...getAppUrl('we_mp_tags_list', 3041),
+  },
+  {
+    title: '粉丝消息',
+    activePath: '/fans/message',
+    loadScriptMode: 'script',
+    ...getAppUrl('we_mp_fans_message', 3043),
+  },
+  {
+    title: '渠道二维码',
+    activePath: '/qrcode/channel',
+    loadScriptMode: 'script',
+    ...getAppUrl('we_mp_channel_qrcode', 3071),
+  },
+
+  // 消息推送
+  {
+    title: '智能推送',
+    activePath: '/message_push/push',
+    loadScriptMode: 'script',
+    ...getAppUrl('we_mp', 3031),
+  },
+  {
+    title: '群发推送',
+    activePath: '/message_push/mass',
+    loadScriptMode: 'script',
+    ...getAppUrl('we_mp_mass_push', 3032),
+  },
+  {
+    title: '订阅推送',
+    activePath: '/message_push/subscribe',
+    loadScriptMode: 'script',
+    ...getAppUrl('we_mp_subscribe_push', 3033),
+  },
+  {
+    title: '模板推送',
+    activePath: '/message_push/template',
+    loadScriptMode: 'script',
+    ...getAppUrl('we_mp_template_push', 3034),
+  },
+  {
+    title: '对话能力',
+    activePath: '/message_push/dialog',
+    loadScriptMode: 'script',
+    ...getAppUrl('we_mp_shopping_guide', 3035),
+  },
+
+  // 公众号设置
+  {
+    title: '关键词回复',
+    activePath: '/reply/keyword',
+    loadScriptMode: 'script',
+    ...getAppUrl('we_mp_keyword', 3011),
+  },
+  {
+    title: '关注回复',
+    activePath: '/reply/subscribe',
+    loadScriptMode: 'script',
+    ...getAppUrl('we_mp_subscribe', 3012),
+  },
+  {
+    title: '默认回复',
+    activePath: '/reply/default',
+    loadScriptMode: 'script',
+    ...getAppUrl('we_mp_reply_default', 3013),
+  },
+  {
+    title: '配置自定义菜单',
+    activePath: '/menu/setting',
+    loadScriptMode: 'script',
+    ...getAppUrl('we_mp_menu', 3021),
+  },
+
+  // 应用中心
+  {
+    title: '应用市场',
+    activePath: '/application/list',
+    loadScriptMode: 'script',
+    ...getAppUrl('we_mp_app', 3081),
   },
 ];
 
-const appConfig: IAppConfig = {
+runApp({
   app: {
     rootId: 'icestark-container',
   },
@@ -239,13 +152,10 @@ const appConfig: IAppConfig = {
     type: 'browser',
   },
   icestark: {
-    type: 'framework',
     Layout: TopLayout,
-    getApps: async () => apps,
+    getApps: () => apps.map((item) => ({ ...APP_CONFIG_BASE, ...item })),
     appRouter: {
       LoadingComponent: PageLoading,
     },
   },
-};
-
-runApp(appConfig);
+});
