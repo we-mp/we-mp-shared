@@ -23,7 +23,6 @@
       window.location.href = 'https://pig-imgs.inairdrop.top/upgrade.html';
     }
 
-
     function isIEBrowser() {
       return (!!window.ActiveXObject || "ActiveXObject" in window);
     }
@@ -33,7 +32,7 @@
       return ua.match(/chrome\/[\d.]+/gi)[0].replace('chrome/', '');
     }
 
-    function checkChromeMainVersion(version = 55) {
+    function checkChromeMainVersion(version) {
       var chromeVersion = getChromeVersion();
       var mainVersion = Number(chromeVersion.substr(0, 2));
       return mainVersion < version;
@@ -42,7 +41,7 @@
     function upgradeBrowser() {
       var needUpgrade = false;
 
-      needUpgrade = isIEBrowser() || checkChromeMainVersion()
+      needUpgrade = isIEBrowser() || checkChromeMainVersion(55)
 
       if (needUpgrade) {
         goUpgradeHtml();
