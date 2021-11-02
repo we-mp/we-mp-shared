@@ -7,7 +7,7 @@ import useAppReport from '@/hooks/useAppReport';
 import useAppWorker from '@/hooks/useAppWorker';
 import useNoAccessPage from './useNoAccessPage';
 
-export const useCool = () => {
+export default () => {
   // STEP: 主应用路由
   useAppHistory();
 

@@ -7,7 +7,7 @@ import OfficialAccountStore from '@/subtree/shared/src/store/OfficialAccount';
 import BasicLayout from '../BasicLayout';
 
 // hooks
-import { useCool } from '@/hooks/useCool';
+import useApp from '@/hooks/useApp';
 import useInitData from './hooks/useInitData';
 import useIgnoreAuthPath from '@/subtree/shared/src/hooks/useIgnoreAuthPath';
 
@@ -29,7 +29,7 @@ function FrameworkLayout({ pathname, children }: { children: React.ReactNode; pa
   const { hasInit } = useInit();
 
   // STEP: 配置应用监听
-  useCool();
+  useApp();
 
   return (
     <BasicLayout pathname={pathname} hasInit={hasInit}>
