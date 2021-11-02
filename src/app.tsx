@@ -53,6 +53,7 @@ const apps: CompatibleAppConfig[] = [
   {
     title: '成员管理',
     activePath: '/child_account/list',
+    loadScriptMode: 'script',
     ...getAppUrl('we_mp_child_account_list', 3053),
   },
 
