@@ -48,11 +48,12 @@ function BasicLayout({
   );
 }
 
-export default ({ children, pathname, hasInit }: { children: React.ReactNode; pathname: string; hasInit: boolean }) => {
+export default ({ children, pathname }: { children: React.ReactNode; pathname: string }) => {
   const { init, navList, initList } = useNavFilter();
   const [isInIgnoreAuthPath] = useIgnoreAuthPath();
   const { checkPass, checkAccessPage } = useCheckAccessPage();
   const userState = UserStore.useState();
+  const officialAccountState = OfficialAccountStore.useState();
 
   useEffect(() => {
     if (!userState.userInfo.id) return;
@@ -68,17 +69,15 @@ export default ({ children, pathname, hasInit }: { children: React.ReactNode; pa
     checkAccessPage(window.location.pathname, navList);
   }, [checkAccessPage, init, navList]);
 
-  const [dialogVisible, setDialogVisible] = useState(false);
-  const officialAccountState = OfficialAccountStore.useState();
-
   // 引导接入公众号
+  const [dialogVisible, setDialogVisible] = useState(false);
+
   useEffect(() => {
     if (!history) return;
 
     const currentPathname = pathname !== '' ? pathname : history.location.pathname;
 
     if (
-      !hasInit ||
       !userState.userInfo.id ||
       officialAccountState.list.length ||
       currentPathname.indexOf('/official_account/list') === 0
@@ -101,7 +100,7 @@ export default ({ children, pathname, hasInit }: { children: React.ReactNode; pa
       closeMode: [],
     });
     setDialogVisible(true);
-  }, [dialogVisible, hasInit, officialAccountState.list, pathname, userState.userInfo.id]);
+  }, [dialogVisible, officialAccountState.list, pathname, userState.userInfo.id]);
 
   return (init && checkPass) || isInIgnoreAuthPath ? (
     <BasicLayout navList={navList} pathname={pathname}>

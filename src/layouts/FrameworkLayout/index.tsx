@@ -9,32 +9,24 @@ import BasicLayout from '../BasicLayout';
 // hooks
 import useApp from '@/hooks/useApp';
 import useInitData from './hooks/useInitData';
-import useIgnoreAuthPath from '@/subtree/shared/src/hooks/useIgnoreAuthPath';
-
-const useInit = () => {
-  const [isInIgnoreAuthPath] = useIgnoreAuthPath();
-  const { hasInit, initData } = useInitData();
-
-  useEffect(() => {
-    initData({ isInIgnoreAuthPath });
-  }, [initData, isInIgnoreAuthPath]);
-
-  return {
-    hasInit,
-  };
-};
+import { Loading, Overlay } from '@cool/cool-ui';
 
 function FrameworkLayout({ pathname, children }: { children: React.ReactNode; pathname: string }) {
-  // STEP: 加载数据
-  const { hasInit } = useInit();
-
   // STEP: 配置应用监听
   useApp();
 
-  return (
-    <BasicLayout pathname={pathname} hasInit={hasInit}>
-      {children}
-    </BasicLayout>
+  // STEP: 加载数据
+  const { initData, hasInit } = useInitData();
+  useEffect(() => {
+    initData();
+  }, [initData]);
+
+  return hasInit ? (
+    <BasicLayout pathname={pathname}>{children}</BasicLayout>
+  ) : (
+    <Overlay align="cc cc" visible>
+      <Loading />
+    </Overlay>
   );
 }
 
