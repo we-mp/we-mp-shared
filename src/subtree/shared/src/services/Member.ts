@@ -89,43 +89,11 @@ export default class {
 
     // CONDI: 当前用户的roleName是超级管理员
     const userInfo = await request.get<IResponse<IGetUserInfoData>>('/api/user/info');
-    if (userInfo.data.data.roleInfo.name === '超级管理员' && userInfo.data.data.roleInfo.id === roleId) {
-      res.data.data.list.push({
-        key: 'setting',
-        name: '账号管理',
-        open: true,
-        child: [
-          {
-            key: 'setting/account',
-            name: '账号设置',
-            open: true,
-            child: [
-              {
-                key: 'setting/account/edit',
-                name: '账号编辑',
-                open: true,
-              },
-            ],
-          },
-        ],
-      });
-    }
-    if (userInfo.data.data.userInfo.isAdmin) {
-      const findIdx = res.data.data.list.findIndex((item) => item.name === '消息推送');
-      if (findIdx >= 0) {
-        res.data.data.list[findIdx] = {
-          ...res.data.data.list[findIdx],
-          child: res.data.data.list[findIdx].child?.concat({
-            // TODO: 行为不合理，如果原先没有child就会出现没有追加的情况
-            child: [],
-            key: 'messagePush/dialogPush',
-            name: '对话能力',
-            open: true,
-          }),
-        };
-      }
+    const currentAccountId = userInfo.data.data.accountInfo.id;
+    const experienceAccountList = [1, 6, 22, 23, 145, 195];
 
-      // STEP: 新增订单入口入口
+    if (experienceAccountList.indexOf(currentAccountId) >= 0) {
+      // STEP: 新增订单入口
       const findTargetIdx = res.data.data.list.findIndex((item) => item.name === '数据中心');
       if (findTargetIdx >= 0) {
         res.data.data.list[findTargetIdx] = {
@@ -166,6 +134,42 @@ export default class {
               },
             ],
           ],
+        };
+      }
+    }
+    if (userInfo.data.data.roleInfo.name === '超级管理员' && userInfo.data.data.roleInfo.id === roleId) {
+      res.data.data.list.push({
+        key: 'setting',
+        name: '账号管理',
+        open: true,
+        child: [
+          {
+            key: 'setting/account',
+            name: '账号设置',
+            open: true,
+            child: [
+              {
+                key: 'setting/account/edit',
+                name: '账号编辑',
+                open: true,
+              },
+            ],
+          },
+        ],
+      });
+    }
+    if (userInfo.data.data.userInfo.isAdmin) {
+      const findIdx = res.data.data.list.findIndex((item) => item.name === '消息推送');
+      if (findIdx >= 0) {
+        res.data.data.list[findIdx] = {
+          ...res.data.data.list[findIdx],
+          child: res.data.data.list[findIdx].child?.concat({
+            // TODO: 行为不合理，如果原先没有child就会出现没有追加的情况
+            child: [],
+            key: 'messagePush/dialogPush',
+            name: '对话能力',
+            open: true,
+          }),
         };
       }
 
