@@ -8,8 +8,8 @@ import {
 } from '@/subtree/shared/src/models/Member';
 import { IGetUserInfoData } from '../models/User';
 
-const isDev = process.env.NODE_ENV === 'development';
-const isBuildDev = process.env.CDN_ENV === 'development'; // TODO: 判断条件并不安全，需尽量避免该行为
+// const isDev = process.env.NODE_ENV === 'development';
+// const isBuildDev = process.env.CDN_ENV === 'development'; // TODO: 判断条件并不安全，需尽量避免该行为
 
 export default class {
   async getQrCode() {
@@ -144,32 +144,34 @@ export default class {
         };
       }
 
-      if (isDev || isBuildDev) {
-        // STEP: 新增账号授权类入口
-        const findSettingIdx = res.data.data.list.findIndex((item) => item.name === '系统管理');
-        if (findSettingIdx >= 0) {
-          res.data.data.list[findSettingIdx] = {
-            ...res.data.data.list[findSettingIdx],
-            child: [
-              ...(res.data.data.list[findSettingIdx].child || []),
-              ...[
-                {
-                  child: [],
-                  key: 'union/manage/account',
-                  name: '推广管理',
-                  open: true,
-                },
-                {
-                  child: [],
-                  key: 'union/manage/ad',
-                  name: '推广管理-推广位',
-                  open: true,
-                },
-              ],
+      // STEP: 新增账号授权类入口
+      const findSettingIdx = res.data.data.list.findIndex((item) => item.name === '系统管理');
+      if (findSettingIdx >= 0) {
+        res.data.data.list[findSettingIdx] = {
+          ...res.data.data.list[findSettingIdx],
+          child: [
+            ...(res.data.data.list[findSettingIdx].child || []),
+            ...[
+              {
+                child: [],
+                key: 'union/manage/account',
+                name: '推广管理',
+                open: true,
+              },
+              {
+                child: [],
+                key: 'union/manage/ad',
+                name: '推广管理-推广位',
+                open: true,
+              },
             ],
-          };
-        }
+          ],
+        };
       }
+
+      // if (isDev || isBuildDev) {
+
+      // }
     }
 
     return res.data;
