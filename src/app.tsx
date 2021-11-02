@@ -1,10 +1,12 @@
 /* eslint-disable @typescript-eslint/indent */
+import React from 'react';
 import { runApp } from 'ice';
 import type { CompatibleAppConfig } from '@ice/stark/lib/AppRoute';
 
 // Comps
-import TopLayout from './layouts/TopLayout';
 import PageLoading from '@/components/PageLoading';
+import FrameworkLayout from './layouts/FrameworkLayout';
+import UiConfigProvider from './subtree/shared/src/layouts/UiConfigProvider';
 
 const IS_DEV = process.env.NODE_ENV === 'development';
 const APP_VERSION = process.env.ASSER_VERSION || '20210823001';
@@ -150,12 +152,15 @@ const apps: CompatibleAppConfig[] = [
 runApp({
   app: {
     rootId: 'icestark-container',
+    addProvider: ({ children }) => {
+      return <UiConfigProvider>{children}</UiConfigProvider>;
+    },
   },
   router: {
     type: 'browser',
   },
   icestark: {
-    Layout: TopLayout,
+    Layout: FrameworkLayout,
     getApps: () => apps.map((item) => ({ ...APP_CONFIG_BASE, ...item })),
     appRouter: {
       LoadingComponent: PageLoading,

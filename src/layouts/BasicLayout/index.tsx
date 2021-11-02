@@ -1,4 +1,5 @@
 import React, { PropsWithChildren, useEffect, useMemo, useState } from 'react';
+import { history } from 'ice';
 
 // Libs
 import useAppHistory from './hooks/useAppHistory';
@@ -15,12 +16,23 @@ import UserStore from '@/subtree/shared/src/store/User';
 import useCheckAccessPage from './hooks/useCheckAccessPage';
 import useIgnoreAuthPath from '@/subtree/shared/src/hooks/useIgnoreAuthPath';
 import useAppReport from './hooks/useAppReport';
+import OfficialAccountStore from '@/subtree/shared/src/store/OfficialAccount';
+import { Dialog } from '@cool/cool-ui';
+import { appHistory } from '@ice/stark-app';
 
 const DefaultLayout = ({ children }: PropsWithChildren<any>) => {
   return <>{children}</>;
 };
 
-export default function BasicLayout({ children, pathname }: { children: React.ReactNode; pathname: string }) {
+export default function BasicLayout({
+  children,
+  pathname,
+  hasInit,
+}: {
+  children: React.ReactNode;
+  pathname: string;
+  hasInit: boolean;
+}) {
   const [activeIdx, setActiveIdx] = useState(-1);
   const { init, navList, initList } = useNavFilter();
   const [isInIgnoreAuthPath] = useIgnoreAuthPath();
@@ -53,6 +65,41 @@ export default function BasicLayout({ children, pathname }: { children: React.Re
     if (!init) return;
     checkAccessPage(window.location.pathname, navList);
   }, [checkAccessPage, init, navList]);
+
+  const [dialogVisible, setDialogVisible] = useState(false);
+  const officialAccountState = OfficialAccountStore.useState();
+
+  // 引导接入公众号
+  useEffect(() => {
+    if (!history) return;
+
+    const currentPathname = pathname !== '' ? pathname : history.location.pathname;
+
+    if (
+      !hasInit ||
+      !userState.userInfo.id ||
+      officialAccountState.list.length ||
+      currentPathname.indexOf('/official_account/list') === 0
+    ) {
+      return;
+    }
+
+    if (dialogVisible) return;
+
+    Dialog.alert({
+      title: '无已接入公众号',
+      content: '赶紧去接入吧~',
+      okProps: {
+        children: '去接入',
+      },
+      onOk: () => {
+        appHistory.replace('/official_account/list');
+        setDialogVisible(false);
+      },
+      closeMode: [],
+    });
+    setDialogVisible(true);
+  }, [dialogVisible, hasInit, officialAccountState.list, pathname, userState.userInfo.id]);
 
   return (init && checkPass) || isInIgnoreAuthPath ? (
     <div className={style.BasicLayout}>
