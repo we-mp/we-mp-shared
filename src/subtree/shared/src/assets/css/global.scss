@@ -78,7 +78,6 @@ body {
   --btn-size-s-corner: var(--element-corner);
   --btn-size-s-height: var(--element-small-height);
 
-
   --btn-pure-secondary-color: var(--color-sub-title);
   --btn-pure-secondary-bg: var(--color-fill1-2);
   --btn-pure-secondary-border-color: var(--color-fill1-2);
@@ -233,6 +232,9 @@ body {
 
   // Motion
   --color-calculate-mask-background: rgba(0, 0, 0, 0.6);
+
+  // Dialog
+  --dialog-border-width: 0;
 }
 
 .icestark-child-app {

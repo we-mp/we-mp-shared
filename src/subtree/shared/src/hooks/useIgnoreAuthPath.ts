@@ -1,7 +1,8 @@
-import { history } from 'ice';
 import { useEffect, useState } from 'react';
-import { IGNORE_AUTH_PATHS } from '@/routes';
 import { pathToRegexp } from 'path-to-regexp';
+
+import { history } from 'ice';
+import { IGNORE_AUTH_PATHS } from '@/routes';
 
 function getIsInIgnoreAuthPath() {
   const { pathname } = history.location;
@@ -23,11 +24,9 @@ export default () => {
     const onHistoryChange = () => {
       setIsInIgnoreAuthPath(getIsInIgnoreAuthPath());
     };
-
-    const unListen = history.listen(onHistoryChange);
-
     onHistoryChange();
 
+    const unListen = history.listen(onHistoryChange);
     return () => {
       unListen();
     };
