@@ -63,7 +63,8 @@ const FormDialog = ({
   );
 };
 
-const FormDialogRef = forwardRef<{ close: () => void }, PropsWithChildren<FormDialogProps>>((props) => {
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+const FormDialogRef = forwardRef<{ close: () => void }, PropsWithChildren<FormDialogProps>>((props, ref) => {
   return <FormDialog {...props} />;
 });
 
