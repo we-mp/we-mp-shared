@@ -80,7 +80,12 @@ export interface IReport extends IReportBase {
 }
 
 // eslint-disable-next-line @typescript-eslint/no-empty-interface
-export interface IReportTotalInfo extends IReportBase {}
+export interface IReportTotalInfo extends IReportBase {
+  /** 产值 */
+  outputValueRatio: number;
+  /** 产值 - 较昨日同时刻 */
+  cpToPrevDyOutputValueRatio: number;
+}
 
 export const getDefaultUnionReport = () => {
   const result: IReport = {
@@ -130,7 +135,7 @@ export const ReportDataProperties: Array<{
     desc: '所有订单的下单金额总和，包含已失效订单',
   },
   {
-    label: '付款销售额',
+    label: '预估销售额',
     value: ReportDataProperty.PAYMENT_TURNOVER,
     desc: '已付款的订单下单金额总和，包含待结算和已结算订单',
   },
@@ -140,7 +145,7 @@ export const ReportDataProperties: Array<{
     desc: '所有订单的佣金总和，包含已失效订单',
   },
   {
-    label: '付款佣金',
+    label: '预估佣金',
     value: ReportDataProperty.PAYMENT_COMMISSION,
     desc: '已付款的订单佣金总和，包含待结算和已结算订单',
   },
@@ -150,7 +155,7 @@ export const ReportDataProperties: Array<{
     desc: '所有状态订单的数量，包含已失效订单',
   },
   {
-    label: '付款订单量',
+    label: '预估订单量',
     value: ReportDataProperty.PAYMENT_ORDER_NUM,
     desc: '已付款的订单数量，包含待结算和已结算订单',
   },
