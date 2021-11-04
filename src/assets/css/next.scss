@@ -157,6 +157,9 @@
 
 .next-dialog-footer {
   border-top: 1px solid #edeff2;
+  .next-btn {
+    min-width: 80px;
+  }
 }
 
 .next-dialog-btn + .next-dialog-btn {
