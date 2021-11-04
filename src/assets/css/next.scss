@@ -157,9 +157,6 @@
 
 .next-dialog-footer {
   border-top: 1px solid #edeff2;
-  .next-btn {
-    min-width: 100px;
-  }
 }
 
 .next-dialog-btn + .next-dialog-btn {
@@ -187,13 +184,15 @@
 }
 
 // Menu
-
-// .next-menu-item {
-//   .next-menu-item-text {
-//     // fix 对齐行高
-//     display: inline-block;
-//   }
-// }
+// SubNav - 隐藏arrow
+.next-nav-sub-nav-item,
+.next-nav-popup-item {
+  &.no-arrow {
+    .next-menu-hoz-icon-arrow {
+      display: none;
+    }
+  }
+}
 
 // select的勾选按钮位置
 .next-menu.next-ver {
@@ -218,16 +217,6 @@
     }
   }
 }
-
-// .next-menu-item.next-disabled,
-// .next-menu-item.next-disabled .next-menu-item-text > a {
-//   color: #c8d1da;
-// }
-
-// .next-menu .next-menu-icon-arrow.next-icon {
-//   top: 50%;
-//   transform: translate3d(0, -50%, 0) scale(0.5);
-// }
 
 // Overlay
 .next-overlay-inner.next-select-single-menu {
