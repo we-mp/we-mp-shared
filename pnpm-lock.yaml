@@ -1,23 +1,23 @@
 lockfileVersion: 5.3
 
 specifiers:
-  '@alifd/next': ^1.24.12
+  '@alifd/next': 1.24.14
   '@cool/cool-ui': git+https://e.coding.net/frontend-git/cool-ui/Cool-UI.git
   '@ice/stark': ^2.6.2
   '@ice/stark-app': ^1.4.2
   '@ice/stark-data': ^0.1.3
   '@iceworks/spec': ^1.4.2
-  '@sentry/browser': ^6.13.3
-  '@types/react': ^17.0.33
-  '@types/react-dom': ^17.0.10
+  '@sentry/browser': 6.14.0
+  '@types/react': 17.0.34
+  '@types/react-dom': 17.0.11
   axios: ^0.24.0
-  build-plugin-icestark: ^2.4.0
+  build-plugin-icestark: 2.4.1
   cool-common-css: git+https://e.coding.net/frontend-git/frontend/common-css.git
   cool-hooks: git+https://e.coding.net/frontend-git/frontend/hooks.git
   cross-env: ^7.0.3
   eslint: ~7.32.0
-  history: ^5.0.1
-  ice.js: ^2.1.1
+  history: 5.1.0
+  ice.js: 2.1.2
   path-to-regexp: ^6.2.0
   postcss-plugin-rpx2vw: ^0.0.2
   query-string: ^7.0.1
@@ -27,15 +27,15 @@ specifiers:
   stylelint: ^14.0.1
 
 dependencies:
-  '@alifd/next': 1.24.12_react-dom@17.0.2+react@17.0.2
-  '@cool/cool-ui': e.coding.net/frontend-git/cool-ui/Cool-UI/b7525fb929d9963a5b557a6ccf93c61c91017479_@alifd+next@1.24.12+react@17.0.2
+  '@alifd/next': 1.24.14_react-dom@17.0.2+react@17.0.2
+  '@cool/cool-ui': e.coding.net/frontend-git/cool-ui/Cool-UI/b7525fb929d9963a5b557a6ccf93c61c91017479_@alifd+next@1.24.14+react@17.0.2
   '@ice/stark-app': 1.4.2
   '@ice/stark-data': 0.1.3
-  '@sentry/browser': 6.13.3
+  '@sentry/browser': 6.14.0
   axios: 0.24.0
   cool-common-css: e.coding.net/frontend-git/frontend/common-css/5038cc15ae400f7754918619b10fa2cc7c5f6f7c
   cool-hooks: e.coding.net/frontend-git/frontend/hooks/3266ea096c4c22704fbe1fabf6629ed735bc914b_react-dom@17.0.2+react@17.0.2
-  history: 5.0.1
+  history: 5.1.0
   path-to-regexp: 6.2.0
   query-string: 7.0.1
   react: 17.0.2
@@ -45,12 +45,12 @@ dependencies:
 devDependencies:
   '@ice/stark': 2.6.2_react@17.0.2
   '@iceworks/spec': 1.4.2_eslint@7.32.0+stylelint@14.0.1
-  '@types/react': 17.0.33
-  '@types/react-dom': 17.0.10
-  build-plugin-icestark: 2.4.0_react@17.0.2
+  '@types/react': 17.0.34
+  '@types/react-dom': 17.0.11
+  build-plugin-icestark: 2.4.1_react@17.0.2
   cross-env: 7.0.3
   eslint: 7.32.0
-  ice.js: 2.1.1_d04549eebe4b40629347027d13ddf925
+  ice.js: 2.1.2_d04549eebe4b40629347027d13ddf925
   postcss-plugin-rpx2vw: 0.0.2
   stylelint: 14.0.1
 
@@ -72,8 +72,8 @@ packages:
       prop-types: 15.7.2
     dev: false
 
-  /@alifd/next/1.24.12_react-dom@17.0.2+react@17.0.2:
-    resolution: {integrity: sha1-JcKoj9Hdd+No1SwnXNuEQu8p0XM=, tarball: '@alifd/next/download/@alifd/next-1.24.12.tgz'}
+  /@alifd/next/1.24.14_react-dom@17.0.2+react@17.0.2:
+    resolution: {integrity: sha1-2Eu4tu6mX7YmY/qVVO6Ag6UaVz8=, tarball: '@alifd/next/download/@alifd/next-1.24.14.tgz'}
     peerDependencies:
       '@alifd/meet-react': ^2.0.0
       moment: ^2.22.1
@@ -1299,7 +1299,7 @@ packages:
     dev: true
 
   /@babel/traverse/7.15.4:
-    resolution: {integrity: sha1-/4UQNnoUS/v/VS2eGOKPPiiJwi0=, tarball: '@babel/traverse/download/@babel/traverse-7.15.4.tgz?cache=0&sync_timestamp=1632825559435&other_urls=https%3A%2F%2Fregistry.npmmirror.com%2F%40babel%2Ftraverse%2Fdownload%2F%40babel%2Ftraverse-7.15.4.tgz'}
+    resolution: {integrity: sha1-/4UQNnoUS/v/VS2eGOKPPiiJwi0=, tarball: '@babel/traverse/download/@babel/traverse-7.15.4.tgz'}
     engines: {node: '>=6.9.0'}
     dependencies:
       '@babel/code-frame': 7.15.8
@@ -1751,9 +1751,6 @@ packages:
       '@babel/core': ^7.0.0
       '@types/babel__core': ^7.1.9
       rollup: ^1.20.0||^2.0.0
-    peerDependenciesMeta:
-      '@types/babel__core':
-        optional: true
     dependencies:
       '@babel/core': 7.15.8
       '@babel/helper-module-imports': 7.15.4
@@ -1806,55 +1803,55 @@ packages:
       picomatch: 2.3.0
     dev: true
 
-  /@sentry/browser/6.13.3:
-    resolution: {integrity: sha1-1FEXkbHkhK1IeF66O84pH98RXB4=, tarball: '@sentry/browser/download/@sentry/browser-6.13.3.tgz'}
+  /@sentry/browser/6.14.0:
+    resolution: {integrity: sha1-TibaOxCUpojuEUOBcKPdl0cjxd0=, tarball: '@sentry/browser/download/@sentry/browser-6.14.0.tgz'}
     engines: {node: '>=6'}
     dependencies:
-      '@sentry/core': 6.13.3
-      '@sentry/types': 6.13.3
-      '@sentry/utils': 6.13.3
+      '@sentry/core': 6.14.0
+      '@sentry/types': 6.14.0
+      '@sentry/utils': 6.14.0
       tslib: 1.14.1
     dev: false
 
-  /@sentry/core/6.13.3:
-    resolution: {integrity: sha1-XLu5lRKOeT6+vL8dO3UU4OXosiE=, tarball: '@sentry/core/download/@sentry/core-6.13.3.tgz'}
+  /@sentry/core/6.14.0:
+    resolution: {integrity: sha1-XQrbfp9ffFg/o5KTgf6KlObLGYE=, tarball: '@sentry/core/download/@sentry/core-6.14.0.tgz'}
     engines: {node: '>=6'}
     dependencies:
-      '@sentry/hub': 6.13.3
-      '@sentry/minimal': 6.13.3
-      '@sentry/types': 6.13.3
-      '@sentry/utils': 6.13.3
+      '@sentry/hub': 6.14.0
+      '@sentry/minimal': 6.14.0
+      '@sentry/types': 6.14.0
+      '@sentry/utils': 6.14.0
       tslib: 1.14.1
     dev: false
 
-  /@sentry/hub/6.13.3:
-    resolution: {integrity: sha1-zAliOmm1NDMV/bYcf90L50tyKZ8=, tarball: '@sentry/hub/download/@sentry/hub-6.13.3.tgz'}
+  /@sentry/hub/6.14.0:
+    resolution: {integrity: sha1-7kZMHpXxJO92Qa2F8IL7sXR+4SQ=, tarball: '@sentry/hub/download/@sentry/hub-6.14.0.tgz'}
     engines: {node: '>=6'}
     dependencies:
-      '@sentry/types': 6.13.3
-      '@sentry/utils': 6.13.3
+      '@sentry/types': 6.14.0
+      '@sentry/utils': 6.14.0
       tslib: 1.14.1
     dev: false
 
-  /@sentry/minimal/6.13.3:
-    resolution: {integrity: sha1-pnWnm8yDAULk+V5hmKLv3izTkB4=, tarball: '@sentry/minimal/download/@sentry/minimal-6.13.3.tgz'}
+  /@sentry/minimal/6.14.0:
+    resolution: {integrity: sha1-vAxqkCdtqDimhnpQl1YGRPchksw=, tarball: '@sentry/minimal/download/@sentry/minimal-6.14.0.tgz'}
     engines: {node: '>=6'}
     dependencies:
-      '@sentry/hub': 6.13.3
-      '@sentry/types': 6.13.3
+      '@sentry/hub': 6.14.0
+      '@sentry/types': 6.14.0
       tslib: 1.14.1
     dev: false
 
-  /@sentry/types/6.13.3:
-    resolution: {integrity: sha1-Y61bZzWw39kLOiVqn453uT8PZrI=, tarball: '@sentry/types/download/@sentry/types-6.13.3.tgz'}
+  /@sentry/types/6.14.0:
+    resolution: {integrity: sha1-LPY9DWFhCdOpuZ/SfFHjvhMZ+pY=, tarball: '@sentry/types/download/@sentry/types-6.14.0.tgz'}
     engines: {node: '>=6'}
     dev: false
 
-  /@sentry/utils/6.13.3:
-    resolution: {integrity: sha1-GIdU1Ar+aTw/yuQQ+TIlMViKmSY=, tarball: '@sentry/utils/download/@sentry/utils-6.13.3.tgz'}
+  /@sentry/utils/6.14.0:
+    resolution: {integrity: sha1-lVx7PqDw9l1o6AquVKuF0JUgQmI=, tarball: '@sentry/utils/download/@sentry/utils-6.14.0.tgz'}
     engines: {node: '>=6'}
     dependencies:
-      '@sentry/types': 6.13.3
+      '@sentry/types': 6.14.0
       tslib: 1.14.1
     dev: false
 
@@ -1891,7 +1888,7 @@ packages:
   /@types/hoist-non-react-statics/3.3.1:
     resolution: {integrity: sha1-ESSq/lEYy1kZd66xzqrtEHDrA58=, tarball: '@types/hoist-non-react-statics/download/@types/hoist-non-react-statics-3.3.1.tgz'}
     dependencies:
-      '@types/react': 17.0.33
+      '@types/react': 17.0.34
       hoist-non-react-statics: 3.3.2
     dev: true
 
@@ -1918,7 +1915,7 @@ packages:
     dev: true
 
   /@types/node/16.11.6:
-    resolution: {integrity: sha1-a+96KgrWhM9ukPz+Mc7KvZzgo64=, tarball: '@types/node/download/@types/node-16.11.6.tgz?cache=0&sync_timestamp=1635216109955&other_urls=https%3A%2F%2Fregistry.npmmirror.com%2F%40types%2Fnode%2Fdownload%2F%40types%2Fnode-16.11.6.tgz'}
+    resolution: {integrity: sha1-a+96KgrWhM9ukPz+Mc7KvZzgo64=, tarball: '@types/node/download/@types/node-16.11.6.tgz'}
     dev: true
 
   /@types/normalize-package-data/2.4.1:
@@ -1933,17 +1930,17 @@ packages:
     resolution: {integrity: sha1-/PcgXCXf95Xuea8eMNosl5CAjxE=, tarball: '@types/prop-types/download/@types/prop-types-15.7.4.tgz'}
     dev: true
 
-  /@types/react-dom/17.0.10:
-    resolution: {integrity: sha1-1pcuwBjSPPIrmVl/Eok0PZnqnZ0=, tarball: '@types/react-dom/download/@types/react-dom-17.0.10.tgz'}
+  /@types/react-dom/17.0.11:
+    resolution: {integrity: sha1-4ercPF6GvbX3aE4AJ0riKOe8xGY=, tarball: '@types/react-dom/download/@types/react-dom-17.0.11.tgz'}
     dependencies:
-      '@types/react': 17.0.33
+      '@types/react': 17.0.34
     dev: true
 
   /@types/react-redux/7.1.20:
     resolution: {integrity: sha1-QvDmGrq7Yh4SxmyW3alMWEI7198=, tarball: '@types/react-redux/download/@types/react-redux-7.1.20.tgz'}
     dependencies:
       '@types/hoist-non-react-statics': 3.3.1
-      '@types/react': 17.0.33
+      '@types/react': 17.0.34
       hoist-non-react-statics: 3.3.2
       redux: 4.1.2
     dev: true
@@ -1952,7 +1949,7 @@ packages:
     resolution: {integrity: sha1-69jhRc8FbbXGbrHaxjxy9S6FQu4=, tarball: '@types/react-router-dom/download/@types/react-router-dom-5.3.2.tgz'}
     dependencies:
       '@types/history': 4.7.9
-      '@types/react': 17.0.33
+      '@types/react': 17.0.34
       '@types/react-router': 5.1.17
     dev: true
 
@@ -1960,11 +1957,11 @@ packages:
     resolution: {integrity: sha1-CHCRAGITsRBC85Vw5c1BSGNpOWg=, tarball: '@types/react-router/download/@types/react-router-5.1.17.tgz'}
     dependencies:
       '@types/history': 4.7.9
-      '@types/react': 17.0.33
+      '@types/react': 17.0.34
     dev: true
 
-  /@types/react/17.0.33:
-    resolution: {integrity: sha1-4Brj3nYT2sEJRWmIC7N5JzIgOtU=, tarball: '@types/react/download/@types/react-17.0.33.tgz'}
+  /@types/react/17.0.34:
+    resolution: {integrity: sha1-eXtm01m2kuPxmZG2sH5LDHBsAQI=, tarball: '@types/react/download/@types/react-17.0.34.tgz'}
     dependencies:
       '@types/prop-types': 15.7.4
       '@types/scheduler': 0.16.2
@@ -2600,7 +2597,7 @@ packages:
     dev: true
 
   /bluebird/3.7.2:
-    resolution: {integrity: sha1-nyKcFb4nJFT/qXOs4NvueaGww28=, tarball: bluebird/download/bluebird-3.7.2.tgz?cache=0&sync_timestamp=1634135117892&other_urls=https%3A%2F%2Fregistry.npmmirror.com%2Fbluebird%2Fdownload%2Fbluebird-3.7.2.tgz}
+    resolution: {integrity: sha1-nyKcFb4nJFT/qXOs4NvueaGww28=, tarball: bluebird/download/bluebird-3.7.2.tgz}
     dev: true
 
   /body-parser/1.19.0:
@@ -2821,8 +2818,8 @@ packages:
       - supports-color
     dev: true
 
-  /build-plugin-icestark/2.4.0_react@17.0.2:
-    resolution: {integrity: sha1-oJXBqlsfxW8++v/EcD25qeDsdHk=, tarball: build-plugin-icestark/download/build-plugin-icestark-2.4.0.tgz}
+  /build-plugin-icestark/2.4.1_react@17.0.2:
+    resolution: {integrity: sha1-vKhS+JCpTOQdmmDISn4Z5/fRE9A=, tarball: build-plugin-icestark/download/build-plugin-icestark-2.4.1.tgz}
     dependencies:
       '@babel/core': 7.15.8
       '@babel/types': 7.15.6
@@ -2851,8 +2848,8 @@ packages:
       - webpack
     dev: true
 
-  /build-plugin-react-app/2.0.2_eslint@7.32.0+react@17.0.2:
-    resolution: {integrity: sha1-7zmAP9SHrHMwU7tXPRlzihwV3uw=, tarball: build-plugin-react-app/download/build-plugin-react-app-2.0.2.tgz}
+  /build-plugin-react-app/2.0.3_eslint@7.32.0+react@17.0.2:
+    resolution: {integrity: sha1-Gs/+WRtsDchm69/GyXPq2RVXmh0=, tarball: build-plugin-react-app/download/build-plugin-react-app-2.0.3.tgz}
     dependencies:
       '@builder/app-helpers': 2.4.1
       '@builder/jest-config': 1.0.1
@@ -2863,7 +2860,7 @@ packages:
       debug: 4.3.2
       deepmerge: 4.2.2
       es-module-lexer: 0.4.1
-      esbuild: 0.12.29
+      esbuild: 0.13.12
       events: 3.3.0
       fast-glob: 3.2.7
       find-up: 5.0.0
@@ -2872,6 +2869,7 @@ packages:
       path-browserify: 1.0.1
       path-exists: 4.0.0
       process: 0.11.10
+      query-loader-webpack-plugin: 1.0.0
       react-app-renderer: 3.0.1_react@17.0.2
       react-dev-utils: 11.0.4
       react-refresh: 0.10.0
@@ -2883,6 +2881,7 @@ packages:
       - '@babel/core'
       - bufferutil
       - eslint
+      - file-loader
       - react
       - supports-color
       - utf-8-validate
@@ -2979,7 +2978,7 @@ packages:
     dev: true
 
   /camelcase/5.3.1:
-    resolution: {integrity: sha1-48mzFWnhBoEd8kL3FXJaH0xJQyA=, tarball: camelcase/download/camelcase-5.3.1.tgz?cache=0&sync_timestamp=1632825560555&other_urls=https%3A%2F%2Fregistry.npmmirror.com%2Fcamelcase%2Fdownload%2Fcamelcase-5.3.1.tgz}
+    resolution: {integrity: sha1-48mzFWnhBoEd8kL3FXJaH0xJQyA=, tarball: camelcase/download/camelcase-5.3.1.tgz}
     engines: {node: '>=6'}
     dev: true
 
@@ -2992,7 +2991,7 @@ packages:
     dev: true
 
   /chalk/2.4.2:
-    resolution: {integrity: sha1-zUJUFnelQzPPVBpJEIwUMrRMlCQ=, tarball: chalk/download/chalk-2.4.2.tgz?cache=0&sync_timestamp=1632883284634&other_urls=https%3A%2F%2Fregistry.npmmirror.com%2Fchalk%2Fdownload%2Fchalk-2.4.2.tgz}
+    resolution: {integrity: sha1-zUJUFnelQzPPVBpJEIwUMrRMlCQ=, tarball: chalk/download/chalk-2.4.2.tgz}
     engines: {node: '>=4'}
     dependencies:
       ansi-styles: 3.2.1
@@ -3081,14 +3080,14 @@ packages:
     dev: true
 
   /cli-cursor/2.1.0:
-    resolution: {integrity: sha1-s12sN2R5+sw+lHR9QdDQ9SOP/LU=, tarball: cli-cursor/download/cli-cursor-2.1.0.tgz?cache=0&sync_timestamp=1632920766030&other_urls=https%3A%2F%2Fregistry.npmmirror.com%2Fcli-cursor%2Fdownload%2Fcli-cursor-2.1.0.tgz}
+    resolution: {integrity: sha1-s12sN2R5+sw+lHR9QdDQ9SOP/LU=, tarball: cli-cursor/download/cli-cursor-2.1.0.tgz}
     engines: {node: '>=4'}
     dependencies:
       restore-cursor: 2.0.0
     dev: true
 
   /cli-cursor/3.1.0:
-    resolution: {integrity: sha1-JkMFp65JDR0Dvwybp8kl0XU68wc=, tarball: cli-cursor/download/cli-cursor-3.1.0.tgz?cache=0&sync_timestamp=1632920766030&other_urls=https%3A%2F%2Fregistry.npmmirror.com%2Fcli-cursor%2Fdownload%2Fcli-cursor-3.1.0.tgz}
+    resolution: {integrity: sha1-JkMFp65JDR0Dvwybp8kl0XU68wc=, tarball: cli-cursor/download/cli-cursor-3.1.0.tgz}
     engines: {node: '>=8'}
     dependencies:
       restore-cursor: 3.1.0
@@ -3276,7 +3275,7 @@ packages:
     dev: true
 
   /convert-source-map/1.8.0:
-    resolution: {integrity: sha1-8zc8MtIbTXgN2ABFFGhPt5HKQ2k=, tarball: convert-source-map/download/convert-source-map-1.8.0.tgz?cache=0&sync_timestamp=1634135144392&other_urls=https%3A%2F%2Fregistry.npmmirror.com%2Fconvert-source-map%2Fdownload%2Fconvert-source-map-1.8.0.tgz}
+    resolution: {integrity: sha1-8zc8MtIbTXgN2ABFFGhPt5HKQ2k=, tarball: convert-source-map/download/convert-source-map-1.8.0.tgz}
     dependencies:
       safe-buffer: 5.1.2
     dev: true
@@ -3406,7 +3405,7 @@ packages:
     dev: true
 
   /cross-spawn/6.0.5:
-    resolution: {integrity: sha1-Sl7Hxk364iw6FBJNus3uhG2Ay8Q=, tarball: cross-spawn/download/cross-spawn-6.0.5.tgz?cache=0&sync_timestamp=1632883303690&other_urls=https%3A%2F%2Fregistry.npmmirror.com%2Fcross-spawn%2Fdownload%2Fcross-spawn-6.0.5.tgz}
+    resolution: {integrity: sha1-Sl7Hxk364iw6FBJNus3uhG2Ay8Q=, tarball: cross-spawn/download/cross-spawn-6.0.5.tgz}
     engines: {node: '>=4.8'}
     dependencies:
       nice-try: 1.0.5
@@ -3537,7 +3536,7 @@ packages:
     dev: true
 
   /deepmerge/4.2.2:
-    resolution: {integrity: sha1-RNLqNnm49NT/ujPwPYZfwee/SVU=, tarball: deepmerge/download/deepmerge-4.2.2.tgz?cache=0&sync_timestamp=1632825560302&other_urls=https%3A%2F%2Fregistry.npmmirror.com%2Fdeepmerge%2Fdownload%2Fdeepmerge-4.2.2.tgz}
+    resolution: {integrity: sha1-RNLqNnm49NT/ujPwPYZfwee/SVU=, tarball: deepmerge/download/deepmerge-4.2.2.tgz}
     engines: {node: '>=0.10.0'}
     dev: true
 
@@ -3628,7 +3627,7 @@ packages:
     dev: true
 
   /detect-port/1.3.0:
-    resolution: {integrity: sha1-2cQOmsyt1N9crGp4Ku/QFNVz0fE=, tarball: detect-port/download/detect-port-1.3.0.tgz?cache=0&sync_timestamp=1635241333011&other_urls=https%3A%2F%2Fregistry.npmmirror.com%2Fdetect-port%2Fdownload%2Fdetect-port-1.3.0.tgz}
+    resolution: {integrity: sha1-2cQOmsyt1N9crGp4Ku/QFNVz0fE=, tarball: detect-port/download/detect-port-1.3.0.tgz}
     engines: {node: '>= 4.2.1'}
     hasBin: true
     dependencies:
@@ -3738,13 +3737,13 @@ packages:
     dev: true
 
   /ejs/2.7.4:
-    resolution: {integrity: sha1-SGYSh1c9zFPjZsehrlLDoSDuybo=, tarball: ejs/download/ejs-2.7.4.tgz?cache=0&sync_timestamp=1634183876835&other_urls=https%3A%2F%2Fregistry.npmmirror.com%2Fejs%2Fdownload%2Fejs-2.7.4.tgz}
+    resolution: {integrity: sha1-SGYSh1c9zFPjZsehrlLDoSDuybo=, tarball: ejs/download/ejs-2.7.4.tgz}
     engines: {node: '>=0.10.0'}
     requiresBuild: true
     dev: true
 
   /ejs/3.1.6:
-    resolution: {integrity: sha1-W/0KBol0O7UmizVQzO7rvBcCgio=, tarball: ejs/download/ejs-3.1.6.tgz?cache=0&sync_timestamp=1634183876835&other_urls=https%3A%2F%2Fregistry.npmmirror.com%2Fejs%2Fdownload%2Fejs-3.1.6.tgz}
+    resolution: {integrity: sha1-W/0KBol0O7UmizVQzO7rvBcCgio=, tarball: ejs/download/ejs-3.1.6.tgz}
     engines: {node: '>=0.10.0'}
     hasBin: true
     dependencies:
@@ -3858,136 +3857,136 @@ packages:
     resolution: {integrity: sha1-TrIVlMlyvEBVPSduUQU5FD21Pgo=, tarball: es6-promise/download/es6-promise-4.2.8.tgz}
     dev: true
 
-  /esbuild-android-arm64/0.13.10:
-    resolution: {integrity: sha1-NUXHG/AeizZTVoEHjNsBkchlRFI=, tarball: esbuild-android-arm64/download/esbuild-android-arm64-0.13.10.tgz}
+  /esbuild-android-arm64/0.13.12:
+    resolution: {integrity: sha1-4fGZ3AVAXNxmcMAPtseTgiv4rkw=, tarball: esbuild-android-arm64/download/esbuild-android-arm64-0.13.12.tgz}
     cpu: [arm64]
     os: [android]
     requiresBuild: true
     dev: true
     optional: true
 
-  /esbuild-darwin-64/0.13.10:
-    resolution: {integrity: sha1-FD401/XThgzGgcZMhg9THmBJa1s=, tarball: esbuild-darwin-64/download/esbuild-darwin-64-0.13.10.tgz}
+  /esbuild-darwin-64/0.13.12:
+    resolution: {integrity: sha1-9cWeYilVwB8FDlp6ycHUHbcUuU0=, tarball: esbuild-darwin-64/download/esbuild-darwin-64-0.13.12.tgz}
     cpu: [x64]
     os: [darwin]
     requiresBuild: true
     dev: true
     optional: true
 
-  /esbuild-darwin-arm64/0.13.10:
-    resolution: {integrity: sha1-RWoES3idXSVq+NJkMU2lIXyp/NE=, tarball: esbuild-darwin-arm64/download/esbuild-darwin-arm64-0.13.10.tgz}
+  /esbuild-darwin-arm64/0.13.12:
+    resolution: {integrity: sha1-irrnTClWqKpWj8UseIKTOMSkuYg=, tarball: esbuild-darwin-arm64/download/esbuild-darwin-arm64-0.13.12.tgz}
     cpu: [arm64]
     os: [darwin]
     requiresBuild: true
     dev: true
     optional: true
 
-  /esbuild-freebsd-64/0.13.10:
-    resolution: {integrity: sha1-3NgppKlSJnFvquii83jwhoj5IbY=, tarball: esbuild-freebsd-64/download/esbuild-freebsd-64-0.13.10.tgz}
+  /esbuild-freebsd-64/0.13.12:
+    resolution: {integrity: sha1-atKrjANk7n3S1uMk2Hao5grnXRI=, tarball: esbuild-freebsd-64/download/esbuild-freebsd-64-0.13.12.tgz}
     cpu: [x64]
     os: [freebsd]
     requiresBuild: true
     dev: true
     optional: true
 
-  /esbuild-freebsd-arm64/0.13.10:
-    resolution: {integrity: sha1-EWwlSz6xudHdbxLgJxln3kUSygk=, tarball: esbuild-freebsd-arm64/download/esbuild-freebsd-arm64-0.13.10.tgz}
+  /esbuild-freebsd-arm64/0.13.12:
+    resolution: {integrity: sha1-bzgVX0wwCsTIrd4f3jzGpEQKgpQ=, tarball: esbuild-freebsd-arm64/download/esbuild-freebsd-arm64-0.13.12.tgz}
     cpu: [arm64]
     os: [freebsd]
     requiresBuild: true
     dev: true
     optional: true
 
-  /esbuild-linux-32/0.13.10:
-    resolution: {integrity: sha1-ExlxYiw45aoBQwOklKG1w8yQ8r4=, tarball: esbuild-linux-32/download/esbuild-linux-32-0.13.10.tgz}
+  /esbuild-linux-32/0.13.12:
+    resolution: {integrity: sha1-sdFeMwGIqMId51w/AFhiij7vrec=, tarball: esbuild-linux-32/download/esbuild-linux-32-0.13.12.tgz}
     cpu: [ia32]
     os: [linux]
     requiresBuild: true
     dev: true
     optional: true
 
-  /esbuild-linux-64/0.13.10:
-    resolution: {integrity: sha1-SIJsOIq9Xd4/wJio7zjYtUhnT5M=, tarball: esbuild-linux-64/download/esbuild-linux-64-0.13.10.tgz}
+  /esbuild-linux-64/0.13.12:
+    resolution: {integrity: sha1-Jb1ktmFisCNI4y2PEuTJ7mHx0HA=, tarball: esbuild-linux-64/download/esbuild-linux-64-0.13.12.tgz}
     cpu: [x64]
     os: [linux]
     requiresBuild: true
     dev: true
     optional: true
 
-  /esbuild-linux-arm/0.13.10:
-    resolution: {integrity: sha1-jBW8qkGgIsg08EmnGn0fut5QdTI=, tarball: esbuild-linux-arm/download/esbuild-linux-arm-0.13.10.tgz}
+  /esbuild-linux-arm/0.13.12:
+    resolution: {integrity: sha1-a8gclXv/InJWiMxjWcKaJXZb4Js=, tarball: esbuild-linux-arm/download/esbuild-linux-arm-0.13.12.tgz}
     cpu: [arm]
     os: [linux]
     requiresBuild: true
     dev: true
     optional: true
 
-  /esbuild-linux-arm64/0.13.10:
-    resolution: {integrity: sha1-C+n/yS4wZBhpx/vKDsXTD6jL3dY=, tarball: esbuild-linux-arm64/download/esbuild-linux-arm64-0.13.10.tgz}
+  /esbuild-linux-arm64/0.13.12:
+    resolution: {integrity: sha1-ulgimEV8xcmsgjonXeEXYgwGU38=, tarball: esbuild-linux-arm64/download/esbuild-linux-arm64-0.13.12.tgz}
     cpu: [arm64]
     os: [linux]
     requiresBuild: true
     dev: true
     optional: true
 
-  /esbuild-linux-mips64le/0.13.10:
-    resolution: {integrity: sha1-W7M6K8gunHjtck80WoNZYQ3clpU=, tarball: esbuild-linux-mips64le/download/esbuild-linux-mips64le-0.13.10.tgz}
+  /esbuild-linux-mips64le/0.13.12:
+    resolution: {integrity: sha1-7zxKuj5YXYR8ut5ZRai0pcYsfOI=, tarball: esbuild-linux-mips64le/download/esbuild-linux-mips64le-0.13.12.tgz}
     cpu: [mips64el]
     os: [linux]
     requiresBuild: true
     dev: true
     optional: true
 
-  /esbuild-linux-ppc64le/0.13.10:
-    resolution: {integrity: sha1-GHA80NUkR9l0hnNbjnn7p9gerGU=, tarball: esbuild-linux-ppc64le/download/esbuild-linux-ppc64le-0.13.10.tgz}
+  /esbuild-linux-ppc64le/0.13.12:
+    resolution: {integrity: sha1-oh+2ToDDi+8GEi5IKDmQ/G21eOE=, tarball: esbuild-linux-ppc64le/download/esbuild-linux-ppc64le-0.13.12.tgz}
     cpu: [ppc64]
     os: [linux]
     requiresBuild: true
     dev: true
     optional: true
 
-  /esbuild-netbsd-64/0.13.10:
-    resolution: {integrity: sha1-PssGFYqttbc5alt2MgaRgbFZHFY=, tarball: esbuild-netbsd-64/download/esbuild-netbsd-64-0.13.10.tgz}
+  /esbuild-netbsd-64/0.13.12:
+    resolution: {integrity: sha1-Hqf8jPzoiiCkBHuGfvGEBJpmQa4=, tarball: esbuild-netbsd-64/download/esbuild-netbsd-64-0.13.12.tgz}
     cpu: [x64]
     os: [netbsd]
     requiresBuild: true
     dev: true
     optional: true
 
-  /esbuild-openbsd-64/0.13.10:
-    resolution: {integrity: sha1-OmlQsdlV3pIaxS968LSGXonW5PE=, tarball: esbuild-openbsd-64/download/esbuild-openbsd-64-0.13.10.tgz}
+  /esbuild-openbsd-64/0.13.12:
+    resolution: {integrity: sha1-rd4y8vGwXcS9T8VE1upaQ3n5yk0=, tarball: esbuild-openbsd-64/download/esbuild-openbsd-64-0.13.12.tgz}
     cpu: [x64]
     os: [openbsd]
     requiresBuild: true
     dev: true
     optional: true
 
-  /esbuild-sunos-64/0.13.10:
-    resolution: {integrity: sha1-rUB/chqLVyf8oxlYteqxsCMuLXM=, tarball: esbuild-sunos-64/download/esbuild-sunos-64-0.13.10.tgz}
+  /esbuild-sunos-64/0.13.12:
+    resolution: {integrity: sha1-p+yvUrc2T77nbciqcH+j4c/zNCw=, tarball: esbuild-sunos-64/download/esbuild-sunos-64-0.13.12.tgz}
     cpu: [x64]
     os: [sunos]
     requiresBuild: true
     dev: true
     optional: true
 
-  /esbuild-windows-32/0.13.10:
-    resolution: {integrity: sha1-3aqgtuFy32US7cepG9JFZhXPqRQ=, tarball: esbuild-windows-32/download/esbuild-windows-32-0.13.10.tgz}
+  /esbuild-windows-32/0.13.12:
+    resolution: {integrity: sha1-qHVgM9yQXEt76hm+affuaICfh3A=, tarball: esbuild-windows-32/download/esbuild-windows-32-0.13.12.tgz}
     cpu: [ia32]
     os: [win32]
     requiresBuild: true
     dev: true
     optional: true
 
-  /esbuild-windows-64/0.13.10:
-    resolution: {integrity: sha1-k9hhq/Nr9xtuYfXL0uQnYs5cuDo=, tarball: esbuild-windows-64/download/esbuild-windows-64-0.13.10.tgz}
+  /esbuild-windows-64/0.13.12:
+    resolution: {integrity: sha1-rmlKpmygeKy4UJstoxGX7R9A95g=, tarball: esbuild-windows-64/download/esbuild-windows-64-0.13.12.tgz}
     cpu: [x64]
     os: [win32]
     requiresBuild: true
     dev: true
     optional: true
 
-  /esbuild-windows-arm64/0.13.10:
-    resolution: {integrity: sha1-haLTOKqosM0djsvpFQ3vmmCOiUc=, tarball: esbuild-windows-arm64/download/esbuild-windows-arm64-0.13.10.tgz}
+  /esbuild-windows-arm64/0.13.12:
+    resolution: {integrity: sha1-eCxai9bXF+pVqq/mSPmSbKNqSog=, tarball: esbuild-windows-arm64/download/esbuild-windows-arm64-0.13.12.tgz}
     cpu: [arm64]
     os: [win32]
     requiresBuild: true
@@ -4000,28 +3999,28 @@ packages:
     requiresBuild: true
     dev: true
 
-  /esbuild/0.13.10:
-    resolution: {integrity: sha1-49JNWfHYshMNdGyoWO/LgOHZmyY=, tarball: esbuild/download/esbuild-0.13.10.tgz}
+  /esbuild/0.13.12:
+    resolution: {integrity: sha1-nKxkFZS/A880FFJYwJPXQ+u958o=, tarball: esbuild/download/esbuild-0.13.12.tgz}
     hasBin: true
     requiresBuild: true
     optionalDependencies:
-      esbuild-android-arm64: 0.13.10
-      esbuild-darwin-64: 0.13.10
-      esbuild-darwin-arm64: 0.13.10
-      esbuild-freebsd-64: 0.13.10
-      esbuild-freebsd-arm64: 0.13.10
-      esbuild-linux-32: 0.13.10
-      esbuild-linux-64: 0.13.10
-      esbuild-linux-arm: 0.13.10
-      esbuild-linux-arm64: 0.13.10
-      esbuild-linux-mips64le: 0.13.10
-      esbuild-linux-ppc64le: 0.13.10
-      esbuild-netbsd-64: 0.13.10
-      esbuild-openbsd-64: 0.13.10
-      esbuild-sunos-64: 0.13.10
-      esbuild-windows-32: 0.13.10
-      esbuild-windows-64: 0.13.10
-      esbuild-windows-arm64: 0.13.10
+      esbuild-android-arm64: 0.13.12
+      esbuild-darwin-64: 0.13.12
+      esbuild-darwin-arm64: 0.13.12
+      esbuild-freebsd-64: 0.13.12
+      esbuild-freebsd-arm64: 0.13.12
+      esbuild-linux-32: 0.13.12
+      esbuild-linux-64: 0.13.12
+      esbuild-linux-arm: 0.13.12
+      esbuild-linux-arm64: 0.13.12
+      esbuild-linux-mips64le: 0.13.12
+      esbuild-linux-ppc64le: 0.13.12
+      esbuild-netbsd-64: 0.13.12
+      esbuild-openbsd-64: 0.13.12
+      esbuild-sunos-64: 0.13.12
+      esbuild-windows-32: 0.13.12
+      esbuild-windows-64: 0.13.12
+      esbuild-windows-arm64: 0.13.12
     dev: true
 
   /escalade/3.1.1:
@@ -4034,12 +4033,12 @@ packages:
     dev: true
 
   /escape-string-regexp/1.0.5:
-    resolution: {integrity: sha1-G2HAViGQqN/2rjuyzwIAyhMLhtQ=, tarball: escape-string-regexp/download/escape-string-regexp-1.0.5.tgz?cache=0&sync_timestamp=1632883286702&other_urls=https%3A%2F%2Fregistry.npmmirror.com%2Fescape-string-regexp%2Fdownload%2Fescape-string-regexp-1.0.5.tgz}
+    resolution: {integrity: sha1-G2HAViGQqN/2rjuyzwIAyhMLhtQ=, tarball: escape-string-regexp/download/escape-string-regexp-1.0.5.tgz}
     engines: {node: '>=0.8.0'}
     dev: true
 
   /escape-string-regexp/2.0.0:
-    resolution: {integrity: sha1-owME6Z2qMuI7L9IPUbq9B8/8o0Q=, tarball: escape-string-regexp/download/escape-string-regexp-2.0.0.tgz?cache=0&sync_timestamp=1632883286702&other_urls=https%3A%2F%2Fregistry.npmmirror.com%2Fescape-string-regexp%2Fdownload%2Fescape-string-regexp-2.0.0.tgz}
+    resolution: {integrity: sha1-owME6Z2qMuI7L9IPUbq9B8/8o0Q=, tarball: escape-string-regexp/download/escape-string-regexp-2.0.0.tgz}
     engines: {node: '>=8'}
     dev: true
 
@@ -4165,7 +4164,7 @@ packages:
     dev: true
 
   /eslint-utils/1.4.3:
-    resolution: {integrity: sha1-dP7HxU0Hdrb2fgJRBAtYBlZOmB8=, tarball: eslint-utils/download/eslint-utils-1.4.3.tgz}
+    resolution: {integrity: sha1-dP7HxU0Hdrb2fgJRBAtYBlZOmB8=, tarball: eslint-utils/download/eslint-utils-1.4.3.tgz?cache=0&sync_timestamp=1633171068631&other_urls=https%3A%2F%2Fregistry.npmmirror.com%2Feslint-utils%2Fdownload%2Feslint-utils-1.4.3.tgz}
     engines: {node: '>=6'}
     dependencies:
       eslint-visitor-keys: 1.3.0
@@ -4572,7 +4571,7 @@ packages:
     dev: true
 
   /file-entry-cache/5.0.1:
-    resolution: {integrity: sha1-yg9u+m3T1WEzP7FFFQZcL6/fQ5w=, tarball: file-entry-cache/download/file-entry-cache-5.0.1.tgz?cache=0&sync_timestamp=1632883646270&other_urls=https%3A%2F%2Fregistry.npmmirror.com%2Ffile-entry-cache%2Fdownload%2Ffile-entry-cache-5.0.1.tgz}
+    resolution: {integrity: sha1-yg9u+m3T1WEzP7FFFQZcL6/fQ5w=, tarball: file-entry-cache/download/file-entry-cache-5.0.1.tgz}
     engines: {node: '>=4'}
     dependencies:
       flat-cache: 2.0.1
@@ -4720,7 +4719,7 @@ packages:
     resolution: {integrity: sha1-UFXHA/6883+gZAXUAMEiuQUWf8U=, tarball: fork-ts-checker-webpack-plugin/download/fork-ts-checker-webpack-plugin-4.1.6.tgz}
     engines: {node: '>=6.11.5', yarn: '>=1.0.0'}
     dependencies:
-      '@babel/code-frame': 7.10.4
+      '@babel/code-frame': 7.15.8
       chalk: 2.4.2
       micromatch: 3.1.10
       minimatch: 3.0.4
@@ -4730,7 +4729,7 @@ packages:
     dev: true
 
   /fork-ts-checker-webpack-plugin/5.2.1:
-    resolution: {integrity: sha1-eTJthpeXkG+osk4qvPlCH8gFRQ0=, tarball: fork-ts-checker-webpack-plugin/download/fork-ts-checker-webpack-plugin-5.2.1.tgz}
+    resolution: {integrity: sha1-eTJthpeXkG+osk4qvPlCH8gFRQ0=, tarball: fork-ts-checker-webpack-plugin/download/fork-ts-checker-webpack-plugin-5.2.1.tgz?cache=0&sync_timestamp=1635908599606&other_urls=https%3A%2F%2Fregistry.npmmirror.com%2Ffork-ts-checker-webpack-plugin%2Fdownload%2Ffork-ts-checker-webpack-plugin-5.2.1.tgz}
     engines: {node: '>=10', yarn: '>=1.0.0'}
     dependencies:
       '@babel/code-frame': 7.15.8
@@ -4821,6 +4820,7 @@ packages:
   /fsevents/2.3.2:
     resolution: {integrity: sha1-ilJveLj99GI7cJ4Ll1xSwkwC/Ro=, tarball: fsevents/download/fsevents-2.3.2.tgz}
     engines: {node: ^8.16.0 || ^10.6.0 || >=11.0.0}
+    os: [darwin]
     requiresBuild: true
     dev: true
     optional: true
@@ -4905,7 +4905,7 @@ packages:
     dev: true
 
   /glob/7.2.0:
-    resolution: {integrity: sha1-0VU1r3cy4C6Uj0xBYovZECk/YCM=, tarball: glob/download/glob-7.2.0.tgz?cache=0&sync_timestamp=1632883301775&other_urls=https%3A%2F%2Fregistry.npmmirror.com%2Fglob%2Fdownload%2Fglob-7.2.0.tgz}
+    resolution: {integrity: sha1-0VU1r3cy4C6Uj0xBYovZECk/YCM=, tarball: glob/download/glob-7.2.0.tgz}
     dependencies:
       fs.realpath: 1.0.0
       inflight: 1.0.6
@@ -4932,12 +4932,12 @@ packages:
     dev: true
 
   /globals/11.12.0:
-    resolution: {integrity: sha1-q4eVM4hooLq9hSV1gBjCp+uVxC4=, tarball: globals/download/globals-11.12.0.tgz?cache=0&sync_timestamp=1635391915328&other_urls=https%3A%2F%2Fregistry.npmmirror.com%2Fglobals%2Fdownload%2Fglobals-11.12.0.tgz}
+    resolution: {integrity: sha1-q4eVM4hooLq9hSV1gBjCp+uVxC4=, tarball: globals/download/globals-11.12.0.tgz}
     engines: {node: '>=4'}
     dev: true
 
   /globals/12.4.0:
-    resolution: {integrity: sha1-oYgTV2pBsAokqX5/gVkYwuGZJfg=, tarball: globals/download/globals-12.4.0.tgz?cache=0&sync_timestamp=1635391915328&other_urls=https%3A%2F%2Fregistry.npmmirror.com%2Fglobals%2Fdownload%2Fglobals-12.4.0.tgz}
+    resolution: {integrity: sha1-oYgTV2pBsAokqX5/gVkYwuGZJfg=, tarball: globals/download/globals-12.4.0.tgz}
     engines: {node: '>=8'}
     dependencies:
       type-fest: 0.8.1
@@ -4979,7 +4979,7 @@ packages:
     dev: true
 
   /graceful-fs/4.2.8:
-    resolution: {integrity: sha1-5BK40z9eAGWTy9PO5t+fLOu+gCo=, tarball: graceful-fs/download/graceful-fs-4.2.8.tgz}
+    resolution: {integrity: sha1-5BK40z9eAGWTy9PO5t+fLOu+gCo=, tarball: graceful-fs/download/graceful-fs-4.2.8.tgz?cache=0&sync_timestamp=1633171228431&other_urls=https%3A%2F%2Fregistry.npmmirror.com%2Fgraceful-fs%2Fdownload%2Fgraceful-fs-4.2.8.tgz}
     dev: true
 
   /growly/1.3.0:
@@ -5104,8 +5104,8 @@ packages:
       tiny-warning: 1.0.3
       value-equal: 1.0.1
 
-  /history/5.0.1:
-    resolution: {integrity: sha1-3jUCXtCLzg22I2S0frv52XtesGo=, tarball: history/download/history-5.0.1.tgz}
+  /history/5.1.0:
+    resolution: {integrity: sha1-LpPAnAZBlNONUu1ir9CvydmwHs4=, tarball: history/download/history-5.1.0.tgz}
     dependencies:
       '@babel/runtime': 7.15.4
     dev: false
@@ -5263,9 +5263,9 @@ packages:
       url-join: 4.0.1
     dev: true
 
-  /ice.js/2.1.1_d04549eebe4b40629347027d13ddf925:
-    resolution: {integrity: sha1-/sXupTkPFTYYp83VPVGJD9O87o8=, tarball: ice.js/download/ice.js-2.1.1.tgz}
-    engines: {node: '>=10.13.0', npm: '>=3.0.0'}
+  /ice.js/2.1.2_d04549eebe4b40629347027d13ddf925:
+    resolution: {integrity: sha1-QnfCSRvDP8ow2Ep0+Xm0Tn1lqjI=, tarball: ice.js/download/ice.js-2.1.2.tgz}
+    engines: {node: '>=12.22.0', npm: '>=3.0.0'}
     hasBin: true
     dependencies:
       '@builder/pack': 0.4.1
@@ -5280,7 +5280,7 @@ packages:
       build-plugin-ice-ssr: 3.0.1
       build-plugin-ice-store: 2.0.3_react-dom@17.0.2+react@17.0.2
       build-plugin-pwa: 1.0.0
-      build-plugin-react-app: 2.0.2_eslint@7.32.0+react@17.0.2
+      build-plugin-react-app: 2.0.3_eslint@7.32.0+react@17.0.2
       build-scripts: 1.1.2
       chalk: 4.1.2
       chokidar: 3.5.2
@@ -5295,6 +5295,7 @@ packages:
       - bufferutil
       - debug
       - eslint
+      - file-loader
       - html-webpack-plugin
       - less
       - react
@@ -5833,7 +5834,7 @@ packages:
     dev: true
 
   /jest-worker/26.6.2:
-    resolution: {integrity: sha1-f3LLxNZDw2Xie5/XdfnQ6qnHqO0=, tarball: jest-worker/download/jest-worker-26.6.2.tgz}
+    resolution: {integrity: sha1-f3LLxNZDw2Xie5/XdfnQ6qnHqO0=, tarball: jest-worker/download/jest-worker-26.6.2.tgz?cache=0&sync_timestamp=1634717613120&other_urls=https%3A%2F%2Fregistry.npmmirror.com%2Fjest-worker%2Fdownload%2Fjest-worker-26.6.2.tgz}
     engines: {node: '>= 10.13.0'}
     dependencies:
       '@types/node': 16.11.6
@@ -5851,7 +5852,7 @@ packages:
     dev: true
 
   /jest-worker/27.3.1:
-    resolution: {integrity: sha1-De9/6uW4BCvjhHl5mut7X6ysJLI=, tarball: jest-worker/download/jest-worker-27.3.1.tgz}
+    resolution: {integrity: sha1-De9/6uW4BCvjhHl5mut7X6ysJLI=, tarball: jest-worker/download/jest-worker-27.3.1.tgz?cache=0&sync_timestamp=1634717613120&other_urls=https%3A%2F%2Fregistry.npmmirror.com%2Fjest-worker%2Fdownload%2Fjest-worker-27.3.1.tgz}
     engines: {node: '>= 10.13.0'}
     dependencies:
       '@types/node': 16.11.6
@@ -5922,7 +5923,7 @@ packages:
     dev: true
 
   /json5/1.0.1:
-    resolution: {integrity: sha1-d5+wAYYE+oVOrL9iUhgNg1Q+Pb4=, tarball: json5/download/json5-1.0.1.tgz}
+    resolution: {integrity: sha1-d5+wAYYE+oVOrL9iUhgNg1Q+Pb4=, tarball: json5/download/json5-1.0.1.tgz?cache=0&sync_timestamp=1633171261610&other_urls=https%3A%2F%2Fregistry.npmmirror.com%2Fjson5%2Fdownload%2Fjson5-1.0.1.tgz}
     hasBin: true
     dependencies:
       minimist: 1.2.5
@@ -6065,7 +6066,7 @@ packages:
     dev: true
 
   /loader-utils/2.0.0:
-    resolution: {integrity: sha1-5MrOW4FtQloWa18JfhDNErNgZLA=, tarball: loader-utils/download/loader-utils-2.0.0.tgz?cache=0&sync_timestamp=1634812262801&other_urls=https%3A%2F%2Fregistry.npmmirror.com%2Floader-utils%2Fdownload%2Floader-utils-2.0.0.tgz}
+    resolution: {integrity: sha1-5MrOW4FtQloWa18JfhDNErNgZLA=, tarball: loader-utils/download/loader-utils-2.0.0.tgz?cache=0&sync_timestamp=1636049213819&other_urls=https%3A%2F%2Fregistry.npmmirror.com%2Floader-utils%2Fdownload%2Floader-utils-2.0.0.tgz}
     engines: {node: '>=8.9.0'}
     dependencies:
       big.js: 5.2.2
@@ -6268,7 +6269,7 @@ packages:
     dev: true
 
   /micromatch/3.1.10:
-    resolution: {integrity: sha1-cIWbyVyYQJUvNZoGij/En57PrCM=, tarball: micromatch/download/micromatch-3.1.10.tgz}
+    resolution: {integrity: sha1-cIWbyVyYQJUvNZoGij/En57PrCM=, tarball: micromatch/download/micromatch-3.1.10.tgz?cache=0&sync_timestamp=1633171267539&other_urls=https%3A%2F%2Fregistry.npmmirror.com%2Fmicromatch%2Fdownload%2Fmicromatch-3.1.10.tgz}
     engines: {node: '>=0.10.0'}
     dependencies:
       arr-diff: 4.0.0
@@ -6410,7 +6411,7 @@ packages:
     dev: true
 
   /mkdirp/0.5.5:
-    resolution: {integrity: sha1-2Rzv1i0UNsoPQWIOJRKI1CAJne8=, tarball: mkdirp/download/mkdirp-0.5.5.tgz?cache=0&sync_timestamp=1634135125547&other_urls=https%3A%2F%2Fregistry.npmmirror.com%2Fmkdirp%2Fdownload%2Fmkdirp-0.5.5.tgz}
+    resolution: {integrity: sha1-2Rzv1i0UNsoPQWIOJRKI1CAJne8=, tarball: mkdirp/download/mkdirp-0.5.5.tgz?cache=0&sync_timestamp=1633171314333&other_urls=https%3A%2F%2Fregistry.npmmirror.com%2Fmkdirp%2Fdownload%2Fmkdirp-0.5.5.tgz}
     hasBin: true
     dependencies:
       minimist: 1.2.5
@@ -6425,7 +6426,7 @@ packages:
     dev: true
 
   /ms/2.1.1:
-    resolution: {integrity: sha1-MKWGTrPrsKZvLr5tcnrwagnYbgo=, tarball: ms/download/ms-2.1.1.tgz?cache=0&sync_timestamp=1632883299868&other_urls=https%3A%2F%2Fregistry.npmmirror.com%2Fms%2Fdownload%2Fms-2.1.1.tgz}
+    resolution: {integrity: sha1-MKWGTrPrsKZvLr5tcnrwagnYbgo=, tarball: ms/download/ms-2.1.1.tgz}
     dev: true
 
   /ms/2.1.2:
@@ -6806,7 +6807,7 @@ packages:
     dev: true
 
   /p-event/4.2.0:
-    resolution: {integrity: sha1-r0sEnIrNka6BCD69Hm9criBEwbU=, tarball: p-event/download/p-event-4.2.0.tgz}
+    resolution: {integrity: sha1-r0sEnIrNka6BCD69Hm9criBEwbU=, tarball: p-event/download/p-event-4.2.0.tgz?cache=0&sync_timestamp=1636049195813&other_urls=https%3A%2F%2Fregistry.npmmirror.com%2Fp-event%2Fdownload%2Fp-event-4.2.0.tgz}
     engines: {node: '>=8'}
     dependencies:
       p-timeout: 3.2.0
@@ -6894,7 +6895,7 @@ packages:
     dev: true
 
   /p-try/2.2.0:
-    resolution: {integrity: sha1-yyhoVA4xPWHeWPr741zpAE1VQOY=, tarball: p-try/download/p-try-2.2.0.tgz}
+    resolution: {integrity: sha1-yyhoVA4xPWHeWPr741zpAE1VQOY=, tarball: p-try/download/p-try-2.2.0.tgz?cache=0&other_urls=https%3A%2F%2Fregistry.npmmirror.com%2Fp-try%2Fdownload%2Fp-try-2.2.0.tgz}
     engines: {node: '>=6'}
     dev: true
 
@@ -7047,7 +7048,7 @@ packages:
     dev: true
 
   /portfinder/1.0.28:
-    resolution: {integrity: sha1-Z8RiKFK9U3TdHdkA93n1NGL6x3g=, tarball: portfinder/download/portfinder-1.0.28.tgz?cache=0&sync_timestamp=1634183873723&other_urls=https%3A%2F%2Fregistry.npmmirror.com%2Fportfinder%2Fdownload%2Fportfinder-1.0.28.tgz}
+    resolution: {integrity: sha1-Z8RiKFK9U3TdHdkA93n1NGL6x3g=, tarball: portfinder/download/portfinder-1.0.28.tgz}
     engines: {node: '>= 0.12.0'}
     dependencies:
       async: 2.6.3
@@ -7202,6 +7203,17 @@ packages:
     engines: {node: '>=0.6'}
     dev: true
 
+  /query-loader-webpack-plugin/1.0.0:
+    resolution: {integrity: sha1-+EXq9vV3b2DN4yb8fZJ9NUboT/U=, tarball: query-loader-webpack-plugin/download/query-loader-webpack-plugin-1.0.0.tgz}
+    dependencies:
+      raw-loader: 4.0.2
+      url-loader: 4.1.1
+      worker-loader: 3.0.8
+    transitivePeerDependencies:
+      - file-loader
+      - webpack
+    dev: true
+
   /query-string/6.14.1:
     resolution: {integrity: sha1-esLcpG2n8wlEm6D4ax/SglWwyGo=, tarball: query-string/download/query-string-6.14.1.tgz}
     engines: {node: '>=6'}
@@ -7277,6 +7289,16 @@ packages:
       unpipe: 1.0.0
     dev: true
 
+  /raw-loader/4.0.2:
+    resolution: {integrity: sha1-GqxrfRrRUB5m79rBUixz5ZpYTrY=, tarball: raw-loader/download/raw-loader-4.0.2.tgz}
+    engines: {node: '>= 10.13.0'}
+    peerDependencies:
+      webpack: ^4.0.0 || ^5.0.0
+    dependencies:
+      loader-utils: 2.0.0
+      schema-utils: 3.1.1
+    dev: true
+
   /react-app-renderer/3.0.1_react@17.0.2:
     resolution: {integrity: sha1-mEO9UX/drca34B+syvWZfUQIcOo=, tarball: react-app-renderer/download/react-app-renderer-3.0.1.tgz}
     dependencies:
@@ -7289,7 +7311,7 @@ packages:
     dev: true
 
   /react-dev-utils/11.0.4:
-    resolution: {integrity: sha1-p8y2Alehyi4O/nqD445nANF6o3o=, tarball: react-dev-utils/download/react-dev-utils-11.0.4.tgz?cache=0&sync_timestamp=1635241309327&other_urls=https%3A%2F%2Fregistry.npmmirror.com%2Freact-dev-utils%2Fdownload%2Freact-dev-utils-11.0.4.tgz}
+    resolution: {integrity: sha1-p8y2Alehyi4O/nqD445nANF6o3o=, tarball: react-dev-utils/download/react-dev-utils-11.0.4.tgz}
     engines: {node: '>=10'}
     dependencies:
       '@babel/code-frame': 7.10.4
@@ -7362,10 +7384,10 @@ packages:
     dev: true
 
   /react-is/16.13.1:
-    resolution: {integrity: sha1-eJcppNw23imZ3BVt1sHZwYzqVqQ=, tarball: react-is/download/react-is-16.13.1.tgz}
+    resolution: {integrity: sha1-eJcppNw23imZ3BVt1sHZwYzqVqQ=, tarball: react-is/download/react-is-16.13.1.tgz?cache=0&sync_timestamp=1636049194065&other_urls=https%3A%2F%2Fregistry.npmmirror.com%2Freact-is%2Fdownload%2Freact-is-16.13.1.tgz}
 
   /react-is/17.0.2:
-    resolution: {integrity: sha1-5pHUqOnHiTZWVVOas3J2Kw77VPA=, tarball: react-is/download/react-is-17.0.2.tgz}
+    resolution: {integrity: sha1-5pHUqOnHiTZWVVOas3J2Kw77VPA=, tarball: react-is/download/react-is-17.0.2.tgz?cache=0&sync_timestamp=1636049194065&other_urls=https%3A%2F%2Fregistry.npmmirror.com%2Freact-is%2Fdownload%2Freact-is-17.0.2.tgz}
     dev: true
 
   /react-lifecycles-compat/3.0.4:
@@ -7663,7 +7685,7 @@ packages:
     dev: true
 
   /regexpp/2.0.1:
-    resolution: {integrity: sha1-jRnTHPYySCtYkEn4KB+T28uk0H8=, tarball: regexpp/download/regexpp-2.0.1.tgz}
+    resolution: {integrity: sha1-jRnTHPYySCtYkEn4KB+T28uk0H8=, tarball: regexpp/download/regexpp-2.0.1.tgz?cache=0&sync_timestamp=1633171068964&other_urls=https%3A%2F%2Fregistry.npmmirror.com%2Fregexpp%2Fdownload%2Fregexpp-2.0.1.tgz}
     engines: {node: '>=6.5.0'}
     dev: true
 
@@ -7864,7 +7886,7 @@ packages:
     dev: true
 
   /rimraf/2.6.3:
-    resolution: {integrity: sha1-stEE/g2Psnz54KHNqCYt04M8bKs=, tarball: rimraf/download/rimraf-2.6.3.tgz?cache=0&sync_timestamp=1632883295571&other_urls=https%3A%2F%2Fregistry.npmmirror.com%2Frimraf%2Fdownload%2Frimraf-2.6.3.tgz}
+    resolution: {integrity: sha1-stEE/g2Psnz54KHNqCYt04M8bKs=, tarball: rimraf/download/rimraf-2.6.3.tgz}
     hasBin: true
     dependencies:
       glob: 7.2.0
@@ -7878,7 +7900,7 @@ packages:
     dev: true
 
   /rollup-plugin-terser/7.0.2_rollup@2.58.3:
-    resolution: {integrity: sha1-6Pu6SGmYGy3DWufopQLVxsBNMk0=, tarball: rollup-plugin-terser/download/rollup-plugin-terser-7.0.2.tgz}
+    resolution: {integrity: sha1-6Pu6SGmYGy3DWufopQLVxsBNMk0=, tarball: rollup-plugin-terser/download/rollup-plugin-terser-7.0.2.tgz?cache=0&sync_timestamp=1635426982981&other_urls=https%3A%2F%2Fregistry.npmmirror.com%2Frollup-plugin-terser%2Fdownload%2Frollup-plugin-terser-7.0.2.tgz}
     peerDependencies:
       rollup: ^2.0.0
     dependencies:
@@ -7903,7 +7925,7 @@ packages:
     dev: true
 
   /rollup/2.58.3:
-    resolution: {integrity: sha1-caCBONlRX7ZQQ7ahhhiy7ZrI0jk=, tarball: rollup/download/rollup-2.58.3.tgz}
+    resolution: {integrity: sha1-caCBONlRX7ZQQ7ahhhiy7ZrI0jk=, tarball: rollup/download/rollup-2.58.3.tgz?cache=0&sync_timestamp=1635942614773&other_urls=https%3A%2F%2Fregistry.npmmirror.com%2Frollup%2Fdownload%2Frollup-2.58.3.tgz}
     engines: {node: '>=10.0.0'}
     hasBin: true
     optionalDependencies:
@@ -7966,7 +7988,7 @@ packages:
     optional: true
 
   /scheduler/0.19.1:
-    resolution: {integrity: sha1-Tz4u0sGn1laB9MhU+oxaHMtA8ZY=, tarball: scheduler/download/scheduler-0.19.1.tgz}
+    resolution: {integrity: sha1-Tz4u0sGn1laB9MhU+oxaHMtA8ZY=, tarball: scheduler/download/scheduler-0.19.1.tgz?cache=0&sync_timestamp=1636107346249&other_urls=https%3A%2F%2Fregistry.npmmirror.com%2Fscheduler%2Fdownload%2Fscheduler-0.19.1.tgz}
     dependencies:
       loose-envify: 1.4.0
       object-assign: 4.1.1
@@ -8013,17 +8035,17 @@ packages:
     dev: true
 
   /semver/5.7.1:
-    resolution: {integrity: sha1-qVT5Ma66UI0we78Gnv8MAclhFvc=, tarball: semver/download/semver-5.7.1.tgz?cache=0&other_urls=https%3A%2F%2Fregistry.npmmirror.com%2Fsemver%2Fdownload%2Fsemver-5.7.1.tgz}
+    resolution: {integrity: sha1-qVT5Ma66UI0we78Gnv8MAclhFvc=, tarball: semver/download/semver-5.7.1.tgz}
     hasBin: true
     dev: true
 
   /semver/6.3.0:
-    resolution: {integrity: sha1-7gpkyK9ejO6mdoexM3YeG+y9HT0=, tarball: semver/download/semver-6.3.0.tgz?cache=0&other_urls=https%3A%2F%2Fregistry.npmmirror.com%2Fsemver%2Fdownload%2Fsemver-6.3.0.tgz}
+    resolution: {integrity: sha1-7gpkyK9ejO6mdoexM3YeG+y9HT0=, tarball: semver/download/semver-6.3.0.tgz}
     hasBin: true
     dev: true
 
   /semver/7.0.0:
-    resolution: {integrity: sha1-XzyjV2HkfgWyBsba/yz4FPAxa44=, tarball: semver/download/semver-7.0.0.tgz?cache=0&other_urls=https%3A%2F%2Fregistry.npmmirror.com%2Fsemver%2Fdownload%2Fsemver-7.0.0.tgz}
+    resolution: {integrity: sha1-XzyjV2HkfgWyBsba/yz4FPAxa44=, tarball: semver/download/semver-7.0.0.tgz}
     hasBin: true
     dev: true
 
@@ -8489,17 +8511,17 @@ packages:
     dev: true
 
   /string_decoder/0.10.31:
-    resolution: {integrity: sha1-YuIDvEF2bGwoyfyEMB2rHFMQ+pQ=, tarball: string_decoder/download/string_decoder-0.10.31.tgz}
+    resolution: {integrity: sha1-YuIDvEF2bGwoyfyEMB2rHFMQ+pQ=, tarball: string_decoder/download/string_decoder-0.10.31.tgz?cache=0&sync_timestamp=1633171213311&other_urls=https%3A%2F%2Fregistry.npmmirror.com%2Fstring_decoder%2Fdownload%2Fstring_decoder-0.10.31.tgz}
     dev: true
 
   /string_decoder/1.1.1:
-    resolution: {integrity: sha1-nPFhG6YmhdcDCunkujQUnDrwP8g=, tarball: string_decoder/download/string_decoder-1.1.1.tgz}
+    resolution: {integrity: sha1-nPFhG6YmhdcDCunkujQUnDrwP8g=, tarball: string_decoder/download/string_decoder-1.1.1.tgz?cache=0&sync_timestamp=1633171213311&other_urls=https%3A%2F%2Fregistry.npmmirror.com%2Fstring_decoder%2Fdownload%2Fstring_decoder-1.1.1.tgz}
     dependencies:
       safe-buffer: 5.1.2
     dev: true
 
   /string_decoder/1.3.0:
-    resolution: {integrity: sha1-QvEUWUpGzxqOMLCoT1bHjD7awh4=, tarball: string_decoder/download/string_decoder-1.3.0.tgz}
+    resolution: {integrity: sha1-QvEUWUpGzxqOMLCoT1bHjD7awh4=, tarball: string_decoder/download/string_decoder-1.3.0.tgz?cache=0&sync_timestamp=1633171213311&other_urls=https%3A%2F%2Fregistry.npmmirror.com%2Fstring_decoder%2Fdownload%2Fstring_decoder-1.3.0.tgz}
     dependencies:
       safe-buffer: 5.2.1
     dev: true
@@ -8514,28 +8536,28 @@ packages:
     dev: true
 
   /strip-ansi/3.0.1:
-    resolution: {integrity: sha1-ajhfuIU9lS1f8F0Oiq+UJ43GPc8=, tarball: strip-ansi/download/strip-ansi-3.0.1.tgz?cache=0&sync_timestamp=1632883295900&other_urls=https%3A%2F%2Fregistry.npmmirror.com%2Fstrip-ansi%2Fdownload%2Fstrip-ansi-3.0.1.tgz}
+    resolution: {integrity: sha1-ajhfuIU9lS1f8F0Oiq+UJ43GPc8=, tarball: strip-ansi/download/strip-ansi-3.0.1.tgz}
     engines: {node: '>=0.10.0'}
     dependencies:
       ansi-regex: 2.1.1
     dev: true
 
   /strip-ansi/4.0.0:
-    resolution: {integrity: sha1-qEeQIusaw2iocTibY1JixQXuNo8=, tarball: strip-ansi/download/strip-ansi-4.0.0.tgz?cache=0&sync_timestamp=1632883295900&other_urls=https%3A%2F%2Fregistry.npmmirror.com%2Fstrip-ansi%2Fdownload%2Fstrip-ansi-4.0.0.tgz}
+    resolution: {integrity: sha1-qEeQIusaw2iocTibY1JixQXuNo8=, tarball: strip-ansi/download/strip-ansi-4.0.0.tgz}
     engines: {node: '>=4'}
     dependencies:
       ansi-regex: 3.0.0
     dev: true
 
   /strip-ansi/5.2.0:
-    resolution: {integrity: sha1-jJpTb+tq/JYr36WxBKUJHBrZwK4=, tarball: strip-ansi/download/strip-ansi-5.2.0.tgz?cache=0&sync_timestamp=1632883295900&other_urls=https%3A%2F%2Fregistry.npmmirror.com%2Fstrip-ansi%2Fdownload%2Fstrip-ansi-5.2.0.tgz}
+    resolution: {integrity: sha1-jJpTb+tq/JYr36WxBKUJHBrZwK4=, tarball: strip-ansi/download/strip-ansi-5.2.0.tgz}
     engines: {node: '>=6'}
     dependencies:
       ansi-regex: 4.1.0
     dev: true
 
   /strip-ansi/6.0.0:
-    resolution: {integrity: sha1-CxVx3XZpzNTz4G4U7x7tJiJa5TI=, tarball: strip-ansi/download/strip-ansi-6.0.0.tgz?cache=0&sync_timestamp=1632883295900&other_urls=https%3A%2F%2Fregistry.npmmirror.com%2Fstrip-ansi%2Fdownload%2Fstrip-ansi-6.0.0.tgz}
+    resolution: {integrity: sha1-CxVx3XZpzNTz4G4U7x7tJiJa5TI=, tarball: strip-ansi/download/strip-ansi-6.0.0.tgz}
     engines: {node: '>=8'}
     dependencies:
       ansi-regex: 5.0.1
@@ -8549,7 +8571,7 @@ packages:
     dev: true
 
   /strip-ansi/7.0.1:
-    resolution: {integrity: sha1-YXQKCM42th5Q5lZT8HBg0ACXX7I=, tarball: strip-ansi/download/strip-ansi-7.0.1.tgz?cache=0&sync_timestamp=1632883295900&other_urls=https%3A%2F%2Fregistry.npmmirror.com%2Fstrip-ansi%2Fdownload%2Fstrip-ansi-7.0.1.tgz}
+    resolution: {integrity: sha1-YXQKCM42th5Q5lZT8HBg0ACXX7I=, tarball: strip-ansi/download/strip-ansi-7.0.1.tgz}
     engines: {node: '>=12'}
     dependencies:
       ansi-regex: 6.0.1
@@ -8892,10 +8914,10 @@ packages:
     dev: true
 
   /tslib/1.14.1:
-    resolution: {integrity: sha1-zy04vcNKE0vK8QkcQfZhni9nLQA=, tarball: tslib/download/tslib-1.14.1.tgz?cache=0&sync_timestamp=1632920830240&other_urls=https%3A%2F%2Fregistry.npmmirror.com%2Ftslib%2Fdownload%2Ftslib-1.14.1.tgz}
+    resolution: {integrity: sha1-zy04vcNKE0vK8QkcQfZhni9nLQA=, tarball: tslib/download/tslib-1.14.1.tgz}
 
   /tslib/2.3.1:
-    resolution: {integrity: sha1-6KM1rdXOrlGqJh0ypJAVjvBC7wE=, tarball: tslib/download/tslib-2.3.1.tgz?cache=0&sync_timestamp=1632920830240&other_urls=https%3A%2F%2Fregistry.npmmirror.com%2Ftslib%2Fdownload%2Ftslib-2.3.1.tgz}
+    resolution: {integrity: sha1-6KM1rdXOrlGqJh0ypJAVjvBC7wE=, tarball: tslib/download/tslib-2.3.1.tgz}
 
   /tsutils/3.21.0:
     resolution: {integrity: sha1-tIcX05TOpsHglpg+7Vjp1hcVtiM=, tarball: tsutils/download/tsutils-3.21.0.tgz}
@@ -8931,7 +8953,7 @@ packages:
     dev: true
 
   /type-fest/0.16.0:
-    resolution: {integrity: sha1-MkC4kaeLDerpENvrhlU+VSoUiGA=, tarball: type-fest/download/type-fest-0.16.0.tgz?cache=0&sync_timestamp=1635391915850&other_urls=https%3A%2F%2Fregistry.npmmirror.com%2Ftype-fest%2Fdownload%2Ftype-fest-0.16.0.tgz}
+    resolution: {integrity: sha1-MkC4kaeLDerpENvrhlU+VSoUiGA=, tarball: type-fest/download/type-fest-0.16.0.tgz}
     engines: {node: '>=10'}
     dev: true
 
@@ -8946,7 +8968,7 @@ packages:
     dev: true
 
   /type-fest/0.21.3:
-    resolution: {integrity: sha1-0mCiSwGYQ24TP6JqUkptZfo7Ljc=, tarball: type-fest/download/type-fest-0.21.3.tgz?cache=0&sync_timestamp=1635391915850&other_urls=https%3A%2F%2Fregistry.npmmirror.com%2Ftype-fest%2Fdownload%2Ftype-fest-0.21.3.tgz}
+    resolution: {integrity: sha1-0mCiSwGYQ24TP6JqUkptZfo7Ljc=, tarball: type-fest/download/type-fest-0.21.3.tgz}
     engines: {node: '>=10'}
     dev: true
 
@@ -8979,7 +9001,7 @@ packages:
     dev: true
 
   /typescript/4.4.4:
-    resolution: {integrity: sha1-LNAaGh8WBwTTEB/VpY/w+fy4Aww=, tarball: typescript/download/typescript-4.4.4.tgz}
+    resolution: {integrity: sha1-LNAaGh8WBwTTEB/VpY/w+fy4Aww=, tarball: typescript/download/typescript-4.4.4.tgz?cache=0&sync_timestamp=1636097163792&other_urls=https%3A%2F%2Fregistry.npmmirror.com%2Ftypescript%2Fdownload%2Ftypescript-4.4.4.tgz}
     engines: {node: '>=4.2.0'}
     hasBin: true
     dev: true
@@ -9091,6 +9113,21 @@ packages:
 
   /url-join/4.0.1:
     resolution: {integrity: sha1-tkLiGiZGgI/6F4xMX9o5hE4Szec=, tarball: url-join/download/url-join-4.0.1.tgz}
+    dev: true
+
+  /url-loader/4.1.1:
+    resolution: {integrity: sha1-KFBekFyuFYzwfJLKYi1/I35wpOI=, tarball: url-loader/download/url-loader-4.1.1.tgz}
+    engines: {node: '>= 10.13.0'}
+    peerDependencies:
+      file-loader: '*'
+      webpack: ^4.0.0 || ^5.0.0
+    peerDependenciesMeta:
+      file-loader:
+        optional: true
+    dependencies:
+      loader-utils: 2.0.0
+      mime-types: 2.1.33
+      schema-utils: 3.1.1
     dev: true
 
   /url-parse/1.5.3:
@@ -9214,7 +9251,7 @@ packages:
       stylus:
         optional: true
     dependencies:
-      esbuild: 0.13.10
+      esbuild: 0.13.12
       postcss: 8.3.11
       resolve: 1.20.0
       rollup: 2.58.3
@@ -9411,7 +9448,7 @@ packages:
   /wide-align/1.1.5:
     resolution: {integrity: sha1-3x1MIGhUNp7PPJpImPGyP72dFdM=, tarball: wide-align/download/wide-align-1.1.5.tgz}
     dependencies:
-      string-width: 1.0.2
+      string-width: 4.2.3
     dev: true
 
   /word-wrap/1.2.3:
@@ -9583,6 +9620,16 @@ packages:
       workbox-core: 6.3.0
     dev: true
 
+  /worker-loader/3.0.8:
+    resolution: {integrity: sha1-X8XNpKPTFj2cJ0pOOoEc6LYNuzc=, tarball: worker-loader/download/worker-loader-3.0.8.tgz}
+    engines: {node: '>= 10.13.0'}
+    peerDependencies:
+      webpack: ^4.0.0 || ^5.0.0
+    dependencies:
+      loader-utils: 2.0.0
+      schema-utils: 3.1.1
+    dev: true
+
   /worker-rpc/0.1.1:
     resolution: {integrity: sha1-y1Zb1tcHGo8WZgaGBR6WmtMvVNU=, tarball: worker-rpc/download/worker-rpc-0.1.1.tgz}
     dependencies:
@@ -9655,14 +9702,14 @@ packages:
     dev: true
 
   /yargs-parser/14.0.0:
-    resolution: {integrity: sha1-QuJXd7BnGOyZ6sLDqYrT3nO2gY8=, tarball: yargs-parser/download/yargs-parser-14.0.0.tgz?cache=0&sync_timestamp=1634135116887&other_urls=https%3A%2F%2Fregistry.npmmirror.com%2Fyargs-parser%2Fdownload%2Fyargs-parser-14.0.0.tgz}
+    resolution: {integrity: sha1-QuJXd7BnGOyZ6sLDqYrT3nO2gY8=, tarball: yargs-parser/download/yargs-parser-14.0.0.tgz}
     dependencies:
       camelcase: 5.3.1
       decamelize: 1.2.0
     dev: true
 
   /yargs-parser/18.1.3:
-    resolution: {integrity: sha1-vmjEl1xrKr9GkjawyHA2L6sJp7A=, tarball: yargs-parser/download/yargs-parser-18.1.3.tgz?cache=0&sync_timestamp=1634135116887&other_urls=https%3A%2F%2Fregistry.npmmirror.com%2Fyargs-parser%2Fdownload%2Fyargs-parser-18.1.3.tgz}
+    resolution: {integrity: sha1-vmjEl1xrKr9GkjawyHA2L6sJp7A=, tarball: yargs-parser/download/yargs-parser-18.1.3.tgz}
     engines: {node: '>=6'}
     dependencies:
       camelcase: 5.3.1
@@ -9670,12 +9717,12 @@ packages:
     dev: true
 
   /yargs-parser/20.2.9:
-    resolution: {integrity: sha1-LrfcOwKJcY/ClfNidThFxBoMlO4=, tarball: yargs-parser/download/yargs-parser-20.2.9.tgz?cache=0&sync_timestamp=1634135116887&other_urls=https%3A%2F%2Fregistry.npmmirror.com%2Fyargs-parser%2Fdownload%2Fyargs-parser-20.2.9.tgz}
+    resolution: {integrity: sha1-LrfcOwKJcY/ClfNidThFxBoMlO4=, tarball: yargs-parser/download/yargs-parser-20.2.9.tgz}
     engines: {node: '>=10'}
     dev: true
 
   /yargs/16.2.0:
-    resolution: {integrity: sha1-HIK/D2tqZur85+8w43b0mhJHf2Y=, tarball: yargs/download/yargs-16.2.0.tgz?cache=0&sync_timestamp=1634135116998&other_urls=https%3A%2F%2Fregistry.npmmirror.com%2Fyargs%2Fdownload%2Fyargs-16.2.0.tgz}
+    resolution: {integrity: sha1-HIK/D2tqZur85+8w43b0mhJHf2Y=, tarball: yargs/download/yargs-16.2.0.tgz}
     engines: {node: '>=10'}
     dependencies:
       cliui: 7.0.4
@@ -9692,7 +9739,7 @@ packages:
     engines: {node: '>=10'}
     dev: true
 
-  e.coding.net/frontend-git/cool-ui/Cool-UI/b7525fb929d9963a5b557a6ccf93c61c91017479_@alifd+next@1.24.12+react@17.0.2:
+  e.coding.net/frontend-git/cool-ui/Cool-UI/b7525fb929d9963a5b557a6ccf93c61c91017479_@alifd+next@1.24.14+react@17.0.2:
     resolution: {commit: b7525fb929d9963a5b557a6ccf93c61c91017479, repo: https://e.coding.net/frontend-git/cool-ui/Cool-UI.git, type: git}
     id: e.coding.net/frontend-git/cool-ui/Cool-UI/b7525fb929d9963a5b557a6ccf93c61c91017479
     name: '@cool/cool-ui'
@@ -9701,7 +9748,7 @@ packages:
       '@alifd/next': ^1.24.10
       react: ^16 || ^17
     dependencies:
-      '@alifd/next': 1.24.12_react-dom@17.0.2+react@17.0.2
+      '@alifd/next': 1.24.14_react-dom@17.0.2+react@17.0.2
       prop-types: 15.7.2
       react: 17.0.2
     dev: false
