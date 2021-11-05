@@ -32,6 +32,7 @@ export default () => {
   const [checkPass, setCheckPass] = useState(false);
 
   const checkAccessPage = usePersistFn((pathname: string, navList: INavItem[]) => {
+    // STEP: 忽略特定路由判断
     if (pathname.indexOf('qrcode/channel/share') >= 0) {
       setCheckPass(true);
       return;

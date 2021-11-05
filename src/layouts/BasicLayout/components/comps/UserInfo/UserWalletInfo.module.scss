@@ -1,0 +1,31 @@
+.UserWalletInfo {
+  width: 100%;
+  padding: 16px 16px;
+  // margin: 0 0 4px 0;
+  //   background: #f8f7fb;
+  box-sizing: border-box;
+  border-radius: 8px 8px 0 0;
+}
+
+.UserWalletInfoTop {
+  display: flex;
+  align-items: center;
+}
+
+.UserWalletInfoTitle {
+  display: block;
+  font-size: 12px;
+  color: $color-title;
+  white-space: nowrap;
+  line-height: 1.5;
+}
+
+.UserWalletInfoValue {
+  margin: 8px 0;
+  font-size: 18px;
+  //   color: $color-caption;
+  &::after {
+    content: ' 元';
+    font-size: 12px;
+  }
+}

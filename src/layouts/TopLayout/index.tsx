@@ -5,6 +5,7 @@ import officialAccountStore from '@/subtree/shared/src/store/OfficialAccount';
 
 // Comps
 import FrameworkLayout from '../FrameworkLayout';
+import WalletStore from '@/subtree/shared/src/store/Wallet';
 
 const TopLayout = (props: {
   children: React.ReactNode;
@@ -15,7 +16,9 @@ const TopLayout = (props: {
   return (
     <UserStore.Provider>
       <officialAccountStore.Provider>
-        <FrameworkLayout {...props}>{props.children}</FrameworkLayout>
+        <WalletStore.Provider>
+          <FrameworkLayout {...props}>{props.children}</FrameworkLayout>
+        </WalletStore.Provider>
       </officialAccountStore.Provider>
     </UserStore.Provider>
   );

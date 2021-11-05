@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { Balloon, Button } from '@cool/cool-ui';
+import { Balloon, Box, Button, Divider, Icon } from '@cool/cool-ui';
 
 import UserStore from '@/subtree/shared/src/store/User';
 
@@ -11,6 +11,7 @@ import UserInfo from './UserInfo';
 import styles from './index.module.scss';
 import cool from '@/subtree/shared/src/libs/cool';
 import useLoginAccount from '@/layouts/BasicLayout/hooks/useLoginAccount';
+import UserWalletInfo from './UserWalletInfo';
 
 const UserAvatar = () => {
   const userState = UserStore.useState();
@@ -42,13 +43,34 @@ const UserAvatar = () => {
   );
 };
 
+const UserWallet = () => {
+  return (
+    <Balloon
+      align="bl"
+      needAdjust
+      autoFocus={false}
+      closable={false}
+      offset={[-10, 0]}
+      triggerType="hover"
+      trigger={<Icon size="medium" type="rmb" style={{ opacity: 0.5 }} />}
+      popupClassName={styles.WalletMorePopup}
+    >
+      <UserWalletInfo />
+    </Balloon>
+  );
+};
+
 export default () => {
   const userState = UserStore.useState();
 
   return (
     <div className={styles.UserInfoWrapper}>
       {userState.userInfo.id ? (
-        <UserAvatar />
+        <Box direction="row" align="center">
+          <UserWallet />
+          <Divider direction="ver" style={{ height: '28px' }} />
+          <UserAvatar />
+        </Box>
       ) : (
         <Button type="primary" onClick={cool.showLoginPopup}>
           注册登录
