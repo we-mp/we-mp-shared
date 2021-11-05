@@ -23,10 +23,11 @@ export default () => {
 
     // CONDI: 如果在需要授权的页面 => 加载全局信息
     if (!isInIgnoreAuthPath) {
+      // STEP: 同步所有小程序
+      services.miniProgram.syncAll();
+
       // STEP: 加载所有数据
       await Promise.all([
-        // STEP: 同步所有小程序
-        services.miniProgram.syncAll(),
         // STEP: 初始化公众号信息
         officialAccountDispatcher.initData(),
         (async () => {
