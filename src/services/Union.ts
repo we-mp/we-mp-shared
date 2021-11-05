@@ -78,12 +78,6 @@ export default class {
     };
     const res = await request.post<IResponse<IGetReportRes>>('/api/cps_polymerization/data/report', data);
 
-    // TODO: 临时兼容cpToPrevRealTimeTPaymentCommission => cpToPrevRealTimePaymentCommission
-    res.data.data.totalInfo.cpToPrevRealTimePaymentCommission =
-      res.data.data.totalInfo.cpToPrevRealTimePaymentCommission ||
-      // @ts-ignore 忽略
-      res.data.data.totalInfo.cpToPrevRealTimeTPaymentCommission;
-
     return res.data.data;
   }
 
