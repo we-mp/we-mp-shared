@@ -45,7 +45,7 @@ export enum ReportDataProperty {
   CP_TO_PREV_DAY_OUTPUT_VALUE_RADIO = 'cpToPrevDyOutputValueRatio',
 
   CP_TO_PREV_REAL_TIME_PAYMENT_ORDER_NUM = 'cpToPrevRealTimePaymentOrderNum',
-  CP_TO_PREV_REAL_TIME_PAYMENT_COMMISSION = 'cpToPrevRealTimeTPaymentCommission',
+  CP_TO_PREV_REAL_TIME_PAYMENT_COMMISSION = 'cpToPrevRealTimePaymentCommission',
 }
 
 export interface IReportBase {
