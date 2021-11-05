@@ -35,7 +35,6 @@ const apps: CompatibleAppConfig[] = [
   {
     title: '数据总览',
     activePath: '/data/overview',
-    loadScriptMode: 'script',
     ...getAppUrl('we_mp_data_overview', 3061),
   },
 
