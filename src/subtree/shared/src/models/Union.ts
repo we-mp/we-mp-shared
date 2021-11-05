@@ -95,7 +95,12 @@ export interface IReport extends IReportBase {
 }
 
 // eslint-disable-next-line @typescript-eslint/no-empty-interface
-export interface IReportTotalInfo extends IReportBase {}
+export interface IReportTotalInfo extends IReportBase {
+  /** 产值 */
+  outputValueRatio: number;
+  /** 产值 - 较昨日同时刻 */
+  cpToPrevDyOutputValueRatio: number;
+}
 
 export const getDefaultUnionReport = () => {
   const result: IReport = {
