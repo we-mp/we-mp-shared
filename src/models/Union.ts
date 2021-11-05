@@ -129,6 +129,10 @@ export const getDefaultUnionReport = () => {
     cpToPrevDyTotalOrderNum: 0,
     cpToPrevDyTotalTurnover: 0,
     cpToPrevDyTurnover: 0,
+    [ReportDataProperty.OUTPUT_VALUE_RADIO]: 0,
+    [ReportDataProperty.CP_TO_PREV_DAY_OUTPUT_VALUE_RADIO]: 0,
+    [ReportDataProperty.CP_TO_PREV_REAL_TIME_PAYMENT_ORDER_NUM]: 0,
+    [ReportDataProperty.CP_TO_PREV_REAL_TIME_PAYMENT_COMMISSION]: 0,
   };
   return result;
 };
@@ -205,12 +209,18 @@ export enum UnionOrderStatus {
 }
 
 export enum UnionTimeDimension {
-  DAY, // 天
-  DAY_TO_DATE, // 【暂无需实现】天截止
-  DAY_DIST, // 【暂无需实现】天分布
-  HOUR, // 小时
-  HOUR_TO_DATE, // 【已实现】小时截止 => 一天内各个小时已累计数据
-  HOUR_DIST, // 【已实现】小时分布 => 将数据分布各个小时内
+  /** 按天 */
+  DAY,
+  /** 【暂无实现】按天累计 */
+  DAY_TO_DATE, //
+  /** 【暂无实现】按天分布 */
+  DAY_DIST,
+  /** 按小时 */
+  HOUR,
+  /** 按时段累计 */
+  HOUR_TO_DATE, //
+  /** 按时段分布 */
+  HOUR_DIST, //
 }
 
 const UnionOrderStatusInfo = {
