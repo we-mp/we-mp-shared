@@ -1,59 +1,55 @@
-import React, { useEffect } from 'react';
-import { Balloon, Button } from '@cool/cool-ui';
+import React, { useMemo } from 'react';
+import { Button, Dropdown } from '@cool/cool-ui';
 
-import UserStore from '@/subtree/shared/src/store/User';
-
-// Comps
-import Menu from './Menu';
-import Avatar from './Avatar';
-import UserInfo from './UserInfo';
-
-import styles from './index.module.scss';
 import cool from '@/subtree/shared/src/libs/cool';
-import useLoginAccount from '@/layouts/BasicLayout/hooks/useLoginAccount';
+import UserStore from '@/subtree/shared/src/store/User';
+import UserInfoPopup from '../UserInfoPopup';
 
 const UserAvatar = () => {
   const userState = UserStore.useState();
-  const { accountList, initData: initRoleList, changeAccount, createAccount } = useLoginAccount();
 
-  useEffect(() => {
-    initRoleList();
-  }, [initRoleList, userState.userInfo.accountInfo.nickname]);
+  const userAvatar = useMemo(() => {
+    const { accountInfo, headImgUrl } = userState.userInfo;
+    return (
+      accountInfo.headImgUrl || headImgUrl || 'https://pig-imgs.inairdrop.top/monayCat/static/image/com/avatar_bg.svg'
+    );
+  }, [userState.userInfo]);
 
   return (
-    <Balloon
-      align="bl"
-      autoFocus={false}
-      closable={false}
-      offset={[-10, 0]}
+    <Dropdown
       triggerType="hover"
       trigger={
-        <div>
-          <Avatar />
-        </div>
+        <img
+          referrerPolicy="no-referrer"
+          style={{
+            width: 28,
+            height: 28,
+            borderRadius: 100,
+            cursor: 'pointer',
+          }}
+          src={userAvatar}
+        />
       }
-      popupClassName={styles.MorePopup}
+      offset={[8, 6]}
+      align="tr br"
     >
-      <>
-        <UserInfo accountList={accountList} onAccountChange={changeAccount} onAccountCreate={createAccount} />
-        <Menu />
-      </>
-    </Balloon>
+      <div>
+        <UserInfoPopup />
+      </div>
+    </Dropdown>
   );
 };
 
 export default () => {
   const userState = UserStore.useState();
 
-  return (
-    <div className={styles.UserInfoWrapper}>
-      {userState.userInfo.id ? (
-        <UserAvatar />
-      ) : (
-        <Button type="primary" onClick={cool.showLoginPopup}>
-          注册登录
-        </Button>
-      )}
-    </div>
-  );
+  if (userState.userInfo.id) {
+    return <UserAvatar />;
+  } else {
+    return (
+      <Button type="primary" onClick={cool.showLoginPopup}>
+        注册登录
+      </Button>
+    );
+  }
 };

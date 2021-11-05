@@ -53,7 +53,7 @@ export default () => {
   });
 
   return (
-    <Menu style={{ border: 'none', padding: '4px', background: 'transparent' }}>
+    <Menu style={{ border: 'none', padding: '4px', background: 'transparent', boxShadow: 'none' }}>
       {accessOfficialVisible && (
         <Menu.Item onClick={handleAccessOfficial} style={{ borderRadius: '4px' }}>
           <Icon type="add" size={14} style={{ marginRight: '12px' }} />
