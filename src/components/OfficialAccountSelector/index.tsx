@@ -228,7 +228,6 @@ function OfficialAccountSelector({
       }
       asideTop={
         <form.Select
-          size="large"
           placeholder="输入公众号名称"
           showSearch
           hasClear

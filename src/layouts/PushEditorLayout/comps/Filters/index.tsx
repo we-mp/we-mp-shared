@@ -42,7 +42,7 @@ const INCLUDE_OPTIONS = [
     value: 'true',
   },
   {
-    label: '不包含',
+    label: '排除',
     value: 'false',
   },
 ];

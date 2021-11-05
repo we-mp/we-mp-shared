@@ -1,10 +1,10 @@
-import { history } from 'ice';
+import { getHistory } from 'ice';
 import { useEffect, useState } from 'react';
-import { IGNORE_AUTH_PATHS } from '@/routes';
 import { pathToRegexp } from 'path-to-regexp';
 
-function getIsInIgnoreAuthPath() {
-  const { pathname } = history.location;
+import { IGNORE_AUTH_PATHS } from '@/routes';
+
+export function getIsInIgnoreAuthPath(pathname: string) {
   // NOTICE: 部分子应用可能没有设置
   const paths = IGNORE_AUTH_PATHS ?? [];
 
@@ -17,17 +17,18 @@ function getIsInIgnoreAuthPath() {
 }
 
 export default () => {
-  const [isInIgnoreAuthPath, setIsInIgnoreAuthPath] = useState(getIsInIgnoreAuthPath);
+  const [isInIgnoreAuthPath, setIsInIgnoreAuthPath] = useState(() => {
+    return getIsInIgnoreAuthPath(getHistory().location.pathname);
+  });
 
   useEffect(() => {
+    const history = getHistory();
     const onHistoryChange = () => {
-      setIsInIgnoreAuthPath(getIsInIgnoreAuthPath());
+      setIsInIgnoreAuthPath(getIsInIgnoreAuthPath(history.location.pathname));
     };
-
-    const unListen = history.listen(onHistoryChange);
-
     onHistoryChange();
 
+    const unListen = history.listen(onHistoryChange);
     return () => {
       unListen();
     };
