@@ -50,7 +50,7 @@ const LoginPopup = ({ onClose, onSuccess }: PropsWithChildren<IProps>) => {
 
   const checkStatus = usePersistFn(async () => {
     try {
-      const res = await services.login.getQRCodeStatus(QRCodeInfo.callback.replace('http://dev.isairdrop.top', ''));
+      const res = await services.login.getQRCodeStatus(QRCodeInfo.callback);
       // 旧登录模式 拿到token直接结束
       if (res.data.token) {
         stopInterval();
@@ -149,6 +149,7 @@ const LoginPopup = ({ onClose, onSuccess }: PropsWithChildren<IProps>) => {
   );
 };
 
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 const LoginPopupRef = forwardRef<{ close: () => void }, PropsWithChildren<IProps>>((props, ref) => {
   return <LoginPopup {...props} />;
 });

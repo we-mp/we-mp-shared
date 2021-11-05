@@ -56,7 +56,6 @@ const WeChatIdPreviewManager = forwardRef<{ close: () => void }, PropsWithChildr
           <b className={styles.Title}>用户OpenId</b>
           <Select.AutoComplete
             placeholder="输入用户的OpenId"
-            size="large"
             style={{ width: '100%' }}
             className="mt2n mb2n"
             dataSource={OpenIdDataSource}

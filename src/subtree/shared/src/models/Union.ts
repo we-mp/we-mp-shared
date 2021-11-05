@@ -40,6 +40,12 @@ export enum ReportDataProperty {
   CP_TO_PREV_24_HOUR_PAYMENT_TURNOVER = 'cpToPrevNowPaymentTurnover',
   CP_TO_PREV_24_HOUR_PAYMENT_COMMISSION = 'cpToPrevNowPaymentCommission',
   CP_TO_PREV_24_HOUR_PAYMENT_ORDER_NUM = 'cpToPrevNowPaymentOrderNum',
+
+  OUTPUT_VALUE_RADIO = 'outputValueRatio',
+  CP_TO_PREV_DAY_OUTPUT_VALUE_RADIO = 'cpToPrevDyOutputValueRatio',
+
+  CP_TO_PREV_REAL_TIME_PAYMENT_ORDER_NUM = 'cpToPrevRealTimePaymentOrderNum',
+  CP_TO_PREV_REAL_TIME_PAYMENT_COMMISSION = 'cpToPrevRealTimePaymentCommission',
 }
 
 export interface IReportBase {
@@ -56,6 +62,15 @@ export interface IReportBase {
   [ReportDataProperty.PAYMENT_COMMISSION]: string;
   [ReportDataProperty.PAYMENT_ORDER_NUM]: number;
   [ReportDataProperty.PAYMENT_TURNOVER]: string;
+
+  /** 产值 */
+  [ReportDataProperty.OUTPUT_VALUE_RADIO]: number;
+  /** 产值 - 较昨日同时刻 */
+  [ReportDataProperty.CP_TO_PREV_DAY_OUTPUT_VALUE_RADIO]: number;
+  /** 预估订单 - 较昨日同时刻  */
+  [ReportDataProperty.CP_TO_PREV_REAL_TIME_PAYMENT_ORDER_NUM]: number;
+  /** 预估佣金 - 较昨日同时刻  */
+  [ReportDataProperty.CP_TO_PREV_REAL_TIME_PAYMENT_COMMISSION]: number;
 }
 
 export interface IReport extends IReportBase {
@@ -130,7 +145,7 @@ export const ReportDataProperties: Array<{
     desc: '所有订单的下单金额总和，包含已失效订单',
   },
   {
-    label: '付款销售额',
+    label: '预估销售额',
     value: ReportDataProperty.PAYMENT_TURNOVER,
     desc: '已付款的订单下单金额总和，包含待结算和已结算订单',
   },
@@ -140,7 +155,7 @@ export const ReportDataProperties: Array<{
     desc: '所有订单的佣金总和，包含已失效订单',
   },
   {
-    label: '付款佣金',
+    label: '预估佣金',
     value: ReportDataProperty.PAYMENT_COMMISSION,
     desc: '已付款的订单佣金总和，包含待结算和已结算订单',
   },
@@ -150,7 +165,7 @@ export const ReportDataProperties: Array<{
     desc: '所有状态订单的数量，包含已失效订单',
   },
   {
-    label: '付款订单量',
+    label: '预估订单量',
     value: ReportDataProperty.PAYMENT_ORDER_NUM,
     desc: '已付款的订单数量，包含待结算和已结算订单',
   },
