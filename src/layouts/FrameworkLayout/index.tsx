@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 
 import UserStore from '@/subtree/shared/src/store/User';
 import OfficialAccountStore from '@/subtree/shared/src/store/OfficialAccount';
+import WalletStore from '@/subtree/shared/src/store/Wallet';
 
 // Comps
 import BasicLayout from '../BasicLayout';
@@ -33,9 +34,11 @@ function FrameworkLayout({ pathname, children }: { children: React.ReactNode; pa
 export default (props: { children: React.ReactNode; pathname: string }) => {
   return (
     <UserStore.Provider>
-      <OfficialAccountStore.Provider>
-        <FrameworkLayout {...props} />
-      </OfficialAccountStore.Provider>
+      <WalletStore.Provider>
+        <OfficialAccountStore.Provider>
+          <FrameworkLayout {...props} />
+        </OfficialAccountStore.Provider>
+      </WalletStore.Provider>
     </UserStore.Provider>
   );
 };
