@@ -1,0 +1,102 @@
+.Popup {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  width: 600px;
+  height: 400px;
+}
+
+.BtnClose {
+  position: absolute;
+  right: 0;
+  top: 0;
+  padding: 16px;
+  color: $color-secondary;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  cursor: pointer;
+  &:hover {
+    color: $color-paragraph;
+  }
+}
+
+.Aside {
+  position: relative;
+  flex-shrink: 0;
+  width: 240px;
+  height: 100%;
+}
+
+.Pic {
+  position: absolute;
+  z-index: 0;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: #2254f4
+    url(data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzY0IiBoZWlnaHQ9IjU5MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxwYXRoIGZpbGw9IiMyMjU0RjQiIGQ9Ik0wIDBoMzY0djU5MEgweiIvPjxwYXRoIGQ9Ik01MSAzMmM3LjczMiAwIDE0IDYuMjY4IDE0IDE0djE0SDUxYy03LjczMiAwLTE0LTYuMjY4LTE0LTE0czYuMjY4LTE0IDE0LTE0eiIgZmlsbD0iI0ZGRiIgb3BhY2l0eT0iLjA4OSIvPjxwYXRoIGQ9Ik00NiAzMmM3LjczMiAwIDE0IDYuMjY4IDE0IDE0djE0SDQ2Yy03LjczMiAwLTE0LTYuMjY4LTE0LTE0czYuMjY4LTE0IDE0LTE0eiIgZmlsbD0iI0ZGRiIvPjxwYXRoIGQ9Ik0zOS41NSA0NS42OThhMS43NzIgMS43NzIgMCAwMS0xLjc2Ny0xLjc2OHYtMS44MWExLjc3MiAxLjc3MiAwIDAxMS43NjgtMS43NjcgMS43NzIgMS43NzIgMCAwMTEuNzY4IDEuNzY4djEuODFhMS43NzIgMS43NzIgMCAwMS0xLjc2OCAxLjc2N205LjY3NC0uMTM1YTEuNzcyIDEuNzcyIDAgMDEtMS43NjgtMS43Njh2LTEuODFhMS43NzIgMS43NzIgMCAwMTEuNzY4LTEuNzY4IDEuNzcyIDEuNzcyIDAgMDExLjc2OCAxLjc2OXYxLjgwOWExLjc3MiAxLjc3MiAwIDAxLTEuNzY4IDEuNzY4bS00LjU1MiA1Ljg0NWMtMS42MDQgMC0yLjkyMy0uNzk1LTMuNTk4LTEuNDdhMS4wNzggMS4wNzggMCAwMTEuNTE4LTEuNTI4Yy4yMDMuMTk2IDIuMDA1IDEuODE3IDQuMjcyLS4wNjNhMS4wNzggMS4wNzggMCAwMTEuMzc1IDEuNjU5Yy0xLjI0NiAxLjAzMi0yLjQ3MyAxLjQwMi0zLjU2NyAxLjQwMiIgZmlsbD0iIzIyNTRGNCIgZmlsbC1ydWxlPSJub256ZXJvIi8+PHBhdGggZD0iTTc0Ljc5IDU5LjA5NmwuNzMzLTYuMTJoLjU0bC0uMTA3IDUuMDI4LS45MjUgMS4wOTJoMi4wNGEuODQuODQgMCAwMC41ODYtLjIxNi43ODUuNzg1IDAgMDAuMjU2LS41NjRsLjEzOC02LjQ4aC0yLjM4OGwuMTYyLTEuMzU2SDczLjU4bC40MDcuMzk2LS4xMTMuOTZoLS42MTJsLS4wMzIgMS4xNGguNTA0bC0uNzMyIDYuMTJoMS43ODh6bS02LjY4NS0uMDEybDQuODA2LS40NTYuMDI1LTEuMDkyLS4yNjEuMDI0LjEzOS02Ljc2OEg2OC4wNWwuMzcuMzg0LS4xNDQgNi44MjgtLjE1NS4wMTItLjAxNiAxLjA2OHptMi45MTYtNi4wMjRoLS45bC4wMy0xLjE1MmguOWwtLjAzIDEuMTUyem0tLjAzOCAyLjI5MmgtLjkxMmwuMDI5LTEuMTY0aC45bC0uMDE3IDEuMTY0em0tLjk2NCAyLjQ3MmwuMDMtMS4zNTZoLjkxMWwtLjAyOCAxLjI3Mi0uOTEzLjA4NHptMTQuNDg4IDEuMjg0YS44MjUuODI1IDAgMDAuNTg1LS4yMjIuODA3LjgwNyAwIDAwLjI1Ni0uNTdsLjA0My0yLjE0OGgzLjg3NmwuMDItMS4xNGgtMy44NzZsLjAyMi0xLjAyaDMuMTkybC4wMzItMS4xNGgtMy4yMDRsLjAyNy0xLjA4IDMuNDIyLS4xOC4wMzItMS4xNC05LjEzNy40NTYtLjAyIDEuMTQgMy40MjQtLjE2OC0uMDI4Ljk3MmgtMy4xOGwtLjAzMiAxLjE0aDMuMTkybC0uMDIyIDEuMDJoLTMuODc2bC0uMDIgMS4xNEg4My4xbC0uMDMyIDEuODM2LS45MzYgMS4xMDRoMi4zNzZ6IiBmaWxsPSIjRkZGIiBmaWxsLXJ1bGU9Im5vbnplcm8iLz48dGV4dCBmb250LWZhbWlseT0iUGluZ0ZhbmdTQy1TZW1pYm9sZCwgUGluZ0ZhbmcgU0MiIGZvbnQtc2l6ZT0iNjQiIGZvbnQtd2VpZ2h0PSI1MDAiIGxldHRlci1zcGFjaW5nPSIxLjE4OCIgZmlsbD0iI0ZGRiI+PHRzcGFuIHg9IjExNyIgeT0iMjI4Ij7lt6g8L3RzcGFuPiA8dHNwYW4geD0iMTE3IiB5PSIzMTgiPuWlveeUqDwvdHNwYW4+IDx0c3BhbiB4PSIxMTciIHk9IjQwOCI+44CCPC90c3Bhbj48L3RleHQ+PC9nPjwvc3ZnPg==)
+    no-repeat center;
+  background-size: contain;
+}
+
+.Left {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+}
+
+.Container {
+  height: 100%;
+}
+
+.Title {
+  display: block;
+  font-size: 18px;
+  color: #37352f;
+  letter-spacing: 0.48px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.QRCode {
+  margin: 32px auto;
+  width: max-content;
+  padding: 16px;
+  border: 1px solid $color-fill1-3;
+  border-radius: 8px;
+}
+
+.QRCodePic {
+  display: block;
+  width: 180px;
+  height: 180px;
+  margin: 0 auto;
+  background: #f7f8f9 no-repeat center;
+  background-size: cover;
+}
+
+.Footer {
+  flex-shrink: 0;
+  background: #f6f4fa;
+  padding: 12px 24px;
+  font-size: 12px;
+  color: #7b838a;
+  letter-spacing: 0.22px;
+}
+
+.FooterLink {
+  color: $brand-primary;
+  cursor: pointer;
+}
+
+@media (max-width: 640px) {
+  .Popup {
+    width: 600rpx;
+  }
+  .Aside {
+    display: none;
+  }
+}

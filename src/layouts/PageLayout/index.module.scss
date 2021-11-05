@@ -1,17 +1,50 @@
-.LayoutBasic {
-  display: flex;
-  justify-content: space-between;
-  height: calc(100% - 48px);
-  // height: 100%;
+// .PageLayout {
+
+// }
+
+.Header {
+  padding: 24px 0 16px;
+  background: #f8f9fb;
 }
 
-.Container {
-  //  margin: 0 0 0 260px;
+.HeaderMainRight {
+  flex-shrink: 0;
+}
+
+.Main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+}
+
+.MainCenter {
   width: 100%;
-  height: 100%;
-  // padding: 0 0 64px;
-  // box-sizing: border-box;
-  overflow: auto;
-  // overflow-x: hidden;
-  position: relative;
+}
+
+.Title {
+  display: block;
+  font-size: 24px;
+  color: $color-title;
+  font-weight: 500;
+}
+
+.CenterDesc {
+  margin: 8px 0 0 0;
+  font-size: 13px;
+  color: $color-caption;
+}
+
+.TabNav {
+  padding: 0 24px;
+  background-color: #f8f9fb !important;
+}
+
+// .TabContent {
+//   background: #fff;
+// }
+
+.Breadcrumb {
+  padding: 0 24px;
+  margin: 0 0 12px;
 }

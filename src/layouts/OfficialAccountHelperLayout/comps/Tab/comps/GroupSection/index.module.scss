@@ -1,0 +1,41 @@
+.GroupSection {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin: 0 8px;
+
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    width: calc(100% - 12px);
+    bottom: 0;
+    height: 2px;
+    background: $brand-primary;
+    border-radius: 100px 100px 0 0;
+  }
+}
+
+.GroupSectionName {
+  display: flex;
+  align-items: center;
+  margin: 0 8px 0 0;
+  border-radius: 4px;
+  background: rgba($brand-primary, 0.05);
+  color: $brand-primary;
+  padding: 2px 8px;
+  cursor: pointer;
+}
+
+// 未分类组
+.GroupSectionUnGroup {
+  &::after {
+    display: none;
+  }
+  .GroupSectionName {
+    display: none;
+  }
+  .TabNavItemNickname {
+    display: block;
+  }
+}

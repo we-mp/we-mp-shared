@@ -1,0 +1,105 @@
+@import '@alifd/next/variables.scss';
+
+// CANDO: 可以引入一个sass2css
+
+// 按钮
+
+// 色彩
+// ---
+// 文字色
+$color-title: var(--color-title);
+$color-sub-title: var(--color-sub-title);
+$color-paragraph: var(--color-paragraph);
+$color-caption: var(--color-caption);
+$color-secondary: var(--color-secondary);
+$color-placeholder: var(--color-placeholder);
+
+$sex-boy: #85b9f8;
+$sex-girl: #fca7b6;
+
+// 边框色
+$border-color-base: var(--border-color-base);
+
+// 背景色
+$fill-base: #fff;
+$fill-body: #f5f6f8;
+
+// 品牌色
+$brand-primary-light: var(--brand-primary-light);
+$brand-primary: var(--brand-primary);
+$brand-primary-tap: var(--brand-primary-tap);
+// $brand-primary-shadow: #4c68d6;
+$brand-primary-shadow: var(--brand-primary-shadow);
+
+$brand-success: #0cd30c;
+$brand-warning: #de9e31;
+$brand-error: #ff4d4f;
+$brand-important: #ff5b05;
+$brand-loading: #1157ee;
+
+// 间距
+// ---
+
+// 按钮
+$button-border-radius: var(--button-border-radius);
+$button-fill-active: $border-color-base;
+$button-primary-fill: var(--button-primary-fill);
+
+// z-index
+$popup-zindex: 999;
+$bottom-tip-zindex: 998;
+$modal-zindex: 999;
+$toast-zindex: 1999;
+$tabs-zindex: 998;
+
+// next
+// button
+$btn-pure-primary-bg: var(--btn-pure-primary-bg);
+$btn-size-m-font: var(--btn-size-m-font);
+$btn-size-m-icon-size: var(--btn-size-m-icon-size);
+$btn-size-m-height: var(--btn-size-m-height);
+$btn-size-m-padding: var(--btn-size-m-padding);
+$btn-size-m-corner: var(--btn-size-m-corner);
+
+// color
+$color-line1-1: var(--color-line1-1);
+$color-line1-2: var(--color-line1-2);
+$color-line1-3: var(--color-line1-3);
+
+$element-disabled-color: var(--element-disabled-color);
+
+// 以下的理论上不需要 覆盖以后再看
+$menu-item-padding-ver-padding-l: $s-6;
+$menu-item-padding-ver-padding-r: $s-6;
+$menu-line-height: $s-9;
+$menu-font-size: $font-size-body-1;
+$menu-color-selected: $brand-primary;
+$menu-background-selected: transparent;
+$menu-color-hover: $color-sub-title;
+$menu-background-hover: #f7f9fc;
+$menu-color: $color-sub-title;
+$menu-font-size: 13px;
+
+$select-item-active-bgcolor: #f2f4f7;
+
+$input-label-color: #626366;
+
+$form-label-color: $input-label-color;
+
+$btn-pure-normal-bg: $color-white;
+$btn-pure-normal-bg-hover: $color-white;
+$btn-pure-normal-bg-active: $color-white;
+$tab-pure-divider-border-color: $color-fill1-3;
+
+$tab-wrapped-border-line-color: $color-fill1-3;
+$tab-wrapped-border-line-color-hover: $color-fill1-3;
+
+$card-border-color: #e6e8ed;
+$card-corner: 8px;
+
+// 分页
+$pagination-large-item-corner: $corner-1;
+$pagination-small-item-corner: $corner-1;
+$pagination-total-color: $color-sub-title;
+$pagination-item-border-color: #e5e5ee;
+$pagination-item-color: $color-sub-title;

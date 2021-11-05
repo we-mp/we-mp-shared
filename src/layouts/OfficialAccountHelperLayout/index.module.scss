@@ -1,0 +1,84 @@
+.Layout {
+  position: relative;
+  height: calc(100vh - 48px);
+}
+
+.Container {
+  position: relative;
+  display: flex;
+  height: 100%;
+  background: #f8f7fb;
+}
+
+.Aside {
+  flex-shrink: 0;
+  width: 180px;
+  // height: calc(100% - 16px);
+  // max-height: 300px;
+  height: max-content;
+  margin: 8px 0 8px 16px;
+  padding: 8px 0 0 0;
+  border: 1px solid $color-fill1-3;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(#00000c, 0.04);
+  overflow: hidden;
+  overflow-y: auto;
+}
+
+.MenuArticle {
+  padding: 8px 0 8px 16px;
+}
+
+.MenuArticleName {
+  font-size: 14px;
+  color: $color-title;
+  font-weight: 500;
+}
+
+.MenuItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0;
+  margin: 16px 0;
+  cursor: pointer;
+  &:hover {
+    .MenuItemIcon {
+      color: $brand-primary;
+    }
+    .MenuItemName {
+      color: $brand-primary;
+    }
+  }
+}
+
+.MenuItemIcon {
+  margin: 0 8px 0 0;
+}
+
+.MenuItemName {
+  font-size: 12px;
+  color: $color-sub-title;
+}
+
+.MenuItemBadge {
+  margin: 0 8px 0 0;
+}
+
+.MenuItemChose {
+  border-right: 2px solid $brand-primary;
+  .MenuItemName {
+    color: $brand-primary;
+  }
+  .MenuItemIcon {
+    color: $brand-primary;
+  }
+}
+
+.Page {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 100%;
+  position: relative;
+}

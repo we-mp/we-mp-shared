@@ -1,0 +1,41 @@
+.MenuItem {
+  display: flex;
+  align-items: center;
+  width: 208px;
+  margin: 0 0 16px;
+  padding: 16px 24px;
+  opacity: 1;
+  border-radius: 8px;
+  opacity: 1;
+  font-size: 15px;
+  // font-weight: 600;
+  text-align: left;
+  color: #37352f;
+  line-height: 22px;
+  letter-spacing: 0px;
+  box-sizing: border-box;
+  cursor: pointer;
+  &:hover {
+    color: #2254f4;
+  }
+}
+
+.MenuItemChose {
+  background: #ffffff;
+  color: #2254f4;
+}
+
+.GroupSectionType {
+  display: block;
+  width: 20px;
+  height: 20px;
+  line-height: 20px;
+  margin: 0 0 0 2px;
+  border: 1px solid #ebeced;
+  border-radius: 2px;
+  font-size: 12px;
+  color: #9ca0a9;
+  cursor: pointer;
+  text-align: center;
+  transform: scale(0.8);
+}

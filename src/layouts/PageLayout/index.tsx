@@ -1,27 +1,92 @@
-import React, { PropsWithChildren } from 'react';
+/* eslint-disable @typescript-eslint/indent */
+import { Breadcrumb, Message, MessageProps, Tab, TabProps } from '@cool/cool-ui';
+import React, { CSSProperties, PropsWithChildren, ReactElement } from 'react';
 
-import style from './index.module.scss';
+import styles from './index.module.scss';
 
-import Side from './comps/Side';
-import { INavItem } from '../BasicLayout/navConfig';
+interface IHeaderProps {
+  title?: string | ReactElement;
+  desc?: string | ReactElement;
+  right?: string | ReactElement;
+  breadcrumbList?: Array<{
+    link?: string;
+    name: string;
+  }>;
+  headerStyle?: CSSProperties;
+  headerContainerStyle?: CSSProperties;
+  headerContainerClassName?: string;
+}
 
-const WithoutSide = ({ children }: PropsWithChildren<{ navList: INavItem[]; pathname: string }>) => {
+const Header = ({
+  right,
+  desc,
+  title,
+  breadcrumbList,
+  headerStyle,
+  headerContainerStyle,
+  headerContainerClassName,
+}: IHeaderProps) => {
   return (
-    <div className={style.LayoutBasic}>
-      <div className={style.Container}>{children}</div>
+    <header className={styles.Header} style={headerStyle}>
+      <div className={headerContainerClassName} style={headerContainerStyle}>
+        {breadcrumbList && (
+          <Breadcrumb className={styles.Breadcrumb}>
+            {breadcrumbList.map((item) => (
+              <Breadcrumb.Item key={item.name} link={item.link}>
+                {item.name}
+              </Breadcrumb.Item>
+            ))}
+          </Breadcrumb>
+        )}
+
+        <div className={styles.Main}>
+          <div className={styles.MainLeft} />
+          <div className={styles.MainCenter}>
+            <b className={styles.Title}>{title}</b>
+            <div className={styles.CenterDesc}>{desc}</div>
+          </div>
+          <div className={styles.HeaderMainRight}>{right}</div>
+        </div>
+      </div>
+    </header>
+  );
+};
+
+const PageLayout = ({
+  children,
+  tabProps,
+  tabHide = false,
+  messageProps,
+  style,
+  ...headerProps
+}: PropsWithChildren<
+  {
+    tabProps?: TabProps;
+    tabHide?: boolean;
+    messageProps?: MessageProps;
+    style?: CSSProperties;
+  } & IHeaderProps
+>) => {
+  return (
+    <div className={styles.PageLayout} style={style}>
+      <Message visible={false} closeable type="warning" {...messageProps} />
+      <Header {...headerProps} />
+      {tabHide ? (
+        children
+      ) : (
+        <Tab
+          className={`next-tabs-pretty next-tabs-theme2 ${styles.Tab}`}
+          navClassName={styles.TabNav}
+          contentClassName={styles.TabContent}
+          animation={false}
+          {...tabProps}
+        >
+          {children}
+        </Tab>
+      )}
     </div>
   );
 };
 
-const PageLayout = ({ navList, pathname, children }: PropsWithChildren<{ navList: INavItem[]; pathname: string }>) => {
-  return (
-    <div className={style.LayoutBasic}>
-      <Side navList={navList} pathname={pathname} />
-      <div className={style.Container}>{children}</div>
-    </div>
-  );
-};
-
-PageLayout.WithoutSide = WithoutSide;
-
+PageLayout.Header = Header;
 export default PageLayout;
