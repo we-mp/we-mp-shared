@@ -42,7 +42,6 @@ const UserInfoEditPop = ({ nickname, onClose, onSubmit }: PropsWithChildren<IPro
     >
       <div style={{ margin: '0 24px 24px' }}>
         <form.Input
-          size="large"
           style={{ width: '100%' }}
           value={inputNickname}
           placeholder="请输入新昵称"
