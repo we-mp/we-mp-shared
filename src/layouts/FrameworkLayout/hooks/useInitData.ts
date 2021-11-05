@@ -8,12 +8,14 @@ import officialAccountStore from '@/subtree/shared/src/store/OfficialAccount';
 
 import tokenHelper from '@/libs/token';
 import report from '@/libs/report';
+import WalletStore from '@/subtree/shared/src/store/Wallet';
 import { getIsInIgnoreAuthPath } from '@/subtree/shared/src/hooks/useIgnoreAuthPath';
 
 export default () => {
   const [hasInit, setHasInit] = useState(false);
   const userStoreDispatcher = UserStore.useDispatcher();
   const officialAccountDispatcher = officialAccountStore.useDispatcher();
+  const walletDispatcher = WalletStore.useDispatcher();
 
   const initData = usePersistFn(async () => {
     const isInIgnoreAuthPath = getIsInIgnoreAuthPath(getHistory().location.pathname || '');
@@ -30,6 +32,8 @@ export default () => {
       await Promise.all([
         // STEP: 初始化公众号信息
         officialAccountDispatcher.initData(),
+        // STEP: 初始化钱包信息
+        walletDispatcher.initData(),
         (async () => {
           // STEP: 初始化用户信息
           const userInfo = await userStoreDispatcher.initUserInfo();

@@ -157,6 +157,9 @@
 
 .next-dialog-footer {
   border-top: 1px solid #edeff2;
+  .next-btn {
+    min-width: 80px;
+  }
 }
 
 .next-dialog-btn + .next-dialog-btn {
@@ -1078,9 +1081,16 @@
 // Icon
 @font-face {
   font-family: 'next'; /* Project id 2413764 */
-  src: url('//at.alicdn.com/t/font_2413764_smgfzn7urt.woff2?t=1634364554469') format('woff2'),
-    url('//at.alicdn.com/t/font_2413764_smgfzn7urt.woff?t=1634364554469') format('woff'),
-    url('//at.alicdn.com/t/font_2413764_smgfzn7urt.ttf?t=1634364554469') format('truetype');
+  src: url('//at.alicdn.com/t/font_2413764_2wopf9i7re7.woff2?t=1636099860668') format('woff2'),
+    url('//at.alicdn.com/t/font_2413764_2wopf9i7re7.woff?t=1636099860668') format('woff'),
+    url('//at.alicdn.com/t/font_2413764_2wopf9i7re7.ttf?t=1636099860668') format('truetype');
+}
+
+.next-icon-rmb {
+  &:before {
+    font-family: 'next';
+    content: '\e62a';
+  }
 }
 
 .next-icon--right-triangle {

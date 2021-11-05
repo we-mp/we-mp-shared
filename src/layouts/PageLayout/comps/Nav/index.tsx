@@ -4,7 +4,7 @@ import React, { useEffect, useState } from 'react';
 import { Icon } from '@cool/cool-ui';
 
 import './index.scss';
-import { Nav } from '@alifd/next';
+import { Balloon, Nav } from '@alifd/next';
 import { usePersistFn } from 'cool-hooks';
 
 export default ({ pathname, isFold, navList }: { navList: INavItem[]; isFold: boolean; pathname: string }) => {
@@ -70,7 +70,16 @@ export default ({ pathname, isFold, navList }: { navList: INavItem[]; isFold: bo
         ) : (
           <Nav.Item
             key={item.key}
-            icon={<Icon type={item.icon} size={22} />}
+            icon={
+              <Balloon.Tooltip
+                popupProps={{ offset: [24, 0] }}
+                className="next-tooltip-black"
+                align="r"
+                trigger={<Icon type={item.icon} size={22} />}
+              >
+                {item.name}
+              </Balloon.Tooltip>
+            }
             onClick={() => {
               if (item.child) return;
               appHistory.push(item.path);

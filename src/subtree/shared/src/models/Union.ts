@@ -40,6 +40,12 @@ export enum ReportDataProperty {
   CP_TO_PREV_24_HOUR_PAYMENT_TURNOVER = 'cpToPrevNowPaymentTurnover',
   CP_TO_PREV_24_HOUR_PAYMENT_COMMISSION = 'cpToPrevNowPaymentCommission',
   CP_TO_PREV_24_HOUR_PAYMENT_ORDER_NUM = 'cpToPrevNowPaymentOrderNum',
+
+  OUTPUT_VALUE_RADIO = 'outputValueRatio',
+  CP_TO_PREV_DAY_OUTPUT_VALUE_RADIO = 'cpToPrevDyOutputValueRatio',
+
+  CP_TO_PREV_REAL_TIME_PAYMENT_ORDER_NUM = 'cpToPrevRealTimePaymentOrderNum',
+  CP_TO_PREV_REAL_TIME_PAYMENT_COMMISSION = 'cpToPrevRealTimePaymentCommission',
 }
 
 export interface IReportBase {
@@ -56,6 +62,15 @@ export interface IReportBase {
   [ReportDataProperty.PAYMENT_COMMISSION]: string;
   [ReportDataProperty.PAYMENT_ORDER_NUM]: number;
   [ReportDataProperty.PAYMENT_TURNOVER]: string;
+
+  /** 产值 */
+  [ReportDataProperty.OUTPUT_VALUE_RADIO]: number;
+  /** 产值 - 较昨日同时刻 */
+  [ReportDataProperty.CP_TO_PREV_DAY_OUTPUT_VALUE_RADIO]: number;
+  /** 预估订单 - 较昨日同时刻  */
+  [ReportDataProperty.CP_TO_PREV_REAL_TIME_PAYMENT_ORDER_NUM]: number;
+  /** 预估佣金 - 较昨日同时刻  */
+  [ReportDataProperty.CP_TO_PREV_REAL_TIME_PAYMENT_COMMISSION]: number;
 }
 
 export interface IReport extends IReportBase {
