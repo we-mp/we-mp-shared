@@ -21,13 +21,15 @@ function FrameworkLayout({ pathname, children }: { children: React.ReactNode; pa
     initData();
   }, [initData]);
 
-  return hasInit ? (
-    <BasicLayout pathname={pathname}>{children}</BasicLayout>
-  ) : (
-    <Overlay align="cc cc" visible>
-      <Loading />
-    </Overlay>
-  );
+  if (!hasInit) {
+    return (
+      <Overlay align="cc cc" visible>
+        <Loading />
+      </Overlay>
+    );
+  }
+
+  return <BasicLayout pathname={pathname}>{children}</BasicLayout>;
 }
 
 export default (props: { children: React.ReactNode; pathname: string }) => {
