@@ -103,7 +103,7 @@ function SubscribeLink({
             // @ts-ignore isPreview 类型缺失
             isPreview={isPreview}
             value={url}
-            placeholder="填写网页地址"
+            placeholder="填写网页地址，留空则不跳转"
             onChange={onUrlChange}
           />
           <div
