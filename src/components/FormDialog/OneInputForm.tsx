@@ -17,7 +17,6 @@ export default ({
       <span className={styles.FormLabel}>{label}</span>
       <form.Input
         placeholder={placeholder}
-        size="large"
         style={{ width: '100%' }}
         className="mt1n mb1n"
         autoFocus

@@ -93,7 +93,6 @@ function TagSelect({
         </div>
         <div id="selectMultiple">
           <CascaderSelect
-            size="large"
             className="mt1n mb1n"
             style={{ width: '100%' }}
             placeholder="请选择标签"

@@ -54,10 +54,10 @@ function SelectorDialog({
         <footer className={styles.Footer}>
           <div className={styles.FooterRight}>{footerRight}</div>
           <div className={styles.FooterLeft}>
-            <Button size="large" type="primary" className={styles.FooterBtn} onClick={onSubmit}>
+            <Button type="primary" className={styles.FooterBtn} onClick={onSubmit}>
               确 定
             </Button>
-            <Button size="large" className={styles.FooterBtn} type="secondary" onClick={onCancel}>
+            <Button className={styles.FooterBtn} type="secondary" onClick={onCancel}>
               取 消
             </Button>
           </div>

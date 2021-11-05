@@ -1,4 +1,4 @@
-import { useMount } from 'cool-hooks';
+import { useMount, usePersistFn } from 'cool-hooks';
 import { Dialog, Button } from '@cool/cool-ui';
 import React, { PropsWithChildren, useState } from 'react';
 
@@ -21,10 +21,10 @@ const SelectOfficialAccount = ({
   const [choseIds, setChoseIds] = useState<number[]>(initialChoseIds);
   const [visible, setVisible] = useState(false);
 
-  function handleOk() {
+  const handleOk = usePersistFn(() => {
     onSubmit?.(choseIds);
     onClose?.();
-  }
+  });
 
   function choose(id: number) {
     setChoseIds((prevState) => {
@@ -50,7 +50,6 @@ const SelectOfficialAccount = ({
       footer={
         <div className="p1n">
           <Button
-            size="large"
             type="secondary"
             onClick={() => {
               setVisible(false);
@@ -58,7 +57,7 @@ const SelectOfficialAccount = ({
           >
             取 消
           </Button>
-          <Button size="large" type="primary" className="ml1n" onClick={handleOk}>
+          <Button type="primary" className="ml1n" onClick={handleOk}>
             确 认
           </Button>
         </div>
