@@ -1563,8 +1563,9 @@
   }
 }
 
-.next-shell-light .next-shell-header {
-  color: $color-sub-title;
+// Shell
+.next-shell-header {
+  z-index: 20;
 }
 
 .next-nav.next-normal .next-nav-item.next-menu-item {
