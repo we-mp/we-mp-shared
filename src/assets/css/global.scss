@@ -114,7 +114,7 @@ body {
   --input-s-icon-padding-right: 8px;
   --input-focus-shadow-spread: 0px;
 
-  // From
+  // Form
   --form-element-medium-height: var(--element-height);
   --form-element-medium-font-size: var(--element-font-size);
   --form-element-medium-preview-height: var(--element-height);
@@ -187,6 +187,7 @@ body {
   --radio-button-border-color-hovered: #fff;
   --radio-button-corner-medium: var(--element-corner);
   --radio-button-bg-color-hovered: #fff;
+  --radio-button-height-small: 24px;
 
   // Drawer
   --drawer-title-padding-top: 22px;
