@@ -90,14 +90,14 @@ export default class {
   async postVipUpgrade(amount: number, autoRenew: boolean) {
     const res = await request.post('/api/account/accountVip/upgrade', {
       amount,
-      auto_renew: autoRenew,
+      autoRenew,
     });
     return res.data;
   }
 
   async postVipRenew(autoRenew: boolean) {
     const res = await request.post('/api/account/accountVip/renew', {
-      auto_renew: autoRenew,
+      autoRenew,
     });
     return res.data;
   }
