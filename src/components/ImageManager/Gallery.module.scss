@@ -9,10 +9,19 @@
   }
 }
 .GalleryList {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
   padding: 0;
   margin: 0;
 }
 .GalleryItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.GalleryItemImage {
   display: inline-block;
   width: 156px;
   padding: 0;
@@ -25,4 +34,12 @@
   &:hover {
     border-color: #c7c8c9;
   }
+}
+
+.GalleryItemName {
+  padding: 8px 0;
+  width: 156px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
 }

@@ -24,15 +24,13 @@ export interface IUserInfo {
   experienceFunctions: string[];
   accountInfo: IUserAccountInfo;
   roleInfo: IUserRoleInfo;
+  vipInfo: IUserVipInfo;
 }
 
 export interface IUserAccountInfo {
   headImgUrl: string;
   id: number;
   nickname: string;
-  vipId: EUserVipLevel;
-  expireTime: number;
-  permission: EUserVipStatus;
 }
 
 export interface IUserRoleInfo {
@@ -41,8 +39,25 @@ export interface IUserRoleInfo {
   name: string;
 }
 
+export interface IUserVipInfo {
+  vipId: EUserVipLevel;
+  expireTime: number;
+  permission: EUserVipStatus;
+  autoRenew: boolean;
+}
+
 export interface IGetUserInfoData {
   userInfo: IUserInfo;
-  accountInfo: IUserAccountInfo;
+  accountInfo: IUserAccountInfo & IUserVipInfo;
   roleInfo: IUserRoleInfo;
+}
+
+export interface IUserVipOrderConfigPackageItem {
+  unitPrice: number;
+}
+export interface IUserVipOrderConfigInfo {
+  fansNum: number;
+  amount: number;
+  balance: number;
+  list: IUserVipOrderConfigPackageItem[];
 }
