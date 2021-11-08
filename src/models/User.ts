@@ -3,6 +3,11 @@ export enum EUserVipLevel {
   VIP1 = 1,
 }
 
+export const UserVipLevelText = {
+  [EUserVipLevel.NORMAL]: '普通会员',
+  [EUserVipLevel.VIP1]: '付费会员',
+};
+
 export enum EUserVipStatus {
   CAN_RENEW = 'renew',
   CAN_UPGRADE = 'upgrade',
