@@ -1,3 +1,14 @@
+export enum EUserVipLevel {
+  NORMAL = 0,
+  VIP1 = 1,
+}
+
+export enum EUserVipStatus {
+  CAN_RENEW = 'renew',
+  CAN_UPGRADE = 'upgrade',
+  NOTHING = '',
+}
+
 export interface IUserInfo {
   id: number;
   headImgUrl: string;
@@ -14,6 +25,9 @@ export interface IUserAccountInfo {
   headImgUrl: string;
   id: number;
   nickname: string;
+  vipId: EUserVipLevel;
+  expireTime: number;
+  permission: EUserVipStatus;
 }
 
 export interface IUserRoleInfo {
