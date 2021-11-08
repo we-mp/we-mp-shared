@@ -4,10 +4,23 @@ import catchAndShowError from '../../libs/catchAndShowError';
 
 import style from './index.module.scss';
 
+const B = 1;
+const KB = 1024 * B;
+const MB = 1024 * KB;
+
 function RightHeader({ onUpload }: { onUpload?: (file: File) => Promise<void> }) {
   const [uploadStatus, setUploadStatus] = useState<'default' | 'uploading'>('default');
 
   async function uploadPhoto(file: File) {
+    const fileSizeMB = file.size / MB;
+    if (fileSizeMB > 5) {
+      Message.warning({
+        title: '暂时只支持上传5MB以内的图片',
+        className: 'message-filled',
+      });
+      return;
+    }
+
     setUploadStatus('uploading');
 
     try {

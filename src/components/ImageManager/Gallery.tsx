@@ -106,16 +106,20 @@ export default forwardRef(
       <div className={`${style.Gallery} scroll-bar-pretty`} ref={scrollRef}>
         <ul className={style.GalleryList}>
           {state.list.map((item) => (
-            <li
-              className={style.GalleryItem}
-              key={item.id}
-              style={{
-                backgroundImage: `url(${item.url})`,
-              }}
-              onClick={() => {
-                onItemTap?.(item);
-              }}
-            />
+            <li key={item.id} className={style.GalleryItem}>
+              <i
+                className={style.GalleryItemImage}
+                style={{
+                  backgroundImage: `url(${item.url})`,
+                }}
+                onClick={() => {
+                  onItemTap?.(item);
+                }}
+              />
+              <span className={style.GalleryItemName} title={item.name}>
+                {item.name}
+              </span>
+            </li>
           ))}
         </ul>
       </div>
