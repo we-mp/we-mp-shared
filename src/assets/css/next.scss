@@ -187,7 +187,7 @@
 }
 
 // Menu
-// SubNav - 隐藏arrow
+// SubNav - 隐藏arrow
 .next-nav-sub-nav-item,
 .next-nav-popup-item {
   &.no-arrow {
@@ -195,6 +195,10 @@
       display: none;
     }
   }
+}
+
+.next-menu .next-menu-icon-arrow.next-icon {
+  right: 16px;
 }
 
 // select的勾选按钮位置
@@ -1568,9 +1572,9 @@
   z-index: 20;
 }
 
-.next-nav.next-normal .next-nav-item.next-menu-item {
-  color: $color-sub-title;
-}
+// .next-nav.next-normal .next-nav-item.next-menu-item {
+//   color: $color-sub-title;
+// }
 
 // Breadcrumb
 .next-breadcrumb .next-breadcrumb-text.activated {
