@@ -250,13 +250,27 @@ body {
   --shell-light-content-background: #f8f7fb;
   --shell-light-header-divider: 1px solid var(--color-line1-1);
   --shell-light-header-shadow: 0 2px 4px 0 rgb(175 186 200 / 17%);
+  --shell-light-header-color: #edf0f2;
 
   // Nav
   --nav-normal-border-color: transparent;
   --nav-normal-shadow: var(--message-shadow-toast);
-  --nav-ver-item-corner: var(--element-corner);
-  --nav-normal-item-hover-bg-color: var(--element-hover-border-bg);
-  --shell-light-header-color: #edf0f2;
+  --nav-normal-item-hover-bg-color: #f2f1f8;
+  --nav-normal-sub-nav-hover-bg-color: var(--nav-normal-item-hover-bg-color);
+  --nav-normal-sub-nav-hover-text-color: var(--nav-normal-text-color);
+  --nav-normal-item-selected-text-style: normal;
+  --nav-normal-item-selected-bg-color: transparent;
+  --nav-ver-font-size: 14px;
+  --nav-icon-self-size: 14px;
+  --nav-icon-self-margin: 8px;
+  --nav-icon-self-size: 13px;
+  --nav-ver-sub-nav-font-size: 13px;
+  --nav-normal-item-hover-text-color: var(--nav-normal-text-color);
+  --nav-normal-text-color: var(--color-paragraph);
+  --nav-normal-item-opened-bg-color: var(--nav-normal-item-hover-bg-color);
+  --nav-normal-item-opened-text-color: var(--nav-normal-text-color);
+  --nav-normal-sub-nav-selected-bg-color: transparent;
+  --nav-normal-sub-nav-text-color: var(--nav-normal-text-color);
 }
 
 .icestark-child-app {
