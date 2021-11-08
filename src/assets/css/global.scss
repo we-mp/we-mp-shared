@@ -256,7 +256,8 @@ body {
   --nav-normal-border-color: transparent;
   --nav-normal-shadow: var(--message-shadow-toast);
   --nav-normal-item-hover-bg-color: #f2f1f8;
-  --nav-normal-sub-nav-hover-bg-color: #f2f1f8;
+  --nav-normal-sub-nav-hover-bg-color: var(--nav-normal-item-hover-bg-color);
+  --nav-normal-sub-nav-hover-text-color: var(--nav-normal-text-color);
   --nav-normal-item-selected-text-style: normal;
   --nav-normal-item-selected-bg-color: transparent;
   --nav-ver-font-size: 14px;
@@ -266,6 +267,10 @@ body {
   --nav-ver-sub-nav-font-size: 13px;
   --nav-normal-item-hover-text-color: var(--nav-normal-text-color);
   --nav-normal-text-color: var(--color-paragraph);
+  --nav-normal-item-opened-bg-color: var(--nav-normal-item-hover-bg-color);
+  --nav-normal-item-opened-text-color: var(--nav-normal-text-color);
+  --nav-normal-sub-nav-selected-bg-color: transparent;
+  --nav-normal-sub-nav-text-color: var(--nav-normal-text-color);
 }
 
 .icestark-child-app {
