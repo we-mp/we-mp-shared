@@ -1,3 +1,9 @@
-const { getPrettierConfig } = require('@iceworks/spec');
-
-module.exports = getPrettierConfig('react');
+// prettier config for common project
+module.exports = {
+    printWidth: 120,
+    tabWidth: 2,
+    semi: true,
+    singleQuote: true,
+    trailingComma: 'all',
+  };
+  

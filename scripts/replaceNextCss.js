@@ -13,11 +13,11 @@ const replaceArr = [
   },
   {
     reg: /#333\)/gim,
-    value: '#37352f)',
+    value: '#2f2f41)',
   },
   {
     reg: /#666\)/gim,
-    value: '#4e565d)',
+    value: '#4e5969)',
   },
   {
     reg: /#999\)/gim,

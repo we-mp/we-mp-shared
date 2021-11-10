@@ -1,9 +1,9 @@
 import useSearchQuery from '@/subtree/shared/src/hooks/useSearchQuery';
 import { useCallback, useMemo } from 'react';
 
-export default () => {
+export default ({ defaultValue = -1 }: { defaultValue?: number } = {}) => {
   const [query, setQuery] = useSearchQuery({
-    id: -1,
+    id: defaultValue,
   });
   const officialId = useMemo(() => Number(query.id), [query.id]);
   const setOfficialId = useCallback(

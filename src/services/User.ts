@@ -1,5 +1,5 @@
 import request from '@/libs/request';
-import { IGetUserInfoData, IUserInfo } from '../models/User';
+import { EUserVipStatus, IGetUserInfoData, IUserInfo, IUserVipOrderConfigInfo } from '../models/User';
 
 const defaultRoleInfo = {
   headImgUrl: '',
@@ -13,17 +13,35 @@ const defaultAccountInfo = {
   nickname: '',
 };
 
+const defaultVipInfo = {
+  permission: EUserVipStatus.NOTHING,
+  vipId: 0,
+  expireTime: 0,
+  autoRenew: false,
+};
+
 export default class {
   async getUserInfo(): Promise<IResponse<IUserInfo>> {
     const res = await request.get<IResponse<IGetUserInfoData>>('/api/user/info');
+
     const result: IResponse<IUserInfo> = {
       ...res.data,
       data: {
         ...res.data.data.userInfo,
         roleInfo: res.data.data.roleInfo ? res.data.data.roleInfo : defaultRoleInfo,
-        accountInfo: res.data.data.accountInfo ? res.data.data.accountInfo : defaultAccountInfo,
+        accountInfo: defaultAccountInfo,
+        vipInfo: defaultVipInfo,
       },
     };
+
+    // STEP: 将vip信息从accountInfo中拆解出来
+    if (res.data.data.accountInfo) {
+      const { permission, vipId, expireTime, autoRenew, ...accountInfo } = res.data.data.accountInfo;
+      const vipInfo = { permission, vipId, expireTime, autoRenew };
+      result.data.accountInfo = accountInfo;
+      result.data.vipInfo = vipInfo;
+    }
+
     result.data.experienceFunctions = result.data.experienceFunctions || [];
     result.data.isSuperAdmin = result.data.roleInfo.name === '超级管理员';
 
@@ -32,7 +50,6 @@ export default class {
       result.data.experienceFunctions.push('massPush/isToAllSetting');
       result.data.experienceFunctions.push('massPush/filters');
       result.data.experienceFunctions.push('push/customerService');
-      result.data.experienceFunctions.push('subscribePush');
       result.data.experienceFunctions.push('dataOverview/TradeData');
     }
 
@@ -50,6 +67,36 @@ export default class {
   async putNickname(nickname: string) {
     const res = await request.post('/api/account/change_name', {
       name: nickname,
+    });
+    return res.data;
+  }
+
+  async getVipOrderConfigInfo(autoRenew: boolean, permission: string) {
+    const res = await request.get<IResponse<IUserVipOrderConfigInfo>>('/api/account/package/info', {
+      params: {
+        auto_renew: autoRenew,
+        permission,
+      },
+    });
+    return res.data;
+  }
+
+  async getVipAutoRenewStatus() {
+    const res = await request.get('/api/account/account_vip/auto_renew');
+    return res.data;
+  }
+
+  async postVipUpgrade(amount: number, autoRenew: boolean) {
+    const res = await request.post('/api/account/accountVip/upgrade', {
+      amount,
+      autoRenew,
+    });
+    return res.data;
+  }
+
+  async postVipRenew(autoRenew: boolean) {
+    const res = await request.post('/api/account/accountVip/renew', {
+      autoRenew,
     });
     return res.data;
   }

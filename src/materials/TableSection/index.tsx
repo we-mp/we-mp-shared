@@ -42,14 +42,21 @@ type IPaginationProps = Omit<PaginationProps, 'type'> & {
 
 const Footer = ({ paginationProps }: { paginationProps?: IPaginationProps }) => {
   return (
-    <Box direction={Axis.horizontal} justify={MainAxisAlignment.end} align={CrossAxisAlignment.center} padding={24}>
-      <span className="next-pagination-size-selector-title" style={{ fontSize: '12px' }}>
+    <Box
+      direction={Axis.horizontal}
+      justify={MainAxisAlignment.end}
+      align={CrossAxisAlignment.center}
+      padding={24}
+      wrap
+    >
+      <span className="next-pagination-size-selector-title" style={{ fontSize: '12px', lineHeight: '30px' }}>
         共 {paginationProps?.total || 0} 条记录，
       </span>
       <Pagination
         pageSizeSelector="dropdown"
         shape="no-border"
         className="hide-display theme-2"
+        style={{ textAlign: 'right' }}
         size="small"
         {...paginationProps}
         type={paginationProps?.type ?? 'normal'}
