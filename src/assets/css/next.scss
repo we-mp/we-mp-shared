@@ -158,7 +158,7 @@
 .next-dialog-footer {
   border-top: 1px solid #edeff2;
   .next-btn {
-    min-width: 100px;
+    min-width: 80px;
   }
 }
 
@@ -187,18 +187,22 @@
 }
 
 // Menu
+// SubNav - 隐藏arrow
+.next-nav-sub-nav-item,
+.next-nav-popup-item {
+  &.no-arrow {
+    .next-menu-hoz-icon-arrow {
+      display: none;
+    }
+  }
+}
 
-// .next-menu-item {
-//   .next-menu-item-text {
-//     // fix 对齐行高
-//     display: inline-block;
-//   }
-// }
-
+.next-menu .next-menu-icon-arrow.next-icon {
+  right: 16px;
+}
 
 // select的勾选按钮位置
 .next-menu.next-ver {
-
   .next-menu-icon-selected.next-icon {
     top: 50%;
     left: 0;
@@ -220,18 +224,6 @@
     }
   }
 }
-
-// .next-menu-item.next-disabled,
-// .next-menu-item.next-disabled .next-menu-item-text > a {
-//   color: #c8d1da;
-// }
-
-// .next-menu .next-menu-icon-arrow.next-icon {
-//   top: 50%;
-//   transform: translate3d(0, -50%, 0) scale(0.5);
-// }
-
-
 
 // Overlay
 .next-overlay-inner.next-select-single-menu {
@@ -259,27 +251,57 @@
   }
 }
 
-.next-radio-group.default {
-  > label {
-    padding: 0 16px;
-    min-width: 80px;
+// .next-radio-group.default {
+//   > label {
+//     padding: 0 16px;
+//     min-width: 80px;
 
-    .next-radio-label {
-      color: $color-sub-title;
-      text-align: center;
-    }
-    &.checked {
-      z-index: 11;
-      border-color: $brand-primary;
-      background-color: #fff;
+//     .next-radio-label {
+//       color: $color-sub-title;
+//       text-align: center;
+//     }
+//     &.checked {
+//       z-index: 11;
+//       border-color: $brand-primary;
+//       background-color: #fff;
 
-      .next-radio-label {
-        color: $brand-primary;
-      }
-    }
-  }
+//       .next-radio-label {
+//         color: $brand-primary;
+//       }
+//     }
+//   }
+// }
 
-  // .next-radio-button-medium > label
+// Radio Beta
+.next-radio-button {
+  padding: 3px;
+  background-color: var(--color-fill1-2);
+  border-radius: var(--element-corner);
+}
+.next-radio-button > label {
+  // border-width: 0;
+  margin: 0 3px;
+}
+.next-radio-button > label.checked {
+  box-shadow: 0 2px 3px rgb(0 0 0 / 4%);
+  border-radius: calc(var(--element-corner) - 2px);
+}
+.next-radio-button-medium .next-radio-label {
+  line-height: calc(var(--radio-button-height-medium) - 8px);
+  height: calc(var(--radio-button-height-medium) - 8px);
+}
+.next-radio-button-medium > label {
+  height: calc(var(--radio-button-height-medium) - 6px);
+}
+.next-radio-button > label:hover {
+  border-radius: calc(var(--element-corner) - 2px);
+}
+.next-form-item .next-radio-group {
+  height: var(--form-element-medium-height);
+  line-height: calc(var(--form-element-medium-height, 28px) - 8px);
+}
+.next-form-item .next-radio-wrapper {
+  line-height: calc(var(--radio-button-height-medium) - 6px);
 }
 
 // Form
@@ -915,12 +937,12 @@
 }
 
 .next-tabs-pretty {
-  & > .next-tabs-bar .next-tabs-nav-container .next-tabs-tab {
-    color: $color-caption;
-  }
+  // & > .next-tabs-bar .next-tabs-nav-container .next-tabs-tab {
+  //   color: $color-caption;
+  // }
 
   & > .next-tabs-bar .next-tabs-nav-container .next-tabs-tab.active {
-    // font-weight: 500;
+    font-weight: 500;
     &:before {
       border-radius: 100px;
       border-bottom: 2px solid #2254f4;
@@ -928,6 +950,66 @@
       right: 0;
       margin: 0 auto;
       width: calc(100% - 24px);
+    }
+  }
+}
+
+.next-tabs.next-rounded {
+  .next-tabs-nav-container .next-tabs-tab {
+    margin: 0 4px;
+    border-radius: 100px;
+
+    &:hover {
+      color: $color-paragraph;
+      background-color: #f4f3f9;
+    }
+
+    &.active {
+      font-weight: 500;
+      background-color: #f4f3f9;
+      &:hover {
+        color: $brand-primary;
+      }
+    }
+
+    &::before {
+      display: none;
+    }
+  }
+
+  &.next-active-white {
+    .next-tabs-nav-container .next-tabs-tab {
+      &:hover {
+        background-color: #fff;
+      }
+
+      &.active {
+        background-color: #fff;
+      }
+    }
+  }
+
+  // .next-tabs-pure > .next-tabs-bar .next-tabs-nav-container .next-tabs-tab.active
+}
+.next-tabs.next-primary {
+  .next-tabs-nav-container .next-tabs-tab {
+    transition: none;
+    &:hover {
+      color: $color-paragraph;
+      background-color: #f4f3f9;
+    }
+
+    &.active {
+      font-weight: 500;
+      background-color: $brand-primary;
+      color: #fff;
+      &:hover {
+        color: #fff;
+      }
+    }
+
+    &::before {
+      display: none;
     }
   }
 }
@@ -1062,10 +1144,17 @@
 
 // Icon
 @font-face {
-  font-family: 'next';  /* Project id 2413764 */
-  src: url('//at.alicdn.com/t/font_2413764_smgfzn7urt.woff2?t=1634364554469') format('woff2'),
-       url('//at.alicdn.com/t/font_2413764_smgfzn7urt.woff?t=1634364554469') format('woff'),
-       url('//at.alicdn.com/t/font_2413764_smgfzn7urt.ttf?t=1634364554469') format('truetype');
+  font-family: 'next'; /* Project id 2413764 */
+  src: url('//at.alicdn.com/t/font_2413764_z2ij7nq359q.woff2?t=1636115693494') format('woff2'),
+    url('//at.alicdn.com/t/font_2413764_z2ij7nq359q.woff?t=1636115693494') format('woff'),
+    url('//at.alicdn.com/t/font_2413764_z2ij7nq359q.ttf?t=1636115693494') format('truetype');
+}
+
+.next-icon-rmb {
+  &:before {
+    font-family: 'next';
+    content: '\e62a';
+  }
 }
 
 .next-icon--right-triangle {
@@ -1116,10 +1205,6 @@
     content: '\e642';
   }
 }
-
-
-
-
 
 .next-icon-order {
   &:before {
@@ -1542,15 +1627,27 @@
   }
 }
 
-.next-shell-light .next-shell-header {
-  color: $color-sub-title;
+// Shell
+.next-shell-header {
+  z-index: 20;
 }
 
-.next-nav.next-normal .next-nav-item.next-menu-item {
-  color: $color-sub-title;
-}
+// .next-nav.next-normal .next-nav-item.next-menu-item {
+//   color: $color-sub-title;
+// }
 
 // Breadcrumb
 .next-breadcrumb .next-breadcrumb-text.activated {
   color: $color-sub-title;
+}
+
+// icon
+@font-face {
+  font-family: 'cool'; /* Project id 2900311 */
+  src: url('//at.alicdn.com/t/font_2900311_8xu8dunwr6q.woff2?t=1635422003554') format('woff2'),
+    url('//at.alicdn.com/t/font_2900311_8xu8dunwr6q.woff?t=1635422003554') format('woff'),
+    url('//at.alicdn.com/t/font_2900311_8xu8dunwr6q.ttf?t=1635422003554') format('truetype');
+}
+.next-icon {
+  font-family: cool, NextIcon, next;
 }

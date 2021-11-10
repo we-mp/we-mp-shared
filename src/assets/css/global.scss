@@ -2,6 +2,7 @@
 @import 'cool-common-css/src/atom.scss';
 @import 'cool-common-css/src/responsive.scss';
 @import 'cool-common-css/src/fonts/Roboto.scss';
+@import '@cool/cool-ui/es/main.scss';
 
 // next
 
@@ -17,12 +18,16 @@ body {
 
 :root {
   // Default
-  --color-title: #21242a;
-  --color-sub-title: #37352f;
-  --color-paragraph: #4e565d;
-  --color-caption: #7b838a;
+  // --color-title: #21242a;
+  // --color-sub-title: #37352f;
+  // --color-paragraph: #4e565d;
+  // --color-caption: #7b838a;
+  --color-title: #1d2129;
+  --color-sub-title: #2f2f41;
+  --color-paragraph: #4e5969;
+  --color-caption: #86909c;
   --color-secondary: #9ca0a9;
-  --color-placeholder: #bac3cc;
+  --color-placeholder: #c9cdd4;
 
   --border-color-base: #eef0f2;
 
@@ -77,7 +82,17 @@ body {
   --btn-size-s-corner: var(--element-corner);
   --btn-size-s-height: var(--element-small-height);
 
-  --btn-text-secondary-color: var(--color-paragraph);
+  --btn-pure-secondary-color: var(--color-sub-title);
+  --btn-pure-secondary-bg: var(--color-fill1-2);
+  --btn-pure-secondary-border-color: var(--color-fill1-2);
+  --btn-pure-secondary-color-hover: var(--btn-pure-secondary-color);
+  --btn-pure-secondary-bg-hover: var(--color-fill1-3);
+  --btn-pure-secondary-border-color-hover: var(--color-fill1-3);
+  --btn-pure-secondary-color-active: var(--btn-pure-secondary-color);
+  --btn-pure-secondary-bg-active: var(--color-fill1-4);
+  --btn-pure-secondary-border-color-active: var(--color-fill1-4);
+
+  --btn-text-secondary-color: var(--btn-pure-secondary-color);
   --btn-text-disabled-color: var(--element-disabled-color);
 
   // Ballon
@@ -86,6 +101,7 @@ body {
   --balloon-title-font-weight: 500;
   --balloon-normal-shadow: 0 10px 36px rgb(0 0 0 / 10%), 0 6px 15px rgb(0 0 0 / 1%);
   --balloon-normal-color-border: var(--color-line1-1);
+  --balloon-corner: var(--element-corner);
 
   // Input
   --input-placeholder-color: var(--color-placeholder);
@@ -96,8 +112,13 @@ body {
   --input-hover-border-color: var(--element-hover-border-color);
   --input-s-padding: 8px;
   --input-s-icon-padding-right: 8px;
+  --input-focus-shadow-spread: 0px;
+  --input-multiple-font-size: var(--form-element-medium-font-size);
+  --input-multiple-padding-tb: 10px;
+  --input-multiple-padding-tb: 10px;
+  --input-multiple-padding-lr: 12px;
 
-  // From
+  // Form
   --form-element-medium-height: var(--element-height);
   --form-element-medium-font-size: var(--element-font-size);
   --form-element-medium-preview-height: var(--element-height);
@@ -122,6 +143,7 @@ body {
   --menu-color-disabled: var(--color-placeholder);
 
   // typography
+  --typography-text-color: var(--color-title);
   --typography-title-h1-font-size: 26px;
   --typography-title-h2-font-size: 22px;
   --typography-title-h3-font-size: 20px;
@@ -138,9 +160,15 @@ body {
   --pagination-small-item-border-width: 0;
 
   // Step
-  --step-circle-item-node-wait-border-color: var(--color-line1-2);
-  --step-circle-item-node-wait-color: var(--color-caption);
+  --step-circle-item-node-wait-border-color: var(--color-fill1-2);
+  --step-circle-item-node-wait-color: var(--color-paragraph);
+  --step-circle-item-node-wait-background: var(--color-fill1-2);
+
   --step-circle-item-tail-process-color: var(--color-line1-2);
+  --step-circle-item-node-process-size: 28px;
+  --step-circle-item-node-font-size: 16px;
+  --step-circle-item-node-finish-background: rgb(232, 243, 255);
+  --step-circle-item-node-finish-border-color: rgb(232, 243, 255);
 
   // Message
   --message-size-m-border-radius-toast: var(--element-corner);
@@ -154,6 +182,16 @@ body {
   --radio-button-padding-medium: 16px;
   --radio-button-border-color-hovered: var(--element-hover-border-color);
   --radio-button-bg-color-hovered: var(--element-hover-border-bg);
+  // Radio Beta
+  --radio-button-bg-color: transparent;
+  --radio-button-font-color: var(--color-paragraph);
+  --radio-button-bg-color-checked: #fff;
+  --radio-button-border-color: transparent;
+  --radio-button-border-color-checked: transparent;
+  --radio-button-border-color-hovered: #fff;
+  --radio-button-corner-medium: var(--element-corner);
+  --radio-button-bg-color-hovered: #fff;
+  --radio-button-height-small: 24px;
 
   // Drawer
   --drawer-title-padding-top: 22px;
@@ -173,6 +211,66 @@ body {
 
   // Message
   --message-size-m-border-radius: var(--element-corner);
+
+  --message-notice-color-bg-inline: #e8f3ff;
+  --message-notice-icon-content: '\e649';
+  --message-notice-color-border-inline: #e8f3ff;
+  --message-notice-color-icon-inline: #165dff;
+
+  --message-success-color-bg-inline: rgb(232, 255, 234);
+  --message-success-color-border-inline: rgb(232, 255, 234);
+  --message-success-color-icon-inline: rgb(0, 180, 42);
+  --message-success-icon-content: '\e64b';
+
+  --message-warning-color-bg-inline: rgb(255, 247, 232);
+  --message-warning-color-border-inline: rgb(255, 247, 232);
+  --message-warning-color-icon-inline: rgb(255, 125, 0);
+  --message-warning-icon-content: '\e64c';
+
+  --message-error-color-bg-inline: rgb(255, 236, 232);
+  --message-error-color-border-inline: rgb(255, 236, 232);
+  --message-error-color-icon-inline: rgb(245, 63, 63);
+  --message-error-icon-content: '\e64d';
+
+  --message-loading-color-icon-inline: var(--brand-primary);
+  --message-loading-icon-content: '\e64f';
+
+  --message-help-icon-content: '\e650';
+
+  // Icon
+  --icon-content-select: '\e61c';
+
+  // Motion
+  --color-calculate-mask-background: rgba(0, 0, 0, 0.6);
+
+  // Dialog
+  --dialog-border-width: 0;
+
+  // Shell
+  --shell-light-content-background: #f8f7fb;
+  --shell-light-header-divider: 1px solid var(--color-line1-1);
+  --shell-light-header-shadow: 0 2px 4px 0 rgb(175 186 200 / 17%);
+  --shell-light-header-color: #edf0f2;
+
+  // Nav
+  --nav-normal-border-color: transparent;
+  --nav-normal-shadow: var(--message-shadow-toast);
+  --nav-normal-item-hover-bg-color: #f2f1f8;
+  --nav-normal-sub-nav-hover-bg-color: var(--nav-normal-item-hover-bg-color);
+  --nav-normal-sub-nav-hover-text-color: var(--nav-normal-text-color);
+  --nav-normal-item-selected-text-style: normal;
+  --nav-normal-item-selected-bg-color: transparent;
+  --nav-ver-font-size: 14px;
+  --nav-icon-self-size: 14px;
+  --nav-icon-self-margin: 12px;
+  --nav-icon-self-size: 13px;
+  --nav-ver-sub-nav-font-size: 13px;
+  --nav-normal-item-hover-text-color: var(--nav-normal-text-color);
+  --nav-normal-text-color: var(--color-paragraph);
+  --nav-normal-item-opened-bg-color: var(--nav-normal-item-hover-bg-color);
+  --nav-normal-item-opened-text-color: var(--nav-normal-text-color);
+  --nav-normal-sub-nav-selected-bg-color: transparent;
+  --nav-normal-sub-nav-text-color: var(--nav-normal-text-color);
 }
 
 .icestark-child-app {
@@ -254,5 +352,8 @@ a:active {
 }
 
 .c-sec {
-  color: $color-secondary;
+  color: var(--color-secondary);
+}
+.c-cap {
+  color: var(--color-caption);
 }

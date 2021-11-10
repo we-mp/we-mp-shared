@@ -18,6 +18,9 @@ const config: {
   },
   Dialog: {
     footerActions: ['cancel', 'ok'],
+    cancelProps: {
+      type: 'secondary',
+    },
   },
 };
 export default ({ children }: PropsWithChildren<{}>) => {

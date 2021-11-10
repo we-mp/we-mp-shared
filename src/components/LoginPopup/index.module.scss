@@ -91,3 +91,12 @@
   color: $brand-primary;
   cursor: pointer;
 }
+
+@media (max-width: 640px) {
+  .Popup {
+    width: 600rpx;
+  }
+  .Aside {
+    display: none;
+  }
+}

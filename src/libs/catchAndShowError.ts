@@ -9,7 +9,7 @@ const STATUS_CODE_TO_MESSAGE = {
 };
 
 export default function catchAndShowError(err: any) {
-  window.Raven?.captureException(err);
+  event.emit('appReport', err);
 
   let message = '';
 

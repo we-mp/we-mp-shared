@@ -8,8 +8,8 @@ import {
 } from '@/subtree/shared/src/models/Member';
 import { IGetUserInfoData } from '../models/User';
 
-const isDev = process.env.NODE_ENV === 'development';
-const isBuildDev = process.env.CDN_ENV === 'development'; // TODO: 判断条件并不安全，需尽量避免该行为
+// const isDev = process.env.NODE_ENV === 'development';
+// const isBuildDev = process.env.CDN_ENV === 'development'; // TODO: 判断条件并不安全，需尽量避免该行为
 
 export default class {
   async getQrCode() {
@@ -89,6 +89,54 @@ export default class {
 
     // CONDI: 当前用户的roleName是超级管理员
     const userInfo = await request.get<IResponse<IGetUserInfoData>>('/api/user/info');
+    const currentAccountId = userInfo.data.data.accountInfo.id;
+    const experienceAccountList = [1, 6, 22, 23, 145, 195];
+
+    if (experienceAccountList.indexOf(currentAccountId) >= 0) {
+      // STEP: 新增订单入口
+      const findTargetIdx = res.data.data.list.findIndex((item) => item.name === '数据中心');
+      if (findTargetIdx >= 0) {
+        res.data.data.list[findTargetIdx] = {
+          ...res.data.data.list[findTargetIdx],
+          child: [
+            ...(res.data.data.list[findTargetIdx].child || []),
+            ...[
+              {
+                child: [],
+                key: 'union/order',
+                name: '订单明细',
+                open: true,
+              },
+            ],
+          ],
+        };
+      }
+
+      // STEP: 新增账号授权类入口
+      const findSettingIdx = res.data.data.list.findIndex((item) => item.name === '系统管理');
+      if (findSettingIdx >= 0) {
+        res.data.data.list[findSettingIdx] = {
+          ...res.data.data.list[findSettingIdx],
+          child: [
+            ...(res.data.data.list[findSettingIdx].child || []),
+            ...[
+              {
+                child: [],
+                key: 'union/manage/account',
+                name: '推广管理',
+                open: true,
+              },
+              {
+                child: [],
+                key: 'union/manage/ad',
+                name: '推广管理-推广位',
+                open: true,
+              },
+            ],
+          ],
+        };
+      }
+    }
     if (userInfo.data.data.roleInfo.name === '超级管理员' && userInfo.data.data.roleInfo.id === roleId) {
       res.data.data.list.push({
         key: 'setting',
@@ -125,51 +173,9 @@ export default class {
         };
       }
 
-      // STEP: 新增订单入口入口
-      const findTargetIdx = res.data.data.list.findIndex((item) => item.name === '数据中心');
-      if (findTargetIdx >= 0) {
-        res.data.data.list[findTargetIdx] = {
-          ...res.data.data.list[findTargetIdx],
-          child: [
-            ...(res.data.data.list[findTargetIdx].child || []),
-            ...[
-              {
-                child: [],
-                key: 'union/order',
-                name: '订单明细',
-                open: true,
-              },
-            ],
-          ],
-        };
-      }
+      // if (isDev || isBuildDev) {
 
-      if (isDev || isBuildDev) {
-        // STEP: 新增账号授权类入口
-        const findSettingIdx = res.data.data.list.findIndex((item) => item.name === '系统管理');
-        if (findSettingIdx >= 0) {
-          res.data.data.list[findSettingIdx] = {
-            ...res.data.data.list[findSettingIdx],
-            child: [
-              ...(res.data.data.list[findSettingIdx].child || []),
-              ...[
-                {
-                  child: [],
-                  key: 'union/manage/account',
-                  name: '推广管理',
-                  open: true,
-                },
-                {
-                  child: [],
-                  key: 'union/manage/ad',
-                  name: '推广管理-推广位',
-                  open: true,
-                },
-              ],
-            ],
-          };
-        }
-      }
+      // }
     }
 
     return res.data;

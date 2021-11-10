@@ -36,11 +36,11 @@ const FormDialog = ({
         <footer className={styles.Footer}>
           <div className={styles.FooterRight}>{footerRight}</div>
           <div className={styles.FooterLeft}>
-            <Button size="large" type="primary" className={styles.FooterBtn} {...okProps}>
-              {okProps?.children ?? '确 定'}
-            </Button>
-            <Button size="large" className={styles.FooterBtn} type="secondary" {...cancelProps}>
+            <Button className={styles.FooterBtn} type="secondary" {...cancelProps}>
               {cancelProps?.children ?? '取 消'}
+            </Button>
+            <Button type="primary" className={styles.FooterBtn} {...okProps}>
+              {okProps?.children ?? '确 定'}
             </Button>
           </div>
         </footer>
@@ -63,7 +63,8 @@ const FormDialog = ({
   );
 };
 
-const FormDialogRef = forwardRef<{ close: () => void }, PropsWithChildren<FormDialogProps>>((props) => {
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+const FormDialogRef = forwardRef<{ close: () => void }, PropsWithChildren<FormDialogProps>>((props, ref) => {
   return <FormDialog {...props} />;
 });
 
