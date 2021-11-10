@@ -50,7 +50,6 @@ export default class {
       result.data.experienceFunctions.push('massPush/isToAllSetting');
       result.data.experienceFunctions.push('massPush/filters');
       result.data.experienceFunctions.push('push/customerService');
-      result.data.experienceFunctions.push('subscribePush');
       result.data.experienceFunctions.push('dataOverview/TradeData');
     }
 
