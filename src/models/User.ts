@@ -1,3 +1,5 @@
+import { IRolePermissionItem } from './Member';
+
 export enum EUserVipLevel {
   NORMAL = 0,
   VIP1 = 1,
@@ -60,4 +62,21 @@ export interface IUserVipOrderConfigInfo {
   amount: number;
   balance: number;
   list: IUserVipOrderConfigPackageItem[];
+}
+
+export interface IUserPermissionItem extends IRolePermissionItem {}
+
+export function getPermissionOpenKeyList(list: IUserPermissionItem[]) {
+  let result: string[] = [];
+
+  list.forEach((item) => {
+    if (item.open) {
+      result.push(item.key);
+    }
+    if (item.child) {
+      result = result.concat(getPermissionOpenKeyList(item.child));
+    }
+  });
+
+  return result;
 }
