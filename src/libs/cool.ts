@@ -1,4 +1,5 @@
 import { event } from '@ice/stark-data';
+import { isInIcestark } from '@ice/stark-app';
 
 class Cool {
   showLoginPopup() {
@@ -7,6 +8,11 @@ class Cool {
 
   reloadOfficialList() {
     event.emit('updateOfficialList');
+  }
+
+  getNavigateInfo() {
+    const isChild = !isInIcestark();
+    return isChild ? { height: 0 } : { height: 52 };
   }
 }
 
