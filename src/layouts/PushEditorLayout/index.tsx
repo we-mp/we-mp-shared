@@ -1,4 +1,5 @@
 import React, { PropsWithChildren } from 'react';
+import cool from '../../libs/cool';
 
 import styles from './index.module.scss';
 
@@ -10,9 +11,12 @@ export default ({
   top: React.ReactElement;
   preview: React.ReactElement;
 }>) => {
+  const { height: stickyTop } = cool.getNavigateInfo();
   return (
     <>
-      <div className={styles.Top}>{top}</div>
+      <div className={styles.Top} style={{ top: stickyTop }}>
+        {top}
+      </div>
       <div className={styles.Container}>
         <div className={styles.Center}>{children}</div>
         <div className={styles.Right}>

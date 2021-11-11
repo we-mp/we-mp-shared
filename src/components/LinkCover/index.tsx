@@ -5,7 +5,7 @@ import React, { PropsWithChildren, useEffect } from 'react';
 import styles from './index.module.scss';
 import useLinkCover from './useLinkCover';
 import useOfficialId from '../../hooks/useOfficialId';
-import OfficialHelperLayoutEvent from '../../layouts/OfficialAccountHelperLayout/event';
+import OfficialHelperLayoutEvent from '../../libs/OfficialHelperLayoutEvent';
 
 const Container = ({ goSetting, onCancelLink }: { goSetting?: () => void; onCancelLink?: () => void }) => {
   return (
