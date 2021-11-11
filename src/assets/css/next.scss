@@ -1145,9 +1145,22 @@
 // Icon
 @font-face {
   font-family: 'next'; /* Project id 2413764 */
-  src: url('//at.alicdn.com/t/font_2413764_z2ij7nq359q.woff2?t=1636115693494') format('woff2'),
-    url('//at.alicdn.com/t/font_2413764_z2ij7nq359q.woff?t=1636115693494') format('woff'),
-    url('//at.alicdn.com/t/font_2413764_z2ij7nq359q.ttf?t=1636115693494') format('truetype');
+  src: url('//at.alicdn.com/t/font_2413764_s4pywhuy53.woff2?t=1636617249922') format('woff2'),
+    url('//at.alicdn.com/t/font_2413764_s4pywhuy53.woff?t=1636617249922') format('woff'),
+    url('//at.alicdn.com/t/font_2413764_s4pywhuy53.ttf?t=1636617249922') format('truetype');
+}
+
+.next-icon-analytics-1 {
+  &:before {
+    font-family: 'next';
+    content: '\e617';
+  }
+}
+.next-icon-analytics-2 {
+  &:before {
+    font-family: 'next';
+    content: '\e81b';
+  }
 }
 
 .next-icon-rmb {
