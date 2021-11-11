@@ -178,6 +178,30 @@ export default class {
       // }
     }
 
+    // STEP: 新增数据中心入口
+    res.data.data.list.push({
+      key: 'dataCenter',
+      child: [
+        {
+          key: 'dataCenter/overview/realTime',
+          name: '数据概览',
+          open: true,
+        },
+        {
+          key: 'dataCenter/official/report',
+          name: '公众号数据',
+          open: true,
+        },
+        {
+          key: 'dataCenter/trade/report',
+          name: '交易数据',
+          open: true,
+        },
+      ],
+      open: true,
+      name: '数据中心',
+    });
+
     return res.data;
   }
 
