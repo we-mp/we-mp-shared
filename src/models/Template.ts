@@ -5,5 +5,6 @@ export interface ITemplateItem {
   id: number;
   primaryIndustry: string;
   templateID: string;
+  templateHash: string;
   title: string;
 }
