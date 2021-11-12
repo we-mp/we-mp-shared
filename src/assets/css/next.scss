@@ -439,7 +439,7 @@
 
   td.col-action {
     position: relative;
-    .next-table-cell-wrapper {
+    .next-table-action {
       position: absolute;
       top: 0;
       left: 0;
@@ -1663,10 +1663,17 @@
 // icon
 @font-face {
   font-family: 'cool'; /* Project id 2900311 */
-  src: url('//at.alicdn.com/t/font_2900311_8xu8dunwr6q.woff2?t=1635422003554') format('woff2'),
-    url('//at.alicdn.com/t/font_2900311_8xu8dunwr6q.woff?t=1635422003554') format('woff'),
-    url('//at.alicdn.com/t/font_2900311_8xu8dunwr6q.ttf?t=1635422003554') format('truetype');
+  src: url('//at.alicdn.com/t/font_2900311_xkn1jac4rl.woff2?t=1636689944046') format('woff2'),
+    url('//at.alicdn.com/t/font_2900311_xkn1jac4rl.woff?t=1636689944046') format('woff'),
+    url('//at.alicdn.com/t/font_2900311_xkn1jac4rl.ttf?t=1636689944046') format('truetype');
 }
 .next-icon {
   font-family: cool, NextIcon, next;
+}
+
+.next-icon-agenda {
+  &:before {
+    font-family: 'cool';
+    content: '\e651';
+  }
 }
