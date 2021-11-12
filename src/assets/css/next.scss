@@ -1041,6 +1041,16 @@
 }
 
 // pagination
+.next-pagination .next-pagination-item:not([disabled]) {
+  &.next-current {
+    &:hover {
+      background: var(--brand-primary);
+    }
+  }
+  &:hover {
+    background: #f2f4f7;
+  }
+}
 .next-pagination {
   &.next-small {
     .next-pagination-item {
