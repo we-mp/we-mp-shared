@@ -73,6 +73,8 @@ body {
   --btn-size-m-padding: 14px;
   --btn-size-m-corner: var(--element-corner);
 
+  --btn-size-s-padding: 12px;
+
   --btn-pure-normal-bg-hover: #f7f9fc;
   --btn-pure-normal-bg-active: #f7f9fc;
   --btn-pure-normal-border-color: var(--color-line1-3);
@@ -159,6 +161,10 @@ body {
   --pagination-small-item-corner: var(--element-corner);
   --pagination-small-item-border-width: 0;
 
+  --pagination-item-border-width: 0;
+  --pagination-item-corner: var(--element-corner);
+  --pagination-item-bg: transparent;
+
   // Step
   --step-circle-item-node-wait-border-color: var(--color-fill1-2);
   --step-circle-item-node-wait-color: var(--color-paragraph);
@@ -173,6 +179,14 @@ body {
   // Message
   --message-size-m-border-radius-toast: var(--element-corner);
   --message-shadow-toast: 0 4px 10px 0 rgba(0, 0, 0, 0.08);
+
+  // Switch
+  --switch-size-s-width: 48px;
+  --switch-border-width-container: 4px;
+  --switch-normal-off-bg-color: var(--color-line1-3);
+  --switch-normal-off-border-color: var(--switch-normal-off-bg-color);
+  --switch-on-shadow: none;
+  --switch-off-shadow: none;
 
   // Radio
   --radio-button-height-medium: 36px;

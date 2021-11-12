@@ -1,11 +1,3 @@
-.Container {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 16px;
-  min-height: 64px;
-}
-
 .Title {
   display: block;
   font-size: 24px;
@@ -28,5 +20,11 @@
   color: $color-sub-title;
   &:hover {
     background: #e8e7eb;
+  }
+}
+
+@media (max-width: 640px) {
+  .Title {
+    font-size: 20px;
   }
 }

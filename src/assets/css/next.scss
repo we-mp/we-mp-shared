@@ -804,6 +804,9 @@
 .next-message-title {
   color: $color-sub-title;
 }
+.next-message.next-large .next-message-content {
+  line-height: 1.5715;
+}
 
 // Ballon
 .next-balloon-tooltip.next-tooltip-black {
@@ -844,6 +847,18 @@
 .next-balloon-normal {
   .next-balloon-close {
     top: 0;
+  }
+}
+
+// Switch
+.next-switch {
+  &.next-round {
+    &.next-switch-small {
+      border-radius: 5px;
+      .next-switch-btn {
+        border-radius: 4px;
+      }
+    }
   }
 }
 
@@ -1029,7 +1044,14 @@
 .next-pagination {
   &.next-small {
     .next-pagination-item {
-      min-width: 28px;
+      min-width: 30px;
+      font-weight: normal;
+    }
+  }
+
+  &.next-medium {
+    .next-pagination-item {
+      min-width: 36px;
       font-weight: normal;
     }
   }
@@ -1047,10 +1069,8 @@
   .next-pagination-item {
     border: none !important;
     &.next-current {
-      // border: 1px solid $brand-primary !important;
       color: $brand-primary !important;
       background: rgba(#2254f4, 0.1) !important;
-      // background: transparent !important;
     }
   }
 }
