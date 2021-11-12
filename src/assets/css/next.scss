@@ -439,7 +439,7 @@
 
   td.col-action {
     position: relative;
-    .next-table-cell-wrapper {
+    .next-table-action {
       position: absolute;
       top: 0;
       left: 0;
@@ -1145,9 +1145,22 @@
 // Icon
 @font-face {
   font-family: 'next'; /* Project id 2413764 */
-  src: url('//at.alicdn.com/t/font_2413764_z2ij7nq359q.woff2?t=1636115693494') format('woff2'),
-    url('//at.alicdn.com/t/font_2413764_z2ij7nq359q.woff?t=1636115693494') format('woff'),
-    url('//at.alicdn.com/t/font_2413764_z2ij7nq359q.ttf?t=1636115693494') format('truetype');
+  src: url('//at.alicdn.com/t/font_2413764_s4pywhuy53.woff2?t=1636617249922') format('woff2'),
+    url('//at.alicdn.com/t/font_2413764_s4pywhuy53.woff?t=1636617249922') format('woff'),
+    url('//at.alicdn.com/t/font_2413764_s4pywhuy53.ttf?t=1636617249922') format('truetype');
+}
+
+.next-icon-analytics-1 {
+  &:before {
+    font-family: 'next';
+    content: '\e617';
+  }
+}
+.next-icon-analytics-2 {
+  &:before {
+    font-family: 'next';
+    content: '\e81b';
+  }
 }
 
 .next-icon-rmb {
@@ -1629,7 +1642,7 @@
 
 // Shell
 .next-shell-header {
-  z-index: 20;
+  z-index: 50;
 }
 // .next-shell.next-overflow-inherit {
 //   .next-shell-main,
@@ -1650,10 +1663,17 @@
 // icon
 @font-face {
   font-family: 'cool'; /* Project id 2900311 */
-  src: url('//at.alicdn.com/t/font_2900311_8xu8dunwr6q.woff2?t=1635422003554') format('woff2'),
-    url('//at.alicdn.com/t/font_2900311_8xu8dunwr6q.woff?t=1635422003554') format('woff'),
-    url('//at.alicdn.com/t/font_2900311_8xu8dunwr6q.ttf?t=1635422003554') format('truetype');
+  src: url('//at.alicdn.com/t/font_2900311_xkn1jac4rl.woff2?t=1636689944046') format('woff2'),
+    url('//at.alicdn.com/t/font_2900311_xkn1jac4rl.woff?t=1636689944046') format('woff'),
+    url('//at.alicdn.com/t/font_2900311_xkn1jac4rl.ttf?t=1636689944046') format('truetype');
 }
 .next-icon {
   font-family: cool, NextIcon, next;
+}
+
+.next-icon-agenda {
+  &:before {
+    font-family: 'cool';
+    content: '\e651';
+  }
 }
