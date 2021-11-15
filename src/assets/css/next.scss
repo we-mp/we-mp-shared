@@ -433,9 +433,9 @@
     border-bottom-color: #edeff2;
   }
 
-  // td {
-  //   border-bottom-color: #edeff2;
-  // }
+  .next-table-cell-wrapper {
+    position: relative;
+  }
 
   td.col-action {
     position: relative;
@@ -1616,6 +1616,17 @@
       opacity: 0.8;
     }
   }
+}
+
+// List
+.next-list-item-title:not(:last-child) {
+  margin-bottom: 2px;
+}
+.next-list-small .next-list-item {
+  font-weight: normal;
+}
+.next-list-small .next-list-item-title {
+  font-weight: var(--list-size-s-item-title-font-weight, normal);
 }
 
 // PageNav
