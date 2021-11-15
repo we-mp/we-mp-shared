@@ -1,4 +1,4 @@
-import { usePersistFn } from 'ahooks';
+import { usePersistFn } from 'cool-hooks';
 import { useHistory } from 'ice';
 import { parse } from 'query-string';
 
