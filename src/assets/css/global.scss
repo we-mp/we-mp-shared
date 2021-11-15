@@ -264,7 +264,7 @@ body {
   --shell-light-content-background: #f8f7fb;
   --shell-light-header-divider: 1px solid var(--color-line1-1);
   --shell-light-header-shadow: 0 2px 4px 0 rgb(175 186 200 / 17%);
-  --shell-light-header-color: #edf0f2;
+  --shell-light-header-color: var(--color-sub-title);
 
   // Nav
   --nav-normal-border-color: transparent;
