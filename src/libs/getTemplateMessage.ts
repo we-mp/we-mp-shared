@@ -1,5 +1,6 @@
-import { ITemplateItem } from '../models/Template';
 import { Wechat } from 'wechat-mp-specs/typings/message';
+import { event } from '@ice/stark-data';
+import { ITemplateItem } from '@/subtree/shared/src/models/Template';
 
 const baseColor = '#000000';
 
@@ -170,7 +171,7 @@ function setExampleValue(
 }
 
 export function getTemplateMessage(template: ITemplateItem): Wechat.Message.IMessageTemplateItem {
-  const { templateID, title, content, example } = template;
+  const { templateID, title, content, example, templateHash } = template;
 
   // STEP: 去除首尾多余的换行符回车符
   const trimContent = trimEnter(trimLineBreak(content));
@@ -182,7 +183,7 @@ export function getTemplateMessage(template: ITemplateItem): Wechat.Message.IMes
   try {
     resultData = setExampleValue(baseResult, trimContent, trimExample);
   } catch (err) {
-    window.Raven?.captureException(err);
+    event.emit('appReport', err);
     resultData = Object.keys(baseResult).map((key) => {
       return {
         ...baseResult[key],
@@ -205,6 +206,7 @@ export function getTemplateMessage(template: ITemplateItem): Wechat.Message.IMes
       },
       color: '#000',
       data: resultData,
+      templateHash,
     },
   };
 }

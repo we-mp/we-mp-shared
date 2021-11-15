@@ -98,11 +98,21 @@ const FilterToolbar = ({
         display: !filterValue || filterValue.length === 0 ? 'none' : 'block',
       }}
     >
-      <Box direction={Axis.horizontal} justify={MainAxisAlignment.spaceBetween} align={CrossAxisAlignment.center}>
-        <Box direction={Axis.horizontal} align={CrossAxisAlignment.center} padding={[12, 24, 0, 24]}>
+      <Box direction={Axis.horizontal} justify={MainAxisAlignment.spaceBetween} align={CrossAxisAlignment.center} wrap>
+        <Box direction={Axis.horizontal} align={CrossAxisAlignment.center} padding={[12, 24, 0, 24]} wrap>
           <Icon type="filter" size="small" style={{ opacity: 0.8, margin: '0 8px 12px 0' }} />
 
-          <Form labelTextAlign="left" className="table-filter" size="small" field={field} colon inline>
+          <Form
+            labelTextAlign="left"
+            className="table-filter"
+            size="small"
+            field={field}
+            style={{
+              marginRight: '8px',
+            }}
+            colon
+            inline
+          >
             {formItems?.map((item) => (
               <Form.Item
                 key={item.key}
@@ -162,7 +172,7 @@ const FilterToolbar = ({
             selectMode="multiple"
             className="no-arrow-down"
             selectedKeys={filterValue}
-            style={{ margin: '0 8px 12px', border: '1px dashed #d7dbe1', borderRadius: '100px' }}
+            style={{ margin: '0 8px 12px 0', border: '1px dashed #d7dbe1', borderRadius: '100px' }}
             onSelect={onFilterSelect}
             onClick={() => {
               setBtnAddPopupVisible((pre) => !pre);
@@ -181,6 +191,7 @@ const FilterToolbar = ({
           className="next-btn-default"
           style={{
             marginRight: '16px',
+            marginLeft: '12px',
             border: 'none',
             background: 'transparent',
           }}
@@ -204,12 +215,12 @@ interface IToolbarProps {
 
 const Toolbar = ({ left, right, filterValue, filterOptions, onFilterSelect }: IToolbarProps) => {
   return (
-    <Box direction={Axis.horizontal} justify={MainAxisAlignment.spaceBetween} padding={[20, 24]}>
-      <Box direction={Axis.horizontal} align={CrossAxisAlignment.center}>
+    <Box direction={Axis.horizontal} justify={MainAxisAlignment.spaceBetween} padding={[20, 24]} wrap>
+      <Box direction={Axis.horizontal} align={CrossAxisAlignment.center} wrap>
         <div style={{ minHeight: '40px' }} />
         {left}
       </Box>
-      <Box direction={Axis.horizontal} justify={MainAxisAlignment.end} align={CrossAxisAlignment.center}>
+      <Box direction={Axis.horizontal} justify={MainAxisAlignment.end} align={CrossAxisAlignment.center} wrap>
         {right}
         {filterOptions && (
           <MenuButton

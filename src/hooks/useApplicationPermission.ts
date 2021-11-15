@@ -1,4 +1,4 @@
-import { usePersistFn } from 'ahooks';
+import { usePersistFn } from 'cool-hooks';
 import linkApplicationPermission from '../libs/linkApplicationPermission';
 import { IApplicationItemInfo } from '../models/Application';
 

@@ -43,7 +43,7 @@ const Header = ({
           <div className={styles.MainLeft} />
           <div className={styles.MainCenter}>
             <b className={styles.Title}>{title}</b>
-            <div className={styles.CenterDesc}>{desc}</div>
+            {desc && <div className={styles.CenterDesc}>{desc}</div>}
           </div>
           <div className={styles.HeaderMainRight}>{right}</div>
         </div>

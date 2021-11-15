@@ -439,7 +439,7 @@
 
   td.col-action {
     position: relative;
-    .next-table-cell-wrapper {
+    .next-table-action {
       position: absolute;
       top: 0;
       left: 0;
@@ -804,6 +804,9 @@
 .next-message-title {
   color: $color-sub-title;
 }
+.next-message.next-large .next-message-content {
+  line-height: 1.5715;
+}
 
 // Ballon
 .next-balloon-tooltip.next-tooltip-black {
@@ -844,6 +847,18 @@
 .next-balloon-normal {
   .next-balloon-close {
     top: 0;
+  }
+}
+
+// Switch
+.next-switch {
+  &.next-round {
+    &.next-switch-small {
+      border-radius: 5px;
+      .next-switch-btn {
+        border-radius: 4px;
+      }
+    }
   }
 }
 
@@ -1026,10 +1041,27 @@
 }
 
 // pagination
+.next-pagination .next-pagination-item:not([disabled]) {
+  &.next-current {
+    &:hover {
+      background: var(--brand-primary);
+    }
+  }
+  &:hover {
+    background: #f2f4f7;
+  }
+}
 .next-pagination {
   &.next-small {
     .next-pagination-item {
-      min-width: 28px;
+      min-width: 30px;
+      font-weight: normal;
+    }
+  }
+
+  &.next-medium {
+    .next-pagination-item {
+      min-width: 36px;
       font-weight: normal;
     }
   }
@@ -1047,10 +1079,8 @@
   .next-pagination-item {
     border: none !important;
     &.next-current {
-      // border: 1px solid $brand-primary !important;
       color: $brand-primary !important;
       background: rgba(#2254f4, 0.1) !important;
-      // background: transparent !important;
     }
   }
 }
@@ -1663,10 +1693,17 @@
 // icon
 @font-face {
   font-family: 'cool'; /* Project id 2900311 */
-  src: url('//at.alicdn.com/t/font_2900311_8xu8dunwr6q.woff2?t=1635422003554') format('woff2'),
-    url('//at.alicdn.com/t/font_2900311_8xu8dunwr6q.woff?t=1635422003554') format('woff'),
-    url('//at.alicdn.com/t/font_2900311_8xu8dunwr6q.ttf?t=1635422003554') format('truetype');
+  src: url('//at.alicdn.com/t/font_2900311_xkn1jac4rl.woff2?t=1636689944046') format('woff2'),
+    url('//at.alicdn.com/t/font_2900311_xkn1jac4rl.woff?t=1636689944046') format('woff'),
+    url('//at.alicdn.com/t/font_2900311_xkn1jac4rl.ttf?t=1636689944046') format('truetype');
 }
 .next-icon {
   font-family: cool, NextIcon, next;
+}
+
+.next-icon-agenda {
+  &:before {
+    font-family: 'cool';
+    content: '\e651';
+  }
 }
