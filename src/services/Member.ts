@@ -107,6 +107,12 @@ export default class {
                 name: '订单明细',
                 open: true,
               },
+              {
+                child: [],
+                key: 'dataCenter/trade/report',
+                name: '交易数据',
+                open: true,
+              },
             ],
           ],
         };
@@ -190,11 +196,6 @@ export default class {
         {
           key: 'dataCenter/official/report',
           name: '公众号数据',
-          open: true,
-        },
-        {
-          key: 'dataCenter/trade/report',
-          name: '交易数据',
           open: true,
         },
       ],
