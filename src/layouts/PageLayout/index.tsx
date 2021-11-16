@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/indent */
-import { Breadcrumb, Message, MessageProps, Tab, TabProps } from '@cool/cool-ui';
+import { Box, Breadcrumb, Message, MessageProps, Tab, TabProps } from '@cool/cool-ui';
 import React, { CSSProperties, PropsWithChildren, ReactElement } from 'react';
 
 import styles from './index.module.scss';
@@ -39,14 +39,14 @@ const Header = ({
           </Breadcrumb>
         )}
 
-        <div className={styles.Main}>
+        <Box direction="row" align="center" justify="space-between" padding={[0, 24]} wrap>
           <div className={styles.MainLeft} />
           <div className={styles.MainCenter}>
             <b className={styles.Title}>{title}</b>
             {desc && <div className={styles.CenterDesc}>{desc}</div>}
           </div>
           <div className={styles.HeaderMainRight}>{right}</div>
-        </div>
+        </Box>
       </div>
     </header>
   );
