@@ -39,7 +39,7 @@ export enum EGetFansListSortCode {
   QrSceneStr,
   LastTime,
   State,
-  LastActiveTime,
+  LastActiveTime = 22,
 }
 
 export enum EGetFansMessageListSortCode {
@@ -88,7 +88,7 @@ export default class {
   }
 
   async getSyncStatus(officialId: number) {
-    const res = await request.get<IResponse<{ state: 'success' | 'start' }>>('/api/fans/sync_state', {
+    const res = await request.get<IResponse<{ state: 'success' | 'start' | 'waiting' }>>('/api/fans/sync_state', {
       params: {
         officialId,
       },
