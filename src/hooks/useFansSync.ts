@@ -24,11 +24,8 @@ function initWorker(): Promise<Worker> {
 const useFansSync = () => {
   const [isLoading, setIsLoading] = useState(false);
 
-  const handleSync = usePersistFn(async (officialId: number, onSuccess?: () => void) => {
-    // 点击按钮 => 提交同步 => 开始轮询 =>
-    try {
-      await services.fans.syncFans([officialId]);
-
+  const startWorkerSyncStatusCheck = usePersistFn(
+    async (officialId: number, showSuccessNotice: boolean, onSuccess?: () => void) => {
       const worker = await initWorker();
 
       worker.postMessage({
@@ -37,6 +34,7 @@ const useFansSync = () => {
           officialId,
           token: tokenHelper.token,
           baseUrl: window.location.origin,
+          showSuccessNotice,
         },
       });
 
@@ -63,7 +61,14 @@ const useFansSync = () => {
           }
         },
       );
+    },
+  );
 
+  const handleSync = usePersistFn(async (officialId: number, onSuccess?: () => void) => {
+    // 点击按钮 => 提交同步 => 开始轮询 =>
+    try {
+      await services.fans.syncFans([officialId]);
+      startWorkerSyncStatusCheck(officialId, true, onSuccess);
       Dialog.alert({
         type: 'alert',
         messageProps: {
@@ -79,6 +84,7 @@ const useFansSync = () => {
   return {
     isLoading,
     handleSync,
+    startWorkerSyncStatusCheck,
   };
 };
 

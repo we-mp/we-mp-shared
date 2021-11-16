@@ -2,8 +2,8 @@ import axios from 'axios';
 
 const ctx: Worker = self as any;
 
-async function initSyncStatus(officialId: number, token: string, baseUrl: string) {
-  const res = await axios.get<IResponse<{ state: 'success' | 'start' }>>(`${baseUrl}/api/fans/sync_state`, {
+async function initSyncStatus(officialId: number, token: string, baseUrl: string, showSuccessNotice: boolean) {
+  const res = await axios.get<IResponse<{ state: 'success' | 'start' | 'waiting' }>>(`${baseUrl}/api/fans/sync_state`, {
     params: {
       officialId,
     },
@@ -12,7 +12,7 @@ async function initSyncStatus(officialId: number, token: string, baseUrl: string
     },
   });
 
-  if (res.data.data.state === 'start') {
+  if (res.data.data.state === 'start' || res.data.data.state === 'waiting') {
     ctx.postMessage({
       type: 'fans/list/loading',
       data: {
@@ -21,7 +21,7 @@ async function initSyncStatus(officialId: number, token: string, baseUrl: string
     });
 
     setTimeout(() => {
-      initSyncStatus(officialId, token, baseUrl);
+      initSyncStatus(officialId, token, baseUrl, showSuccessNotice);
     }, 4000);
   } else {
     ctx.postMessage({
@@ -30,12 +30,14 @@ async function initSyncStatus(officialId: number, token: string, baseUrl: string
         loading: false,
       },
     });
-    ctx.postMessage({
-      type: 'appNotification',
-      data: {
-        title: '同步粉丝成功',
-      },
-    });
+    if (showSuccessNotice) {
+      ctx.postMessage({
+        type: 'appNotification',
+        data: {
+          title: '同步粉丝成功',
+        },
+      });
+    }
     ctx.postMessage({
       type: 'fans/list/sync/success',
       data: {},
@@ -53,11 +55,17 @@ ctx.addEventListener(
         officialId: number;
         token: string;
         baseUrl: string;
+        showSuccessNotice?: boolean;
       };
     };
   }) => {
     if (event.data.type === 'initSyncStatus') {
-      initSyncStatus(event.data.data.officialId, event.data.data.token, event.data.data.baseUrl);
+      initSyncStatus(
+        event.data.data.officialId,
+        event.data.data.token,
+        event.data.data.baseUrl,
+        event.data.data.showSuccessNotice ?? true,
+      );
     }
   },
 );
