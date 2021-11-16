@@ -51,34 +51,10 @@ const replaceArr = [
     reg: /border-right-color:#5584ff;/gim,
     value: ';',
   },
-  // {
-  //   reg: /border:(.+)px solid #(.+);/gim,
-  //   value: ';',
-  // },
-  // {
-  //   reg: /border-right-color:#(.+);/gim,
-  //   value: ';',
-  // },
-  // {
-  //   reg: /border:(.)px solid (.{7});border:var/gim,
-  //   value: ';border:var',
-  // },
-  // {
-  //   reg: /border:(.)px solid transparent;/gim,
-  //   value: ';',
-  // },
-  // {
-  //   reg: /border-top-color:transparent;/gim,
-  //   value: ';',
-  // },
-  // {
-  //   reg: /border-left-color:transparent\}/gim,
-  //   value: '}',
-  // },
-  // {
-  //   reg: /border-right-color:transparent\}/gim,
-  //   value: '}',
-  // },
+  {
+    reg: /@charset "UTF-8"/gim,
+    value: '',
+  },
 ];
 
 try {
