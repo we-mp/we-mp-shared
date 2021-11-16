@@ -285,6 +285,28 @@ body {
   --nav-normal-item-opened-text-color: var(--nav-normal-text-color);
   --nav-normal-sub-nav-selected-bg-color: transparent;
   --nav-normal-sub-nav-text-color: var(--nav-normal-text-color);
+
+  // List
+  --list-size-m-item-title-font-size: 14px;
+  --list-size-m-item-title-font-weight: 500;
+  --list-size-m-item-title-line-height: 1.5715;
+  --list-size-m-item-content-font-size: 14px;
+  --list-size-m-item-content-line-height: 1.5715;
+  --list-size-m-item-padding-tb: 12px;
+  --list-size-m-item-padding-lr: 24px;
+  --list-size-m-item-media-margin: 16px;
+
+  --list-size-s-item-title-font-size: 14px;
+  --list-size-s-item-title-font-weight: 500;
+  --list-size-s-item-title-line-height: 1.5715;
+  --list-size-s-item-content-font-size: 14px;
+  --list-size-s-item-content-line-height: 1.5715;
+  --list-size-s-item-padding-tb: 8px;
+  --list-size-s-item-padding-lr: 16px;
+  --list-size-s-item-media-margin: 8px;
+
+  // Avatar
+  --avatar-border-radius: 4px;
 }
 
 .icestark-child-app {
