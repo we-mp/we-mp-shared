@@ -1,5 +1,5 @@
 import { Dialog, Button, ButtonProps } from '@cool/cool-ui';
-import React, { forwardRef, PropsWithChildren, ReactElement, ReactNode } from 'react';
+import React, { CSSProperties, forwardRef, PropsWithChildren, ReactElement, ReactNode } from 'react';
 
 // Comps
 import OneInputForm from './OneInputForm';
@@ -15,6 +15,7 @@ interface FormDialogProps {
   footerRight?: ReactElement;
   cancelProps?: ButtonProps;
   content?: string | ReactNode;
+  style?: CSSProperties;
   onClose?: () => void;
 }
 
@@ -27,6 +28,7 @@ const FormDialog = ({
   content,
   cancelProps,
   footerRight,
+  style,
   onClose,
 }: PropsWithChildren<FormDialogProps>) => {
   return (
@@ -49,7 +51,7 @@ const FormDialog = ({
       onClose={onClose}
       visible={visible}
     >
-      <div className={styles.Container}>
+      <div className={styles.Container} style={style}>
         <header className={styles.Header}>
           <b className={styles.HeaderTitle}>{title}</b>
           {desc && <div className={styles.HeaderDesc}>{desc}</div>}
