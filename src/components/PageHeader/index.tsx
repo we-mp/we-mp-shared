@@ -1,4 +1,4 @@
-import { Icon } from '@cool/cool-ui';
+import { Box, Icon } from '@cool/cool-ui';
 import React, { ReactNode } from 'react';
 
 import styles from './index.module.scss';
@@ -7,33 +7,56 @@ export default ({
   right,
   title,
   back,
+  left,
   onBack,
 }: {
   title?: string | ReactNode;
   right?: ReactNode;
+  left?: ReactNode;
   back?: boolean;
   onBack?: () => void;
 }) => {
   return (
-    <header className={styles.Header}>
-      <div className={styles.Container}>
-        <div className="flex flex-y-center">
-          {back && (
-            <div className={styles.BtnBack} onClick={onBack}>
-              <Icon
-                type="arrow-left"
-                size={12}
-                style={{
-                  opacity: 0.8,
-                }}
-              />
-            </div>
-          )}
-          <h2 className={styles.Title}>{title}</h2>
-        </div>
+    <Box
+      direction="row"
+      align="center"
+      justify="space-between"
+      padding={[0, 16]}
+      style={{
+        minHeight: '64px',
+      }}
+      wrap
+    >
+      <Box
+        direction="row"
+        align="center"
+        style={{
+          minHeight: '36px',
+        }}
+        wrap
+      >
+        {back && (
+          <div className={styles.BtnBack} onClick={onBack}>
+            <Icon
+              type="arrow-left"
+              size={12}
+              style={{
+                opacity: 0.8,
+              }}
+            />
+          </div>
+        )}
+        <h2 className={styles.Title}>{title}</h2>
+        {left}
+      </Box>
 
-        <div className={styles.right}>{right}</div>
+      <div
+        style={{
+          textAlign: 'right',
+        }}
+      >
+        {right}
       </div>
-    </header>
+    </Box>
   );
 };

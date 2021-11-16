@@ -123,7 +123,7 @@ export default ({
           showSearch
           followTrigger
           value={item.data.appid}
-          placeholder="请选择小程序appId，需先关联小程序"
+          placeholder="请选择小程序appId"
           menuProps={{
             footer: (
               <div className="pl3n mt1n" style={{ borderTop: '1px solid #e9e7eb', opacity: 0.5 }}>
