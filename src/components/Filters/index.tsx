@@ -26,6 +26,7 @@ export type IFilters = Array<{
   };
   result: {
     type?: 'select' | 'multipleSelect' | 'cascade' | 'date' | 'number';
+    suffix?: string;
     list: Array<{
       value: string;
       label: string;
@@ -185,7 +186,7 @@ export default ({
   return (
     <>
       <Row gutter={12}>
-        <Col>
+        <Col span={8}>
           <Select
             isPreview={!isEditing}
             value={type}
@@ -220,12 +221,17 @@ export default ({
             }}
           />
         </Col>
-        <Col span={10} style={{ boxSizing: 'border-box' }}>
+        <Col span={8} style={{ boxSizing: 'border-box' }}>
           {ResultComp}
         </Col>
+        {currentFilterItem?.result.suffix && (
+          <Col span={2}>
+            <div style={{ fontSize: '14px', lineHeight: '34px' }}>{currentFilterItem.result.suffix}</div>
+          </Col>
+        )}
         {isEditing && closeable && (
-          <Col span={2} align="center">
-            <Button onClick={onDelete} className="ml2n" text>
+          <Col span={1} align="center">
+            <Button onClick={onDelete} text>
               <Icon
                 type="close"
                 style={{
