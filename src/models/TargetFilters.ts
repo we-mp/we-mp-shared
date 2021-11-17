@@ -7,14 +7,23 @@ export enum EConditionType {
 }
 
 export enum EFilterType {
+  /** 性别 */
   SEX = 'sex',
+  /** 地区 */
   REGION = 'region',
+  /** 关注时间 */
   SUBSCRIBE_TIME = 'subscribeTime',
+  /** 来源 */
   SUBSCRIBE_SCENE = 'subscribeScene',
+  /** 总活跃天数 */
   TOTAL_ACTIVE_TIME = 'totalActiveDay',
+  /** 上次活跃时间 */
   LAST_ACTIVE_TIME = 'lastActiveTime',
+  /** 近30天活跃天数 */
   LAST_30_ACTIVE_DAY = 'last30ActiveDay',
+  /** 用户操作 */
   USER_IS_ACTIVE = 'user_is_active',
+  /** 上一次活跃时间距离 */
   LAST_ACTIVE_TIME_FROM_TODAY = 'lastActiveTimeFromToday',
 }
 
