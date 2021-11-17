@@ -106,12 +106,12 @@ export default ({
           <DatePicker
             isPreview={!isEditing}
             value={result.length > 0 ? Number(result[0]) : undefined}
-            style={{ width: '100%' }}
+            style={{ width: '182px' }}
             showTime
-            format="YYYY-MM-DD HH:mm"
+            format="YYYY-MM-DD HH:mm:ss"
             timePanelProps={{
               renderTimeMenuItems,
-              format: 'HH:mm',
+              format: 'HH:mm:ss',
             }}
             onChange={(val) => {
               const date = dayjs(val).valueOf();
@@ -224,10 +224,12 @@ export default ({
         <Col span={8} style={{ boxSizing: 'border-box' }}>
           {ResultComp}
         </Col>
-        {currentFilterItem?.result.suffix && (
+        {currentFilterItem?.result.suffix ? (
           <Col span={2}>
             <div style={{ fontSize: '14px', lineHeight: '34px' }}>{currentFilterItem.result.suffix}</div>
           </Col>
+        ) : (
+          <Col span={2} />
         )}
         {isEditing && closeable && (
           <Col span={1} align="center">
