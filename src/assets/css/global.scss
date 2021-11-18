@@ -309,7 +309,7 @@ body {
   --avatar-border-radius: 4px;
 
   // Table
-  --table-normal-border-color: var(--color-fill1-3);
+  --table-normal-border-color: #edeff2;
   // --table-th-bg: #f8f8fb;
   --table-th-bg: #fff;
   // --table-header-corner-top: 8px;
@@ -325,6 +325,9 @@ body {
   --table-sort-color: #626366;
   --table-th-color: #626366;
   --table-sort-color-current: #626366;
+
+  // Card
+  --card-header-background: transparent;
 }
 
 .icestark-child-app {

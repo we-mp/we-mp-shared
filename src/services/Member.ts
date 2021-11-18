@@ -128,6 +128,12 @@ export default class {
             ...[
               {
                 child: [],
+                key: 'systemSetting/noticeManage',
+                name: '提醒设置',
+                open: true,
+              },
+              {
+                child: [],
                 key: 'union/manage/account',
                 name: '推广管理',
                 open: true,
