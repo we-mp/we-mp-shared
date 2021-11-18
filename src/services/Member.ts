@@ -128,12 +128,6 @@ export default class {
             ...[
               {
                 child: [],
-                key: 'systemSetting/noticeManage',
-                name: '提醒设置',
-                open: true,
-              },
-              {
-                child: [],
                 key: 'union/manage/account',
                 name: '推广管理',
                 open: true,
@@ -149,6 +143,7 @@ export default class {
         };
       }
     }
+
     if (userInfo.data.data.roleInfo.name === '超级管理员' && userInfo.data.data.roleInfo.id === roleId) {
       res.data.data.list.push({
         key: 'setting',
@@ -169,7 +164,27 @@ export default class {
           },
         ],
       });
+
+      // 新增提醒设置入口
+      const findSettingIdx = res.data.data.list.findIndex((item) => item.name === '系统管理');
+      if (findSettingIdx >= 0) {
+        res.data.data.list[findSettingIdx] = {
+          ...res.data.data.list[findSettingIdx],
+          child: [
+            ...(res.data.data.list[findSettingIdx].child || []),
+            ...[
+              {
+                child: [],
+                key: 'systemSetting/noticeManage',
+                name: '提醒设置',
+                open: true,
+              },
+            ],
+          ],
+        };
+      }
     }
+
     if (userInfo.data.data.userInfo.isAdmin) {
       const findIdx = res.data.data.list.findIndex((item) => item.name === '消息推送');
       if (findIdx >= 0) {
@@ -208,7 +223,7 @@ export default class {
       open: true,
       name: '数据中心',
     });
-
+    console.log(res.data);
     return res.data;
   }
 
