@@ -223,7 +223,6 @@ export default class {
       open: true,
       name: '数据中心',
     });
-    console.log(res.data);
     return res.data;
   }
 
