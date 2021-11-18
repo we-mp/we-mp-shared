@@ -11,15 +11,8 @@
   flex-shrink: 0;
 }
 
-.Main {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 24px;
-}
-
 .MainCenter {
-  width: 100%;
+  flex-grow: 1;
 }
 
 .Title {
@@ -35,11 +28,13 @@
   color: $color-caption;
 }
 
-.TabNav {
-  padding: 0 24px;
-  background-color: #f8f9fb !important;
+.Tab {
+  background-color: #f8f9fb;
 }
 
+.TabNav {
+  padding: 0 24px;
+}
 // .TabContent {
 //   background: #fff;
 // }

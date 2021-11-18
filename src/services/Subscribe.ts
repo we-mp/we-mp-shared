@@ -55,19 +55,20 @@ export default class {
   async save(
     id: number,
     replyList: Wechat.Message.IMessageItem[],
-    extraOptions: { isInterval?: boolean; intervalList?: IMessageIntervalItem[] } = {},
+    extraOptions: { intervalList?: IMessageIntervalItem[] } = {},
   ) {
-    const isInterval = extraOptions.isInterval ?? false;
     const intervalList = extraOptions.intervalList ?? [];
-    let messageList: IGetReplyFollowSettingRes['delayReplyList'] = [
-      {
-        execTime: 0,
-        unit: TimeType.SECOND,
-        replyList,
-      },
-    ];
-    if (isInterval) {
+    let messageList: IGetReplyFollowSettingRes['delayReplyList'] = [];
+    if (intervalList.length > 0) {
       messageList = getDelayMessageList(replyList, intervalList);
+    } else if (replyList.length > 0) {
+      messageList = [
+        {
+          replyList,
+          execTime: 0,
+          unit: TimeType.SECOND,
+        },
+      ];
     }
 
     const res = await request.post('/api/subscription/insert', {

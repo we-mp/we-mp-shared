@@ -15,7 +15,6 @@ import {
 
 import { MainAxisAlignment, CrossAxisAlignment, Axis } from '@/subtree/shared/src/const';
 import { SelectProps } from '@alifd/next/types/select';
-import { usePersistFn } from 'cool-hooks';
 
 const { Form, DatePicker, Select } = form;
 
@@ -98,11 +97,21 @@ const FilterToolbar = ({
         display: !filterValue || filterValue.length === 0 ? 'none' : 'block',
       }}
     >
-      <Box direction={Axis.horizontal} justify={MainAxisAlignment.spaceBetween} align={CrossAxisAlignment.center}>
-        <Box direction={Axis.horizontal} align={CrossAxisAlignment.center} padding={[12, 24, 0, 24]}>
+      <Box direction={Axis.horizontal} justify={MainAxisAlignment.spaceBetween} align={CrossAxisAlignment.center} wrap>
+        <Box direction={Axis.horizontal} align={CrossAxisAlignment.center} padding={[12, 24, 0, 24]} wrap>
           <Icon type="filter" size="small" style={{ opacity: 0.8, margin: '0 8px 12px 0' }} />
 
-          <Form labelTextAlign="left" className="table-filter" size="small" field={field} colon inline>
+          <Form
+            labelTextAlign="left"
+            className="table-filter"
+            size="small"
+            field={field}
+            style={{
+              marginRight: '8px',
+            }}
+            colon
+            inline
+          >
             {formItems?.map((item) => (
               <Form.Item
                 key={item.key}
@@ -162,7 +171,7 @@ const FilterToolbar = ({
             selectMode="multiple"
             className="no-arrow-down"
             selectedKeys={filterValue}
-            style={{ margin: '0 8px 12px', border: '1px dashed #d7dbe1', borderRadius: '100px' }}
+            style={{ margin: '0 8px 12px 0', border: '1px dashed #d7dbe1', borderRadius: '100px' }}
             onSelect={onFilterSelect}
             onClick={() => {
               setBtnAddPopupVisible((pre) => !pre);
@@ -181,6 +190,7 @@ const FilterToolbar = ({
           className="next-btn-default"
           style={{
             marginRight: '16px',
+            marginLeft: '12px',
             border: 'none',
             background: 'transparent',
           }}
@@ -204,12 +214,12 @@ interface IToolbarProps {
 
 const Toolbar = ({ left, right, filterValue, filterOptions, onFilterSelect }: IToolbarProps) => {
   return (
-    <Box direction={Axis.horizontal} justify={MainAxisAlignment.spaceBetween} padding={[20, 24]}>
-      <Box direction={Axis.horizontal} align={CrossAxisAlignment.center}>
+    <Box direction={Axis.horizontal} justify={MainAxisAlignment.spaceBetween} padding={[20, 24]} wrap>
+      <Box direction={Axis.horizontal} align={CrossAxisAlignment.center} wrap>
         <div style={{ minHeight: '40px' }} />
         {left}
       </Box>
-      <Box direction={Axis.horizontal} justify={MainAxisAlignment.end} align={CrossAxisAlignment.center}>
+      <Box direction={Axis.horizontal} justify={MainAxisAlignment.end} align={CrossAxisAlignment.center} wrap>
         {right}
         {filterOptions && (
           <MenuButton
@@ -275,37 +285,6 @@ function TableSection({
     return result;
   }, [tableProps.dataSource, tableProps.summary]);
 
-  const [sortState, setSortState] = useState({});
-  const tableColumn = useMemo(() => {
-    const result: any[] = [];
-
-    // 排序增加样式
-    tableProps.columns?.forEach((item) => {
-      let { className } = item;
-      if (item.sortable) {
-        className += ' with-sort';
-        if (sortState[item.dataIndex]) {
-          className += ` sort-${sortState[item.dataIndex]}`;
-        } else {
-          className += ' sort-default';
-        }
-      }
-      result.push({
-        ...item,
-        className,
-      });
-    });
-
-    return result;
-  }, [tableProps.columns, sortState]);
-
-  const onTableSort = usePersistFn((dataIndex: string, order: string) => {
-    // STEP: 增加样式
-    setSortState((prev) => ({ ...prev, [dataIndex]: order }));
-
-    tableProps.onSort?.(dataIndex, order);
-  });
-
   return (
     <>
       {showToolbar && (
@@ -326,9 +305,7 @@ function TableSection({
           asc: <Icon style={{ top: '-3px', left: 0, fontSize: '16px' }} type={'ascending'} />,
         }}
         {...tableProps}
-        columns={tableColumn}
         dataSource={tableDataSource}
-        onSort={onTableSort}
         rowProps={(record, index) => {
           return tableProps.summary && index === tableDataSource.length - 1
             ? { className: 'next-table-tfoot-row' }

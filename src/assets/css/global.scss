@@ -73,6 +73,8 @@ body {
   --btn-size-m-padding: 14px;
   --btn-size-m-corner: var(--element-corner);
 
+  --btn-size-s-padding: 12px;
+
   --btn-pure-normal-bg-hover: #f7f9fc;
   --btn-pure-normal-bg-active: #f7f9fc;
   --btn-pure-normal-border-color: var(--color-line1-3);
@@ -159,6 +161,10 @@ body {
   --pagination-small-item-corner: var(--element-corner);
   --pagination-small-item-border-width: 0;
 
+  --pagination-item-border-width: 0;
+  --pagination-item-corner: var(--element-corner);
+  --pagination-item-bg: transparent;
+
   // Step
   --step-circle-item-node-wait-border-color: var(--color-fill1-2);
   --step-circle-item-node-wait-color: var(--color-paragraph);
@@ -173,6 +179,14 @@ body {
   // Message
   --message-size-m-border-radius-toast: var(--element-corner);
   --message-shadow-toast: 0 4px 10px 0 rgba(0, 0, 0, 0.08);
+
+  // Switch
+  --switch-size-s-width: 48px;
+  --switch-border-width-container: 4px;
+  --switch-normal-off-bg-color: var(--color-line1-3);
+  --switch-normal-off-border-color: var(--switch-normal-off-bg-color);
+  --switch-on-shadow: none;
+  --switch-off-shadow: none;
 
   // Radio
   --radio-button-height-medium: 36px;
@@ -250,7 +264,7 @@ body {
   --shell-light-content-background: #f8f7fb;
   --shell-light-header-divider: 1px solid var(--color-line1-1);
   --shell-light-header-shadow: 0 2px 4px 0 rgb(175 186 200 / 17%);
-  --shell-light-header-color: #edf0f2;
+  --shell-light-header-color: var(--color-sub-title);
 
   // Nav
   --nav-normal-border-color: transparent;
@@ -271,6 +285,49 @@ body {
   --nav-normal-item-opened-text-color: var(--nav-normal-text-color);
   --nav-normal-sub-nav-selected-bg-color: transparent;
   --nav-normal-sub-nav-text-color: var(--nav-normal-text-color);
+
+  // List
+  --list-size-m-item-title-font-size: 14px;
+  --list-size-m-item-title-font-weight: 500;
+  --list-size-m-item-title-line-height: 1.5715;
+  --list-size-m-item-content-font-size: 14px;
+  --list-size-m-item-content-line-height: 1.5715;
+  --list-size-m-item-padding-tb: 12px;
+  --list-size-m-item-padding-lr: 24px;
+  --list-size-m-item-media-margin: 16px;
+
+  --list-size-s-item-title-font-size: 14px;
+  --list-size-s-item-title-font-weight: 500;
+  --list-size-s-item-title-line-height: 1.5715;
+  --list-size-s-item-content-font-size: 14px;
+  --list-size-s-item-content-line-height: 1.5715;
+  --list-size-s-item-padding-tb: 8px;
+  --list-size-s-item-padding-lr: 16px;
+  --list-size-s-item-media-margin: 8px;
+
+  // Avatar
+  --avatar-border-radius: 4px;
+
+  // Table
+  --table-normal-border-color: #edeff2;
+  // --table-th-bg: #f8f8fb;
+  --table-th-bg: #fff;
+  // --table-header-corner-top: 8px;
+  // --table-header-corner-bottom: 8px;
+  --table-row-hover-bg: #f9fafc;
+  --table-cell-padding-top: 11px;
+  --table-cell-padding-left: 9px;
+  // --table-th-font-weight: 500;
+  --table-header-padding-top: 11px;
+  --table-header-padding-left: 9px;
+  --table-header-icon-margin-left: 4px;
+
+  --table-sort-color: #626366;
+  --table-th-color: #626366;
+  --table-sort-color-current: #626366;
+
+  // Card
+  --card-header-background: transparent;
 }
 
 .icestark-child-app {

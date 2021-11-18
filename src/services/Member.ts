@@ -107,6 +107,12 @@ export default class {
                 name: '订单明细',
                 open: true,
               },
+              {
+                child: [],
+                key: 'dataCenter/trade/report',
+                name: '交易数据',
+                open: true,
+              },
             ],
           ],
         };
@@ -137,6 +143,7 @@ export default class {
         };
       }
     }
+
     if (userInfo.data.data.roleInfo.name === '超级管理员' && userInfo.data.data.roleInfo.id === roleId) {
       res.data.data.list.push({
         key: 'setting',
@@ -157,7 +164,27 @@ export default class {
           },
         ],
       });
+
+      // 新增提醒设置入口
+      const findSettingIdx = res.data.data.list.findIndex((item) => item.name === '系统管理');
+      if (findSettingIdx >= 0) {
+        res.data.data.list[findSettingIdx] = {
+          ...res.data.data.list[findSettingIdx],
+          child: [
+            ...(res.data.data.list[findSettingIdx].child || []),
+            ...[
+              {
+                child: [],
+                key: 'systemSetting/noticeManage',
+                name: '提醒设置',
+                open: true,
+              },
+            ],
+          ],
+        };
+      }
     }
+
     if (userInfo.data.data.userInfo.isAdmin) {
       const findIdx = res.data.data.list.findIndex((item) => item.name === '消息推送');
       if (findIdx >= 0) {
@@ -178,6 +205,24 @@ export default class {
       // }
     }
 
+    // STEP: 新增数据中心入口
+    res.data.data.list.push({
+      key: 'dataCenter',
+      child: [
+        {
+          key: 'dataCenter/overview/realTime',
+          name: '数据概览',
+          open: true,
+        },
+        {
+          key: 'dataCenter/official/report',
+          name: '公众号数据',
+          open: true,
+        },
+      ],
+      open: true,
+      name: '数据中心',
+    });
     return res.data;
   }
 

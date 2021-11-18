@@ -19,7 +19,7 @@ function SuccessDetail({ animation = true, onOk }: { animation?: boolean; onOk?:
         duration: 0,
       };
   return (
-    <div style={{ textAlign: 'center', minHeight: 250 }}>
+    <div style={{ textAlign: 'center', minHeight: 260 }}>
       <QueueAnim type="scale" {...queueAnimProps}>
         <div key="a" style={{ color: cssVars['$color-success-3'] }}>
           <svg
