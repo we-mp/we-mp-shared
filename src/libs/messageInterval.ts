@@ -40,10 +40,14 @@ export function getDelayMessageList(replyList: Wechat.Message.IMessageItem[], in
   return tempList;
 }
 
+// 根据接口返回的delayReplyList 构造 延迟数组
 export function getIntervalList(list: IDelayMessageItem[]) {
   const listResult: IMessageIntervalItem[] = [];
   let currentId = 0;
   list.forEach((item) => {
+    // 当item的replyList是空的时候，说明该条记录无效
+    if (item.replyList.length === 0) return;
+
     const intervalItem: IMessageIntervalItem = {
       value: 0,
       type: TimeToSeconds.SECOND,
