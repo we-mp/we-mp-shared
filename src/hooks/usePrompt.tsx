@@ -2,7 +2,7 @@ import { useHistory } from 'ice';
 import { Dialog } from '@cool/cool-ui';
 import { usePersistFn } from 'cool-hooks';
 import React, { useEffect, useRef } from 'react';
-import { Action, History, Location } from 'history';
+import type { Action, History, Location } from 'history';
 
 type Blocker = (location: Location, action: Action) => void;
 
@@ -11,15 +11,15 @@ export default (blockCallback?: Blocker) => {
   const canLeave = useRef(true);
   const retry = usePersistFn<Blocker>((location, action) => {
     switch (action) {
-      case Action.Push:
+      case 'PUSH':
         history.push(location);
         break;
 
-      case Action.Replace:
+      case 'REPLACE':
         history.replace(location);
         break;
 
-      case Action.Pop:
+      case 'POP':
         history.push(location);
         break;
 
