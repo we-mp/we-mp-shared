@@ -1,4 +1,4 @@
-import { CardProps, ConfigProvider, DialogProps, TableProps } from '@cool/cool-ui';
+import { CardProps, ConfigProvider, DialogProps, Icon, TableProps } from '@cool/cool-ui';
 
 import React, { PropsWithChildren } from 'react';
 
@@ -12,6 +12,11 @@ const config: {
     showHeadDivider: false,
   },
   Table: {
+    hasBorder: false,
+    sortIcons: {
+      desc: <Icon style={{ top: '-3px', left: 0, fontSize: '16px' }} type={'descending'} />,
+      asc: <Icon style={{ top: '-3px', left: 0, fontSize: '16px' }} type={'ascending'} />,
+    },
     cellProps: (rowIndex, colIndex, dataIndex) => {
       return dataIndex === 'colAction' ? { className: 'col-action' } : {};
     },
