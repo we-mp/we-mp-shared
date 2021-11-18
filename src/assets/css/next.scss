@@ -422,9 +422,15 @@
 // Table
 .next-table {
   // 去除行边框
-  th:not(:last-child),
-  td:not(:last-child) {
-    border-right: none;
+  // th:not(:last-child),
+  // td:not(:last-child) {
+  //   border-right: none;
+  // }
+
+  // header下边框颜色
+  th {
+    border-bottom-color: #e3e5eb;
+    border-right-color: #e3e5eb;
   }
 
   // 头部不保留底部圆角
@@ -566,6 +572,34 @@
       }
     }
   }
+
+  // 去除外围边框
+  &.next-no-border {
+    border: none;
+    th:last-child,
+    td:last-child {
+      border-right: none;
+    }
+  }
+
+  // 最小高度
+  th .next-table-cell-wrapper {
+    align-items: center;
+    display: flex;
+    min-height: 48px;
+    // font-size: 12px;
+    // white-space: nowrap;
+  }
+  th[style*='right'] {
+    .next-table-cell-wrapper {
+      justify-content: flex-end;
+    }
+  }
+  th[style*='center'] {
+    .next-table-cell-wrapper {
+      justify-content: center;
+    }
+  }
 }
 
 // a标签变蓝色
@@ -586,14 +620,6 @@
 .next-table th[style*='right'] .next-table-cell-wrapper,
 .next-table td[style*='right'] .next-table-cell-wrapper {
   padding-right: 25px;
-}
-
-.next-table th .next-table-cell-wrapper {
-  align-items: center;
-  display: inline-flex;
-  min-height: 48px;
-  font-size: 12px;
-  white-space: nowrap;
 }
 
 .next-table-body {
@@ -633,18 +659,6 @@
 }
 
 .next-table.theme-2 {
-  th {
-    font-weight: 400;
-    // color: var(--table-th-color);
-    background: #fff;
-    // border-right-color: #fff;
-    border-right-width: 0;
-    border-bottom-color: #e3e5eb;
-  }
-  td {
-    border-bottom-color: #edeff2;
-  }
-
   // sort图标
 
   /* stylelint-disable-next-line no-duplicate-selectors */
