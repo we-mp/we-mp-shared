@@ -13,6 +13,7 @@ import tokenHelper from '@/libs/token';
 
 import styles from './index.module.scss';
 import useIgnoreAuthPath from '../../hooks/useIgnoreAuthPath';
+import UiConfigProvider from '../UiConfigProvider';
 
 function Container(props: PropsWithChildren<{}>) {
   const [query] = useSearchQuery({
@@ -91,14 +92,16 @@ export default (props: PropsWithChildren<{}>) => {
   });
 
   return (
-    <>
+    <UiConfigProvider>
       {hasInitToken ? (
         <UserStore.Provider>
           <OfficialAccountStore.Provider>
             {isInIgnoreAuthPath ? props.children : <WaitForInit>{props.children}</WaitForInit>}
           </OfficialAccountStore.Provider>
         </UserStore.Provider>
-      ) : null}
-    </>
+      ) : (
+        <></>
+      )}
+    </UiConfigProvider>
   );
 };
