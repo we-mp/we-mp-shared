@@ -128,32 +128,7 @@
   padding: 24px 24px 24px 24px;
 }
 
-.next-dialog-header {
-  padding: 16px 24px;
-  color: $color-sub-title;
-  background: #fff;
-  border-radius: 8px 8px 0 0;
-  border-bottom: 1px solid #edeff2;
-
-  font-weight: 500;
-  font-size: 16px;
-  line-height: 16px;
-  word-wrap: break-word;
-}
-
-.next-dialog-close {
-  top: -2px;
-  right: 8px;
-  padding: 24px;
-  &:hover {
-    color: $color-caption;
-  }
-}
-
 // 覆盖样式
-.next-dialog-body {
-  padding: 12px 24px;
-}
 
 .next-dialog-footer {
   border-top: 1px solid #edeff2;
@@ -165,13 +140,6 @@
 .next-dialog-btn + .next-dialog-btn {
   margin: 0 0 0 8px;
 }
-
-// .next-dialog-body-flex-column {
-//   .next-dialog-body {
-//     display: flex;
-//     flex-direction: column;
-//   }
-// }
 
 // Split Button
 .next-split-btn-trigger {
@@ -223,6 +191,11 @@
       content: '\e61c' !important;
     }
   }
+}
+
+// Tag
+.next-tag {
+  font-weight: 500;
 }
 
 // Overlay
