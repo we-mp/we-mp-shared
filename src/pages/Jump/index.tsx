@@ -11,7 +11,9 @@ function Jump() {
 
       return;
     }
-    event.emit('appHistory', history.location.state.payload);
+    setTimeout(() => {
+      event.emit('appHistory', history.location.state.payload);
+    }, 0);
   }, [history]);
 
   return <div>...</div>;
