@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Message } from '@cool/cool-ui';
+import { Dialog, form, Message } from '@cool/cool-ui';
 import { usePersistFn } from 'cool-hooks';
 
 import services from '@/services';
@@ -39,18 +39,22 @@ export default ({
   });
 
   return (
-    <FormDialog
+    <Dialog
       title="新建标签"
-      okProps={{
-        onClick: () => {
-          postAdd(value);
-        },
+      onSubmit={() => {
+        postAdd(value);
       }}
-      cancelProps={{
-        onClick: onClose,
-      }}
+      onCancel={onClose}
+      visible
+      closeable={false}
     >
-      <FormDialog.OneInputForm label="标签名" placeholder="请输入标签名称" onChange={setValue} />
-    </FormDialog>
+      <form.Input
+        placeholder="请输入标签名称"
+        style={{ minWidth: '270px' }}
+        className="mt1n mb1n"
+        autoFocus
+        onChange={setValue}
+      />
+    </Dialog>
   );
 };
