@@ -1,3 +1,7 @@
+import {
+  BatchResultPopApi as showBatchResultPop,
+  IBatchResultPopInfoItem,
+} from '@/subtree/shared/src/components/BatchResultPop';
 import { Dialog, Message } from '@cool/cool-ui';
 import { usePersistFn } from 'cool-hooks';
 import catchAndShowError from '../../../libs/catchAndShowError';
@@ -8,7 +12,9 @@ const usePushPlanBatchHandle = ({
 }: {
   onReload: () => void;
   handlers: {
-    batchDelete: (ids: number[]) => void;
+    batchDelete: (ids: number[]) => Promise<{ list: IBatchResultPopInfoItem[] }>;
+    batchRestart: (ids: number[]) => Promise<{ list: IBatchResultPopInfoItem[] }>;
+    batchPause: (ids: number[]) => Promise<{ list: IBatchResultPopInfoItem[] }>;
   };
 }) => {
   const handleBatchDelete = usePersistFn((ids: number[]) => {
@@ -20,20 +26,60 @@ const usePushPlanBatchHandle = ({
       onOk: async () => {
         try {
           Message.loading({ title: '处理中', className: 'message-filled' });
-          await handlers.batchDelete(ids);
-          Message.success({ title: '删除成功', className: 'message-filled', duration: 1200 });
-          setTimeout(() => {
-            onReload();
-          }, 1200);
+          const res = await handlers.batchDelete(ids);
+
+          showBatchResultPop({
+            list: res.list,
+            onOk: () => {
+              onReload();
+            },
+          });
         } catch (err) {
-          Message.hide();
           catchAndShowError(err);
+        } finally {
+          Message.hide();
         }
       },
     });
   });
 
-  return { handleBatchDelete };
+  const handleBatchRestart = usePersistFn(async (ids: number[]) => {
+    try {
+      Message.loading({ title: '处理中', className: 'message-filled' });
+      const res = await handlers.batchRestart(ids);
+
+      showBatchResultPop({
+        list: res.list,
+        onOk: () => {
+          onReload();
+        },
+      });
+    } catch (err) {
+      catchAndShowError(err);
+    } finally {
+      Message.hide();
+    }
+  });
+
+  const handleBatchPause = usePersistFn(async (ids: number[]) => {
+    try {
+      Message.loading({ title: '处理中', className: 'message-filled' });
+      const res = await handlers.batchPause(ids);
+
+      showBatchResultPop({
+        list: res.list,
+        onOk: () => {
+          onReload();
+        },
+      });
+    } catch (err) {
+      catchAndShowError(err);
+    } finally {
+      Message.hide();
+    }
+  });
+
+  return { handleBatchDelete, handleBatchRestart, handleBatchPause };
 };
 
 export default usePushPlanBatchHandle;
