@@ -1118,9 +1118,7 @@
 
 // Card
 .next-card {
-  border: 1px solid #e6e8ed;
-  border-radius: 8px;
-  overflow: inherit;
+  overflow: initial;
 
   .next-card-body {
     padding: 24px;
