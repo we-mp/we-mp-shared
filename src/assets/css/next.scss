@@ -574,6 +574,13 @@
     }
   }
 }
+// 灰色头部
+.next-table.next-gray-header {
+  th {
+    background-color: #f8f7fb;
+    color: #7f7c9a;
+  }
+}
 
 // a标签变蓝色
 .next-table-row {
