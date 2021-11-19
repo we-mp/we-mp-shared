@@ -12,7 +12,10 @@ function Jump() {
       return;
     }
     setTimeout(() => {
-      event.emit('appHistory', history.location.state.payload);
+      event.emit('appHistory', {
+        ...history.location.state.payload,
+        method: 'replace',
+      });
     }, 0);
   }, [history]);
 
