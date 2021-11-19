@@ -1,15 +1,12 @@
 .fixedFooter {
   position: sticky;
-  // position: fixed;
+
   z-index: 5;
-  // left: 0;
   bottom: 0;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+
   width: 100%;
-  padding: 8px 24px;
-  height: 86px;
+
+  min-height: 86px;
   box-sizing: border-box;
   background: #fff no-repeat center;
   background-size: cover;
@@ -17,15 +14,8 @@
 }
 
 .Left {
-  display: flex;
-  align-items: center;
-  width: 100%;
+  flex-grow: 1;
   overflow: hidden;
-}
-
-.fixedFooterLeft {
-  width: 100%;
-  padding: 24px;
 }
 
 .fixedFooterTargetTitle {
@@ -35,4 +25,10 @@
   font-size: 12px;
   font-weight: normal;
   color: $color-caption;
+}
+
+@media (max-width: 640px) {
+  .Left {
+    margin-bottom: 12px;
+  }
 }

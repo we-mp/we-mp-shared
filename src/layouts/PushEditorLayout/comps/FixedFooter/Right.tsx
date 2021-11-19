@@ -7,6 +7,7 @@ import { Button, SplitButton, Divider, Dialog } from '@cool/cool-ui';
 import usePreview from './usePreview';
 import { IAddPushPlanBody } from '@/subtree/shared/src/models/PushPlan';
 import PushPlanModel, { IPushPlanItem } from '@/subtree/shared/src/models/PushPlanNew';
+import useDevice from '@/subtree/shared/src/hooks/useDevice';
 
 const { Item } = SplitButton;
 
@@ -109,6 +110,8 @@ export default ({
     initScanStatus(officialAccountId);
   }, [initScanStatus, officialAccountId, query.mode]);
 
+  const { device } = useDevice();
+
   return (
     <div className="flex " style={{ flexShrink: 0 }}>
       {isEditing ? (
@@ -122,16 +125,22 @@ export default ({
             className="mr1n"
             autoWidth={false}
             popupAlign="tr tr"
-            popupTriggerType="hover"
+            popupTriggerType={device === 'phone' ? 'click' : 'hover'}
             popupProps={{ offset: [0, 40] }}
+            size={device === 'phone' ? 'small' : 'medium'}
           >
             <Item key="rePreview">换台手机预览</Item>
           </SplitButton>
-          <Divider direction="ver" style={{ height: '40px' }} />
-          <Button type="secondary" onClick={handleQuitEdit} className="ml1n">
+          <Divider direction="ver" style={{ height: device === 'phone' ? '30px' : '40px' }} />
+          <Button
+            type="secondary"
+            size={device === 'phone' ? 'small' : 'medium'}
+            onClick={handleQuitEdit}
+            className="ml1n"
+          >
             取 消
           </Button>
-          <Button type="primary" className="ml1n" onClick={onSave}>
+          <Button type="primary" size={device === 'phone' ? 'small' : 'medium'} className="ml1n" onClick={onSave}>
             确认并创建
           </Button>
 
