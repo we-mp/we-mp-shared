@@ -35,3 +35,16 @@
   font-weight: normal;
   color: $color-caption;
 }
+
+@media (max-width: 640px) {
+  .Target {
+    flex-grow: 1;
+  }
+  .TargetListWrapper {
+    height: auto;
+    // padding: 0;
+  }
+  .Title {
+    display: none;
+  }
+}
