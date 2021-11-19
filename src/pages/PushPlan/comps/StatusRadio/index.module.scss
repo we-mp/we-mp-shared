@@ -1,5 +1,7 @@
-// .StatusRadio {
-// }
+.StatusRadio {
+  overflow: auto;
+  padding-bottom: 16px;
+}
 
 .List {
   display: flex;
@@ -65,5 +67,18 @@
   }
   .ItemNum {
     color: $color-sub-title;
+  }
+}
+
+@media (max-width: 640px) {
+  .Item {
+    min-width: 90px;
+    padding: 0 8px;
+  }
+  .ItemTop {
+    padding-top: 8px;
+  }
+  .ItemNum {
+    font-size: 16px;
   }
 }

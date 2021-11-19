@@ -1,4 +1,5 @@
 .Data {
+  flex-shrink: 1;
   display: flex;
   align-items: center;
   text-align: left;
@@ -25,4 +26,18 @@
   text-align: center;
   margin: 4px auto 0;
   color: $color-caption;
+}
+
+@media (max-width: 640px) {
+  .Data {
+    padding: 0;
+    border-left: none;
+  }
+  .DataItemNum {
+    font-size: 20px;
+  }
+  .DataItemName {
+    margin-top: 0;
+    white-space: nowrap;
+  }
 }
