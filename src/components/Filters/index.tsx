@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/indent */
-import { Button, Grid, Icon, form } from '@cool/cool-ui';
+import { Button, Grid, Icon, form, Balloon } from '@cool/cool-ui';
 import React, { useEffect, useMemo, useState } from 'react';
 import styles from './index.module.scss';
 import dayjs from 'dayjs';
@@ -30,9 +30,11 @@ export type IFilters = Array<{
     list: Array<{
       value: string;
       label: string;
+      tip?: string;
       children?: Array<{
         value: string;
         label: string;
+        tip?: string;
       }>;
     }>;
   };
@@ -164,6 +166,23 @@ export default ({
             style={{ width: '100%' }}
             value={result.length > 0 ? result[0] : undefined}
             dataSource={resultList}
+            autoWidth={false}
+            itemRender={(item) => {
+              return (
+                <>
+                  {item.label}
+                  {item.tip ? (
+                    <Balloon.Tooltip
+                      className="next-tooltip-black"
+                      align="t"
+                      trigger={<Icon size="xs" type="help" style={{ marginLeft: '4px' }} />}
+                    >
+                      {item.tip}
+                    </Balloon.Tooltip>
+                  ) : null}
+                </>
+              );
+            }}
             onChange={(val: string) => {
               const newVal = [val];
               setResult(newVal);
