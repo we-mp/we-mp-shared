@@ -7,9 +7,11 @@ import {
   IReplyKeywordsPlanSyncRepeat,
 } from '@/subtree/shared/src/models/keyword';
 import { Wechat } from 'wechat-mp-specs/typings/message';
+import getBatchResultList from '../libs/getBatchResultList';
 import { getDelayMessageList, getIntervalList, getIntervalType, getMessageList } from '../libs/messageInterval';
 import { EMessageIntervalType, TimeToSeconds, TimeType } from '../models/MessageInterval';
 import { IMiniProgramCheckResult } from '../models/MiniProgram';
+import { IPlanBatchResultItem } from '../models/Plan';
 
 export default class {
   async getPlanList(id: number, page: number, pageSize: number) {
@@ -229,5 +231,40 @@ export default class {
       id,
     });
     return res.data;
+  }
+
+  async batchDelete(ids: number[]) {
+    const res = await request.put<IResponse<{ list: IPlanBatchResultItem[] }>>('/api/keyword/batch_delete', {
+      ids,
+    });
+
+    const { list } = res.data.data;
+    return {
+      list: getBatchResultList(list, '删除'),
+    };
+  }
+
+  async batchRestart(ids: number[]) {
+    const res = await request.put<IResponse<{ list: IPlanBatchResultItem[] }>>('/api/keyword/batch_start', {
+      ids,
+    });
+
+    const { list } = res.data.data;
+
+    return {
+      list: getBatchResultList(list, '开启'),
+    };
+  }
+
+  async batchPause(ids: number[]) {
+    const res = await request.put<IResponse<{ list: IPlanBatchResultItem[] }>>('/api/keyword/batch_stop', {
+      ids,
+    });
+
+    const { list } = res.data.data;
+
+    return {
+      list: getBatchResultList(list, '暂停'),
+    };
   }
 }
