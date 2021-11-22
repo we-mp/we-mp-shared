@@ -324,7 +324,7 @@ body {
   // Table
   --table-normal-border-color: #edeff2;
   // --table-th-bg: #f8f8fb;
-  --table-th-bg: #fff;
+  --table-th-bg: transparent;
   // --table-header-corner-top: 8px;
   // --table-header-corner-bottom: 8px;
   --table-row-hover-bg: #f9fafc;
@@ -338,9 +338,18 @@ body {
   --table-sort-color: #626366;
   --table-th-color: #626366;
   --table-sort-color-current: #626366;
+  // --table-group-th-bg: var(--color-fill1-1);
+  --table-group-th-bg: transparent;
+  --table-group-th-color: var(--color-caption);
+  --table-group-split: 0;
+  --table-group-footer-bg: transparent;
+  --table-group-footer-color: var(--color-caption);
+  --table-row-bg: transparent;
 
   // Card
   --card-header-background: transparent;
+  --card-corner: 8px;
+  --card-border-color: #e6e8ed;
 
   // Tag
   --tag-size-s-height: 24px;
@@ -433,4 +442,17 @@ a:active {
 }
 .c-cap {
   color: var(--color-caption);
+}
+
+// 临时
+@media (max-width: 640px) {
+  .cool-layout-pageHeader-HeaderBtnBack {
+    transform: scale(0.85);
+  }
+  .cool-layout-pageHeader-HeaderContainer {
+    padding: 16px;
+  }
+  .cool-layout-pageHeader-HeaderTitle {
+    font-size: 16px;
+  }
 }

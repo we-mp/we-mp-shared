@@ -1,4 +1,4 @@
-import { Balloon, Icon } from '@cool/cool-ui';
+import { Balloon, Card, Icon } from '@cool/cool-ui';
 import React, { PropsWithChildren } from 'react';
 
 import styles from './index.module.scss';
@@ -21,7 +21,7 @@ export default ({
   tip?: string;
 }>) => {
   return (
-    <article className={styles.DataItem}>
+    <Card className={styles.DataItem} free>
       <header className={styles.Header}>
         <i className={styles.Icon} style={{ color: iconColor, backgroundColor: `${iconColor}20` }} />
         <b className={styles.Title}>{title}</b>
@@ -50,6 +50,6 @@ export default ({
         {subNum && <span className={styles.SubNum}>/ {subNum}</span>}
       </div>
       <footer className={styles.Footer}>{desc && <p className={styles.Desc}>{desc}</p>}</footer>
-    </article>
+    </Card>
   );
 };

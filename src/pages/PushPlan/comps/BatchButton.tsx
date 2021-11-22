@@ -1,7 +1,15 @@
 import { Balloon, Button, Menu } from '@cool/cool-ui';
 import React from 'react';
 
-function PushPlanBatchButton({ onDelete }: { onDelete?: () => void }) {
+function PushPlanBatchButton({
+  onRestart,
+  onPause,
+  onDelete,
+}: {
+  onRestart?: () => void;
+  onPause?: () => void;
+  onDelete?: () => void;
+}) {
   return (
     <Balloon
       triggerType="hover"
@@ -14,8 +22,10 @@ function PushPlanBatchButton({ onDelete }: { onDelete?: () => void }) {
       }}
     >
       <Menu style={{ border: 'none', padding: '4px 0' }}>
+        <Menu.Item onClick={onRestart}>开启</Menu.Item>
+        <Menu.Item onClick={onPause}>暂停</Menu.Item>
         <Menu.Item style={{ color: '#ff3000' }} onClick={onDelete}>
-          删除
+          删除
         </Menu.Item>
       </Menu>
     </Balloon>

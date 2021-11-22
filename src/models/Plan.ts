@@ -4,6 +4,12 @@ export enum EPlanStatus {
   PAUSE = 'pause', // 已暂停
 }
 
+export interface IPlanBatchResultItem {
+  id: number;
+  name: string;
+  error: string;
+}
+
 const STATUS_DATA: {
   [key in EPlanStatus]: {
     icon: string;

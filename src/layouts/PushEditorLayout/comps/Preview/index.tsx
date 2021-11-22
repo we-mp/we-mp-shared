@@ -21,7 +21,7 @@ export default ({ messageList }: { messageList: Wechat.Message.IMessageItem[] })
   }, [storeState.targetOfficialAccountState]);
 
   return (
-    <Window width={300} height={560} navigationBarTitle={officialAccountInfo.name}>
+    <Window width={300 * 0.9} height={560 * 0.9} navigationBarTitle={officialAccountInfo.name}>
       {messageList.map((item, itemIdx) => (
         // eslint-disable-next-line react/no-array-index-key
         <message.Dispatcher item={{ ...item, avatar: officialAccountInfo.avatar }} key={itemIdx} />

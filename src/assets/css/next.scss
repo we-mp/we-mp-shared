@@ -596,6 +596,20 @@
   }
 }
 
+// GroupHeader
+.next-table-group-header {
+  font-size: 12px;
+  td .next-table-cell-wrapper {
+    padding-top: 16px;
+    padding-bottom: 16px;
+  }
+}
+.next-table-group-footer {
+  td:nth-child(1) .next-table-cell-wrapper {
+    padding-left: 0;
+  }
+}
+
 // algin右时，增加右边距
 .next-table th[style*='right'] .next-table-cell-wrapper,
 .next-table td[style*='right'] .next-table-cell-wrapper {
@@ -863,6 +877,24 @@
       }
     }
   }
+
+  &.next-switch-mini {
+    width: 36px;
+    height: 20px;
+    border-width: 2px;
+
+    > .next-switch-btn {
+      width: 16px;
+      height: 16px;
+      left: calc(100% - 16px);
+    }
+
+    &.next-switch-off {
+      .next-switch-btn {
+        left: 0;
+      }
+    }
+  }
 }
 
 // PopMenu
@@ -1118,9 +1150,7 @@
 
 // Card
 .next-card {
-  border: 1px solid #e6e8ed;
-  border-radius: 8px;
-  overflow: inherit;
+  overflow: initial;
 
   .next-card-body {
     padding: 24px;
