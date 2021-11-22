@@ -176,7 +176,7 @@ export default class {
               {
                 child: [],
                 key: 'systemSetting/noticeManage',
-                name: '提醒设置',
+                name: '通知提醒',
                 open: true,
               },
             ],
