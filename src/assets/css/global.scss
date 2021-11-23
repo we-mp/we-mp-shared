@@ -96,6 +96,8 @@ body {
 
   --btn-text-secondary-color: var(--btn-pure-secondary-color);
   --btn-text-disabled-color: var(--element-disabled-color);
+  --btn-text-normal-color: var(--color-sub-title);
+  --btn-text-icon-m-margin: 3px;
 
   // Ballon
   --balloon-size-header-margin-bottom: 4px;
@@ -206,6 +208,9 @@ body {
   --radio-button-corner-medium: var(--element-corner);
   --radio-button-bg-color-hovered: #fff;
   --radio-button-height-small: 24px;
+
+  // Checkbox
+  --checkbox-border-color: var(--element-border-color);
 
   // Drawer
   --drawer-title-padding-top: 22px;
@@ -354,9 +359,10 @@ body {
   // Tag
   --tag-size-s-height: 24px;
   --tag-fill-text-color: var(--color-sub-title);
-
   --tag-fill-border-color: #f2f3f5;
   --tag-fill-bg-color: #f2f3f5;
+  --tag-bordered-border-color: var(--element-border-color);
+  --tag-bordered-border-color-hover: var(--element-hover-border-color);
 }
 
 .icestark-child-app {
