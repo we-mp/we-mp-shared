@@ -121,11 +121,11 @@ export default ({
       {canPause && (
         <>
           {status === 'pause' ? (
-            <Button size={device ? 'small' : 'medium'} type="primary" onClick={handleRestart}>
+            <Button size={device === 'phone' ? 'small' : 'medium'} type="primary" onClick={handleRestart}>
               启 动
             </Button>
           ) : (
-            <Button size={device ? 'small' : 'medium'} style={{ background: '#fff' }} onClick={handlePause}>
+            <Button size={device === 'phone' ? 'small' : 'medium'} style={{ background: '#fff' }} onClick={handlePause}>
               暂 停
             </Button>
           )}
@@ -147,7 +147,7 @@ export default ({
           handleDelete();
         }}
       >
-        <Button size={device ? 'small' : 'medium'} className="ml1n" warning>
+        <Button size={device === 'phone' ? 'small' : 'medium'} className="ml1n" warning>
           <Icon type="ashbin" />
         </Button>
       </Popconfirm>
