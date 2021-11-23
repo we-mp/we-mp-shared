@@ -4,25 +4,21 @@ import React, { PropsWithChildren } from 'react';
 import Right from './Right';
 
 import styles from './index.module.scss';
-import { IAddPushPlanBody, IPushPlanItem } from '@/subtree/shared/src/models/PushPlan';
+import { IPushPlanItem } from '@/subtree/shared/src/models/PushPlan';
 import { Box } from '@cool/cool-ui';
 import useDevice from '@/subtree/shared/src/hooks/useDevice';
 
 export default ({
   isEditing,
   children,
-  previewOfficialAccountId,
-  postState,
+  extraButtons,
   planStatus,
   onSave,
-  onPreview,
 }: PropsWithChildren<{
   isEditing: boolean;
-  previewOfficialAccountId: number;
-  postState: IAddPushPlanBody;
+  extraButtons?: React.ReactNode;
   planStatus: IPushPlanItem['status'];
   onSave: () => void;
-  onPreview: (callback: () => void) => void;
 }>) => {
   const { device } = useDevice();
   return (
@@ -44,14 +40,9 @@ export default ({
         {children}
       </Box>
 
-      <Right
-        isEditing={isEditing}
-        officialAccountId={previewOfficialAccountId}
-        postState={postState}
-        planStatus={planStatus}
-        onSave={onSave}
-        onPreview={onPreview}
-      />
+      <Right isEditing={isEditing} planStatus={planStatus} onSave={onSave}>
+        {extraButtons}
+      </Right>
     </Box>
   );
 };
