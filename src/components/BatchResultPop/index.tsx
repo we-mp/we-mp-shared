@@ -38,7 +38,7 @@ function BatchResultPop({ title = '批量操作结果', desc = '', list = [], on
       <div className={styles.Container}>
         {list.map((item) => {
           return (
-            <Row key={item.id} align="center" gutter={12} className="mb1n">
+            <Row key={item.id} align="center" gutter={12} style={{ margin: '8px 0' }}>
               <Col span={4}>{item.id}</Col>
               <Col>{item.name}</Col>
               <Col>

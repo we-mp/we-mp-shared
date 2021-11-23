@@ -8,6 +8,7 @@ import services from '@/services';
 import catchAndShowError from '@/subtree/shared/src/libs/catchAndShowError';
 import { IPushPlanItemType } from '@/subtree/shared/src/models/PushPlan';
 import { EPushPlanStatus } from '@/subtree/shared/src/models/PushPlanNew';
+import useDevice from '@/subtree/shared/src/hooks/useDevice';
 
 // Comps
 
@@ -25,6 +26,7 @@ export default ({
   setIsSavingPostState: (payload: boolean) => void;
 }) => {
   const history = useHistory();
+  const { device } = useDevice();
   const canPause = useMemo(() => {
     let result = false;
 
@@ -119,11 +121,11 @@ export default ({
       {canPause && (
         <>
           {status === 'pause' ? (
-            <Button type="primary" onClick={handleRestart}>
+            <Button size={device ? 'small' : 'medium'} type="primary" onClick={handleRestart}>
               启 动
             </Button>
           ) : (
-            <Button style={{ background: '#fff' }} onClick={handlePause}>
+            <Button size={device ? 'small' : 'medium'} style={{ background: '#fff' }} onClick={handlePause}>
               暂 停
             </Button>
           )}
@@ -145,7 +147,7 @@ export default ({
           handleDelete();
         }}
       >
-        <Button className="ml1n" warning>
+        <Button size={device ? 'small' : 'medium'} className="ml1n" warning>
           <Icon type="ashbin" />
         </Button>
       </Popconfirm>
