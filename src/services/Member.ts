@@ -91,6 +91,27 @@ export default class {
     const userInfo = await request.get<IResponse<IGetUserInfoData>>('/api/user/info');
     const currentAccountId = userInfo.data.data.accountInfo.id;
     const experienceAccountList = [1, 6, 22, 23, 145, 195];
+    const findSettingIdx = res.data.data.list.findIndex((item) => item.name === '系统管理');
+
+    if (currentAccountId === 1) {
+      // 新增提醒设置入口
+      if (findSettingIdx >= 0) {
+        res.data.data.list[findSettingIdx] = {
+          ...res.data.data.list[findSettingIdx],
+          child: [
+            ...(res.data.data.list[findSettingIdx].child || []),
+            ...[
+              {
+                child: [],
+                key: 'systemSetting/noticeManage',
+                name: '提醒设置',
+                open: true,
+              },
+            ],
+          ],
+        };
+      }
+    }
 
     if (experienceAccountList.indexOf(currentAccountId) >= 0) {
       // STEP: 新增订单入口
@@ -119,7 +140,7 @@ export default class {
       }
 
       // STEP: 新增账号授权类入口
-      const findSettingIdx = res.data.data.list.findIndex((item) => item.name === '系统管理');
+
       if (findSettingIdx >= 0) {
         res.data.data.list[findSettingIdx] = {
           ...res.data.data.list[findSettingIdx],
@@ -164,25 +185,6 @@ export default class {
           },
         ],
       });
-
-      // 新增提醒设置入口
-      const findSettingIdx = res.data.data.list.findIndex((item) => item.name === '系统管理');
-      if (findSettingIdx >= 0) {
-        res.data.data.list[findSettingIdx] = {
-          ...res.data.data.list[findSettingIdx],
-          child: [
-            ...(res.data.data.list[findSettingIdx].child || []),
-            ...[
-              {
-                child: [],
-                key: 'systemSetting/noticeManage',
-                name: '提醒设置',
-                open: true,
-              },
-            ],
-          ],
-        };
-      }
     }
 
     if (userInfo.data.data.userInfo.isAdmin) {

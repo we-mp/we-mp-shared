@@ -1,4 +1,6 @@
+import { Box } from '@cool/cool-ui';
 import React, { PropsWithChildren } from 'react';
+import useDevice from '../../hooks/useDevice';
 
 import styles from './index.module.scss';
 
@@ -10,10 +12,19 @@ export default ({
   top: React.ReactElement;
   preview: React.ReactElement;
 }>) => {
+  const { device } = useDevice();
   return (
     <>
       <div className={styles.Top}>{top}</div>
-      <div className={styles.Container}>
+      <Box
+        direction="row"
+        justify="center"
+        style={{
+          background: '#fff',
+        }}
+        padding={device === 'phone' ? [8, 16] : [24, 40, 100]}
+        wrap
+      >
         <div className={styles.Center}>{children}</div>
         <div className={styles.Right}>
           <b className={styles.PreviewTitle}>推送内容预览</b>
@@ -22,7 +33,7 @@ export default ({
             <div className={styles.PhoneContainer}>{preview}</div>
           </div>
         </div>
-      </div>
+      </Box>
     </>
   );
 };

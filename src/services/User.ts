@@ -47,18 +47,16 @@ export default class {
 
     // STEP: 管理员开放一些特殊功能
     if (result.data.isAdmin) {
-      result.data.experienceFunctions.push('massPush/isToAllSetting');
-      result.data.experienceFunctions.push('massPush/filters');
       result.data.experienceFunctions.push('push/customerService');
-      result.data.experienceFunctions.push('dataOverview/TradeData');
     }
 
     // STEP: 额外的用户开放的特殊功能
     const currentAccountId = res.data.data.accountInfo.id;
-    const experienceAccountList = [6, 22, 23, 145, 195];
+    const experienceAccountList = [1, 6, 22, 23, 27, 145, 195];
     if (experienceAccountList.indexOf(currentAccountId) >= 0) {
       result.data.experienceFunctions.push('massPush/isToAllSetting');
       result.data.experienceFunctions.push('massPush/filters');
+      result.data.experienceFunctions.push('dataOverview/TradeData');
     }
 
     return result;

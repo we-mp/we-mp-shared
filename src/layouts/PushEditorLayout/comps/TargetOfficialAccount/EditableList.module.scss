@@ -67,3 +67,13 @@
   color: $color-secondary;
   margin: 0 auto;
 }
+
+@media (max-width: 640px) {
+  .TargetItem {
+    margin-right: 8px;
+  }
+  .TargetItemLogo {
+    width: 36px;
+    height: 36px;
+  }
+}

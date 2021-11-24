@@ -157,10 +157,6 @@ export default class MassPushService {
     return res.data;
   }
 
-  async batchDelete(ids: number[]) {
-    return Promise.all(ids.map((id) => request.delete(`/api/mass/task/delete/${id}`)));
-  }
-
   async getTaskErrors(planId: number) {
     const res = await request.get<
       IResponse<{
