@@ -1,33 +1,24 @@
-import React, { useEffect } from 'react';
+import React, { PropsWithChildren } from 'react';
 import { useHistory } from 'ice';
-import { usePersistFn } from 'cool-hooks';
 import useSearchQuery from '@/subtree/shared/src/hooks/useSearchQuery';
-import { Button, SplitButton, Divider, Dialog } from '@cool/cool-ui';
+import { Button, Dialog } from '@cool/cool-ui';
 
-import usePreview from './usePreview';
-import { IAddPushPlanBody } from '@/subtree/shared/src/models/PushPlan';
 import PushPlanModel, { IPushPlanItem } from '@/subtree/shared/src/models/PushPlanNew';
 import useDevice from '@/subtree/shared/src/hooks/useDevice';
-
-const { Item } = SplitButton;
+import { usePersistFn } from 'cool-hooks';
 
 export default ({
+  children,
   isEditing,
-  officialAccountId,
-  postState,
   planStatus,
   onSave,
-  onPreview,
-}: {
+}: PropsWithChildren<{
   isEditing: boolean;
-  officialAccountId: number;
-  postState: IAddPushPlanBody;
   planStatus: IPushPlanItem['status'];
   onSave: () => void;
-  onPreview: (callback: () => void) => void;
-}) => {
+}>) => {
   const history = useHistory();
-  const [query, setQuery] = useSearchQuery(
+  const [, setQuery] = useSearchQuery(
     {
       type: 'plan',
       mode: 'preview',
@@ -36,13 +27,6 @@ export default ({
       navigateMode: 'replace',
     },
   );
-  const {
-    placeholder: PreviewPlaceholder,
-    LinkMiniPopPlaceholder,
-    show: showPreviewGuide,
-    hasScan,
-    initScanStatus,
-  } = usePreview();
 
   const editInfo = PushPlanModel.getPlanEditInfo({ status: planStatus });
 
@@ -52,7 +36,7 @@ export default ({
     });
   }
 
-  function handleEdit() {
+  const handleEdit = usePersistFn(() => {
     const { title, content } = editInfo;
     if (!title && !content) {
       goEdit();
@@ -66,9 +50,9 @@ export default ({
         goEdit();
       },
     });
-  }
+  });
 
-  function handleQuitEdit() {
+  const handleQuitEdit = usePersistFn(() => {
     if (history.location.pathname === '/plan/create') {
       history.go(-1);
       return;
@@ -77,38 +61,7 @@ export default ({
     setQuery({
       mode: 'preview',
     });
-  }
-
-  const handleSplitButtonTap = usePersistFn((key: string) => {
-    switch (key) {
-      case 'preview':
-        onPreview(() => {
-          showPreviewGuide(officialAccountId, postState.messageList, {
-            kfInfo: postState.kfInfo,
-          });
-        });
-
-        break;
-
-      case 'rePreview':
-        onPreview(() => {
-          showPreviewGuide(officialAccountId, postState.messageList, {
-            reload: true,
-            kfInfo: postState.kfInfo,
-          });
-        });
-
-        break;
-
-      default:
-        break;
-    }
   });
-
-  useEffect(() => {
-    if (query.mode !== 'edit') return;
-    initScanStatus(officialAccountId);
-  }, [initScanStatus, officialAccountId, query.mode]);
 
   const { device } = useDevice();
 
@@ -116,22 +69,7 @@ export default ({
     <div className="flex " style={{ flexShrink: 0 }}>
       {isEditing ? (
         <>
-          <SplitButton
-            label="预览"
-            onItemClick={() => handleSplitButtonTap('rePreview')}
-            leftButtonProps={{
-              onClick: () => handleSplitButtonTap('preview'),
-            }}
-            className="mr1n"
-            autoWidth={false}
-            popupAlign="tr tr"
-            popupTriggerType={device === 'phone' ? 'click' : 'hover'}
-            popupProps={{ offset: [0, 40] }}
-            size={device === 'phone' ? 'small' : 'medium'}
-          >
-            <Item key="rePreview">换台手机预览</Item>
-          </SplitButton>
-          <Divider direction="ver" style={{ height: device === 'phone' ? '30px' : '40px' }} />
+          {children}
           <Button
             type="secondary"
             size={device === 'phone' ? 'small' : 'medium'}
@@ -143,17 +81,12 @@ export default ({
           <Button type="primary" size={device === 'phone' ? 'small' : 'medium'} className="ml1n" onClick={onSave}>
             确认并创建
           </Button>
-
-          {PreviewPlaceholder}
         </>
       ) : (
-        <>
-          <Button className="ml2n" onClick={handleEdit} disabled={editInfo.disabled}>
-            编 辑
-          </Button>
-        </>
+        <Button className="ml2n" onClick={handleEdit} disabled={editInfo.disabled}>
+          编 辑
+        </Button>
       )}
-      {LinkMiniPopPlaceholder}
     </div>
   );
 };
