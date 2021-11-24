@@ -41,7 +41,7 @@ export default ({
   return (
     <Dialog
       title="新建标签"
-      onSubmit={() => {
+      onOk={() => {
         postAdd(value);
       }}
       onCancel={onClose}
