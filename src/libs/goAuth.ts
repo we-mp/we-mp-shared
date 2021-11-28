@@ -1,7 +1,14 @@
 import tokenHelper from '@/libs/token';
 import { Dialog } from '@cool/cool-ui';
 
+const isDisabled = true;
+
 function goAuth({ onOk, onCancel }: { onOk?: () => void; onCancel?: () => void }) {
+  if (isDisabled) {
+    Dialog.alert({ content: '暂停接入' });
+    return;
+  }
+
   const baseURL = '/api/wx/auth';
   const targetURL = `${baseURL}?token=Bearer%20${tokenHelper.token}`;
 
