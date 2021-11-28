@@ -93,26 +93,6 @@ export default class {
     const experienceAccountList = [1, 6, 22, 23, 145, 195];
     const findSettingIdx = res.data.data.list.findIndex((item) => item.name === '系统管理');
 
-    if (currentAccountId === 1) {
-      // 新增提醒设置入口
-      if (findSettingIdx >= 0) {
-        res.data.data.list[findSettingIdx] = {
-          ...res.data.data.list[findSettingIdx],
-          child: [
-            ...(res.data.data.list[findSettingIdx].child || []),
-            ...[
-              {
-                child: [],
-                key: 'systemSetting/noticeManage',
-                name: '提醒设置',
-                open: true,
-              },
-            ],
-          ],
-        };
-      }
-    }
-
     if (experienceAccountList.indexOf(currentAccountId) >= 0) {
       // STEP: 新增订单入口
       const findTargetIdx = res.data.data.list.findIndex((item) => item.name === '数据中心');
