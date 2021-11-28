@@ -7,9 +7,6 @@ import services from '@/services';
 // Libs
 import catchAndShowError from '../../libs/catchAndShowError';
 
-// Comps
-import FormDialog from '../FormDialog';
-
 export default ({
   onClose,
   onSuccess,
@@ -22,6 +19,15 @@ export default ({
   const [value, setValue] = useState('');
 
   const postAdd = usePersistFn(async (tagName: string) => {
+    if (tagName === '') {
+      Message.warning({
+        title: '标签名不能为空',
+        className: 'message-filled',
+        duration: 1200,
+      });
+      return;
+    }
+
     try {
       await services.tags.add(officialId, tagName);
 
@@ -41,7 +47,7 @@ export default ({
   return (
     <Dialog
       title="新建标签"
-      onSubmit={() => {
+      onOk={() => {
         postAdd(value);
       }}
       onCancel={onClose}
