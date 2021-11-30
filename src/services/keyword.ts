@@ -212,6 +212,18 @@ export default class {
     return res.data;
   }
 
+  async batchSync(officialId: number, targetOfficialIds: number[], planIds: number[]) {
+    const res = await request.put('/api/keyword/batch_copy', {
+      ids: planIds,
+      officialId,
+      targetOfficialIds,
+    });
+    const { list } = res.data.data;
+    return {
+      list: getBatchResultList(list, '复制'),
+    };
+  }
+
   async checkDelete(id: number) {
     const res = await request.get(`/api/keyword/del/check/${id}`);
     return res.data;
