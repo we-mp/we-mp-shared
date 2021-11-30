@@ -12,39 +12,64 @@ function getTagListSortCode(key: string, isAsc: boolean) {
   return baseCode ? baseCode + (isAsc ? 0 : 1) : 0;
 }
 
+function getRequestParams(params: { [props: string]: any }) {
+  const { type, ...otherParams } = params;
+  const result = JSON.parse(JSON.stringify(otherParams));
+  if (type) {
+    result.type = type;
+  }
+  return result;
+}
+
 export default class {
-  async add(officialId: number, tagName: string) {
-    const res = await request.post('/api/tag/insert', {
-      officialId,
-      name: tagName,
-    });
+  async add(officialId: number, tagName: string, type?: string) {
+    const res = await request.post(
+      '/api/tag/insert',
+      getRequestParams({
+        officialId,
+        name: tagName,
+        type,
+      }),
+    );
     return res.data;
   }
 
-  async update(id: number, officialAccountId: number, name: string) {
-    const res = await request.put('/api/tag/update', {
-      id,
-      officialId: officialAccountId,
-      newName: name,
-    });
+  async update(id: number, officialAccountId: number, name: string, type?: string) {
+    const res = await request.put(
+      '/api/tag/update',
+      getRequestParams({
+        id,
+        officialId: officialAccountId,
+        newName: name,
+        type,
+      }),
+    );
     return res.data;
   }
 
-  async delete(id: number, officialAccountId: number) {
-    const res = await request.put('/api/tag/delete', {
-      id,
-      officialId: officialAccountId,
-    });
+  async delete(id: number, officialAccountId: number, type?: string) {
+    const res = await request.put(
+      '/api/tag/delete',
+      getRequestParams({
+        id,
+        officialId: officialAccountId,
+        type,
+      }),
+    );
     return res.data;
   }
 
-  async batchDelete(ids: number[], officialAccountId: number) {
+  async batchDelete(ids: number[], officialAccountId: number, type?: string) {
     await Promise.all(
       ids.map((id) => {
-        return request.put('/api/tag/delete', {
-          id,
-          officialId: officialAccountId,
-        });
+        return request.put(
+          '/api/tag/delete',
+          getRequestParams({
+            id,
+            officialId: officialAccountId,
+            type,
+          }),
+        );
       }),
     );
   }
@@ -52,7 +77,12 @@ export default class {
   async getList(
     officialAccountId: number,
     page = 0,
-    extraOptions: { pageSize?: number; sort?: { [key: string]: 'asc' | 'desc' }; hasFansNum?: boolean } = {},
+    extraOptions: {
+      pageSize?: number;
+      sort?: { [key: string]: 'asc' | 'desc' };
+      hasFansNum?: boolean;
+      type?: string;
+    } = {},
   ) {
     const nextPage = page;
     const nextPageSize = extraOptions.pageSize ?? 10;
@@ -64,13 +94,14 @@ export default class {
     }
 
     const res = await request.get<IResponse<IPage<ITagItem>>>('/api/tag/page', {
-      params: {
+      params: getRequestParams({
         page: nextPage,
         page_size: nextPageSize,
         official_id: officialAccountId,
         sort: sortCode,
         fans: hasFansNum,
-      },
+        type: extraOptions.type,
+      }),
     });
     return res.data;
   }
