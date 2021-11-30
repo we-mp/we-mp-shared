@@ -10,12 +10,12 @@ import catchAndShowError from '../../libs/catchAndShowError';
 export default ({
   onClose,
   onSuccess,
-  type,
+  roleType,
   officialId,
 }: {
   onClose?: () => void;
   officialId: number;
-  type?: string;
+  roleType?: string;
   onSuccess?: () => void;
 }) => {
   const [value, setValue] = useState('');
@@ -31,7 +31,7 @@ export default ({
     }
 
     try {
-      await services.tags.add(officialId, tagName, type);
+      await services.tags.add(officialId, tagName, roleType);
 
       Message.success({
         title: '创建成功',

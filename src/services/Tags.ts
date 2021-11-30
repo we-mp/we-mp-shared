@@ -13,53 +13,54 @@ function getTagListSortCode(key: string, isAsc: boolean) {
 }
 
 function getRequestParams(params: { [props: string]: any }) {
-  const { type, ...otherParams } = params;
-  const result = JSON.parse(JSON.stringify(otherParams));
-  if (type) {
-    result.type = type;
-  }
+  const result: { [props: string]: any } = {};
+  Object.keys(params).forEach((key) => {
+    if (params[key]) {
+      result[key] = params[key];
+    }
+  });
   return result;
 }
 
 export default class {
-  async add(officialId: number, tagName: string, type?: string) {
+  async add(officialId: number, tagName: string, roleType?: string) {
     const res = await request.post(
       '/api/tag/insert',
       getRequestParams({
         officialId,
         name: tagName,
-        type,
+        type: roleType,
       }),
     );
     return res.data;
   }
 
-  async update(id: number, officialAccountId: number, name: string, type?: string) {
+  async update(id: number, officialAccountId: number, name: string, roleType?: string) {
     const res = await request.put(
       '/api/tag/update',
       getRequestParams({
         id,
         officialId: officialAccountId,
         newName: name,
-        type,
+        type: roleType,
       }),
     );
     return res.data;
   }
 
-  async delete(id: number, officialAccountId: number, type?: string) {
+  async delete(id: number, officialAccountId: number, roleType?: string) {
     const res = await request.put(
       '/api/tag/delete',
       getRequestParams({
         id,
         officialId: officialAccountId,
-        type,
+        type: roleType,
       }),
     );
     return res.data;
   }
 
-  async batchDelete(ids: number[], officialAccountId: number, type?: string) {
+  async batchDelete(ids: number[], officialAccountId: number, roleType?: string) {
     await Promise.all(
       ids.map((id) => {
         return request.put(
@@ -67,7 +68,7 @@ export default class {
           getRequestParams({
             id,
             officialId: officialAccountId,
-            type,
+            type: roleType,
           }),
         );
       }),
@@ -81,7 +82,7 @@ export default class {
       pageSize?: number;
       sort?: { [key: string]: 'asc' | 'desc' };
       hasFansNum?: boolean;
-      type?: string;
+      roleType?: string;
     } = {},
   ) {
     const nextPage = page;
@@ -100,16 +101,20 @@ export default class {
         official_id: officialAccountId,
         sort: sortCode,
         fans: hasFansNum,
-        type: extraOptions.type,
+        type: extraOptions.roleType,
       }),
     });
     return res.data;
   }
 
-  async getCommon(targetOfficialIds: number[]) {
-    const res = await request.put<IResponse<{ list: string[] }>>('/api/tag/common', {
-      officialIds: targetOfficialIds,
-    });
+  async getCommon(targetOfficialIds: number[], roleType?: string) {
+    const res = await request.put<IResponse<{ list: string[] }>>(
+      '/api/tag/common',
+      getRequestParams({
+        officialIds: targetOfficialIds,
+        type: roleType,
+      }),
+    );
     return res.data;
   }
 }
