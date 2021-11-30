@@ -396,6 +396,7 @@ export default class {
     { current, pageSize }: IPaginatedParams,
     formData: {
       platformId: number;
+      accountId?: number;
       adId?: number;
       channelId?: number;
       timeRange: [Dayjs, Dayjs];
@@ -413,12 +414,14 @@ export default class {
       endTime: number;
       orderStatus?: number[] | [null]; // CANDO - -| [null]
       orderId?: string;
+      cpsConfId?: number;
     } = {
       pageSize,
       page: current - 1,
       platformId: formData.platformId,
       channelId: formData.channelId === -1 ? undefined : formData.channelId,
       promotionId: formData.adId === -1 ? undefined : formData.adId,
+      cpsConfId: formData.accountId === -1 ? undefined : formData.accountId,
       startTime: +formData.timeRange[0],
       endTime: +formData.timeRange[1],
       orderStatus: formData.orderStatus ? [formData.orderStatus] : [null],
