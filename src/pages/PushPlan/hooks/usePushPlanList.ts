@@ -17,6 +17,7 @@ export default ({
         filters?: IGetPushPlanListFilters[] | undefined;
         orderBy?: 'desc' | 'asc';
         sortBy?: string;
+        roleType?: string;
       },
     ) => Promise<IResponse<IPage<IPushPlanItem>>>;
   };
@@ -36,8 +37,10 @@ export default ({
       page = 1,
       {
         pageSize,
+        roleType,
       }: {
         pageSize?: number;
+        roleType?: string;
       } = {},
     ) => {
       // STEP: 程序是以0开始
@@ -48,6 +51,7 @@ export default ({
         orderBy: getCurrentSortInfo().order_by,
         sortBy: getCurrentSortInfo().sort_by,
         pageSize,
+        roleType,
       });
       setListInfo(res);
     },

@@ -17,7 +17,13 @@ export default ({
 }: {
   onReload: () => void;
   handlers: {
-    getListData: ({ type }: { type?: EPushPlanItemType }) => Promise<IResponse<IPushPlanStatusRadio>>;
+    getListData: ({
+      type,
+      roleType,
+    }: {
+      type?: EPushPlanItemType;
+      roleType?: string;
+    }) => Promise<IResponse<IPushPlanStatusRadio>>;
   };
 }) => {
   const [state, setState] = useState<IPushPlanStatusRadio>({
@@ -68,10 +74,10 @@ export default ({
     return item ? item.data : 'all';
   }, [filters]);
 
-  const initData = usePersistFn(async () => {
+  const initData = usePersistFn(async (roleType?: string) => {
     const typeFilter = getCurrentFiltersValue().find((item) => item.code === EGetPushPlanListFiltersCode.TYPE);
 
-    const res = await handlers.getListData({ type: typeFilter?.data as EPushPlanItemType });
+    const res = await handlers.getListData({ type: typeFilter?.data as EPushPlanItemType, roleType });
     setState(res.data);
   });
 
