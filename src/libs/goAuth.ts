@@ -1,7 +1,7 @@
 import tokenHelper from '@/libs/token';
 import { Dialog } from '@cool/cool-ui';
 
-const isDisabled = true;
+const isDisabled = false;
 
 function goAuth({ onOk, onCancel }: { onOk?: () => void; onCancel?: () => void }) {
   if (isDisabled) {
