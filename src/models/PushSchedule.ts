@@ -31,6 +31,27 @@ export interface IPushScheduleUseEveryWeek {
   weekList: number[];
 }
 
+export interface IPushScheduleUseEverySecond {
+  /** 类型 */
+  type: 'second';
+  /** 定时时间戳 */
+  data: number;
+}
+
+export interface IPushScheduleUseEveryMinute {
+  /** 类型 */
+  type: 'minute';
+  /** 定时时间戳 */
+  data: number;
+}
+
+export interface IPushScheduleUseEveryHour {
+  /** 类型 */
+  type: 'hour';
+  /** 定时时间戳 */
+  data: number;
+}
+
 export interface IPushScheduleUseManual {
   /** 类型 */
   type: 'manual';
@@ -48,6 +69,9 @@ export interface IPushScheduleUseEvent {
 /** 推送时间安排 */
 export type IPushSchedule =
   | IPushScheduleUseEveryWeek
+  | IPushScheduleUseEveryHour
+  | IPushScheduleUseEveryMinute
+  | IPushScheduleUseEverySecond
   | IPushScheduleUseEveryday
   | IPushScheduleUseImmediately
   | IPushScheduleUseTiming
