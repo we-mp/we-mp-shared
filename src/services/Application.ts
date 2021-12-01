@@ -9,9 +9,10 @@ import {
 const isDev = process.env.NODE_ENV === 'development';
 
 export default class {
-  async getSystemList(page = 0, extraOptions: { pageSize?: number } = {}) {
+  async getSystemList(page = 0, extraOptions: { pageSize?: number; excludeName?: string[] } = {}) {
     const nextPage = page;
     const nextPageSize = extraOptions.pageSize ?? 12;
+    const excludeName = extraOptions.excludeName ?? [];
 
     const res = await request.get<IResponse<IPage<ISystemApplicationItem>>>('/api/application/sys/list', {
       params: {
@@ -20,7 +21,16 @@ export default class {
       },
     });
 
-    return res.data;
+    const filterList = res.data.data.list.filter((item) => excludeName.indexOf(item.name) < 0);
+
+    return {
+      ...res.data,
+      data: {
+        ...res.data.data,
+        list: filterList,
+        total: res.data.data.total - (res.data.data.list.length - filterList.length),
+      },
+    };
   }
 
   async addSystemItem(systemId: number) {
@@ -30,9 +40,10 @@ export default class {
     return res.data;
   }
 
-  async getList(page = 0, extraOptions: { pageSize?: number } = {}) {
+  async getList(page = 0, extraOptions: { pageSize?: number; excludeName?: string[] } = {}) {
     const nextPage = page;
     const nextPageSize = extraOptions.pageSize ?? 12;
+    const excludeName = extraOptions.excludeName ?? [];
 
     const res = await request.get<IResponse<IPage<IApplicationItem>>>('/api/application/list', {
       params: {
@@ -41,7 +52,16 @@ export default class {
       },
     });
 
-    return res.data;
+    const filterList = res.data.data.list.filter((item) => excludeName.indexOf(item.name) < 0);
+
+    return {
+      ...res.data,
+      data: {
+        ...res.data.data,
+        list: filterList,
+        total: res.data.data.total - (res.data.data.list.length - filterList.length),
+      },
+    };
   }
 
   async restart(id: number) {
