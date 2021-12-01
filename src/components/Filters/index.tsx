@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/indent */
-import { Button, Grid, Icon, form } from '@cool/cool-ui';
+import { Button, Grid, Icon, form, Balloon } from '@cool/cool-ui';
 import React, { useEffect, useMemo, useState } from 'react';
 import styles from './index.module.scss';
 import dayjs from 'dayjs';
@@ -26,12 +26,15 @@ export type IFilters = Array<{
   };
   result: {
     type?: 'select' | 'multipleSelect' | 'cascade' | 'date' | 'number';
+    suffix?: string;
     list: Array<{
       value: string;
       label: string;
+      tip?: string;
       children?: Array<{
         value: string;
         label: string;
+        tip?: string;
       }>;
     }>;
   };
@@ -105,12 +108,12 @@ export default ({
           <DatePicker
             isPreview={!isEditing}
             value={result.length > 0 ? Number(result[0]) : undefined}
-            style={{ width: '100%' }}
+            style={{ width: '182px' }}
             showTime
-            format="YYYY-MM-DD HH:mm"
+            format="YYYY-MM-DD HH:mm:ss"
             timePanelProps={{
               renderTimeMenuItems,
-              format: 'HH:mm',
+              format: 'HH:mm:ss',
             }}
             onChange={(val) => {
               const date = dayjs(val).valueOf();
@@ -163,6 +166,23 @@ export default ({
             style={{ width: '100%' }}
             value={result.length > 0 ? result[0] : undefined}
             dataSource={resultList}
+            autoWidth={false}
+            itemRender={(item) => {
+              return (
+                <>
+                  {item.label}
+                  {item.tip ? (
+                    <Balloon.Tooltip
+                      className="next-tooltip-black"
+                      align="t"
+                      trigger={<Icon size="xs" type="help" style={{ marginLeft: '4px' }} />}
+                    >
+                      {item.tip}
+                    </Balloon.Tooltip>
+                  ) : null}
+                </>
+              );
+            }}
             onChange={(val: string) => {
               const newVal = [val];
               setResult(newVal);
@@ -185,7 +205,7 @@ export default ({
   return (
     <>
       <Row gutter={12}>
-        <Col>
+        <Col span={8}>
           <Select
             isPreview={!isEditing}
             value={type}
@@ -220,12 +240,19 @@ export default ({
             }}
           />
         </Col>
-        <Col span={10} style={{ boxSizing: 'border-box' }}>
+        <Col span={8} style={{ boxSizing: 'border-box' }}>
           {ResultComp}
         </Col>
+        {currentFilterItem?.result.suffix ? (
+          <Col span={2}>
+            <div style={{ fontSize: '14px', lineHeight: '34px' }}>{currentFilterItem.result.suffix}</div>
+          </Col>
+        ) : (
+          <Col span={2} />
+        )}
         {isEditing && closeable && (
-          <Col span={2} align="center">
-            <Button onClick={onDelete} className="ml2n" text>
+          <Col span={1} align="center">
+            <Button onClick={onDelete} text>
               <Icon
                 type="close"
                 style={{

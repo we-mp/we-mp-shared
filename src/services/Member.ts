@@ -91,6 +91,7 @@ export default class {
     const userInfo = await request.get<IResponse<IGetUserInfoData>>('/api/user/info');
     const currentAccountId = userInfo.data.data.accountInfo.id;
     const experienceAccountList = [1, 6, 22, 23, 145, 195];
+    const findSettingIdx = res.data.data.list.findIndex((item) => item.name === '系统管理');
 
     if (experienceAccountList.indexOf(currentAccountId) >= 0) {
       // STEP: 新增订单入口
@@ -119,7 +120,7 @@ export default class {
       }
 
       // STEP: 新增账号授权类入口
-      const findSettingIdx = res.data.data.list.findIndex((item) => item.name === '系统管理');
+
       if (findSettingIdx >= 0) {
         res.data.data.list[findSettingIdx] = {
           ...res.data.data.list[findSettingIdx],
@@ -143,6 +144,7 @@ export default class {
         };
       }
     }
+
     if (userInfo.data.data.roleInfo.name === '超级管理员' && userInfo.data.data.roleInfo.id === roleId) {
       res.data.data.list.push({
         key: 'setting',
@@ -164,6 +166,7 @@ export default class {
         ],
       });
     }
+
     if (userInfo.data.data.userInfo.isAdmin) {
       const findIdx = res.data.data.list.findIndex((item) => item.name === '消息推送');
       if (findIdx >= 0) {
@@ -202,7 +205,6 @@ export default class {
       open: true,
       name: '数据中心',
     });
-
     return res.data;
   }
 

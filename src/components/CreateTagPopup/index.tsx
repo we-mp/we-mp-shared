@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Message } from '@cool/cool-ui';
+import { Dialog, form, Message } from '@cool/cool-ui';
 import { usePersistFn } from 'cool-hooks';
 
 import services from '@/services';
@@ -7,23 +7,31 @@ import services from '@/services';
 // Libs
 import catchAndShowError from '../../libs/catchAndShowError';
 
-// Comps
-import FormDialog from '../FormDialog';
-
 export default ({
   onClose,
   onSuccess,
+  roleType,
   officialId,
 }: {
   onClose?: () => void;
   officialId: number;
+  roleType?: string;
   onSuccess?: () => void;
 }) => {
   const [value, setValue] = useState('');
 
   const postAdd = usePersistFn(async (tagName: string) => {
+    if (tagName === '') {
+      Message.warning({
+        title: '标签名不能为空',
+        className: 'message-filled',
+        duration: 1200,
+      });
+      return;
+    }
+
     try {
-      await services.tags.add(officialId, tagName);
+      await services.tags.add(officialId, tagName, roleType);
 
       Message.success({
         title: '创建成功',
@@ -39,18 +47,22 @@ export default ({
   });
 
   return (
-    <FormDialog
+    <Dialog
       title="新建标签"
-      okProps={{
-        onClick: () => {
-          postAdd(value);
-        },
+      onOk={() => {
+        postAdd(value);
       }}
-      cancelProps={{
-        onClick: onClose,
-      }}
+      onCancel={onClose}
+      visible
+      closeable={false}
     >
-      <FormDialog.OneInputForm label="标签名" placeholder="请输入标签名称" onChange={setValue} />
-    </FormDialog>
+      <form.Input
+        placeholder="请输入标签名称"
+        style={{ minWidth: '270px' }}
+        className="mt1n mb1n"
+        autoFocus
+        onChange={setValue}
+      />
+    </Dialog>
   );
 };

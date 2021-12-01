@@ -96,6 +96,8 @@ body {
 
   --btn-text-secondary-color: var(--btn-pure-secondary-color);
   --btn-text-disabled-color: var(--element-disabled-color);
+  --btn-text-normal-color: var(--color-sub-title);
+  --btn-text-icon-m-margin: 3px;
 
   // Ballon
   --balloon-size-header-margin-bottom: 4px;
@@ -207,6 +209,9 @@ body {
   --radio-button-bg-color-hovered: #fff;
   --radio-button-height-small: 24px;
 
+  // Checkbox
+  --checkbox-border-color: var(--element-border-color);
+
   // Drawer
   --drawer-title-padding-top: 22px;
   --drawer-title-padding-left-right: 30px;
@@ -259,6 +264,19 @@ body {
 
   // Dialog
   --dialog-border-width: 0;
+  --dialog-title-padding-top: 16px;
+  --dialog-title-padding-bottom: 16px;
+  --dialog-title-padding-left-right: 24px;
+  --dialog-title-font-weight: 500;
+  --dialog-title-border-color: var(--color-line1-1);
+  --dialog-content-padding-top: 12px;
+  --dialog-content-padding-bottom: 12px;
+  --dialog-content-padding-left-right: 24px;
+  --dialog-close-top: -2px;
+  --dialog-close-right: 8px;
+  --dialog-close-width: 48px;
+  --dialog-close-color-hovered: var(--color-caption);
+  --dialog-title-border-width: 1px;
 
   // Shell
   --shell-light-content-background: #f8f7fb;
@@ -309,9 +327,9 @@ body {
   --avatar-border-radius: 4px;
 
   // Table
-  --table-normal-border-color: var(--color-fill1-3);
+  --table-normal-border-color: #edeff2;
   // --table-th-bg: #f8f8fb;
-  --table-th-bg: #fff;
+  --table-th-bg: transparent;
   // --table-header-corner-top: 8px;
   // --table-header-corner-bottom: 8px;
   --table-row-hover-bg: #f9fafc;
@@ -325,6 +343,26 @@ body {
   --table-sort-color: #626366;
   --table-th-color: #626366;
   --table-sort-color-current: #626366;
+  // --table-group-th-bg: var(--color-fill1-1);
+  --table-group-th-bg: transparent;
+  --table-group-th-color: var(--color-caption);
+  --table-group-split: 0;
+  --table-group-footer-bg: transparent;
+  --table-group-footer-color: var(--color-caption);
+  --table-row-bg: transparent;
+
+  // Card
+  --card-header-background: transparent;
+  --card-corner: 8px;
+  --card-border-color: #e6e8ed;
+
+  // Tag
+  --tag-size-s-height: 24px;
+  --tag-fill-text-color: var(--color-sub-title);
+  --tag-fill-border-color: #f2f3f5;
+  --tag-fill-bg-color: #f2f3f5;
+  --tag-bordered-border-color: var(--element-border-color);
+  --tag-bordered-border-color-hover: var(--element-hover-border-color);
 }
 
 .icestark-child-app {
@@ -410,4 +448,17 @@ a:active {
 }
 .c-cap {
   color: var(--color-caption);
+}
+
+// 临时
+@media (max-width: 640px) {
+  .cool-layout-pageHeader-HeaderBtnBack {
+    transform: scale(0.85);
+  }
+  .cool-layout-pageHeader-HeaderContainer {
+    padding: 16px;
+  }
+  .cool-layout-pageHeader-HeaderTitle {
+    font-size: 16px;
+  }
 }

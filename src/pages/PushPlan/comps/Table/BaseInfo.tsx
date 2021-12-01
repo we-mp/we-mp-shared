@@ -21,10 +21,10 @@ const StatusIcon = ({ status }: { status: EPushPlanStatus }) => {
   );
 };
 
-const PushPlanTableBaseInfo = ({ item }: { item: IPushPlanItem }) => {
+const PushPlanTableBaseInfo = ({ item, linkPath }: { item: IPushPlanItem; linkPath?: string }) => {
   return (
     <div>
-      <Link to={`/plan/detail/${item.id}`}>
+      <Link to={linkPath ?? `/plan/detail/${item.id}`}>
         <StatusIcon status={item.status} />
         <b>{item.name}</b>
       </Link>

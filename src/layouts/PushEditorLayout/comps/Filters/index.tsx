@@ -95,6 +95,10 @@ export default ({
   });
 
   useEffect(() => {
+    if (targetOfficialIds.length <= 0) {
+      setTagList([]);
+      return;
+    }
     initTagList();
   }, [initTagList, targetOfficialIds]);
 
@@ -217,7 +221,7 @@ export default ({
           </article>
         ))}
 
-        {isEditing && targetFilters.length < 1 && (
+        {isEditing && (
           <button className={formStyles.AddArticleBtn} onClick={handleAddFilter}>
             + 新增筛选条件
           </button>

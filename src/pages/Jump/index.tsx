@@ -11,7 +11,12 @@ function Jump() {
 
       return;
     }
-    event.emit('appHistory', history.location.state.payload);
+    setTimeout(() => {
+      event.emit('appHistory', {
+        ...history.location.state.payload,
+        method: 'replace',
+      });
+    }, 0);
   }, [history]);
 
   return <div>...</div>;

@@ -1,0 +1,19 @@
+.Container {
+  margin: 0 24px 24px;
+  padding: 16px;
+  border: 1px solid #ebeced;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgb(0 0 0 / 3%);
+  overflow-y: auto;
+}
+
+.SuccessBox {
+}
+
+.FailBox {
+  border: none;
+  &:hover {
+    background: transparent !important;
+    color: #ff3000 !important;
+  }
+}

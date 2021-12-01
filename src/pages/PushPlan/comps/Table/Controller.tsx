@@ -2,7 +2,7 @@ import React from 'react';
 import { Balloon, Button, Dialog, Divider, Icon, Menu } from '@cool/cool-ui';
 import PushPlanModel, { EPushPlanStatus, IPushPlanItem } from '@/subtree/shared/src/models/PushPlanNew';
 import { usePersistFn } from 'cool-hooks';
-import { useHistory } from 'ice';
+import useDevice from '@/subtree/shared/src/hooks/useDevice';
 
 const TODAY_DATE = +new Date();
 
@@ -11,17 +11,19 @@ const PushPlanTableController = ({
   handlePause,
   handleDelete,
   handleEdit,
+  handleSync,
 }: {
   item: IPushPlanItem;
   handlePause: () => void;
   handleDelete: () => void;
   handleEdit: () => void;
+  handleSync: () => void;
 }) => {
-  const history = useHistory();
-  const { status, pushSchedule, id } = item; // NOTICE: 不是nextPushTime是因为暂停后的计划没有下次推送时间
+  const { status, pushSchedule } = item; // NOTICE: 不是nextPushTime是因为暂停后的计划没有下次推送时间
   const pushTime = pushSchedule.type === 'once' || pushSchedule.type === 'immediately' ? item.pushTime : TODAY_DATE * 2; // 如果是单次任务根据推送时间进行判断
   const pauseInfo = PushPlanModel.getPlanPauseInfo({ status, pushTime });
   const editInfo = PushPlanModel.getPlanEditInfo({ status });
+  const { device } = useDevice();
 
   const handlePreEdit = usePersistFn(({ title, content }: { title: string; content: string }) => {
     if (!title && !content) {
@@ -91,14 +93,7 @@ const PushPlanTableController = ({
         className="next-tooltip-black"
         align="t"
         trigger={
-          <Button
-            type="primary"
-            style={{ fontWeight: 'normal' }}
-            text
-            onClick={() => {
-              history.push(`/plan/create?copy_id=${id}`);
-            }}
-          >
+          <Button type="primary" style={{ fontWeight: 'normal' }} text onClick={handleSync}>
             复制
           </Button>
         }
@@ -109,7 +104,7 @@ const PushPlanTableController = ({
       <Divider direction="ver" />
 
       <Balloon
-        triggerType="hover"
+        triggerType={device === 'phone' ? 'click' : 'hover'}
         closable={false}
         align="bl"
         trigger={
@@ -130,7 +125,7 @@ const PushPlanTableController = ({
       >
         <Menu style={{ border: 'none', padding: '4px 0' }}>
           <Menu.Item style={{ color: '#ff3000' }} onClick={handleDelete}>
-            删除
+            删除
           </Menu.Item>
         </Menu>
       </Balloon>

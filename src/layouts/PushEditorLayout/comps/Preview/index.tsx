@@ -1,30 +1,22 @@
-import editorStore from '@/pages/PlanEditor/editorStore';
-import React, { useMemo } from 'react';
-import { message, Window } from 'we-chat-mp-ui';
 import { Wechat } from 'wechat-mp-specs/typings/message';
 
-export default ({ messageList }: { messageList: Wechat.Message.IMessageItem[] }) => {
-  const storeState = editorStore.useState();
+import { message, Window } from 'we-chat-mp-ui';
+import React from 'react';
 
-  const officialAccountInfo = useMemo(() => {
-    const defaultInfo = {
-      name: '公众号',
-      avatar: '',
-    };
-
-    if (storeState.targetOfficialAccountState.length <= 0) return defaultInfo;
-    const { nickname: name, headImg: avatar } = storeState.targetOfficialAccountState[0];
-    return {
-      name,
-      avatar,
-    };
-  }, [storeState.targetOfficialAccountState]);
-
+export default ({
+  title,
+  avatar,
+  messageList = [],
+}: {
+  title?: string;
+  avatar?: string;
+  messageList?: Wechat.Message.IMessageItem[];
+}) => {
   return (
-    <Window width={300} height={560} navigationBarTitle={officialAccountInfo.name}>
+    <Window width={300 * 0.9} height={560 * 0.9} navigationBarTitle={title}>
       {messageList.map((item, itemIdx) => (
         // eslint-disable-next-line react/no-array-index-key
-        <message.Dispatcher item={{ ...item, avatar: officialAccountInfo.avatar }} key={itemIdx} />
+        <message.Dispatcher item={{ ...item, avatar }} key={itemIdx} />
       ))}
     </Window>
   );
