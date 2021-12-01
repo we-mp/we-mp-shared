@@ -96,6 +96,16 @@ export default class {
       }
     }
 
+    // 域名报警应用本地跳转管理地址修改
+    if (res.data.data.managerUrl.indexOf('domain-check-dev.cpshelp.cn') > -1) {
+      if (isDev) {
+        res.data.data.managerUrl = res.data.data.managerUrl.replace(
+          'https://domain-check-dev.cpshelp.cn',
+          'http://localhost:3085',
+        );
+      }
+    }
+
     return res.data;
   }
 
