@@ -2,7 +2,7 @@ import { UserPermissionPopApi } from '@/subtree/shared/src/components/UserPermis
 import services from '@/services';
 import { usePersistFn } from 'cool-hooks';
 import catchAndShowError from '../libs/catchAndShowError';
-import { IGetRoleTableItem, IRolePermissionItem } from '../models/Member';
+import { IGetMemberGroupTableItem, IRolePermissionItem } from '../models/Member';
 import UserStore from '../store/User';
 
 function loop(list: IRolePermissionItem[], key: string): boolean {
@@ -45,7 +45,7 @@ const usePermission = () => {
     }
   });
 
-  const handleViewPermission = usePersistFn(async (item: IGetRoleTableItem) => {
+  const handleViewPermission = usePersistFn(async (item: IGetMemberGroupTableItem) => {
     const result = await getPermissionList(item.id);
     UserPermissionPopApi({
       list: result,

@@ -20,7 +20,7 @@ export interface IGetMemberTableItem {
   status: boolean;
 }
 
-export interface IGetRoleTableItem {
+export interface IGetMemberGroupTableItem {
   accountId: number;
   headImgUrl: string;
   id: number;
@@ -28,6 +28,7 @@ export interface IGetRoleTableItem {
 }
 
 export interface IRolePermissionItem {
+  id: number;
   key: string;
   name: string;
   open: boolean;
