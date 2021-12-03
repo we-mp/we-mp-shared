@@ -23,7 +23,8 @@ function getTreeList(list: IRolePermissionItem[]) {
     result.push({
       label: item.name,
       key: item.key,
-      disabled: !item.open,
+      // disabled: !item.open,
+      disabled: true,
       children: item.child ? getTreeList(item.child) : [],
     });
   });
@@ -73,6 +74,7 @@ const UserPermissionPop = ({ title = '权限', list, onClose }: PropsWithChildre
     >
       <div style={{ padding: '0 24px 24px' }}>
         <Tree
+          isPreview
           selectable={false}
           checkable
           editable={false}
