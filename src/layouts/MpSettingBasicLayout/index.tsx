@@ -56,10 +56,12 @@ const WaitForInit = ({ children }: PropsWithChildren<{}>) => {
   return <>{officialAccountState.list.length ? <Container>{children}</Container> : null}</>;
 };
 
-export default (props: PropsWithChildren<{}>) => {
+export default (props: PropsWithChildren<{ onOfficialChange?: ({ officialId }: { officialId: number }) => void }>) => {
   const history = useHistory();
   const [hasInitToken, setHasInitToken] = useState(false);
   const [isInIgnoreAuthPath] = useIgnoreAuthPath();
+
+  const { onOfficialChange } = props;
 
   const onAppHistoryRequestChange = usePersistFn((payload: { method: 'push'; path: string; jumpOutside: boolean }) => {
     const { method, path, jumpOutside } = payload;
@@ -80,6 +82,15 @@ export default (props: PropsWithChildren<{}>) => {
       event.off('history', onAppHistoryRequestChange);
     };
   }, [onAppHistoryRequestChange]);
+
+  useEffect(() => {
+    if (!onOfficialChange) return;
+
+    event.on('changeOfficial', onOfficialChange);
+    return () => {
+      event.off('changeOfficial', onOfficialChange);
+    };
+  }, [onOfficialChange]);
 
   useMount(() => {
     tokenHelper.initToken().then(() => {

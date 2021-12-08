@@ -217,6 +217,18 @@ export default class {
 
         break;
 
+      case 4:
+        if (!appSecret) {
+          return Promise.reject(new Error('请填写完整信息'));
+        }
+        data = {
+          name,
+          appSecret,
+          platformId,
+        };
+
+        break;
+
       default:
         return Promise.reject(new Error('未传入正确平台id'));
     }
