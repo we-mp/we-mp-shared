@@ -43,7 +43,7 @@ function SubscribeLink({
 }) {
   const { run: handleInputAppid } = useDebounceFn(
     (inputAppid: string) => {
-      onAppidChange?.(inputAppid);
+      onAppidChange?.(inputAppid.replace(/\s/g, ''));
     },
     {
       wait: 500,
