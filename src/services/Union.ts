@@ -10,8 +10,9 @@ import {
   IUpdateChannelData,
   IUnionAdItem,
   IUnionAccountItem,
+  UnionModel,
 } from '../models/Union';
-import { Dayjs } from 'dayjs';
+import dayjs, { Dayjs } from 'dayjs';
 import { IUnionAddAccountData, IUnionAddAccountPayload, IUnionAddAccountReply } from '@/interface';
 
 type IGetReportRes = IPage<IReport> & {
@@ -81,6 +82,87 @@ export default class {
     return res.data.data;
   }
 
+  /**
+   *
+   * @param pagination
+   * @param formData
+   * @returns
+   *
+   * NOTICE
+   * - 暂时不支持分页
+   */
+  async getIncomeReport(
+    pagination: IPaginatedParams,
+    formData: {
+      timeRange: [Dayjs, Dayjs];
+    },
+  ) {
+    interface IPlatformData {
+      cpToPrevDyOutputValueRatio: number;
+      cpToPrevPaymentCommission: number;
+      cpToPrevPaymentOrderNum: number;
+      outputValue: number;
+      paymentCommission: number;
+      paymentOrderNum: number;
+    }
+    const res = await request.get<{
+      data: {
+        list: Array<{
+          date: string;
+          fansNum: number;
+          remark: string;
+          ele: IPlatformData;
+          mt: IPlatformData;
+          mtAlliance: IPlatformData;
+          total: IPlatformData;
+        }>;
+      };
+    }>('/api/cps_polymerization/income_data', {
+      params: {
+        start_time: +formData.timeRange[0],
+        end_time: +formData.timeRange[1],
+      },
+    });
+    const { data } = res.data;
+
+    const result: IPage<UnionModel.IncomeReportItem> = {
+      total: data.list.length,
+      pageSize: 999,
+      page: 0,
+      last: true,
+      list: data.list.map((item) => {
+        const newItem: UnionModel.IncomeReportItem = {
+          id: +dayjs(item.date),
+          date: +dayjs(item.date),
+          fansNum: item.fansNum,
+          eleCommission: item.ele.paymentCommission.toFixed(2),
+          eleCommissionPercentage: item.ele.paymentCommission / item.total.paymentCommission,
+          eleCommissionCpPrevDay: item.ele.cpToPrevPaymentCommission,
+          mtUnionCommission: item.mtAlliance.paymentCommission.toFixed(2),
+          mtUnionCommissionPercentage: item.mtAlliance.paymentCommission / item.total.paymentCommission,
+          mtUnionCommissionCpPrevDay: item.mt.cpToPrevPaymentCommission,
+          mtDistCommission: item.mt.paymentCommission.toFixed(2),
+          mtDistCommissionPercentage: item.mt.paymentCommission / item.total.paymentCommission,
+          mtDistCommissionCpPrevDay: item.mtAlliance.cpToPrevPaymentCommission,
+          totalCommission: item.total.paymentCommission.toFixed(2),
+          commissionCpPreDay: item.total.cpToPrevPaymentCommission,
+          outputValue: item.total.outputValue,
+          outputValueCpPreDay: item.total.cpToPrevDyOutputValueRatio,
+          remark: item.remark,
+        };
+
+        return newItem;
+      }),
+    };
+
+    return result;
+  }
+
+  async updateIncomeReportRemark(data: { date: number; remark: string }) {
+    const res = await request.put('/api/cps_polymerization/income_data', data);
+    return res.data;
+  }
+
   async getPlatformList({ current, pageSize }: IPaginatedParams) {
     const res = await request.get<IResponse<IPage<{ id: number; name: string }>>>('/api/cps_polymerization/platform', {
       params: { page: current ? current - 1 : 0, page_size: pageSize },
@@ -131,6 +213,18 @@ export default class {
           platformId,
           appKey,
           utmSource: extraConfig.utmSource,
+        };
+
+        break;
+
+      case 4:
+        if (!appSecret) {
+          return Promise.reject(new Error('请填写完整信息'));
+        }
+        data = {
+          name,
+          appSecret,
+          platformId,
         };
 
         break;
@@ -314,6 +408,7 @@ export default class {
     { current, pageSize }: IPaginatedParams,
     formData: {
       platformId: number;
+      accountId?: number;
       adId?: number;
       channelId?: number;
       timeRange: [Dayjs, Dayjs];
@@ -331,12 +426,14 @@ export default class {
       endTime: number;
       orderStatus?: number[] | [null]; // CANDO - -| [null]
       orderId?: string;
+      cpsConfId?: number;
     } = {
       pageSize,
       page: current - 1,
       platformId: formData.platformId,
       channelId: formData.channelId === -1 ? undefined : formData.channelId,
       promotionId: formData.adId === -1 ? undefined : formData.adId,
+      cpsConfId: formData.accountId === -1 ? undefined : formData.accountId,
       startTime: +formData.timeRange[0],
       endTime: +formData.timeRange[1],
       orderStatus: formData.orderStatus ? [formData.orderStatus] : [null],

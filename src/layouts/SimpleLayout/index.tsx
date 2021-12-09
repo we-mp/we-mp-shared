@@ -4,9 +4,11 @@ import React, { PropsWithChildren, useState } from 'react';
 
 // Libs
 import tokenHelper from '@/libs/token';
-import UiConfigProvider from '../UiConfigProvider';
 
-export default (props: PropsWithChildren<{}>) => {
+import UiConfigProvider from '../UiConfigProvider';
+import AuthLayout, { IAuthLayoutProps } from '../AuthLayout';
+
+export default (props: PropsWithChildren<{ onAuthMutate?: IAuthLayoutProps['onAuthMutate'] }>) => {
   const [hasInitToken, setHasInitToken] = useState(false);
 
   useMount(() => {
@@ -19,9 +21,11 @@ export default (props: PropsWithChildren<{}>) => {
     Message.hide();
   });
 
+  if (!hasInitToken) return null;
+
   return (
     <UiConfigProvider>
-      <>{hasInitToken ? props.children : null}</>
+      <AuthLayout {...props} />
     </UiConfigProvider>
   );
 };

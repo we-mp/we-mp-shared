@@ -13,37 +13,41 @@ function getTagListSortCode(key: string, isAsc: boolean) {
 }
 
 export default class {
-  async add(officialId: number, tagName: string) {
+  async add(officialId: number, tagName: string, roleType?: string) {
     const res = await request.post('/api/tag/insert', {
       officialId,
       name: tagName,
+      type: roleType,
     });
     return res.data;
   }
 
-  async update(id: number, officialAccountId: number, name: string) {
+  async update(id: number, officialAccountId: number, name: string, roleType?: string) {
     const res = await request.put('/api/tag/update', {
       id,
       officialId: officialAccountId,
       newName: name,
+      type: roleType,
     });
     return res.data;
   }
 
-  async delete(id: number, officialAccountId: number) {
+  async delete(id: number, officialAccountId: number, roleType?: string) {
     const res = await request.put('/api/tag/delete', {
       id,
       officialId: officialAccountId,
+      type: roleType,
     });
     return res.data;
   }
 
-  async batchDelete(ids: number[], officialAccountId: number) {
+  async batchDelete(ids: number[], officialAccountId: number, roleType?: string) {
     await Promise.all(
       ids.map((id) => {
         return request.put('/api/tag/delete', {
           id,
           officialId: officialAccountId,
+          type: roleType,
         });
       }),
     );
@@ -52,7 +56,12 @@ export default class {
   async getList(
     officialAccountId: number,
     page = 0,
-    extraOptions: { pageSize?: number; sort?: { [key: string]: 'asc' | 'desc' }; hasFansNum?: boolean } = {},
+    extraOptions: {
+      pageSize?: number;
+      sort?: { [key: string]: 'asc' | 'desc' };
+      hasFansNum?: boolean;
+      roleType?: string;
+    } = {},
   ) {
     const nextPage = page;
     const nextPageSize = extraOptions.pageSize ?? 10;
@@ -70,14 +79,16 @@ export default class {
         official_id: officialAccountId,
         sort: sortCode,
         fans: hasFansNum,
+        type: extraOptions.roleType,
       },
     });
     return res.data;
   }
 
-  async getCommon(targetOfficialIds: number[]) {
+  async getCommon(targetOfficialIds: number[], roleType?: string) {
     const res = await request.put<IResponse<{ list: string[] }>>('/api/tag/common', {
       officialIds: targetOfficialIds,
+      type: roleType,
     });
     return res.data;
   }

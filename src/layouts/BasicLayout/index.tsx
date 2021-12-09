@@ -8,6 +8,7 @@ import officialAccountStore from '@/subtree/shared/src/store/OfficialAccount';
 import tokenHelper from '@/libs/token';
 
 import UiConfigProvider from '../UiConfigProvider';
+import AuthLayout, { IAuthLayoutProps } from '../AuthLayout';
 
 const Container = ({ children }: PropsWithChildren<{}>) => {
   const officialAccountDispatcher = officialAccountStore.useDispatcher();
@@ -19,7 +20,7 @@ const Container = ({ children }: PropsWithChildren<{}>) => {
   return <> {children}</>;
 };
 
-export default (props: PropsWithChildren<{}>) => {
+export default (props: PropsWithChildren<{ onAuthMutate?: IAuthLayoutProps['onAuthMutate'] }>) => {
   const [hasInitToken, setHasInitToken] = useState(false);
 
   useMount(() => {
@@ -32,11 +33,15 @@ export default (props: PropsWithChildren<{}>) => {
     Message.hide();
   });
 
-  return hasInitToken ? (
+  if (!hasInitToken) return null;
+
+  return (
     <UiConfigProvider>
       <officialAccountStore.Provider>
-        <Container>{props.children}</Container>
+        <Container>
+          <AuthLayout {...props} />
+        </Container>
       </officialAccountStore.Provider>
     </UiConfigProvider>
-  ) : null;
+  );
 };

@@ -304,3 +304,26 @@ export interface IUpdateAddData extends IAddAddData {
 export type IUnionAccountItem = IAuthAccount & {
   adNum: number;
 };
+
+// eslint-disable-next-line @typescript-eslint/no-namespace
+export namespace UnionModel {
+  export interface IncomeReportItem {
+    id: number;
+    date: number;
+    eleCommission: string;
+    eleCommissionPercentage: number;
+    eleCommissionCpPrevDay: number;
+    mtUnionCommission: string;
+    mtUnionCommissionPercentage: number;
+    mtUnionCommissionCpPrevDay: number;
+    mtDistCommission: string;
+    mtDistCommissionPercentage: number;
+    mtDistCommissionCpPrevDay: number;
+    totalCommission: string;
+    commissionCpPreDay: number;
+    outputValue: number;
+    outputValueCpPreDay: number;
+    remark: string;
+    fansNum: number;
+  }
+}

@@ -3,7 +3,7 @@ import request from '@/libs/request';
 import {
   IGetMemberAddQrCodeResData,
   IGetMemberTableItem,
-  IGetRoleTableItem,
+  IGetMemberGroupTableItem,
   IRolePermissionItem,
 } from '@/subtree/shared/src/models/Member';
 import { IGetUserInfoData } from '../models/User';
@@ -58,10 +58,10 @@ export default class {
     return res.data;
   }
 
-  async getRoleList(accountId: number) {
+  async getMemberGroupList(accountId: number) {
     const res = await request.get<
       IResponse<{
-        list: IGetRoleTableItem[];
+        list: IGetMemberGroupTableItem[];
       }>
     >('/api/role/user/find_role', {
       params: {
@@ -91,27 +91,6 @@ export default class {
     const userInfo = await request.get<IResponse<IGetUserInfoData>>('/api/user/info');
     const currentAccountId = userInfo.data.data.accountInfo.id;
     const experienceAccountList = [1, 6, 22, 23, 145, 195];
-    const findSettingIdx = res.data.data.list.findIndex((item) => item.name === '系统管理');
-
-    if (currentAccountId === 1) {
-      // 新增提醒设置入口
-      if (findSettingIdx >= 0) {
-        res.data.data.list[findSettingIdx] = {
-          ...res.data.data.list[findSettingIdx],
-          child: [
-            ...(res.data.data.list[findSettingIdx].child || []),
-            ...[
-              {
-                child: [],
-                key: 'systemSetting/noticeManage',
-                name: '提醒设置',
-                open: true,
-              },
-            ],
-          ],
-        };
-      }
-    }
 
     if (experienceAccountList.indexOf(currentAccountId) >= 0) {
       // STEP: 新增订单入口
@@ -140,7 +119,7 @@ export default class {
       }
 
       // STEP: 新增账号授权类入口
-
+      const findSettingIdx = res.data.data.list.findIndex((item) => item.name === '系统管理');
       if (findSettingIdx >= 0) {
         res.data.data.list[findSettingIdx] = {
           ...res.data.data.list[findSettingIdx],
@@ -164,7 +143,6 @@ export default class {
         };
       }
     }
-
     if (userInfo.data.data.roleInfo.name === '超级管理员' && userInfo.data.data.roleInfo.id === roleId) {
       res.data.data.list.push({
         key: 'setting',
@@ -186,7 +164,6 @@ export default class {
         ],
       });
     }
-
     if (userInfo.data.data.userInfo.isAdmin) {
       const findIdx = res.data.data.list.findIndex((item) => item.name === '消息推送');
       if (findIdx >= 0) {
@@ -201,30 +178,8 @@ export default class {
           }),
         };
       }
-
-      // if (isDev || isBuildDev) {
-
-      // }
     }
 
-    // STEP: 新增数据中心入口
-    res.data.data.list.push({
-      key: 'dataCenter',
-      child: [
-        {
-          key: 'dataCenter/overview/realTime',
-          name: '数据概览',
-          open: true,
-        },
-        {
-          key: 'dataCenter/official/report',
-          name: '公众号数据',
-          open: true,
-        },
-      ],
-      open: true,
-      name: '数据中心',
-    });
     return res.data;
   }
 
@@ -233,6 +188,39 @@ export default class {
       roleId,
       userId,
       oldRoleId,
+    });
+    return res.data;
+  }
+
+  async getAllPermissionList() {
+    const res = await request.get<
+      IResponse<{
+        list: IRolePermissionItem[];
+      }>
+    >('/api/role/user/find_permission');
+    return res.data;
+  }
+
+  async createMemberGroup(name: string, permissionIds: number[]) {
+    const res = await request.post('/api/role/user/create_role', {
+      name,
+      permissionIds,
+    });
+    return res.data;
+  }
+
+  async deleteMemberGroup(memberGroupId: number) {
+    const res = await request.post('/api/role/user/delete_role', {
+      roleId: memberGroupId,
+    });
+    return res.data;
+  }
+
+  async updateMemberGroup(memberGroupId: number, memberGroupName: string, permissionIds: number[]) {
+    const res = await request.post('/api/role/user/update_role', {
+      roleId: memberGroupId,
+      name: memberGroupName,
+      permissionIds,
     });
     return res.data;
   }
