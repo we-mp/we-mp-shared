@@ -19,7 +19,6 @@ function AuthContent(props: PropsWithChildren<IAuthLayoutProps>) {
   const [, setAuth] = useAuth();
 
   const initAuthInfo = usePersistFn((authPayload: Record<string, boolean>) => {
-    console.log(onAuthMutate ? onAuthMutate(authPayload) : authPayload, authPayload);
     setAuth(onAuthMutate ? onAuthMutate(authPayload) : authPayload);
     setHasInit(true);
   });
