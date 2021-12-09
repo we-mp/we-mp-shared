@@ -18,7 +18,7 @@ interface IStoreState {
 
 interface IStoreDispatcher {
   initUserInfo: () => Promise<IUserInfo>;
-  initPermissionInfo: (roleId: number) => void;
+  initPermissionInfo: (roleId: number) => Promise<{ list: IRolePermissionItem[] }>;
 }
 
 const initialState: IStoreState = {
@@ -48,7 +48,7 @@ const initialState: IStoreState = {
 
 const initialDispatcher: IStoreDispatcher = {
   initUserInfo: async () => ({ ...initialState.userInfo }),
-  initPermissionInfo: () => {},
+  initPermissionInfo: async () => ({ ...initialState.permissionInfo }),
 };
 
 const stateCtx = createContext<IStoreState>(initialState);
@@ -74,14 +74,19 @@ const Provider = ({ children }: PropsWithChildren<{}>) => {
     }
 
     async function initPermissionInfo(roleId: number) {
+      let result: { list: IRolePermissionItem[] } = { ...initialState.permissionInfo };
+
       try {
         const res = await services.member.getRolePermissionList(roleId);
         setState((draft) => {
           draft.permissionInfo.list = res.data.list;
         });
+
+        result = res.data;
       } catch (err) {
         catchAndShowError(err);
       }
+      return result;
     }
 
     return {
