@@ -2,6 +2,7 @@ import { event } from '@ice/stark-data';
 
 export default class GlobalEvents {
   static CHILD_HISTORY = 'history';
+  static CHILD_CHANGE_OFFICIAL = 'changeOfficial';
 
   static invokeChildHistory({
     method = 'push',
@@ -16,6 +17,12 @@ export default class GlobalEvents {
       method,
       path,
       jumpOutside,
+    });
+  }
+
+  static invokeChildChangeOfficial({ officialId }: { officialId: number }) {
+    event.emit(this.CHILD_CHANGE_OFFICIAL, {
+      officialId,
     });
   }
 }
