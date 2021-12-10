@@ -5,7 +5,6 @@ import { useUpdateEffect, useMount, useUnmount, usePersistFn } from 'cool-hooks'
 import React, { PropsWithChildren, useCallback, useEffect, useState } from 'react';
 import useSearchQuery from '@/subtree/shared/src/hooks/useSearchQuery';
 
-import UserStore from '../../store/User';
 import OfficialAccountStore from '../../store/OfficialAccount';
 
 // Libs
@@ -14,14 +13,13 @@ import tokenHelper from '@/libs/token';
 import styles from './index.module.scss';
 import useIgnoreAuthPath from '../../hooks/useIgnoreAuthPath';
 import UiConfigProvider from '../UiConfigProvider';
+import AuthLayout, { IAuthLayoutProps } from '../AuthLayout';
 
 function Container(props: PropsWithChildren<{}>) {
   const [query] = useSearchQuery({
     id: -1,
   });
   const [current, setCurrent] = useState(-1);
-
-  const UserStoreDispatcher = UserStore.useDispatcher();
 
   const initData = useCallback(() => {
     setCurrent(Number(query.id));
@@ -36,7 +34,6 @@ function Container(props: PropsWithChildren<{}>) {
       return;
     }
     initData();
-    UserStoreDispatcher.initUserInfo();
   });
 
   return (
@@ -56,7 +53,12 @@ const WaitForInit = ({ children }: PropsWithChildren<{}>) => {
   return <>{officialAccountState.list.length ? <Container>{children}</Container> : null}</>;
 };
 
-export default (props: PropsWithChildren<{ onOfficialChange?: ({ officialId }: { officialId: number }) => void }>) => {
+export default (
+  props: PropsWithChildren<{
+    onOfficialChange?: ({ officialId }: { officialId: number }) => void;
+    onAuthMutate?: IAuthLayoutProps['onAuthMutate'];
+  }>,
+) => {
   const history = useHistory();
   const [hasInitToken, setHasInitToken] = useState(false);
   const [isInIgnoreAuthPath] = useIgnoreAuthPath();
@@ -102,17 +104,17 @@ export default (props: PropsWithChildren<{ onOfficialChange?: ({ officialId }: {
     Message.hide();
   });
 
+  if (!hasInitToken) return null;
+
+  if (isInIgnoreAuthPath) return <UiConfigProvider>{props.children}</UiConfigProvider>;
+
   return (
     <UiConfigProvider>
-      {hasInitToken ? (
-        <UserStore.Provider>
-          <OfficialAccountStore.Provider>
-            {isInIgnoreAuthPath ? props.children : <WaitForInit>{props.children}</WaitForInit>}
-          </OfficialAccountStore.Provider>
-        </UserStore.Provider>
-      ) : (
-        <></>
-      )}
+      <OfficialAccountStore.Provider>
+        <WaitForInit>
+          <AuthLayout {...props} />
+        </WaitForInit>
+      </OfficialAccountStore.Provider>
     </UiConfigProvider>
   );
 };
