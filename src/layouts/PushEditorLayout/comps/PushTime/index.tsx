@@ -64,15 +64,15 @@ const RADIO_OPTIONS: Array<{
     value: 'week',
   },
   {
-    label: '每小时',
+    label: '按小时',
     value: 'hour',
   },
   {
-    label: '每分钟',
+    label: '按分钟',
     value: 'minute',
   },
   {
-    label: '每秒',
+    label: '按秒',
     value: 'second',
   },
   {
