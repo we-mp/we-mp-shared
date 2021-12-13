@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/indent */
 import dayjs from 'dayjs';
 import { form } from '@cool/cool-ui';
-import React, { PropsWithChildren, useEffect, useMemo } from 'react';
+import React, { forwardRef, PropsWithChildren, useEffect, useMemo } from 'react';
 // import relativeTime from 'dayjs/plugin/relativeTime';
 
 import { IPushSchedule, IPushScheduleType } from '@/subtree/shared/src/models/PushSchedule';
@@ -64,6 +64,18 @@ const RADIO_OPTIONS: Array<{
     value: 'week',
   },
   {
+    label: '每小时',
+    value: 'hour',
+  },
+  {
+    label: '每分钟',
+    value: 'minute',
+  },
+  {
+    label: '每秒',
+    value: 'second',
+  },
+  {
     label: '手动',
     value: 'manual',
   },
@@ -74,7 +86,8 @@ const RADIO_OPTIONS: Array<{
 ];
 
 const today = dayjs(dayjs().format('YYYY-MM-DD'));
-export default ({ pushSchedule, isEditing, radioOptions, onChange }: PropsWithChildren<Props>) => {
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+export default forwardRef(({ pushSchedule, isEditing, radioOptions, onChange }: PropsWithChildren<Props>, ref) => {
   // STEP: 如果原来没有值就设置一个默认的
 
   const [pushTimeState, setPushTimeState] = useImmerState<{
@@ -84,6 +97,9 @@ export default ({ pushSchedule, isEditing, radioOptions, onChange }: PropsWithCh
     once: -1,
     everyday: -1,
     week: -1,
+    hour: -1,
+    minute: -1,
+    second: -1,
     manual: -1,
     event: -1,
   });
@@ -116,6 +132,9 @@ export default ({ pushSchedule, isEditing, radioOptions, onChange }: PropsWithCh
       once: +new Date(),
       everyday: dayjs(new Date()).diff(today.format('YYYY-MM-DD'), 'second'),
       week: dayjs(new Date()).diff(today.format('YYYY-MM-DD'), 'second'),
+      hour: 1,
+      minute: 1,
+      second: 60,
       immediately: +new Date(),
       manual: +new Date(),
       event: +new Date(),
@@ -240,6 +259,57 @@ export default ({ pushSchedule, isEditing, radioOptions, onChange }: PropsWithCh
           </div>
         </div>
       )}
+
+      {pushSchedule.type === 'second' && (
+        <form.NumberPicker
+          isPreview={!isEditing}
+          value={pushSchedule.data}
+          style={{ minWidth: 140 }}
+          label="每"
+          innerAfter="秒"
+          onChange={(val) => {
+            onChange({
+              ...pushSchedule,
+              data: val,
+            });
+          }}
+          renderPreview={(val) => `每${val}秒`}
+        />
+      )}
+
+      {pushSchedule.type === 'minute' && (
+        <form.NumberPicker
+          isPreview={!isEditing}
+          value={pushSchedule.data}
+          style={{ minWidth: 130 }}
+          label="每"
+          innerAfter="分钟"
+          onChange={(val) => {
+            onChange({
+              ...pushSchedule,
+              data: val,
+            });
+          }}
+          renderPreview={(val) => `每${val}分钟`}
+        />
+      )}
+
+      {pushSchedule.type === 'hour' && (
+        <form.NumberPicker
+          isPreview={!isEditing}
+          value={pushSchedule.data}
+          style={{ minWidth: 130 }}
+          label="每"
+          innerAfter="小时"
+          onChange={(val) => {
+            onChange({
+              ...pushSchedule,
+              data: val,
+            });
+          }}
+          renderPreview={(val) => `每${val}小时`}
+        />
+      )}
     </>
   );
-};
+});
