@@ -213,6 +213,11 @@ export default class PushPlanModel {
           .join(' ')} ${diffSecondsToTime(pushSchedule.data).hh}:${diffSecondsToTime(pushSchedule.data).mm}`;
         break;
 
+      case 'everyHour':
+        info.name = '定时 - 周期';
+        info.text = `每小时 ${dayjs().minute(pushSchedule.data).format('mm')}分`;
+        break;
+
       case 'hour':
         info.name = '定时 - 周期';
         info.text = `每${pushSchedule.data}小时`;
