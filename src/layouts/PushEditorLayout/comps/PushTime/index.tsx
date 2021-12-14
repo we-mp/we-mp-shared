@@ -209,7 +209,7 @@ export default forwardRef(
           <TimePicker
             // @ts-ignore Fusion类型错误
             isPreview={!isEditing}
-            format="mm"
+            format="mm 分"
             value={dayjs().minute(pushSchedule.data)}
             renderTimeMenuItems={renderTimeMenuItems}
             style={{
