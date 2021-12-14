@@ -1,7 +1,6 @@
-import { useHistory } from 'ice';
 import { Message } from '@cool/cool-ui';
 import { event } from '@ice/stark-data';
-import { useUpdateEffect, useMount, useUnmount, usePersistFn } from 'cool-hooks';
+import { useUpdateEffect, useMount, useUnmount } from 'cool-hooks';
 import React, { PropsWithChildren, useCallback, useEffect, useState } from 'react';
 import useSearchQuery from '@/subtree/shared/src/hooks/useSearchQuery';
 
@@ -59,31 +58,10 @@ export default (
     onAuthMutate?: IAuthLayoutProps['onAuthMutate'];
   }>,
 ) => {
-  const history = useHistory();
   const [hasInitToken, setHasInitToken] = useState(false);
   const [isInIgnoreAuthPath] = useIgnoreAuthPath();
 
   const { onOfficialChange } = props;
-
-  const onAppHistoryRequestChange = usePersistFn((payload: { method: 'push'; path: string; jumpOutside: boolean }) => {
-    const { method, path, jumpOutside } = payload;
-
-    if (jumpOutside) {
-      history[method]('/jump', {
-        payload,
-      });
-      return;
-    }
-
-    history[method](path);
-  });
-
-  useEffect(() => {
-    event.on('history', onAppHistoryRequestChange);
-    return () => {
-      event.off('history', onAppHistoryRequestChange);
-    };
-  }, [onAppHistoryRequestChange]);
 
   useEffect(() => {
     if (!onOfficialChange) return;
