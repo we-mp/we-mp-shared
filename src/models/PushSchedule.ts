@@ -22,6 +22,13 @@ export interface IPushScheduleUseEveryday {
   data: number;
 }
 
+export interface IPushScheduleUseEveryHour {
+  /** 类型 */
+  type: 'everyHour';
+  /** 定时时间戳 */
+  data: number;
+}
+
 export interface IPushScheduleUseEveryWeek {
   /** 类型 */
   type: 'week';
@@ -73,6 +80,7 @@ export type IPushSchedule =
   | IPushScheduleUseTheMinute
   | IPushScheduleUseTheSecond
   | IPushScheduleUseEveryday
+  | IPushScheduleUseEveryHour
   | IPushScheduleUseImmediately
   | IPushScheduleUseTiming
   | IPushScheduleUseManual
