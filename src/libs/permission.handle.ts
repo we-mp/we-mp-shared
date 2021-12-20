@@ -7,8 +7,16 @@ function getKeyOpenObj(list: IRolePermissionItem[]): Record<string, boolean> {
   );
 }
 
+function getKeyList(list: IRolePermissionItem[], openStatus?: boolean): string[] {
+  const open = openStatus ?? true;
+  return list.reduce(
+    (pre, item) => [...pre, ...(item.open === open ? [item.key] : []), ...(item.child ? getKeyList(item.child) : [])],
+    [],
+  );
+}
+
 function findKeyOpen(key: string, list: IRolePermissionItem[]) {
   return getKeyOpenObj(list)[key];
 }
 
-export { getKeyOpenObj, findKeyOpen };
+export { getKeyOpenObj, getKeyList, findKeyOpen };
