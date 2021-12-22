@@ -210,7 +210,7 @@ export default forwardRef(
             // @ts-ignore Fusion类型错误
             isPreview={!isEditing}
             format="mm 分"
-            value={dayjs().minute(pushSchedule.data)}
+            value={dayjs().startOf('day').second(pushSchedule.data)}
             renderTimeMenuItems={renderTimeMenuItems}
             style={{
               display: 'block',
@@ -221,7 +221,7 @@ export default forwardRef(
             onChange={(e) => {
               onChange({
                 ...pushSchedule,
-                data: e.minute(),
+                data: e.minute() * 60,
               });
             }}
           />
