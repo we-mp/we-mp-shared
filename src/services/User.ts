@@ -61,6 +61,10 @@ export default class {
       result.data.experienceFunctions.push('dataOverview/TradeData');
     }
 
+    if (currentAccountId === 13) {
+      result.data.experienceFunctions.push('dataOverview/TradeData');
+    }
+
     return result;
   }
 
