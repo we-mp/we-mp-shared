@@ -90,9 +90,12 @@ export default class {
     // CONDI: 当前用户的roleName是超级管理员
     const userInfo = await request.get<IResponse<IGetUserInfoData>>('/api/user/info');
     const currentAccountId = userInfo.data.data.accountInfo.id;
-    const experienceAccountList = [1, 6, 13, 22, 23, 145, 195];
+    const experienceAccountList = [1, 6, 22, 23, 145, 195];
 
-    if (experienceAccountList.indexOf(currentAccountId) >= 0) {
+    if (
+      experienceAccountList.indexOf(currentAccountId) >= 0 ||
+      (currentAccountId === 13 && userInfo.data.data.roleInfo.name === '超级管理员')
+    ) {
       // STEP: 新增订单入口
       const findTargetIdx = res.data.data.list.findIndex((item) => item.name === '数据中心');
       if (findTargetIdx >= 0) {
