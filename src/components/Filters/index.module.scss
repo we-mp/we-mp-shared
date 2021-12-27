@@ -17,12 +17,12 @@
 }
 
 .ArticleSelectThird {
-  width: 200px;
+  min-width: 200px;
   margin-left: 8px;
 }
 
 .ArticleSelectMultiple {
-  width: 200px;
+  min-width: 200px;
   ul {
     border: none;
     box-shadow: none;
@@ -30,7 +30,7 @@
 }
 .ArticleSelectFooter {
   display: block;
-  width: 200px;
+  min-width: 200px;
   height: 24px;
   border-radius: 0px 0px 5px 5px;
   font-size: 12px;

@@ -2,7 +2,7 @@ import { useImmerState } from 'cool-hooks';
 import React, { createContext, PropsWithChildren, useContext, useMemo } from 'react';
 
 import services from '@/services';
-import { IUserInfo } from '@/subtree/shared/src/models/User';
+import { EUserVipStatus, IUserInfo } from '@/subtree/shared/src/models/User';
 
 // Libs
 import catchAndShowError from '../libs/catchAndShowError';
@@ -13,6 +13,7 @@ interface IStoreState {
   userInfo: IUserInfo;
   permissionInfo: {
     list: IRolePermissionItem[];
+    openTrueKeyList: string[];
   };
 }
 
@@ -40,9 +41,16 @@ const initialState: IStoreState = {
       nickname: '',
       headImgUrl: '',
     },
+    vipInfo: {
+      vipId: 0,
+      expireTime: 0,
+      permission: EUserVipStatus.NOTHING,
+      autoRenew: false,
+    },
   },
   permissionInfo: {
     list: [],
+    openTrueKeyList: [],
   },
 };
 
@@ -50,6 +58,17 @@ const initialDispatcher: IStoreDispatcher = {
   initUserInfo: async () => ({ ...initialState.userInfo }),
   initPermissionInfo: async () => ({ ...initialState.permissionInfo }),
 };
+
+function getOpenTrueKeyList(list: IRolePermissionItem[]): string[] {
+  return list.reduce(
+    (pre, item) => [
+      ...pre,
+      ...(item.open === true ? [item.key] : []),
+      ...(item.child ? getOpenTrueKeyList(item.child) : []),
+    ],
+    [],
+  );
+}
 
 const stateCtx = createContext<IStoreState>(initialState);
 const dispatcherCtx = createContext<IStoreDispatcher>(initialDispatcher);
@@ -80,6 +99,7 @@ const Provider = ({ children }: PropsWithChildren<{}>) => {
         const res = await services.member.getRolePermissionList(roleId);
         setState((draft) => {
           draft.permissionInfo.list = res.data.list;
+          draft.permissionInfo.openTrueKeyList = getOpenTrueKeyList(res.data.list);
         });
 
         result = res.data;

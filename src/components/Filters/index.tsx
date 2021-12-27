@@ -86,6 +86,7 @@ export default ({
             value={result}
             showSearch
             followTrigger
+            resultAutoWidth={false}
             notFoundContent="无选项"
             popupProps={{
               wrapperClassName: styles.ArticleSelectMultiple,
