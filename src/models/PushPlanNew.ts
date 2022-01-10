@@ -144,12 +144,10 @@ export const WEEK_OPTIONS = [
 ];
 
 function diffSecondsToTime(seconds = 0) {
-  const daySec = 24 * 60 * 60;
-  const hourSec = 60 * 60;
-  const minuteSec = 60;
-  const hh = Math.floor((seconds % daySec) / hourSec);
-  const mm = Math.floor((seconds % hourSec) / minuteSec);
-  const ss = seconds % minuteSec;
+  const time = dayjs().startOf('day').add(seconds, 'second');
+  const hh = time.format('HH');
+  const mm = time.format('mm');
+  const ss = time.format('ss');
 
   return {
     hh,
