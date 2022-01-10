@@ -167,21 +167,6 @@ export default class {
         ],
       });
     }
-    if (userInfo.data.data.userInfo.isAdmin) {
-      const findIdx = res.data.data.list.findIndex((item) => item.name === '消息推送');
-      if (findIdx >= 0) {
-        res.data.data.list[findIdx] = {
-          ...res.data.data.list[findIdx],
-          child: res.data.data.list[findIdx].child?.concat({
-            // TODO: 行为不合理，如果原先没有child就会出现没有追加的情况
-            child: [],
-            key: 'messagePush/dialogPush',
-            name: '对话能力',
-            open: true,
-          }),
-        };
-      }
-    }
 
     return res.data;
   }
