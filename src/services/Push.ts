@@ -122,23 +122,23 @@ export default class PushService {
             actualNum,
             accruedNum,
             officialList,
-            pushTime,
+            pushTime: nextPushTime,
             lastPushTime,
-            nextPushTime: 0,
+            nextPushTime,
             pushSchedule,
             errors,
           };
 
           // STEP: 根据情况显示下一次推送时间
-          if (pushSchedule.type === 'once' || pushSchedule.type === 'immediately') {
-            const isOverPushTime = +new Date() > pushTime;
-            // 暂停的任务理论上也没有下次推送时间
-            newItem.nextPushTime = isOverPushTime || item.status === EPushPlanStatus.PAUSE ? 0 : pushTime;
-            newItem.lastPushTime = isOverPushTime ? pushTime : 0;
-          } else {
-            // 暂停的任务理论上也没有下次推送时间
-            newItem.nextPushTime = item.status === EPushPlanStatus.PAUSE ? 0 : nextPushTime;
-          }
+          // if (pushSchedule.type === 'once' || pushSchedule.type === 'immediately') {
+          //   const isOverPushTime = +new Date() > pushTime;
+          //   // 暂停的任务理论上也没有下次推送时间
+          //   newItem.nextPushTime = isOverPushTime || item.status === EPushPlanStatus.PAUSE ? 0 : pushTime;
+          //   newItem.lastPushTime = isOverPushTime ? pushTime : 0;
+          // } else {
+          //   // 暂停的任务理论上也没有下次推送时间
+          //   newItem.nextPushTime = item.status === EPushPlanStatus.PAUSE ? 0 : nextPushTime;
+          // }
 
           return newItem;
         }),
