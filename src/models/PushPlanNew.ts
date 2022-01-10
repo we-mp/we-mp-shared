@@ -1,5 +1,5 @@
 import dayjs from 'dayjs';
-import { IPushSchedule } from './PushSchedule';
+import { IPushSchedule, IPushScheduleType } from './PushSchedule';
 
 export enum EPushPlanStatus {
   PUSHING = 'pushing', // 推送中
@@ -250,7 +250,15 @@ export default class PushPlanModel {
     return info;
   }
 
-  static getPlanPauseInfo({ pushTime, status }: { pushTime: number; status: EPushPlanStatus }) {
+  static getPlanPauseInfo({
+    pushTime,
+    status,
+    pushScheduleType,
+  }: {
+    pushTime: number;
+    status: EPushPlanStatus;
+    pushScheduleType: IPushScheduleType;
+  }) {
     const isOverPushTime = +new Date() > pushTime;
     const pauseInfo = {
       disabled: true,
@@ -279,8 +287,12 @@ export default class PushPlanModel {
         break;
 
       case EPushPlanStatus.PAUSE:
-        // CONDI: 根据计划时间判断
-        if (isOverPushTime) {
+        if (pushScheduleType === 'immediately') {
+          // STEP: 立即推送可以直接开启
+          pauseInfo.message = '开启计划';
+          pauseInfo.disabled = false;
+        } else if (isOverPushTime) {
+          // CONDI: 根据计划时间判断
           pauseInfo.message = '已超过推送时间';
         } else {
           pauseInfo.message = '开启计划';

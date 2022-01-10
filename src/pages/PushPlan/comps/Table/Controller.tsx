@@ -21,7 +21,7 @@ const PushPlanTableController = ({
 }) => {
   const { status, pushSchedule } = item; // NOTICE: 不是nextPushTime是因为暂停后的计划没有下次推送时间
   const pushTime = pushSchedule.type === 'once' || pushSchedule.type === 'immediately' ? item.pushTime : TODAY_DATE * 2; // 如果是单次任务根据推送时间进行判断
-  const pauseInfo = PushPlanModel.getPlanPauseInfo({ status, pushTime });
+  const pauseInfo = PushPlanModel.getPlanPauseInfo({ status, pushTime, pushScheduleType: pushSchedule.type });
   const editInfo = PushPlanModel.getPlanEditInfo({ status });
   const { device } = useDevice();
 
