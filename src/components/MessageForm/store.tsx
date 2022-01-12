@@ -24,7 +24,21 @@ export enum EInsertModeType {
   ACTIVE_LINE = 'activeLink',
   /** ios互动链 */
   IOS_ACTIVE_LINK = 'iosActiveLink',
+  /** 自定义变量 */
+  CUSTOM_VARIABLE = 'customVariable',
 }
+
+export const InsertModeList = [
+  EInsertModeType.EMOJI,
+  EInsertModeType.NICKNAME,
+  EInsertModeType.DATE,
+  EInsertModeType.LINK,
+  EInsertModeType.MINIPROGRAM,
+  EInsertModeType.INTERACTIVE_LINK,
+  EInsertModeType.ACTIVE_LINE,
+  EInsertModeType.IOS_ACTIVE_LINK,
+  EInsertModeType.CUSTOM_VARIABLE,
+];
 
 export type InsertMode = EInsertModeType[];
 

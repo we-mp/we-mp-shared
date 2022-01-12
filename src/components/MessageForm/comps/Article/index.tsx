@@ -3,7 +3,7 @@ import React, { FC, useContext, useMemo } from 'react';
 import { Wechat } from 'wechat-mp-specs/typings/message';
 import type { RadioProps } from '@alifd/next/types/radio';
 
-import { messageFormStoreState, messageFormStoreDispatcher, InsertMode, EInsertModeType } from '../../store';
+import { messageFormStoreState, messageFormStoreDispatcher, InsertMode, InsertModeList } from '../../store';
 
 // Comps
 import News from '../News';
@@ -25,22 +25,7 @@ const Article: FC<{
   radioProps?: RadioProps;
   insertMode?: InsertMode;
   maxTextLength?: number;
-}> = ({
-  item,
-  itemIdx,
-  radioProps = {},
-  insertMode = [
-    EInsertModeType.EMOJI,
-    EInsertModeType.NICKNAME,
-    EInsertModeType.DATE,
-    EInsertModeType.LINK,
-    EInsertModeType.MINIPROGRAM,
-    EInsertModeType.INTERACTIVE_LINK,
-    EInsertModeType.ACTIVE_LINE,
-    EInsertModeType.IOS_ACTIVE_LINK,
-  ],
-  maxTextLength = undefined,
-}) => {
+}> = ({ item, itemIdx, radioProps = {}, insertMode = InsertModeList, maxTextLength = undefined }) => {
   const { isPreview, typeOptions } = useContext(messageFormStoreState);
   const { onPutItem, onDeleteItem, onChooseImage, onChooseMpNews, onTypeChange, onMoveUpItem, onMoveDownItem } =
     useContext(messageFormStoreDispatcher);
