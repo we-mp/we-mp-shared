@@ -327,14 +327,14 @@ const CustomVariableConfigList: IInsertFormProps['list'] = [
       },
     ],
   },
-  {
-    label: '默认值',
-    tip: '',
-    placeholder: '请输入默认值',
-    key: 'defaultValue',
-    value: '',
-    type: 'input',
-  },
+  // {
+  //   label: '默认值',
+  //   tip: '',
+  //   placeholder: '请输入默认值',
+  //   key: 'defaultValue',
+  //   value: '',
+  //   type: 'input',
+  // },
 ];
 
 function CustomVariable({ onInsert }: { onInsert: (insert: string) => void }) {
@@ -344,7 +344,7 @@ function CustomVariable({ onInsert }: { onInsert: (insert: string) => void }) {
   });
 
   const resultLink = useMemo(() => {
-    return `${input.defaultValue ? `${input.variable.replace('}}', `|${input.defaultValue}}}`)}` : input.variable}`;
+    return `${input.variable.replace('}}', `|${input.defaultValue}}}`)}`;
   }, [input]);
 
   return (
