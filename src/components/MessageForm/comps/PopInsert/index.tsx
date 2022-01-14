@@ -344,7 +344,7 @@ function CustomVariable({ onInsert }: { onInsert: (insert: string) => void }) {
   });
 
   const resultLink = useMemo(() => {
-    return `${input.defaultValue ? `${input.variable.replace('}}', `=${input.defaultValue}}}`)}` : input.variable}`;
+    return `${input.defaultValue ? `${input.variable.replace('}}', `|${input.defaultValue}}}`)}` : input.variable}`;
   }, [input]);
 
   return (
