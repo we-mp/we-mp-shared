@@ -225,6 +225,10 @@ export default class {
           name,
           appSecret,
           platformId,
+          extra: JSON.stringify({
+            eleInviteId: extraConfig?.inviteId,
+            code: extraConfig?.code,
+          }),
         };
 
         break;
