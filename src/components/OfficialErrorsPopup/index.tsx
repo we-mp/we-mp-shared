@@ -21,7 +21,7 @@ function OfficialErrorsPopup({ errors, onClose }: IProps) {
       }}
     >
       <ul
-        className="-mt2n"
+        // className="-mt2n"
         style={{
           width: '400px',
         }}

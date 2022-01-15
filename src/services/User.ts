@@ -61,6 +61,14 @@ export default class {
       result.data.experienceFunctions.push('dataOverview/TradeData');
     }
 
+    if (currentAccountId === 13 && result.data.isSuperAdmin) {
+      result.data.experienceFunctions.push('dataOverview/TradeData');
+    }
+
+    if (currentAccountId === 474) {
+      result.data.experienceFunctions.push('massPush/isToAllSetting');
+    }
+
     return result;
   }
 
