@@ -250,10 +250,15 @@ export default class {
       platformId: number;
       utmSource: string;
       callbackSecret: string;
+      extra: string;
     } = {
       ...payload,
       utmSource: payload.extraConfig?.utmSource,
       callbackSecret: payload.extraConfig?.callbackSecret,
+      extra: JSON.stringify({
+        eleInviteId: payload.extraConfig?.inviteId,
+        code: payload.extraConfig?.code,
+      }),
     };
     const res = await request.put<IResponse<{}>>('/api/cps_polymerization/conf', data);
     return res.data.data;
@@ -446,5 +451,17 @@ export default class {
     const res = await request.post<IResponse<IPage<IUnionOrder>>>('/api/cps_polymerization/order/detail', data);
 
     return res.data.data;
+  }
+
+  async getInviteIdBySID(SID: string) {
+    const res = await request.get<IResponse<{ inviteId: string }>>(
+      'https://service-kmbselcw-1253987267.gz.apigw.tencentcs.com/release/',
+      {
+        params: {
+          SID,
+        },
+      },
+    );
+    return res.data;
   }
 }
