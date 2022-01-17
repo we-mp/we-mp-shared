@@ -225,10 +225,7 @@ export default class {
           name,
           appSecret,
           platformId,
-          extra: JSON.stringify({
-            eleInviteId: extraConfig?.inviteId,
-            code: extraConfig?.code,
-          }),
+          extra: JSON.stringify(extraConfig),
         };
 
         break;
@@ -255,10 +252,7 @@ export default class {
       ...payload,
       utmSource: payload.extraConfig?.utmSource,
       callbackSecret: payload.extraConfig?.callbackSecret,
-      extra: JSON.stringify({
-        eleInviteId: payload.extraConfig?.inviteId,
-        code: payload.extraConfig?.code,
-      }),
+      extra: JSON.stringify(payload.extraConfig),
     };
     const res = await request.put<IResponse<{}>>('/api/cps_polymerization/conf', data);
     return res.data.data;
@@ -297,7 +291,17 @@ export default class {
     const result: IPage<IUnionAccountItem> = {
       ...res.data.data,
       list: res.data.data.list.map(
-        ({ id, name, appKey, appSecret, platformId, platformName, promotionNum: adNum, code, ...rest }) => {
+        ({
+          id,
+          name,
+          appKey,
+          appSecret,
+          platformId: platformIdResult,
+          platformName,
+          promotionNum: adNum,
+          code,
+          ...rest
+        }) => {
           // STEP: 临时处理extraConfig
           let extraConfig: object | undefined = {};
           if (rest) {
@@ -306,6 +310,10 @@ export default class {
                 // url => callbackUrl
                 if (key === 'url') {
                   extraConfig!['callbackUrl'] = rest[key];
+                } else if (key === 'extra') {
+                  extraConfig = {
+                    ...JSON.parse(rest[key]),
+                  };
                 } else {
                   extraConfig![key] = rest[key];
                 }
@@ -319,7 +327,7 @@ export default class {
           // STEP: 合并内容
           return {
             id,
-            platformId,
+            platformId: platformIdResult,
             platformName,
             appSecret,
             appKey,
