@@ -24,16 +24,8 @@ const Article: FC<{
   item: IMessageItem;
   radioProps?: RadioProps;
   insertMode?: InsertMode;
-  excludeInsertMode?: InsertMode;
   maxTextLength?: number;
-}> = ({
-  item,
-  itemIdx,
-  radioProps = {},
-  insertMode = InsertModeList,
-  excludeInsertMode = [],
-  maxTextLength = undefined,
-}) => {
+}> = ({ item, itemIdx, radioProps = {}, insertMode = InsertModeList, maxTextLength = undefined }) => {
   const { isPreview, typeOptions } = useContext(messageFormStoreState);
   const { onPutItem, onDeleteItem, onChooseImage, onChooseMpNews, onTypeChange, onMoveUpItem, onMoveDownItem } =
     useContext(messageFormStoreDispatcher);
@@ -43,7 +35,6 @@ const Article: FC<{
       itemIdx,
       isPreview,
       insertMode,
-      excludeInsertMode,
       maxTextLength,
       onPutItem,
     };
@@ -155,17 +146,7 @@ const Article: FC<{
       default:
         return null;
     }
-  }, [
-    insertMode,
-    excludeInsertMode,
-    isPreview,
-    item,
-    itemIdx,
-    maxTextLength,
-    onChooseImage,
-    onChooseMpNews,
-    onPutItem,
-  ]);
+  }, [insertMode, isPreview, item, itemIdx, maxTextLength, onChooseImage, onChooseMpNews, onPutItem]);
 
   return (
     <article className={formStyles.Article}>

@@ -67,7 +67,6 @@ export interface IMessageFormProps extends IStoreDispatcher, IStoreState {
   radioProps?: GroupProps;
   limitCount?: number;
   insertMode?: InsertMode;
-  excludeInsertMode?: InsertMode;
   maxTextLength?: number;
 }
 
