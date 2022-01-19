@@ -6,6 +6,7 @@ export default class MessageFormConfig {
   insertModeObj: Record<string, EInsertModeType[]> = {
     subscribe: InsertModeList,
     keywords: InsertModeList,
+    defaultReply: InsertModeList,
   };
 
   getInsertMode(moduleKey: string, callback?: (payload: EInsertModeType[]) => EInsertModeType[]) {
