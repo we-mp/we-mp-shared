@@ -322,8 +322,12 @@ const CustomVariableConfigList: IInsertFormProps['list'] = [
     type: 'select',
     dataSource: [
       {
-        label: '饿了么赏金均单收入最高InviteId',
+        label: '饿了么赏金均单收入最高inviteId',
         value: '{{.EleInviteId}} ',
+      },
+      {
+        label: '饿了么赏金分发inviteId',
+        value: '{{.AutoEleInviteId}} ',
       },
     ],
   },
