@@ -7,6 +7,7 @@ export default class MessageFormConfig {
     subscribe: InsertModeList,
     keywords: InsertModeList,
     defaultReply: InsertModeList,
+    menu: InsertModeList,
   };
 
   getInsertMode(moduleKey: string, callback?: (payload: EInsertModeType[]) => EInsertModeType[]) {
