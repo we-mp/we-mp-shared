@@ -8,6 +8,7 @@ export default class MessageFormConfig {
     keywords: InsertModeList,
     defaultReply: InsertModeList,
     menu: InsertModeList,
+    advancePush: InsertModeList,
   };
 
   getInsertMode(moduleKey: string, callback?: (payload: EInsertModeType[]) => EInsertModeType[]) {
