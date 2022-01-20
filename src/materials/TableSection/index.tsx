@@ -315,8 +315,8 @@ function TableSection({
               : undefined;
           }}
         />
-        <Footer paginationProps={paginationProps} />
       </div>
+      <Footer paginationProps={paginationProps} />
     </>
   );
 }
