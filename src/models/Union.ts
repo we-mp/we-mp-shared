@@ -303,6 +303,8 @@ export interface IUpdateAddData extends IAddAddData {
 
 export type IUnionAccountItem = IAuthAccount & {
   adNum: number;
+  overdue: boolean;
+  overdueDescription: string;
 };
 
 // eslint-disable-next-line @typescript-eslint/no-namespace
@@ -327,3 +329,5 @@ export namespace UnionModel {
     fansNum: number;
   }
 }
+
+export type IUnionAccountMode = 'add' | 'put';

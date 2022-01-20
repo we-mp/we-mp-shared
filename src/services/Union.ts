@@ -276,6 +276,8 @@ export default class {
       code: string;
       url: string;
       promotionNum: number;
+      overdue: boolean;
+      overdueDescription: string;
     }
 
     const res = await request.get<IResponse<IPage<IItem>>>('/api/cps_polymerization/conf', {
@@ -300,6 +302,8 @@ export default class {
           platformName,
           promotionNum: adNum,
           code,
+          overdue,
+          overdueDescription,
           ...rest
         }) => {
           // STEP: 临时处理extraConfig
@@ -333,6 +337,8 @@ export default class {
             appKey,
             name,
             adNum,
+            overdue,
+            overdueDescription,
             extraConfig,
           };
         },
