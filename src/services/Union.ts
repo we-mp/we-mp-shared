@@ -226,6 +226,7 @@ export default class {
           appSecret,
           platformId,
           extra: JSON.stringify(extraConfig),
+          cookie2: extraConfig?.cookie2 ?? '',
         };
 
         break;
@@ -238,7 +239,7 @@ export default class {
     return res.data.data;
   }
 
-  async updateAccount(payload: Omit<IUnionAccountItem, 'platformName' | 'adNum'>) {
+  async updateAccount(payload: Omit<IUnionAccountItem, 'platformName' | 'adNum' | 'overdue' | 'overdueDescription'>) {
     const data: {
       id: number;
       name: string;
@@ -247,9 +248,11 @@ export default class {
       platformId: number;
       utmSource: string;
       callbackSecret: string;
+      cookie2: string;
       extra: string;
     } = {
       ...payload,
+      cookie2: payload.extraConfig?.cookie2,
       utmSource: payload.extraConfig?.utmSource,
       callbackSecret: payload.extraConfig?.callbackSecret,
       extra: JSON.stringify(payload.extraConfig),
@@ -274,10 +277,12 @@ export default class {
       utmSource: string;
       callbackSecret: string;
       code: string;
+      cookie2: string;
       url: string;
       promotionNum: number;
       overdue: boolean;
       overdueDescription: string;
+      enable: boolean;
     }
 
     const res = await request.get<IResponse<IPage<IItem>>>('/api/cps_polymerization/conf', {
@@ -304,6 +309,7 @@ export default class {
           code,
           overdue,
           overdueDescription,
+          enable,
           ...rest
         }) => {
           // STEP: 临时处理extraConfig
@@ -317,6 +323,11 @@ export default class {
                 } else if (key === 'extra') {
                   extraConfig = {
                     ...JSON.parse(rest[key]),
+                  };
+                } else if (key === 'cookie2') {
+                  extraConfig = {
+                    ...extraConfig,
+                    cookie2: rest[key],
                   };
                 } else {
                   extraConfig![key] = rest[key];
@@ -340,6 +351,7 @@ export default class {
             overdue,
             overdueDescription,
             extraConfig,
+            enable,
           };
         },
       ),
@@ -476,6 +488,13 @@ export default class {
         },
       },
     );
+    return res.data;
+  }
+
+  async putAccountStatus(id: number) {
+    const res = await request.post('/api/cps_polymerization/switch/conf', {
+      id,
+    });
     return res.data;
   }
 }

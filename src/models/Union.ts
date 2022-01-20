@@ -305,6 +305,7 @@ export type IUnionAccountItem = IAuthAccount & {
   adNum: number;
   overdue: boolean;
   overdueDescription: string;
+  enable: boolean;
 };
 
 // eslint-disable-next-line @typescript-eslint/no-namespace
