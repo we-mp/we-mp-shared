@@ -287,9 +287,9 @@ export default class {
 
     const res = await request.get<IResponse<IPage<IItem>>>('/api/cps_polymerization/conf', {
       params: {
-        pageSize,
+        page_size: pageSize,
         page: current - 1,
-        platformId: Math.max(platformId, 0),
+        platform_id: Math.max(platformId, 0),
         // eslint-disable-next-line @iceworks/best-practices/no-secret-info
         open_secret: true,
       },
