@@ -1,4 +1,4 @@
-import { useImmerState, useMount, useLatest, useScroll, useUpdateEffect } from 'cool-hooks';
+import { useImmerState, useMount, useLatest, useScroll, useUpdateEffect, usePersistFn } from 'cool-hooks';
 import React, { forwardRef, PropsWithChildren, RefObject, useImperativeHandle, useCallback } from 'react';
 
 import services from '@/services';
@@ -6,6 +6,8 @@ import { IMediaImageItem, IMediaImageResData } from '../../models/Media';
 
 import style from './Gallery.module.scss';
 import catchAndShowError from '../../libs/catchAndShowError';
+import { Icon } from '@alifd/next';
+import { NameEditPopApi } from './NameEdit';
 
 interface IGalleryProps {
   type: 'local' | 'mp';
@@ -32,6 +34,26 @@ export default forwardRef(
     const stateRef = useLatest(state);
     const scrollRef = React.useRef(null);
     const { isReachBottom } = useScroll(scrollRef);
+
+    const showEditNamePop = usePersistFn((editId: number, editName: string) => {
+      NameEditPopApi({
+        id: editId,
+        name: editName,
+        onSuccess: (payload) => {
+          setState((draft) => {
+            const templateList = JSON.parse(JSON.stringify(draft.list)) as IMediaImageItem[];
+            const findIndex = templateList.findIndex((item) => item.id === editId);
+
+            if (findIndex < 0) return draft;
+            templateList[findIndex].oldName = payload;
+            return {
+              ...draft,
+              list: templateList,
+            };
+          });
+        },
+      });
+    });
 
     const loadMoreData = useCallback(
       async (page = 0, pageSize = 20) => {
@@ -116,9 +138,19 @@ export default forwardRef(
                   onItemTap?.(item);
                 }}
               />
-              <span className={style.GalleryItemName} title={item.name}>
-                {item.name}
-              </span>
+              <div className={style.GalleryItemFooter}>
+                <span className={style.GalleryItemName} title={item.oldName}>
+                  {item.oldName ? item.oldName : item.name}
+                </span>
+                <Icon
+                  type="edit-pen"
+                  size={12}
+                  className={style.GalleryItemNameEditIcon}
+                  onClick={() => {
+                    showEditNamePop(item.id, item.oldName);
+                  }}
+                />
+              </div>
             </li>
           ))}
         </ul>

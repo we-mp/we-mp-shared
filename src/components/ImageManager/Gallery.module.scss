@@ -36,9 +36,26 @@
   }
 }
 
+.GalleryItemNameEditIcon {
+  display: none;
+  cursor: pointer;
+  color: $color-caption;
+}
+.GalleryItemFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 156px;
+  &:hover {
+    .GalleryItemNameEditIcon {
+      display: block;
+    }
+  }
+}
+
 .GalleryItemName {
   padding: 8px 0;
-  width: 156px;
+  width: 136px;
   white-space: nowrap;
   text-overflow: ellipsis;
   overflow: hidden;

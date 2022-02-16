@@ -142,4 +142,12 @@ export default class {
     });
     return res.data;
   }
+
+  async putImageName(id: number, oldName: string) {
+    const res = await request.post('/api/platform_image/old_name', {
+      id,
+      oldName,
+    });
+    return res.data;
+  }
 }
