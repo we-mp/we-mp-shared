@@ -69,6 +69,12 @@ export default class {
       result.data.experienceFunctions.push('massPush/isToAllSetting');
     }
 
+    // 开放多图功能
+    const multipleImageExperienceAccountList = [1, 6];
+    if (multipleImageExperienceAccountList.indexOf(currentAccountId) >= 0) {
+      result.data.experienceFunctions.push('message/multipleImage');
+    }
+
     return result;
   }
 

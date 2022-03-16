@@ -25,7 +25,15 @@ const Article: FC<{
   radioProps?: RadioProps;
   insertMode?: InsertMode;
   maxTextLength?: number;
-}> = ({ item, itemIdx, radioProps = {}, insertMode = InsertModeList, maxTextLength = undefined }) => {
+  isImageMultiple?: boolean;
+}> = ({
+  item,
+  itemIdx,
+  radioProps = {},
+  insertMode = InsertModeList,
+  maxTextLength = undefined,
+  isImageMultiple = false,
+}) => {
   const { isPreview, typeOptions } = useContext(messageFormStoreState);
   const { onPutItem, onDeleteItem, onChooseImage, onChooseMpNews, onTypeChange, onMoveUpItem, onMoveDownItem } =
     useContext(messageFormStoreDispatcher);
@@ -69,17 +77,35 @@ const Article: FC<{
           <ImageForm
             {...baseProps}
             item={item}
-            onChooseImage={() => {
+            isMultiple={isImageMultiple}
+            onChooseImage={(isMultiple) => {
               onChooseImage((e, type) => {
+                const imageItem = {
+                  imageUrl: e.url,
+                  mediaId: e.id,
+                  type,
+                };
                 onPutItem<IMessageItem>(itemIdx, {
                   msgType: item.msgType,
                   data: {
                     ...item.data,
-                    imageUrl: e.url,
-                    mediaId: e.id,
-                    type,
+                    images: isMultiple ? item.data.images.concat(imageItem) : [imageItem],
                   },
                 });
+              });
+            }}
+            onDeleteImage={(imageItemIdx) => {
+              const tempImages = JSON.parse(
+                JSON.stringify(item.data.images),
+              ) as Wechat.Message.IMessageImageItem['data']['images'];
+              tempImages.splice(imageItemIdx, 1);
+
+              onPutItem<IMessageItem>(itemIdx, {
+                msgType: item.msgType,
+                data: {
+                  ...item.data,
+                  images: tempImages,
+                },
               });
             }}
           />

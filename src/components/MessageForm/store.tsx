@@ -68,6 +68,7 @@ export interface IMessageFormProps extends IStoreDispatcher, IStoreState {
   limitCount?: number;
   insertMode?: InsertMode;
   maxTextLength?: number;
+  isImageMultiple?: boolean;
 }
 
 export const messageFormStoreState = createContext<IStoreState>({
