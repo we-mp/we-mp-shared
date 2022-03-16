@@ -31,6 +31,7 @@ export default ({
               width: '100%',
               height: '200px',
               textAlign: 'center',
+              overflow: 'hidden',
             }}
           >
             <Img height={200} src={item.data.images[0].imageUrl} type="contain" />

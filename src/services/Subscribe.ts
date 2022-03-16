@@ -9,6 +9,7 @@ import { IMiniProgramCheckResult } from '@/subtree/shared/src/models/MiniProgram
 import { Wechat } from 'wechat-mp-specs/typings/message';
 import { getDelayMessageList, getIntervalList, getIntervalType, getMessageList } from '../libs/messageInterval';
 import { EMessageIntervalType, IMessageIntervalItem, TimeToSeconds, TimeType } from '../models/MessageInterval';
+import { multipleImage } from '../libs/message.handle';
 
 export default class {
   async getList(planId: number): Promise<ISubscribePostObj> {
@@ -19,7 +20,7 @@ export default class {
       id,
       enable,
       switch: open,
-      replyList: replyList.length > 0 ? replyList : getMessageList(delayReplyList),
+      replyList: multipleImage(replyList.length > 0 ? replyList : getMessageList(delayReplyList)),
       intervalList: replyList.length
         ? replyList.map((item, index) => ({
             value: 0,
