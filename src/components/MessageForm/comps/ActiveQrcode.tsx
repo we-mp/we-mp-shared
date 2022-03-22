@@ -1,0 +1,41 @@
+import { form } from '@cool/cool-ui';
+import React from 'react';
+import { Wechat } from 'wechat-mp-specs/typings/message';
+import { IActiveQrcodeTableItem } from '../../../models/ActiveQrcode';
+
+function ActiveQrcode({
+  isPreview,
+  planList,
+  item,
+  itemIdx,
+  onPutItem,
+}: {
+  isPreview: boolean;
+  planList: IActiveQrcodeTableItem[];
+  item: Wechat.Message.IMessageActiveQrcodeItem;
+  itemIdx: number;
+  onPutItem: (itemIdx: number, item: Wechat.Message.IMessageItem) => void;
+}) {
+  return (
+    <form.Article label="活码计划">
+      <form.Select
+        placeholder="请选择活码计划"
+        isPreview={isPreview}
+        style={{ width: '100%' }}
+        dataSource={planList.map((item) => ({ label: item.name, value: item.id }))}
+        value={{ label: item.data.name, value: item.data.id }}
+        onChange={(value, activeType, selectItem) => {
+          onPutItem(itemIdx, {
+            ...item,
+            data: {
+              id: selectItem.value,
+              name: selectItem.label,
+            },
+          });
+        }}
+      />
+    </form.Article>
+  );
+}
+
+export default ActiveQrcode;

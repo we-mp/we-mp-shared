@@ -38,6 +38,7 @@ export default (props: IMessageFormProps) => {
             key={itemIdx}
             itemIdx={itemIdx}
             isImageMultiple={props.isImageMultiple}
+            activeQrcodePlanList={props.activeQrcodePlanList}
             insertMode={props.insertMode}
             maxTextLength={props.maxTextLength}
             radioProps={props.radioProps}
