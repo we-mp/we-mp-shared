@@ -22,7 +22,7 @@ function ActiveQrcode({
         placeholder="请选择活码计划"
         isPreview={isPreview}
         style={{ width: '100%' }}
-        dataSource={planList.map((item) => ({ label: item.name, value: item.id }))}
+        dataSource={planList.map((item) => ({ label: item.name, value: item.id, images: item.images }))}
         value={{ label: item.data.name, value: item.data.id }}
         onChange={(value, activeType, selectItem) => {
           onPutItem(itemIdx, {
@@ -30,6 +30,7 @@ function ActiveQrcode({
             data: {
               id: selectItem.value,
               name: selectItem.label,
+              images: selectItem.images,
             },
           });
         }}
