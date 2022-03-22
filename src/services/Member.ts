@@ -168,6 +168,14 @@ export default class {
       });
     }
 
+    res.data.data.list.push({
+      key: 'fansCenter/fansActivity/activeQRCode',
+      name: '活码',
+      open: true,
+      id: 0,
+      child: [],
+    });
+
     return res.data;
   }
 
