@@ -1,5 +1,5 @@
 import request from '@/libs/request';
-import { IActiveQrcodePostObj, IActiveQrcodeTableItem } from '@/models/ActiveQrcode';
+import { IActiveQrcodePostObj, IActiveQrcodeTableItem } from '@/subtree/shared/src/models/ActiveQrcode';
 
 export default class {
   async getList(page: number, pageSize: number) {
