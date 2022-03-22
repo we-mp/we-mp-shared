@@ -257,6 +257,7 @@ export interface ITableSectionProps {
   filterProps?: Omit<IFilterToolbarProps, 'field'>;
   toolbarProps?: Omit<IToolbarProps, 'filterValue' | 'filterOptions' | 'onFilterSelect'>;
   showToolbar?: boolean;
+  isTableScroll?: boolean;
 }
 
 interface IFilterOption {
@@ -273,6 +274,7 @@ function TableSection({
   filterProps,
   toolbarProps,
   showToolbar = true,
+  isTableScroll = false,
 }: ITableSectionProps) {
   const tableDataSource = useMemo(() => {
     const result: any[] = tableProps.dataSource ? [...tableProps.dataSource] : [];
@@ -297,21 +299,23 @@ function TableSection({
       )}
       <FilterToolbar field={field} {...filterProps} />
 
-      <Table
-        className="theme-2"
-        isZebra
-        sortIcons={{
-          desc: <Icon style={{ top: '-3px', left: 0, fontSize: '16px' }} type={'descending'} />,
-          asc: <Icon style={{ top: '-3px', left: 0, fontSize: '16px' }} type={'ascending'} />,
-        }}
-        {...tableProps}
-        dataSource={tableDataSource}
-        rowProps={(record, index) => {
-          return tableProps.summary && index === tableDataSource.length - 1
-            ? { className: 'next-table-tfoot-row' }
-            : undefined;
-        }}
-      />
+      <div style={{ overflow: isTableScroll ? 'auto' : 'inherit' }}>
+        <Table
+          className="theme-2"
+          isZebra
+          sortIcons={{
+            desc: <Icon style={{ top: '-3px', left: 0, fontSize: '16px' }} type={'descending'} />,
+            asc: <Icon style={{ top: '-3px', left: 0, fontSize: '16px' }} type={'ascending'} />,
+          }}
+          {...tableProps}
+          dataSource={tableDataSource}
+          rowProps={(record, index) => {
+            return tableProps.summary && index === tableDataSource.length - 1
+              ? { className: 'next-table-tfoot-row' }
+              : undefined;
+          }}
+        />
+      </div>
       <Footer paginationProps={paginationProps} />
     </>
   );

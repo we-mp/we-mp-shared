@@ -8,6 +8,7 @@ import {
 } from '@/subtree/shared/src/models/keyword';
 import { Wechat } from 'wechat-mp-specs/typings/message';
 import getBatchResultList from '../libs/getBatchResultList';
+import { multipleImage } from '../libs/message.handle';
 import { getDelayMessageList, getIntervalList, getIntervalType, getMessageList } from '../libs/messageInterval';
 import { EMessageIntervalType, TimeToSeconds, TimeType } from '../models/MessageInterval';
 import { IMiniProgramCheckResult } from '../models/MiniProgram';
@@ -53,7 +54,7 @@ export default class {
       tagIds,
       state,
       keywordList,
-      replyList: replyList.length > 0 ? replyList : getMessageList(delayReplyList),
+      replyList: multipleImage(replyList.length > 0 ? replyList : getMessageList(delayReplyList)),
       intervalList: replyList.length
         ? replyList.map((item, index) => ({
             value: 0,
@@ -63,14 +64,14 @@ export default class {
         : getIntervalList(delayReplyList),
       intervalType: replyList.length ? EMessageIntervalType.ALL : getIntervalType(delayReplyList),
       customStatus: true,
-      customReplyList: tagReplyList,
+      customReplyList: tagReplyList.map((item) => ({ ...item, replyList: multipleImage(item.replyList) })),
     };
   }
 
   async getPlanReplyList(id: number): Promise<Wechat.Message.IMessageItem[]> {
     const res = await request.get<IResponse<IGetReplyKeywordsPlan>>(`/api/keyword/get/${id}`);
     const { replyList, delayReplyList = [] } = res.data.data;
-    return replyList.length > 0 ? replyList : getMessageList(delayReplyList);
+    return multipleImage(replyList.length > 0 ? replyList : getMessageList(delayReplyList));
   }
 
   async getPlanReplyIntervalSeconds(id: number): Promise<number> {

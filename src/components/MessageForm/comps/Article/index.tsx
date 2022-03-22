@@ -24,15 +24,15 @@ const Article: FC<{
   item: IMessageItem;
   radioProps?: RadioProps;
   insertMode?: InsertMode;
-  excludeInsertMode?: InsertMode;
   maxTextLength?: number;
+  isImageMultiple?: boolean;
 }> = ({
   item,
   itemIdx,
   radioProps = {},
   insertMode = InsertModeList,
-  excludeInsertMode = [],
   maxTextLength = undefined,
+  isImageMultiple = false,
 }) => {
   const { isPreview, typeOptions } = useContext(messageFormStoreState);
   const { onPutItem, onDeleteItem, onChooseImage, onChooseMpNews, onTypeChange, onMoveUpItem, onMoveDownItem } =
@@ -43,7 +43,6 @@ const Article: FC<{
       itemIdx,
       isPreview,
       insertMode,
-      excludeInsertMode,
       maxTextLength,
       onPutItem,
     };
@@ -78,17 +77,35 @@ const Article: FC<{
           <ImageForm
             {...baseProps}
             item={item}
-            onChooseImage={() => {
+            isMultiple={isImageMultiple}
+            onChooseImage={(isMultiple) => {
               onChooseImage((e, type) => {
+                const imageItem = {
+                  imageUrl: e.url,
+                  mediaId: e.id,
+                  type,
+                };
                 onPutItem<IMessageItem>(itemIdx, {
                   msgType: item.msgType,
                   data: {
                     ...item.data,
-                    imageUrl: e.url,
-                    mediaId: e.id,
-                    type,
+                    images: isMultiple ? item.data.images.concat(imageItem) : [imageItem],
                   },
                 });
+              });
+            }}
+            onDeleteImage={(imageItemIdx) => {
+              const tempImages = JSON.parse(
+                JSON.stringify(item.data.images),
+              ) as Wechat.Message.IMessageImageItem['data']['images'];
+              tempImages.splice(imageItemIdx, 1);
+
+              onPutItem<IMessageItem>(itemIdx, {
+                msgType: item.msgType,
+                data: {
+                  ...item.data,
+                  images: tempImages,
+                },
               });
             }}
           />
@@ -155,17 +172,7 @@ const Article: FC<{
       default:
         return null;
     }
-  }, [
-    insertMode,
-    excludeInsertMode,
-    isPreview,
-    item,
-    itemIdx,
-    maxTextLength,
-    onChooseImage,
-    onChooseMpNews,
-    onPutItem,
-  ]);
+  }, [insertMode, isPreview, item, itemIdx, maxTextLength, onChooseImage, onChooseMpNews, onPutItem]);
 
   return (
     <article className={formStyles.Article}>
