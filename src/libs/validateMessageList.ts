@@ -7,6 +7,12 @@ const ValidatorRules = {
       message: '文本内容不能为空',
     },
   },
+  activeqrcode: {
+    name: {
+      required: true,
+      message: '请选择活码计划',
+    },
+  },
   image: {
     images: {
       length: 1,
