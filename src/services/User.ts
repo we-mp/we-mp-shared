@@ -76,7 +76,7 @@ export default class {
     }
 
     // 开放活码入口
-    const activeQrcodeExperienceAccountList = [1, 27];
+    const activeQrcodeExperienceAccountList = [1, 6];
     if (activeQrcodeExperienceAccountList.indexOf(currentAccountId) >= 0) {
       result.data.experienceFunctions.push('fans/activeQrcode');
     }
