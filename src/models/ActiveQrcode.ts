@@ -1,0 +1,38 @@
+export enum EActiveQrcodeStatus {
+  STATR = 'start',
+}
+
+export enum EActiveQrcodeType {
+  RANDOM = 'random',
+}
+
+export enum EActiveQrcodeImageStatus {
+  START = 'start',
+}
+
+export interface IActiveQrcodeImageItem {
+  name: string;
+  expire: number;
+  link: string;
+  mediaId: number;
+  num: number;
+  status: EActiveQrcodeImageStatus;
+  type: 'localhost';
+  useNum: number;
+  weight: number;
+}
+
+export interface IActiveQrcodeTableItem {
+  id: number;
+  name: string;
+  status: EActiveQrcodeStatus;
+  type: EActiveQrcodeType;
+  images: IActiveQrcodeImageItem[];
+}
+
+export interface IActiveQrcodePostObj {
+  id: number;
+  name: string;
+  type: EActiveQrcodeType;
+  images: IActiveQrcodeImageItem[];
+}

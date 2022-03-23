@@ -13,6 +13,8 @@ import TextForm from '../Text';
 import ImageForm from '../Image';
 
 import formStyles from '../../../../assets/css/form.module.scss';
+import ActiveQrcode from '../ActiveQrcode';
+import { IActiveQrcodeTableItem } from '@/subtree/shared/src/models/ActiveQrcode';
 
 type IMessageItem = Wechat.Message.IMessageItem & {
   tip?: string;
@@ -26,6 +28,7 @@ const Article: FC<{
   insertMode?: InsertMode;
   maxTextLength?: number;
   isImageMultiple?: boolean;
+  activeQrcodePlanList?: IActiveQrcodeTableItem[];
 }> = ({
   item,
   itemIdx,
@@ -33,6 +36,7 @@ const Article: FC<{
   insertMode = InsertModeList,
   maxTextLength = undefined,
   isImageMultiple = false,
+  activeQrcodePlanList = [],
 }) => {
   const { isPreview, typeOptions } = useContext(messageFormStoreState);
   const { onPutItem, onDeleteItem, onChooseImage, onChooseMpNews, onTypeChange, onMoveUpItem, onMoveDownItem } =
@@ -50,6 +54,9 @@ const Article: FC<{
     switch (item.msgType) {
       case 'text':
         return <TextForm {...baseProps} item={item} />;
+
+      case 'activeqrcode':
+        return <ActiveQrcode {...baseProps} item={item} planList={activeQrcodePlanList} />;
 
       case 'miniProgramPage':
         return (
@@ -172,7 +179,17 @@ const Article: FC<{
       default:
         return null;
     }
-  }, [insertMode, isPreview, item, itemIdx, maxTextLength, onChooseImage, onChooseMpNews, onPutItem]);
+  }, [
+    insertMode,
+    isPreview,
+    item,
+    itemIdx,
+    maxTextLength,
+    activeQrcodePlanList,
+    onChooseImage,
+    onChooseMpNews,
+    onPutItem,
+  ]);
 
   return (
     <article className={formStyles.Article}>
