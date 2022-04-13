@@ -75,12 +75,6 @@ export default class {
       result.data.experienceFunctions.push('message/multipleImage');
     }
 
-    // 开放活码入口
-    const activeQrcodeExperienceAccountList = [1, 6, 13, 343, 649, 1031];
-    if (activeQrcodeExperienceAccountList.indexOf(currentAccountId) >= 0) {
-      result.data.experienceFunctions.push('fans/activeQrcode');
-    }
-
     return result;
   }
 
