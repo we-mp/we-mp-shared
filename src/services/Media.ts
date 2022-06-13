@@ -31,6 +31,11 @@ export default class {
     return res.data;
   }
 
+  async deleteLocalImage(id: number) {
+    const res = await request.delete(`/api/platform_image/${id}`);
+    return res.data;
+  }
+
   async getOfficialImageList(
     mpId: number,
     page = 0,
