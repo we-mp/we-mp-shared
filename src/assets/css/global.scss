@@ -450,6 +450,12 @@ a:active {
   color: var(--color-caption);
 }
 
+.next-dialog.p-0 {
+  .next-dialog-body-no-footer {
+    padding: 0;
+  }
+}
+
 // 临时
 @media (max-width: 640px) {
   .cool-layout-pageHeader-HeaderBtnBack {

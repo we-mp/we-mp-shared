@@ -26,6 +26,7 @@ const config: {
     cancelProps: {
       type: 'secondary',
     },
+    animation: { in: 'zoomIn', out: 'zoomOut' },
   },
 };
 export default ({ children }: PropsWithChildren<{}>) => {
