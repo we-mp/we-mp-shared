@@ -9,7 +9,7 @@ import catchAndShowError from '../libs/catchAndShowError';
 
 import { IRolePermissionItem } from '../models/Member';
 
-interface IStoreState {
+export interface IStoreState {
   userInfo: IUserInfo;
   permissionInfo: {
     list: IRolePermissionItem[];
