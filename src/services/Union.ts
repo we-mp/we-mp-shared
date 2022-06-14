@@ -225,6 +225,8 @@ export default class {
           name,
           appSecret,
           platformId,
+          extra: JSON.stringify(extraConfig),
+          cookie2: extraConfig?.cookie2 ?? '',
         };
 
         break;
@@ -237,7 +239,7 @@ export default class {
     return res.data.data;
   }
 
-  async updateAccount(payload: Omit<IUnionAccountItem, 'platformName' | 'adNum'>) {
+  async updateAccount(payload: Omit<IUnionAccountItem, 'platformName' | 'adNum' | 'overdue' | 'overdueDescription'>) {
     const data: {
       id: number;
       name: string;
@@ -246,10 +248,14 @@ export default class {
       platformId: number;
       utmSource: string;
       callbackSecret: string;
+      cookie2: string;
+      extra: string;
     } = {
       ...payload,
+      cookie2: payload.extraConfig?.cookie2,
       utmSource: payload.extraConfig?.utmSource,
       callbackSecret: payload.extraConfig?.callbackSecret,
+      extra: JSON.stringify(payload.extraConfig),
     };
     const res = await request.put<IResponse<{}>>('/api/cps_polymerization/conf', data);
     return res.data.data;
@@ -271,15 +277,19 @@ export default class {
       utmSource: string;
       callbackSecret: string;
       code: string;
+      cookie2: string;
       url: string;
       promotionNum: number;
+      overdue: boolean;
+      overdueDescription: string;
+      enable: boolean;
     }
 
     const res = await request.get<IResponse<IPage<IItem>>>('/api/cps_polymerization/conf', {
       params: {
-        pageSize,
+        page_size: pageSize,
         page: current - 1,
-        platformId: Math.max(platformId, 0),
+        platform_id: Math.max(platformId, 0),
         // eslint-disable-next-line @iceworks/best-practices/no-secret-info
         open_secret: true,
       },
@@ -288,7 +298,20 @@ export default class {
     const result: IPage<IUnionAccountItem> = {
       ...res.data.data,
       list: res.data.data.list.map(
-        ({ id, name, appKey, appSecret, platformId, platformName, promotionNum: adNum, code, ...rest }) => {
+        ({
+          id,
+          name,
+          appKey,
+          appSecret,
+          platformId: platformIdResult,
+          platformName,
+          promotionNum: adNum,
+          code,
+          overdue,
+          overdueDescription,
+          enable,
+          ...rest
+        }) => {
           // STEP: 临时处理extraConfig
           let extraConfig: object | undefined = {};
           if (rest) {
@@ -297,6 +320,15 @@ export default class {
                 // url => callbackUrl
                 if (key === 'url') {
                   extraConfig!['callbackUrl'] = rest[key];
+                } else if (key === 'extra') {
+                  extraConfig = {
+                    ...JSON.parse(rest[key]),
+                  };
+                } else if (key === 'cookie2') {
+                  extraConfig = {
+                    ...extraConfig,
+                    cookie2: rest[key],
+                  };
                 } else {
                   extraConfig![key] = rest[key];
                 }
@@ -310,13 +342,16 @@ export default class {
           // STEP: 合并内容
           return {
             id,
-            platformId,
+            platformId: platformIdResult,
             platformName,
             appSecret,
             appKey,
             name,
             adNum,
+            overdue,
+            overdueDescription,
             extraConfig,
+            enable,
           };
         },
       ),
@@ -442,5 +477,24 @@ export default class {
     const res = await request.post<IResponse<IPage<IUnionOrder>>>('/api/cps_polymerization/order/detail', data);
 
     return res.data.data;
+  }
+
+  async getInviteIdBySID(SID: string) {
+    const res = await request.get<IResponse<{ inviteId: string }>>(
+      'https://service-kmbselcw-1253987267.gz.apigw.tencentcs.com/release/',
+      {
+        params: {
+          SID,
+        },
+      },
+    );
+    return res.data;
+  }
+
+  async putAccountStatus(id: number) {
+    const res = await request.post('/api/cps_polymerization/switch/conf', {
+      id,
+    });
+    return res.data;
   }
 }

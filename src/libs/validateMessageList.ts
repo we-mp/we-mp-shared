@@ -7,10 +7,16 @@ const ValidatorRules = {
       message: '文本内容不能为空',
     },
   },
-  image: {
-    imageUrl: {
+  activeqrcode: {
+    name: {
       required: true,
-      message: '请选择图片',
+      message: '请选择活码计划',
+    },
+  },
+  image: {
+    images: {
+      length: 1,
+      message: '请至少选择一张图片',
     },
   },
   miniProgramPage: {
@@ -61,6 +67,16 @@ export default function validateMessageList(
 
     Object.keys(ValidatorRules[item.msgType]).forEach((resKeys) => {
       if (ValidatorRules[item.msgType][resKeys].required && !item.data[resKeys]) {
+        validatorResultList[i].pass = false;
+        if (validatorResultList[i].message === '') {
+          validatorResultList[i].message = ValidatorRules[item.msgType][resKeys].message;
+        }
+      }
+
+      if (
+        ValidatorRules[item.msgType][resKeys].length &&
+        item.data[resKeys].length < ValidatorRules[item.msgType][resKeys].length
+      ) {
         validatorResultList[i].pass = false;
         if (validatorResultList[i].message === '') {
           validatorResultList[i].message = ValidatorRules[item.msgType][resKeys].message;

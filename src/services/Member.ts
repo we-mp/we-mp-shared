@@ -92,7 +92,10 @@ export default class {
     const currentAccountId = userInfo.data.data.accountInfo.id;
     const experienceAccountList = [1, 6, 22, 23, 145, 195];
 
-    if (experienceAccountList.indexOf(currentAccountId) >= 0) {
+    if (
+      experienceAccountList.indexOf(currentAccountId) >= 0 ||
+      (currentAccountId === 13 && userInfo.data.data.roleInfo.name === '超级管理员')
+    ) {
       // STEP: 新增订单入口
       const findTargetIdx = res.data.data.list.findIndex((item) => item.name === '数据中心');
       if (findTargetIdx >= 0) {
@@ -163,21 +166,6 @@ export default class {
           },
         ],
       });
-    }
-    if (userInfo.data.data.userInfo.isAdmin) {
-      const findIdx = res.data.data.list.findIndex((item) => item.name === '消息推送');
-      if (findIdx >= 0) {
-        res.data.data.list[findIdx] = {
-          ...res.data.data.list[findIdx],
-          child: res.data.data.list[findIdx].child?.concat({
-            // TODO: 行为不合理，如果原先没有child就会出现没有追加的情况
-            child: [],
-            key: 'messagePush/dialogPush',
-            name: '对话能力',
-            open: true,
-          }),
-        };
-      }
     }
 
     return res.data;

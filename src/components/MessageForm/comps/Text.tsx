@@ -108,8 +108,8 @@ export default ({
       {item.tip && <div style={{ fontSize: '12px', color: '#7b838a', marginTop: '8px' }}>{item.tip}</div>}
 
       {insertVisible && (
-        <Box direction="row" align="center" wrap padding={[12, 0, 0, 0]}>
-          <div style={{ fontSize: '12px', color: '#A2A6AD', marginRight: '12px' }}>点击插入</div>
+        <Box direction="row" align="center" padding={[12, 0, 0, 0]}>
+          <div style={{ fontSize: '12px', color: '#A2A6AD', marginRight: '12px', whiteSpace: 'nowrap' }}>点击插入</div>
           <Button.Group size="small">
             {insertMode.map((insertItem) => {
               switch (insertItem) {
@@ -139,44 +139,43 @@ export default ({
 
                 case 'link':
                   return (
-                    <Button key={insertItem}>
-                      <PopInsert onInsert={handleInsert}>链接</PopInsert>
-                    </Button>
+                    <PopInsert key={insertItem} onInsert={handleInsert}>
+                      <Button size="small">链接</Button>
+                    </PopInsert>
                   );
                 case 'miniprogram':
                   return (
-                    <Button key={insertItem}>
-                      <PopInsert insertType="miniProgram" onInsert={handleInsert}>
-                        小程序
-                      </PopInsert>
-                    </Button>
+                    <PopInsert key={insertItem} insertType="miniProgram" onInsert={handleInsert}>
+                      <Button size="small">小程序</Button>
+                    </PopInsert>
                   );
 
                 case 'interactiveLink':
                   return (
-                    <Button key={insertItem}>
-                      <PopInsert insertType="interactiveLink" onInsert={handleInsert}>
-                        互动链
-                      </PopInsert>
-                    </Button>
+                    <PopInsert key={insertItem} insertType="interactiveLink" onInsert={handleInsert}>
+                      <Button size="small">互动链</Button>
+                    </PopInsert>
                   );
 
                 case 'activeLink':
                   return (
-                    <Button key={insertItem}>
-                      <PopInsert insertType="activeLink" onInsert={handleInsert}>
-                        安卓互动链
-                      </PopInsert>
-                    </Button>
+                    <PopInsert key={insertItem} insertType="activeLink" onInsert={handleInsert}>
+                      <Button size="small">安卓互动链</Button>
+                    </PopInsert>
                   );
 
                 case 'iosActiveLink':
                   return (
-                    <Button key={insertItem}>
-                      <PopInsert insertType="iosActiveLink" onInsert={handleInsert}>
-                        IOS互动链
-                      </PopInsert>
-                    </Button>
+                    <PopInsert key={insertItem} insertType="iosActiveLink" onInsert={handleInsert}>
+                      <Button size="small">IOS互动链</Button>
+                    </PopInsert>
+                  );
+
+                case 'customVariable':
+                  return (
+                    <PopInsert key={insertItem} insertType="customVariable" onInsert={handleInsert}>
+                      <Button size="small">自定义变量</Button>
+                    </PopInsert>
                   );
 
                 default:

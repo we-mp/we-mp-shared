@@ -13,6 +13,7 @@ import { Sex } from '@/subtree/shared/src/enum';
 import { usePersistFn } from 'cool-hooks';
 import services from '@/services';
 import catchAndShowError from '@/subtree/shared/src/libs/catchAndShowError';
+import SetSelector from '@/subtree/shared/src/components/SetSelector';
 
 const { Radio, Select, CascaderSelect } = form;
 const TARGET_OPTIONS = [
@@ -36,16 +37,28 @@ const TYPE_OPTIONS = [
   },
 ];
 
-const INCLUDE_OPTIONS = [
-  {
-    label: '包含',
-    value: 'true',
-  },
-  {
-    label: '排除',
-    value: 'false',
-  },
-];
+const INCLUDE_OPTIONS = {
+  sex: [
+    {
+      label: '包含',
+      value: 'true',
+    },
+    {
+      label: '排除',
+      value: 'false',
+    },
+  ],
+  tags: [
+    {
+      label: '任一包含',
+      value: 'true',
+    },
+    {
+      label: '任一排除',
+      value: 'false',
+    },
+  ],
+};
 
 const SEX_OPTIONS = [
   {
@@ -71,6 +84,16 @@ interface Props {
   handleDeleteFilter: (itemIdx: number) => void;
   onTypeChange: (value: EPushTargetType) => void;
   handleFilterChange: (itemIdx: number, item: IPushTargetFilterItem) => void;
+}
+
+function getIncludeOptionDisabled(type: string, targetFilters: IPushTargetFilterItem[]) {
+  const tagFilters = targetFilters.filter((item) => item.type === 'tags');
+  return type === 'tags' && tagFilters.length >= 2;
+}
+
+function getTypeOptionsDisabled(type: string, targetFilters: IPushTargetFilterItem[]) {
+  const tagFilters = targetFilters.filter((item) => item.type === 'tags');
+  return type === 'tags' && tagFilters.length >= 2;
 }
 
 export default ({
@@ -109,7 +132,7 @@ export default ({
         value={targetType}
         dataSource={TARGET_OPTIONS}
         isPreview={!isEditing}
-        className="next-radio-group-full mt2n mb2n"
+        className="next-radio-group-full mt2n"
         onChange={onTypeChange}
       />
       <div
@@ -117,112 +140,128 @@ export default ({
           display: targetType === 'particular' ? 'block' : 'none',
         }}
       >
-        {targetFilters.map((item, itemIdx) => (
-          // eslint-disable-next-line react/no-array-index-key
-          <article className={`${formStyles.Article} ${styles.Article}`} key={itemIdx}>
-            <Select
-              value={item.type}
-              onChange={(val: IPushTargetFilterItem['type']) => {
-                // @ts-ignore 暂不判断类型强制覆盖
-                handleFilterChange(itemIdx, { ...item, type: val, data: [], isInclude: true });
-              }}
-              className={styles.ArticleSelect}
-              isPreview={!isEditing}
-              autoWidth={false}
-              hiddenSelected
-            >
-              {TYPE_OPTIONS.map((selectItem) => (
-                <Select.Option value={selectItem.value} key={selectItem.value}>
-                  {selectItem.label}
-                </Select.Option>
-              ))}
-            </Select>
-
-            <div className={styles.ArticleRight}>
+        <SetSelector visible={targetFilters.length > 1 && isEditing}>
+          {targetFilters.map((item, itemIdx) => (
+            // eslint-disable-next-line react/no-array-index-key
+            <article className={`${formStyles.Article} ${styles.Article}`} key={itemIdx}>
               <Select
-                value={item.isInclude ? 'true' : 'false'}
+                value={item.type}
                 onChange={(val: IPushTargetFilterItem['type']) => {
-                  handleFilterChange(itemIdx, { ...item, isInclude: val === 'true' });
+                  let isInclude = true;
+                  if (targetFilters.filter((filterItem) => filterItem.type === 'tags').length >= 1 && val === 'tags') {
+                    isInclude = false;
+                  }
+                  // @ts-ignore 暂不判断类型强制覆盖
+                  handleFilterChange(itemIdx, { ...item, type: val, data: [], isInclude });
                 }}
                 className={styles.ArticleSelect}
                 isPreview={!isEditing}
                 autoWidth={false}
                 hiddenSelected
               >
-                {INCLUDE_OPTIONS.map((selectItem) => (
-                  <Select.Option value={selectItem.value} key={selectItem.value}>
+                {TYPE_OPTIONS.map((selectItem) => (
+                  <Select.Option
+                    value={selectItem.value}
+                    key={selectItem.value}
+                    disabled={getTypeOptionsDisabled(selectItem.value, targetFilters)}
+                  >
                     {selectItem.label}
                   </Select.Option>
                 ))}
               </Select>
 
-              {item.type === 'sex' && (
-                <div>
-                  <Select
-                    value={item.data[0] && String(item.data[0])}
-                    onChange={(val: IPushTargetFilterItem['type']) => {
-                      handleFilterChange(itemIdx, { ...item, data: [Number(val)] });
-                    }}
-                    className={`${styles.ArticleSelect} ${styles.ArticleSelectThird}`}
-                    isPreview={!isEditing}
-                    autoWidth={false}
-                    hiddenSelected
-                  >
-                    {SEX_OPTIONS.map((selectItem) => (
-                      <Select.Option value={selectItem.value} key={selectItem.value}>
-                        {selectItem.label}
-                      </Select.Option>
-                    ))}
-                  </Select>
-                </div>
-              )}
-
-              {item.type === 'tags' && (
-                <div>
-                  <CascaderSelect
-                    className={`${styles.ArticleSelect} ${styles.ArticleSelectThird}`}
-                    dataSource={tagList}
-                    multiple
-                    value={(item as IPushTargetFilterTagsItem).data}
-                    showSearch
-                    followTrigger
-                    notFoundContent="无选项"
-                    popupProps={{
-                      wrapperClassName: styles.ArticleSelectMultiple,
-                    }}
-                    isPreview={!isEditing}
-                    listClassName={styles.ArticleSelectMultiple}
-                    footer={<span className={styles.ArticleSelectFooter}>仅展示所选目标公众号的共有标签</span>}
-                    onChange={(val: Array<IPushTargetFilterItem['type']>) => {
-                      handleFilterChange(itemIdx, { ...item, type: 'tags', data: val });
-                    }}
-                  />
-                </div>
-              )}
-
-              {isEditing && (
-                <Button
-                  onClick={() => {
-                    handleDeleteFilter(itemIdx);
+              <div className={styles.ArticleRight}>
+                <Select
+                  value={item.isInclude ? 'true' : 'false'}
+                  onChange={(val: IPushTargetFilterItem['type']) => {
+                    handleFilterChange(itemIdx, { ...item, isInclude: val === 'true' });
                   }}
-                  className="ml2n"
-                  text
-                  warning
+                  className={styles.ArticleSelect}
+                  isPreview={!isEditing}
+                  autoWidth={false}
+                  hiddenSelected
                 >
-                  <Icon
-                    type="close"
-                    style={{
-                      color: '#78797a',
+                  {INCLUDE_OPTIONS[item.type].map((selectItem) => (
+                    <Select.Option
+                      value={selectItem.value}
+                      key={selectItem.value}
+                      disabled={getIncludeOptionDisabled(item.type, targetFilters)}
+                    >
+                      {selectItem.label}
+                    </Select.Option>
+                  ))}
+                </Select>
+
+                {item.type === 'sex' && (
+                  <div>
+                    <Select
+                      value={item.data[0] && String(item.data[0])}
+                      onChange={(val: IPushTargetFilterItem['type']) => {
+                        handleFilterChange(itemIdx, { ...item, data: [Number(val)] });
+                      }}
+                      className={`${styles.ArticleSelect} ${styles.ArticleSelectThird}`}
+                      isPreview={!isEditing}
+                      autoWidth={false}
+                      hiddenSelected
+                    >
+                      {SEX_OPTIONS.map((selectItem) => (
+                        <Select.Option value={selectItem.value} key={selectItem.value}>
+                          {selectItem.label}
+                        </Select.Option>
+                      ))}
+                    </Select>
+                  </div>
+                )}
+
+                {item.type === 'tags' && (
+                  <div>
+                    <CascaderSelect
+                      className={`${styles.ArticleSelect} ${styles.ArticleSelectThird}`}
+                      dataSource={tagList}
+                      multiple
+                      value={(item as IPushTargetFilterTagsItem).data}
+                      showSearch
+                      followTrigger
+                      notFoundContent="无选项"
+                      popupProps={{
+                        wrapperClassName: styles.ArticleSelectMultiple,
+                      }}
+                      isPreview={!isEditing}
+                      listClassName={styles.ArticleSelectMultiple}
+                      footer={<span className={styles.ArticleSelectFooter}>仅展示所选目标公众号的共有标签</span>}
+                      onChange={(val: Array<IPushTargetFilterItem['type']>) => {
+                        handleFilterChange(itemIdx, { ...item, type: 'tags', data: val });
+                      }}
+                    />
+                  </div>
+                )}
+
+                {isEditing && (
+                  <Button
+                    onClick={() => {
+                      handleDeleteFilter(itemIdx);
                     }}
-                  />
-                </Button>
-              )}
-            </div>
-          </article>
-        ))}
+                    className="ml2n"
+                    text
+                  >
+                    <Icon
+                      type="close"
+                      style={{
+                        color: '#78797a',
+                      }}
+                    />
+                  </Button>
+                )}
+              </div>
+            </article>
+          ))}
+        </SetSelector>
 
         {isEditing && (
-          <button className={formStyles.AddArticleBtn} onClick={handleAddFilter}>
+          <button
+            className={`${formStyles.AddArticleBtn} ${targetFilters.length > 0 ? '' : 'mt2n'}`}
+            onClick={handleAddFilter}
+          >
             + 新增筛选条件
           </button>
         )}

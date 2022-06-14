@@ -37,6 +37,8 @@ export default (props: IMessageFormProps) => {
             // eslint-disable-next-line react/no-array-index-key
             key={itemIdx}
             itemIdx={itemIdx}
+            isImageMultiple={props.isImageMultiple}
+            activeQrcodePlanList={props.activeQrcodePlanList}
             insertMode={props.insertMode}
             maxTextLength={props.maxTextLength}
             radioProps={props.radioProps}

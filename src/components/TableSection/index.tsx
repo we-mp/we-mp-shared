@@ -28,17 +28,21 @@ export function addSummary(columnPayload: AdvanceColumnProps[], totalNum: number
 }
 
 // 根据compareList的值选择 渲染一份还是两份的cell
-export function addCompare(columnPayload: ColumnProps[], compareList: any[]) {
+export function addCompare(columnPayload: ColumnProps[], compareList: any[], totalNum: number) {
   const result: ColumnProps[] = columnPayload.map((item) => {
     return {
       ...item,
       cell: (val, itemIdx, record) => {
+        if (itemIdx === totalNum) {
+          return render(item.cell, val, itemIdx, record);
+        }
+
         const compareItem = compareList[itemIdx];
         return [record, ...(compareItem ? [compareItem] : [])].map((itemItem, itemIndex) => {
           return (
             // eslint-disable-next-line react/no-array-index-key
             <div key={`${itemItem.endTime}-${itemIndex}`}>
-              {render(item.cell, itemItem[item.dataIndex!], itemIdx, record)}
+              {render(item.cell, itemItem[item.dataIndex!], itemIdx, itemItem)}
             </div>
           );
         });

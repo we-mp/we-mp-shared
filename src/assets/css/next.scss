@@ -304,6 +304,14 @@
 .next-form-item-label {
   color: $color-sub-title;
 }
+.next-form-item-label-full-width {
+  .next-form-item-label {
+    display: block;
+    label {
+      width: 100%;
+    }
+  }
+}
 
 // Input
 .next-input-textarea {

@@ -1,5 +1,5 @@
 import dayjs from 'dayjs';
-import { IPushSchedule } from './PushSchedule';
+import { IPushSchedule, IPushScheduleType } from './PushSchedule';
 
 export enum EPushPlanStatus {
   PUSHING = 'pushing', // 推送中
@@ -144,12 +144,10 @@ export const WEEK_OPTIONS = [
 ];
 
 function diffSecondsToTime(seconds = 0) {
-  const daySec = 24 * 60 * 60;
-  const hourSec = 60 * 60;
-  const minuteSec = 60;
-  const hh = Math.floor((seconds % daySec) / hourSec);
-  const mm = Math.floor((seconds % hourSec) / minuteSec);
-  const ss = seconds % minuteSec;
+  const time = dayjs().startOf('day').add(seconds, 'second');
+  const hh = time.format('HH');
+  const mm = time.format('mm');
+  const ss = time.format('ss');
 
   return {
     hh,
@@ -213,6 +211,11 @@ export default class PushPlanModel {
           .join(' ')} ${diffSecondsToTime(pushSchedule.data).hh}:${diffSecondsToTime(pushSchedule.data).mm}`;
         break;
 
+      case 'everyHour':
+        info.name = '定时 - 周期';
+        info.text = `每小时 ${dayjs().minute(pushSchedule.data).format('mm')}分`;
+        break;
+
       case 'hour':
         info.name = '定时 - 周期';
         info.text = `每${pushSchedule.data}小时`;
@@ -245,7 +248,15 @@ export default class PushPlanModel {
     return info;
   }
 
-  static getPlanPauseInfo({ pushTime, status }: { pushTime: number; status: EPushPlanStatus }) {
+  static getPlanPauseInfo({
+    pushTime,
+    status,
+    pushScheduleType,
+  }: {
+    pushTime: number;
+    status: EPushPlanStatus;
+    pushScheduleType: IPushScheduleType;
+  }) {
     const isOverPushTime = +new Date() > pushTime;
     const pauseInfo = {
       disabled: true,
@@ -274,8 +285,12 @@ export default class PushPlanModel {
         break;
 
       case EPushPlanStatus.PAUSE:
-        // CONDI: 根据计划时间判断
-        if (isOverPushTime) {
+        if (pushScheduleType === 'immediately') {
+          // STEP: 立即推送可以直接开启
+          pauseInfo.message = '开启计划';
+          pauseInfo.disabled = false;
+        } else if (isOverPushTime) {
+          // CONDI: 根据计划时间判断
           pauseInfo.message = '已超过推送时间';
         } else {
           pauseInfo.message = '开启计划';
