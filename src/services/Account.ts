@@ -14,4 +14,10 @@ export const AccountService = {
     });
     return res.data.data;
   },
+  async GetUpgradeOrder({ orderId }: { orderId: string }) {
+    const res = await request.post<IResponse<{ ok: boolean }>>('/api/account/buy/official_num/order', {
+      orderId,
+    });
+    return res.data.data;
+  },
 };
