@@ -1,5 +1,5 @@
 /* eslint-disable max-len */
-import { Button, Loading, NumberPicker } from '@alifd/next';
+import { Button, Loading, Message, NumberPicker } from '@alifd/next';
 import React, { useEffect, useMemo, useState } from 'react';
 import dayjs from 'dayjs';
 import { EUserVipStatus } from '../../models/User';
@@ -36,10 +36,26 @@ export default ({ userState }: { userState: IStoreState }) => {
     [payOriginPrice, userState.vipPackageInfo.maxPrice],
   );
 
-  const { data, runAsync, loading } = useRequestV3(AccountService.CreateUpgradeOrder, {
-    defaultParams: [{ num: 1 }],
-    debounceWait: 300,
+  const { runAsync: runOrderAsync } = useRequestV3(AccountService.GetUpgradeOrder, {
+    pollingInterval: 3000,
+    manual: true,
+    onSuccess: ({ ok }) => {
+      if (ok) {
+        Message.success('支付成功');
+        setTimeout(() => {
+          location.reload();
+        }, 1200);
+      }
+    },
   });
+  const { data, runAsync, loading } = useRequestV3(AccountService.CreateUpgradeOrder, {
+    debounceWait: 300,
+    manual: true,
+    onSuccess: ({ orderId }) => {
+      runOrderAsync({ orderId });
+    },
+  });
+
   useEffect(() => {
     runAsync({ num: Math.ceil(num) });
   }, [num, runAsync]);
