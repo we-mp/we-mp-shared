@@ -20,4 +20,19 @@ export const AccountService = {
     });
     return res.data.data;
   },
+  async GetUpgradePayInfo({ orderId }: { orderId: string }) {
+    const res = await request.post<
+      IResponse<{
+        config: {
+          app_id: 'wx53fdd06dd718e04c';
+          nonce_str: 'kEG9hYOqekeGkRKK';
+          signature: '9436eec4855c6171cca9da8b350012a0580c4c66';
+          timestamp: 1655287982;
+        };
+      }>
+    >('/api/account/h5/js/official/cps', {
+      orderId,
+    });
+    return res.data.data;
+  },
 };
