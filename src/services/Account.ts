@@ -23,14 +23,14 @@ export const AccountService = {
   async GetUpgradePayInfo({ orderId }: { orderId: string }) {
     const res = await request.post<
       IResponse<{
-        config: {
-          app_id: 'wx53fdd06dd718e04c';
-          nonce_str: 'kEG9hYOqekeGkRKK';
-          signature: '9436eec4855c6171cca9da8b350012a0580c4c66';
-          timestamp: 1655287982;
-          package: string;
-          sign_type: string;
-          pay_sign: string;
+        payInfo: {
+          appId: 'wx53fdd06dd718e04c';
+          nonceStr: 'uCMGIFdiVk0WQS9auM7AWlJh7yxSdThK';
+          package: 'prepay_id=wx15185249703935f0db31b70f5b0c050000';
+          paySign: string;
+          prepay_id: 'wx15185249703935f0db31b70f5b0c050000';
+          signType: 'RSA';
+          timeStamp: '1655290369';
         };
       }>
     >('/api/account/h5/official/cps/pay_wx', {
