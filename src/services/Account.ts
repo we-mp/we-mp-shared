@@ -28,9 +28,12 @@ export const AccountService = {
           nonce_str: 'kEG9hYOqekeGkRKK';
           signature: '9436eec4855c6171cca9da8b350012a0580c4c66';
           timestamp: 1655287982;
+          package: string;
+          sign_type: string;
+          pay_sign: string;
         };
       }>
-    >('/api/account/h5/js/official/cps', {
+    >('/api/account/h5/official/cps/pay_wx', {
       orderId,
     });
     return res.data.data;
