@@ -20,10 +20,7 @@ const ExpandOfficialAccessible = ({ count, maxCount, userState }: ExpandOfficial
   const dayPass = Math.ceil((+new Date() - +new Date(new Date().getFullYear().toString())) / 86400000) + 1;
   const preFeed = curYearlyFeed;
   const periodNum = Math.ceil((expireTime - +new Date()) / 86400000 / 365) - 1;
-  const currentYearFeed = useMemo(
-    () => Math.floor((unitPrice / 365) * (365 - dayPass) * num),
-    [dayPass, num, unitPrice],
-  );
+  const currentYearFeed = useMemo(() => (unitPrice / 365) * (365 - dayPass) * num, [dayPass, num, unitPrice]);
 
   const feedDataSource = useMemo(() => {
     const result: Array<{
@@ -172,6 +169,7 @@ const ExpandOfficialAccessible = ({ count, maxCount, userState }: ExpandOfficial
                 </Balloon.Tooltip>
               }
               dataIndex="feed"
+              cell={(val) => (val ? Number(val).toFixed(2) : '')}
             />
 
             <Table.Column
@@ -189,6 +187,7 @@ const ExpandOfficialAccessible = ({ count, maxCount, userState }: ExpandOfficial
                 </Balloon.Tooltip>
               }
               dataIndex="resultFeed"
+              cell={(val) => Number(val).toFixed(2)}
             />
           </Table>
         </div>
