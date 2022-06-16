@@ -49,6 +49,7 @@ const initialState: IStoreState = {
       expireTime: 0,
       status: EUserVipStatus.NORMAL,
       officialNum: 0,
+      curYearlyFeed: 0,
     },
   },
   permissionInfo: {
