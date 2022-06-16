@@ -61,7 +61,7 @@ export default class {
       const { payInfo, ...accountInfo } = res.data.data.accountInfo;
       result.data.accountInfo = accountInfo;
       result.data.vipInfo = {
-        status: payInfo.expireTime > 0 ? EUserVipStatus.VIP : EUserVipStatus.NORMAL,
+        status: payInfo.expireTime > +new Date() ? EUserVipStatus.VIP : EUserVipStatus.NORMAL,
         expireTime: payInfo.expireTime,
         officialNum: payInfo.officialNum,
         curYearlyFeed: payInfo.currentPrice,
