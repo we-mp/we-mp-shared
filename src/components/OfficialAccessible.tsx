@@ -1,5 +1,5 @@
 import UserStore from '@/subtree/shared/src/store/User';
-import { Button, Progress } from '@alifd/next';
+import { Button, Message, Progress } from '@alifd/next';
 import React from 'react';
 import { openExpandOfficialAccessiblePopup } from './ExpandOfficialAccessible';
 
@@ -31,7 +31,13 @@ const OfficialAccessible = ({
             text
             type="primary"
             className="ml-6"
-            onClick={() => openExpandOfficialAccessiblePopup({ count, maxCount, userState })}
+            onClick={() => {
+              if (maxCount === 10000) {
+                Message.notice('可扩充数量已达上限');
+                return;
+              }
+              openExpandOfficialAccessiblePopup({ count, maxCount, userState });
+            }}
           >
             扩容
           </Button>
