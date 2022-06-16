@@ -38,4 +38,41 @@ export const AccountService = {
     });
     return res.data.data;
   },
+
+  async CreateExpandOrder({ num }: { num: number }) {
+    const res = await request.post<
+      IResponse<{
+        orderId: string;
+        qrcode: string;
+      }>
+    >('/api/account/buy/official_num', {
+      num,
+      type: 'expansion',
+    });
+    return res.data.data;
+  },
+  async GetExpandOrder({ orderId }: { orderId: string }) {
+    const res = await request.post<IResponse<{ ok: boolean }>>('/api/account/buy/official_num/order', {
+      orderId,
+    });
+    return res.data.data;
+  },
+  async GetExpandPayInfo({ orderId }: { orderId: string }) {
+    const res = await request.post<
+      IResponse<{
+        payInfo: {
+          appId: 'wx53fdd06dd718e04c';
+          nonceStr: 'uCMGIFdiVk0WQS9auM7AWlJh7yxSdThK';
+          package: 'prepay_id=wx15185249703935f0db31b70f5b0c050000';
+          paySign: string;
+          prepay_id: 'wx15185249703935f0db31b70f5b0c050000';
+          signType: 'RSA';
+          timeStamp: '1655290369';
+        };
+      }>
+    >('/api/account/h5/official/cps/pay_wx', {
+      orderId,
+    });
+    return res.data.data;
+  },
 };

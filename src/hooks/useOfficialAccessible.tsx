@@ -1,4 +1,4 @@
-import { openExpandOfficialAccessiblePopup } from '@/pages/Home/Comps/ExpandOfficialAccessible';
+import { openExpandOfficialAccessiblePopup } from '../components/ExpandOfficialAccessible';
 import { Dialog } from '@alifd/next';
 import { useMemoizedFn } from 'cool-hooks';
 import React, { useEffect, useMemo } from 'react';
