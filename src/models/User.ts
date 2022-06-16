@@ -33,6 +33,7 @@ export interface IUserRoleInfo {
 export interface IUserVipInfo {
   expireTime: number;
   status: EUserVipStatus;
+  officialNum: number;
 }
 
 export interface IGetUserInfoData {

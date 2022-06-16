@@ -48,6 +48,7 @@ const initialState: IStoreState = {
     vipInfo: {
       expireTime: 0,
       status: EUserVipStatus.NORMAL,
+      officialNum: 0,
     },
   },
   permissionInfo: {
