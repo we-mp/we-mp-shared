@@ -1,0 +1,63 @@
+import { openExpandOfficialAccessiblePopup } from '@/pages/Home/Comps/ExpandOfficialAccessible';
+import { Dialog } from '@alifd/next';
+import { useMemoizedFn } from 'cool-hooks';
+import React, { useEffect, useMemo } from 'react';
+import UserStore from '../store/User';
+
+export default ({ officialNum }: { officialNum: number }) => {
+  const userState = UserStore.useState();
+  const maxCount = useMemo(() => userState.userInfo.vipInfo.officialNum, [userState.userInfo.vipInfo.officialNum]);
+
+  const preHandler = useMemoizedFn((handler: () => any) => {
+    if (userState.userInfo.id !== 3) {
+      handler();
+      return;
+    }
+
+    if (officialNum >= maxCount) {
+      Dialog.confirm({
+        title: '已达公众号可接入上限',
+        content: '',
+        okProps: {
+          children: '去扩容',
+        },
+        onOk: () => {
+          openExpandOfficialAccessiblePopup({ count: officialNum, maxCount, userState });
+        },
+      });
+      return;
+    }
+    handler();
+  });
+
+  useEffect(() => {
+    if (userState.userInfo.id !== 3) return;
+    if (officialNum > maxCount) {
+      Dialog.show({
+        title: '扩容提醒',
+        content: (
+          <div>
+            当前公众号数量已超出可接入数量
+            <br />
+            部分公众号功能已停用，请扩容或解绑超出数量的公众号
+          </div>
+        ),
+        okProps: {
+          children: '去扩容',
+        },
+        onOk: () => {
+          openExpandOfficialAccessiblePopup({ count: officialNum, maxCount, userState });
+        },
+        cancelProps: {
+          children: '去解绑',
+        },
+      });
+    }
+  }, [officialNum, maxCount, userState]);
+
+  return {
+    count: officialNum,
+    maxCount,
+    preHandler,
+  };
+};
