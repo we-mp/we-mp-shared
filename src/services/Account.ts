@@ -7,6 +7,7 @@ export const AccountService = {
       IResponse<{
         orderId: string;
         qrcode: string;
+        price: number;
       }>
     >('/api/account/buy/official_num', {
       num,
@@ -44,6 +45,7 @@ export const AccountService = {
       IResponse<{
         orderId: string;
         qrcode: string;
+        price: number;
       }>
     >('/api/account/buy/official_num', {
       num,

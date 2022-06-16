@@ -33,10 +33,10 @@ export default ({ userState, isRenew }: { userState: IStoreState; isRenew?: bool
     () => num * userState.vipPackageInfo.unitPrice,
     [num, userState.vipPackageInfo.unitPrice],
   );
-  const payPrice = useMemo(
-    () => Math.min(payOriginPrice, userState.vipPackageInfo.maxPrice),
-    [payOriginPrice, userState.vipPackageInfo.maxPrice],
-  );
+  // const payPrice = useMemo(
+  //   () => Math.min(payOriginPrice, userState.vipPackageInfo.maxPrice),
+  //   [payOriginPrice, userState.vipPackageInfo.maxPrice],
+  // );
 
   const { runAsync: runOrderAsync } = useRequestV3(AccountService.GetUpgradeOrder, {
     pollingInterval: 3000,
@@ -57,6 +57,8 @@ export default ({ userState, isRenew }: { userState: IStoreState; isRenew?: bool
       runOrderAsync({ orderId });
     },
   });
+
+  const payPrice = useMemo(() => data?.price || 0, [data?.price]);
 
   useEffect(() => {
     runAsync({ num: Math.ceil(num) });

@@ -49,7 +49,7 @@ const ExpandOfficialAccessible = ({ count, maxCount, userState }: ExpandOfficial
 
     return result;
   }, [currentYearFeed, dayPass, maxPrice, num, periodNum, preFeed, unitPrice]);
-  const totalFeed = useMemo(() => feedDataSource[feedDataSource.length - 1].resultFeed, [feedDataSource]);
+  // const totalFeed = useMemo(() => feedDataSource[feedDataSource.length - 1].resultFeed, [feedDataSource]);
 
   const [detailExpand, setDetailExpand] = useState(false);
 
@@ -72,6 +72,9 @@ const ExpandOfficialAccessible = ({ count, maxCount, userState }: ExpandOfficial
       runOrderAsync({ orderId });
     },
   });
+
+  const totalFeed = useMemo(() => data?.price, [data?.price]);
+
   useEffect(() => {
     runAsync({ num: Math.ceil(num) });
   }, [num, runAsync]);
