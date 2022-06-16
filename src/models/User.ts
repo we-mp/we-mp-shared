@@ -35,6 +35,7 @@ export interface IUserVipInfo {
   status: EUserVipStatus;
   officialNum: number;
   curYearlyFeed: number;
+  curYearlyRemainDay: number;
 }
 
 export interface IGetUserInfoData {
@@ -47,6 +48,7 @@ export interface IGetUserInfoData {
       remainPrice: number;
       unitPrice: number;
       currentPrice: number;
+      remainDay: number;
     };
   };
   roleInfo: IUserRoleInfo;

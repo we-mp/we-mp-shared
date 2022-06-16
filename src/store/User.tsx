@@ -50,6 +50,7 @@ const initialState: IStoreState = {
       status: EUserVipStatus.NORMAL,
       officialNum: 0,
       curYearlyFeed: 0,
+      curYearlyRemainDay: 0,
     },
   },
   permissionInfo: {

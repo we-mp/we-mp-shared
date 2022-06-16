@@ -15,12 +15,14 @@ interface ExpandOfficialAccessibleProps {
 
 const ExpandOfficialAccessible = ({ count, maxCount, userState }: ExpandOfficialAccessibleProps) => {
   const [num, setNum] = useState(1);
-  const { expireTime, curYearlyFeed } = userState.userInfo.vipInfo;
+  const { expireTime, curYearlyFeed, curYearlyRemainDay } = userState.userInfo.vipInfo;
   const { unitPrice, maxPrice } = userState.vipPackageInfo;
-  const dayPass = Math.ceil((+new Date() - +new Date(new Date().getFullYear().toString())) / 86400000) + 1;
   const preFeed = curYearlyFeed;
   const periodNum = Math.ceil((expireTime - +new Date()) / 86400000 / 365) - 1;
-  const currentYearFeed = useMemo(() => (unitPrice / 365) * (365 - dayPass) * num, [dayPass, num, unitPrice]);
+  const currentYearFeed = useMemo(
+    () => (unitPrice / 365) * curYearlyRemainDay * num,
+    [curYearlyRemainDay, num, unitPrice],
+  );
 
   const feedDataSource = useMemo(() => {
     const result: Array<{
@@ -30,7 +32,7 @@ const ExpandOfficialAccessible = ({ count, maxCount, userState }: ExpandOfficial
       resultFeed: number;
     }> = [
       {
-        title: `今年(${365 - dayPass}天)`,
+        title: `今年(${curYearlyRemainDay}天)`,
         // feed: Math.floor(unitPrice * num - (unitPrice / 365) * dayPass * num),
         feed: currentYearFeed,
       },
@@ -45,7 +47,7 @@ const ExpandOfficialAccessible = ({ count, maxCount, userState }: ExpandOfficial
     });
 
     return result;
-  }, [currentYearFeed, dayPass, maxPrice, num, periodNum, preFeed, unitPrice]);
+  }, [curYearlyRemainDay, currentYearFeed, maxPrice, num, periodNum, preFeed, unitPrice]);
   // const totalFeed = useMemo(() => feedDataSource[feedDataSource.length - 1].resultFeed, [feedDataSource]);
 
   const [detailExpand, setDetailExpand] = useState(false);

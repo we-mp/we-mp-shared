@@ -19,6 +19,7 @@ const defaultVipInfo = {
   expireTime: 0,
   officialNum: 0,
   curYearlyFeed: 0,
+  curYearlyRemainDay: 0,
 };
 
 export default class {
@@ -64,6 +65,7 @@ export default class {
         expireTime: payInfo.expireTime,
         officialNum: payInfo.officialNum,
         curYearlyFeed: payInfo.currentPrice,
+        curYearlyRemainDay: payInfo.remainDay,
       };
       result.data.vipPackageInfo = {
         maxPrice: payInfo.maxPrice,
