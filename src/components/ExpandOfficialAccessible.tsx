@@ -171,7 +171,7 @@ const ExpandOfficialAccessible = ({ count, maxCount, userState }: ExpandOfficial
                 </Balloon.Tooltip>
               }
               dataIndex="feed"
-              cell={(val) => (val ? Number(val).toFixed(2) : '')}
+              cell={(val) => (val ? parseInt(String(Number(val) * 100), 10) / 100 : '')}
             />
 
             <Table.Column
@@ -189,7 +189,7 @@ const ExpandOfficialAccessible = ({ count, maxCount, userState }: ExpandOfficial
                 </Balloon.Tooltip>
               }
               dataIndex="resultFeed"
-              cell={(val) => Number(val).toFixed(2)}
+              cell={(val) => parseInt(String(Number(val) * 100), 10) / 100}
             />
           </Table>
         </div>
