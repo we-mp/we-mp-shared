@@ -17,6 +17,7 @@ const defaultAccountInfo = {
 const defaultVipInfo = {
   status: EUserVipStatus.NORMAL,
   expireTime: 0,
+  officialNum: 0,
 };
 
 export default class {
@@ -60,6 +61,7 @@ export default class {
       result.data.vipInfo = {
         status: payInfo.expireTime > 0 ? EUserVipStatus.VIP : EUserVipStatus.NORMAL,
         expireTime: payInfo.expireTime,
+        officialNum: payInfo.officialNum,
       };
       result.data.vipPackageInfo = {
         maxPrice: payInfo.maxPrice,
