@@ -7,7 +7,7 @@ import { IStoreState } from '../../store/User';
 import { useRequestV3 } from 'cool-hooks';
 import { AccountService } from '../../services/Account';
 
-export default ({ userState }: { userState: IStoreState }) => {
+export default ({ userState, isRenew }: { userState: IStoreState; isRenew?: boolean }) => {
   const [numActive, setNumActive] = useState(0);
   const [customNum, setCustomNum] = useState(1);
   const numPackage = useMemo(
@@ -16,16 +16,18 @@ export default ({ userState }: { userState: IStoreState }) => {
       { label: '10个', num: 10 },
       {
         label: '不限',
-        num: userState.vipPackageInfo.maxPrice / userState.vipPackageInfo.unitPrice,
+        // num: userState.vipPackageInfo.maxPrice / userState.vipPackageInfo.unitPrice,
+        num: 10000,
         tip: `仅需${userState.vipPackageInfo.maxPrice}元`,
       },
       { label: '自定义' },
     ],
-    [userState.vipPackageInfo.maxPrice, userState.vipPackageInfo.unitPrice],
+    [userState.vipPackageInfo.maxPrice],
   );
+  const isCustom = useMemo(() => numActive === numPackage.length - 1, [numActive, numPackage.length]);
   const num = useMemo(
-    () => (numActive === numPackage.length - 1 ? customNum : Number(numPackage[numActive].num)),
-    [customNum, numActive, numPackage],
+    () => (isCustom ? customNum : Number(numPackage[numActive].num)),
+    [customNum, isCustom, numActive, numPackage],
   );
   const payOriginPrice = useMemo(
     () => num * userState.vipPackageInfo.unitPrice,
@@ -59,6 +61,11 @@ export default ({ userState }: { userState: IStoreState }) => {
   useEffect(() => {
     runAsync({ num: Math.ceil(num) });
   }, [num, runAsync]);
+
+  useEffect(() => {
+    setNumActive(numPackage.length - 1);
+    setCustomNum(userState.userInfo.vipInfo.officialNum);
+  }, [isRenew, numPackage.length, userState.userInfo.vipInfo.officialNum]);
 
   return (
     <div className="md:w-[820px]! ">
@@ -157,44 +164,49 @@ export default ({ userState }: { userState: IStoreState }) => {
               <div className="flex-grow">
                 <article className="">
                   <b className="text-gray-800 mr-4 flex-shrink-0 block">公众号数</b>
-                  <ul className="w-full grid grid-cols-1 md:grid-cols-3! gap-2 mt-2">
-                    {numPackage.map((item, itemIdx) => (
-                      <li
-                        key={item.label}
-                        className={`rounded-md  py-2 w-full flex items-center relative cursor-pointer ${
-                          itemIdx === numActive
-                            ? ' border-indigo-500 border-2 text-indigo-600'
-                            : 'border  border-gray-200'
-                        }`}
-                        onClick={() => {
-                          setNumActive(itemIdx);
-                        }}
-                      >
-                        <div className="flex-grow text-center text-xs">{item.label}</div>
-                        {item.tip && (
-                          <span
-                            className=" absolute -right-3 -top-4 scale-90 bg-red-500 font-bold text-xs text-white px-2 py-1 rounded-full rounded-bl-none"
-                            style={{
-                              color: 'rgb(135, 71, 7)',
-                              background: 'rgb(255, 214, 133)',
-                            }}
-                          >
-                            {item.tip}
-                          </span>
-                        )}
-                      </li>
-                    ))}
-                    {numActive === numPackage.length - 1 && (
-                      <li>
-                        <NumberPicker
-                          defaultValue={customNum}
-                          min={1}
-                          onChange={(value) => setCustomNum(value)}
-                          className="w-full! block"
-                        />
-                      </li>
-                    )}
-                  </ul>
+                  {isRenew ? (
+                    <span className="text-base mt-1 block text-gray-900">{userState.userInfo.vipInfo.officialNum}</span>
+                  ) : (
+                    <ul className="w-full grid grid-cols-1 md:grid-cols-3! gap-2 mt-2">
+                      {numPackage.map((item, itemIdx) => (
+                        <li
+                          key={item.label}
+                          className={`rounded-md  py-2 w-full flex items-center relative cursor-pointer ${
+                            itemIdx === numActive
+                              ? ' border-indigo-500 border-2 text-indigo-600'
+                              : 'border  border-gray-200'
+                          }`}
+                          onClick={() => {
+                            setNumActive(itemIdx);
+                          }}
+                        >
+                          <div className="flex-grow text-center text-xs">{item.label}</div>
+                          {item.tip && (
+                            <span
+                              className=" absolute -right-3 -top-4 scale-90 bg-red-500 font-bold text-xs text-white px-2 py-1 rounded-full rounded-bl-none"
+                              style={{
+                                color: 'rgb(135, 71, 7)',
+                                background: 'rgb(255, 214, 133)',
+                              }}
+                            >
+                              {item.tip}
+                            </span>
+                          )}
+                        </li>
+                      ))}
+                      {isCustom && (
+                        <li>
+                          <NumberPicker
+                            value={customNum}
+                            min={1}
+                            onChange={(value) => setCustomNum(value)}
+                            className="w-full! block"
+                          />
+                        </li>
+                      )}
+                    </ul>
+                  )}
+
                   {/* <Message type="notice" className="mt-3">
                     当前公众号数量超出选择数量，超出部分的公众号将自动解绑
                   </Message> */}
@@ -208,11 +220,11 @@ export default ({ userState }: { userState: IStoreState }) => {
                         <span className="text-4xl font-extrabold">{payPrice}</span>
                         <span> 元 / 年</span>
                       </b>
-                      {payOriginPrice !== payPrice && (
+                      {isCustom && payOriginPrice !== payPrice && (
                         <span className="ml-3 text-gray-400 line-through">原价{payOriginPrice}</span>
                       )}
                     </div>
-                    {payOriginPrice !== payPrice ? (
+                    {isCustom && payOriginPrice !== payPrice ? (
                       <span className="block mt-1 text-red-500">已优惠 {payOriginPrice - payPrice}</span>
                     ) : (
                       <span className="block mt-1 text-red-500">
