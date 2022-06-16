@@ -4,7 +4,7 @@ import { useMemoizedFn } from 'cool-hooks';
 import React, { useEffect, useMemo } from 'react';
 import UserStore from '../store/User';
 
-export default ({ officialNum }: { officialNum: number }) => {
+export default ({ officialNum, showOverGuide }: { officialNum: number; showOverGuide?: boolean }) => {
   const userState = UserStore.useState();
   const maxCount = useMemo(() => userState.userInfo.vipInfo.officialNum, [userState.userInfo.vipInfo.officialNum]);
 
@@ -32,6 +32,7 @@ export default ({ officialNum }: { officialNum: number }) => {
 
   useEffect(() => {
     if (userState.userInfo.id !== 3) return;
+    if (!showOverGuide) return;
     if (officialNum > maxCount) {
       Dialog.show({
         title: '扩容提醒',
@@ -53,7 +54,7 @@ export default ({ officialNum }: { officialNum: number }) => {
         },
       });
     }
-  }, [officialNum, maxCount, userState]);
+  }, [officialNum, maxCount, userState, showOverGuide]);
 
   return {
     count: officialNum,
