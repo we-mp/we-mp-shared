@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/indent */
 import request from '@/libs/request';
 import { EUserVipStatus, IGetUserInfoData, IUserInfo, IUserVipOrderConfigInfo } from '../models/User';
 
@@ -14,32 +15,56 @@ const defaultAccountInfo = {
 };
 
 const defaultVipInfo = {
-  permission: EUserVipStatus.NOTHING,
-  vipId: 0,
+  status: EUserVipStatus.NORMAL,
   expireTime: 0,
-  autoRenew: false,
 };
 
 export default class {
-  async getUserInfo(): Promise<IResponse<IUserInfo>> {
+  async getUserInfo(): Promise<
+    IResponse<
+      IUserInfo & {
+        vipPackageInfo: {
+          maxPrice: number;
+          unitPrice: number;
+        };
+      }
+    >
+  > {
     const res = await request.get<IResponse<IGetUserInfoData>>('/api/user/info');
 
-    const result: IResponse<IUserInfo> = {
+    const result: IResponse<
+      IUserInfo & {
+        vipPackageInfo: {
+          maxPrice: number;
+          unitPrice: number;
+        };
+      }
+    > = {
       ...res.data,
       data: {
         ...res.data.data.userInfo,
         roleInfo: res.data.data.roleInfo ? res.data.data.roleInfo : defaultRoleInfo,
         accountInfo: defaultAccountInfo,
         vipInfo: defaultVipInfo,
+        vipPackageInfo: {
+          maxPrice: 0,
+          unitPrice: 0,
+        },
       },
     };
 
     // STEP: 将vip信息从accountInfo中拆解出来
     if (res.data.data.accountInfo) {
-      const { permission, vipId, expireTime, autoRenew, ...accountInfo } = res.data.data.accountInfo;
-      const vipInfo = { permission, vipId, expireTime, autoRenew };
+      const { payInfo, ...accountInfo } = res.data.data.accountInfo;
       result.data.accountInfo = accountInfo;
-      result.data.vipInfo = vipInfo;
+      result.data.vipInfo = {
+        status: payInfo.expireTime > 0 ? EUserVipStatus.VIP : EUserVipStatus.NORMAL,
+        expireTime: payInfo.expireTime,
+      };
+      result.data.vipPackageInfo = {
+        maxPrice: payInfo.maxPrice,
+        unitPrice: payInfo.unitPrice,
+      };
     }
 
     result.data.experienceFunctions = result.data.experienceFunctions || [];

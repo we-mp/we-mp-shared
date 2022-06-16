@@ -1,19 +1,8 @@
 import { IRolePermissionItem } from './Member';
 
-export enum EUserVipLevel {
-  NORMAL = 0,
-  VIP1 = 1,
-}
-
-export const UserVipLevelText = {
-  [EUserVipLevel.NORMAL]: '普通会员',
-  [EUserVipLevel.VIP1]: '付费会员',
-};
-
 export enum EUserVipStatus {
-  CAN_RENEW = 'renew',
-  CAN_UPGRADE = 'upgrade',
-  NOTHING = '',
+  NORMAL,
+  VIP,
 }
 
 export interface IUserInfo {
@@ -42,15 +31,21 @@ export interface IUserRoleInfo {
 }
 
 export interface IUserVipInfo {
-  vipId: EUserVipLevel;
   expireTime: number;
-  permission: EUserVipStatus;
-  autoRenew: boolean;
+  status: EUserVipStatus;
 }
 
 export interface IGetUserInfoData {
   userInfo: IUserInfo;
-  accountInfo: IUserAccountInfo & IUserVipInfo;
+  accountInfo: IUserAccountInfo & {
+    payInfo: {
+      expireTime: number;
+      maxPrice: number;
+      officialNum: number;
+      remainPrice: number;
+      unitPrice: number;
+    };
+  };
   roleInfo: IUserRoleInfo;
 }
 
@@ -64,6 +59,7 @@ export interface IUserVipOrderConfigInfo {
   list: IUserVipOrderConfigPackageItem[];
 }
 
+// eslint-disable-next-line @typescript-eslint/no-empty-interface
 export interface IUserPermissionItem extends IRolePermissionItem {}
 
 export function getPermissionOpenKeyList(list: IUserPermissionItem[]) {
