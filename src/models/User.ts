@@ -34,6 +34,7 @@ export interface IUserVipInfo {
   expireTime: number;
   status: EUserVipStatus;
   officialNum: number;
+  curYearlyFeed: number;
 }
 
 export interface IGetUserInfoData {
@@ -45,6 +46,7 @@ export interface IGetUserInfoData {
       officialNum: number;
       remainPrice: number;
       unitPrice: number;
+      currentPrice: number;
     };
   };
   roleInfo: IUserRoleInfo;
