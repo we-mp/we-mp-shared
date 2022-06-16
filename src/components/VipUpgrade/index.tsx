@@ -65,7 +65,8 @@ export default ({ userState }: { userState: IStoreState }) => {
       <header
         className="py-4 px-6 text-white flex items-center justify-between"
         style={{
-          background: 'linear-gradient(270deg,#303346,#3b3d53),#eaedf0',
+          background:
+            'url(https://st-gdx.dancf.com/gaodingx/4449/configs/activity/20220414-141644-c06a.png) no-repeat right bottom,linear-gradient(270deg,#303346,#3b3d53),#eaedf0',
         }}
       >
         <div className="flex items-center">
@@ -75,15 +76,15 @@ export default ({ userState }: { userState: IStoreState }) => {
             referrerPolicy="no-referrer"
           />
           <div>
-            <p className="text-sm">{userState.userInfo.nickname}</p>
-            <b className="opacity-50 block mt-1">
+            <span className="text-sm block">{userState.userInfo.nickname}</span>
+            <b className="opacity-50 block mt-0.5">
               {userState.userInfo.vipInfo.status === EUserVipStatus.NORMAL
                 ? '您当前未开通会员'
                 : `${dayjs(userState.userInfo.vipInfo.expireTime).format('YYYY/MM/DD')} 到期`}
             </b>
           </div>
         </div>
-        <div className="pr-8">
+        <div className="pr-7">
           <div className="border border-white rounded-md px-3 py-2 border-opacity-20 text-white text-opacity-50 cursor-pointer text-xs scale-90">
             联系客服
           </div>
