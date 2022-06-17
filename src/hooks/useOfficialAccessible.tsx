@@ -26,12 +26,12 @@ export default ({ officialNum, showOverGuide }: { officialNum: number; showOverG
     }
 
     if (officialNum >= maxCount) {
-      Dialog.confirm({
+      Dialog.alert({
         title: '已达公众号可接入上限',
-        content: '',
         okProps: {
           children: '去扩容',
         },
+        closeMode: [],
         onOk: () => {
           openExpandOfficialAccessiblePopup({ userState });
         },

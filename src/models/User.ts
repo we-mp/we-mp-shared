@@ -38,6 +38,7 @@ export interface IUserVipInfo {
   curYearlyFeed: number;
   curYearlyRemainDay: number;
   isExperience: boolean;
+  records: IGetUserInfoData['accountInfo']['payInfo']['items'];
 }
 
 export interface IGetUserInfoData {
@@ -52,6 +53,15 @@ export interface IGetUserInfoData {
       currentPrice: number;
       remainDay: number;
       type: '' | 'formal' | 'experience';
+      items: Array<{
+        endDate: number;
+        id: number;
+        num: number;
+        price: number;
+        startDate: number;
+        status: number;
+        type: 'formal' | 'experience';
+      }>;
     };
   };
   roleInfo: IUserRoleInfo;

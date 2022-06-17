@@ -22,6 +22,7 @@ const defaultVipInfo = {
   curYearlyRemainDay: 0,
   remainDay: 0,
   isExperience: false,
+  records: [],
 };
 
 export default class {
@@ -70,6 +71,7 @@ export default class {
         curYearlyRemainDay: payInfo.remainDay,
         remainDay: Math.floor(Math.abs(payInfo.expireTime - +new Date()) / (24 * 3600 * 1000)) + 1,
         isExperience: payInfo.type === 'experience',
+        records: payInfo.items,
       };
 
       result.data.vipPackageInfo = {

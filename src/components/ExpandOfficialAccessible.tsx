@@ -14,7 +14,7 @@ interface ExpandOfficialAccessibleProps {
 }
 
 const ExpandOfficialAccessible = ({ userState }: ExpandOfficialAccessibleProps) => {
-  const { curYearlyFeed, curYearlyRemainDay, remainDay, officialNum } = userState.userInfo.vipInfo;
+  const { curYearlyRemainDay, officialNum, records } = userState.userInfo.vipInfo;
   const { unitPrice, maxPrice } = userState.vipPackageInfo;
 
   // 公众号列表
@@ -32,37 +32,40 @@ const ExpandOfficialAccessible = ({ userState }: ExpandOfficialAccessibleProps) 
   // 费用表格
   const [detailExpand, setDetailExpand] = useState(false);
   const feedDataSource = useMemo(() => {
-    const preFeed = curYearlyFeed % 365;
-    const remainPeriod = parseInt(String(remainDay / 365), 10) - 1;
-    const currentYearFeed = (unitPrice / 365) * curYearlyRemainDay * diffNum;
-
     const result: Array<{
       title: string;
       feed?: number;
       preFeed?: number;
       resultFeed: number;
-    }> = [
-      {
-        title: `今年(${curYearlyRemainDay}天)`,
-        feed: currentYearFeed,
-      },
-      ...(remainPeriod > 0
-        ? new Array(remainPeriod).fill('').map((item, index) => ({
-            title: `${dayjs().year() + index + 1}年(365天)`,
+    }> = records
+      .map((item, itemIdx) => {
+        if (itemIdx === 0) {
+          const currentYearFeed =
+            (unitPrice / 365) * (diffNum > 0 ? curYearlyRemainDay : 365 - curYearlyRemainDay) * diffNum;
+          return {
+            title: `今年(${curYearlyRemainDay}天)`,
+            feed: currentYearFeed,
+            preFeed: item.price,
+          };
+        } else {
+          return {
+            title: `${dayjs(item.startDate).year()}年(365天)`,
             feed: unitPrice * diffNum,
-          }))
-        : []),
-    ].map((item) => ({ ...item, preFeed, resultFeed: Math.min((maxPrice * 100 - preFeed * 100) / 100, item.feed) }));
+            preFeed: item.price,
+          };
+        }
+      })
+      .map((item) => ({ ...item, resultFeed: Math.min((maxPrice * 100 - item.preFeed * 100) / 100, item.feed) }));
     result.push({
       title: '总计',
       resultFeed: result.reduce((prev, next) => prev + next.resultFeed, 0),
     });
 
     return result;
-  }, [curYearlyFeed, curYearlyRemainDay, maxPrice, diffNum, remainDay, unitPrice]);
+  }, [unitPrice, diffNum, curYearlyRemainDay, records, maxPrice]);
 
   // 订单
-  const { runAsync: runOrderAsync } = useRequestV3(AccountService.GetExpandOrder, {
+  const { runAsync: runOrderAsync, cancel: cancelGetOrder } = useRequestV3(AccountService.GetExpandOrder, {
     pollingInterval: 3000,
     manual: true,
     onSuccess: ({ ok }) => {
@@ -74,7 +77,7 @@ const ExpandOfficialAccessible = ({ userState }: ExpandOfficialAccessibleProps) 
       }
     },
   });
-  const { data, runAsync, loading } = useRequestV3(AccountService.CreateExpandOrder, {
+  const { data, runAsync, loading, mutate } = useRequestV3(AccountService.CreateExpandOrder, {
     debounceWait: 300,
     manual: true,
     onSuccess: ({ orderId }) => {
@@ -82,15 +85,29 @@ const ExpandOfficialAccessible = ({ userState }: ExpandOfficialAccessibleProps) 
     },
   });
   useEffect(() => {
-    runAsync({ num: diffNum }).catch(catchAndShowError);
-  }, [diffNum, runAsync, officialNum]);
+    cancelGetOrder();
+
+    if (diffNum === 0) {
+      mutate({
+        price: 0,
+        orderId: '',
+        qrcode: '',
+      });
+      return;
+    }
+    runAsync({ num: Math.abs(diffNum), type: diffNum > 0 ? 'expansion' : 'shrink' }).catch(catchAndShowError);
+  }, [diffNum, runAsync, officialNum, mutate, cancelGetOrder]);
 
   return (
     <div>
-      <div className="flex flex-col md:flex-row w-[300px] md:w-[380px] mt-6">
+      <div className="flex flex-col md:flex-row  md:w-[400px]">
         <div className="qrcode-container md:mr-6 mb-5 md:mb-0 mx-auto" data-v-55103214="" data-v-3527fb0f="">
           <Loading visible={loading}>
-            <img src={data?.qrcode} alt="" className="w-36 h-36" />
+            {data?.qrcode ? (
+              <img src={data.qrcode} alt="" className="w-40 h-40" />
+            ) : (
+              <div className="w-40 h-40 text-gray-400 flex items-center justify-center">无需扫码</div>
+            )}
           </Loading>
           <span className="top-left" data-v-55103214="" />
           <span className="top-right" data-v-55103214="" />
@@ -144,13 +161,13 @@ const ExpandOfficialAccessible = ({ userState }: ExpandOfficialAccessibleProps) 
             </div>
           </article>
 
-          {data?.price && data.price < 0 && (
+          {data?.price && data.price < 0 ? (
             <article className="mt-4">
               <Button
                 type="primary"
                 onClick={() => {
                   Message.loading('操作中');
-                  OfficialAccountService.getList()
+                  AccountService.SubmitShrink({ orderId: data.orderId })
                     .then(() => {
                       Dialog.alert({
                         messageProps: { type: 'success' },
@@ -169,6 +186,8 @@ const ExpandOfficialAccessible = ({ userState }: ExpandOfficialAccessibleProps) 
                 提交退款
               </Button>
             </article>
+          ) : (
+            ''
           )}
         </div>
       </div>
