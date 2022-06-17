@@ -41,13 +41,15 @@ const Features = [
 ];
 
 export default ({ userState }: { userState: IStoreState }) => {
-  const isRenew = false;
+  const { expireTime } = userState.userInfo.vipInfo;
+
   const [numActive, setNumActive] = useState(0);
   const [customNum, setCustomNum] = useState(1);
   const isReUpgrade = useMemo(
     () => userState.userInfo.vipInfo.expireTime > 0 && userState.userInfo.vipInfo.expireTime < +new Date(),
     [userState.userInfo.vipInfo.expireTime],
   );
+  const isRenew = useMemo(() => expireTime > +new Date(), [expireTime]);
   const numPackage = useMemo(
     () => [
       ...(isReUpgrade
