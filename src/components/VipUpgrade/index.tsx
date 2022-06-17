@@ -41,7 +41,7 @@ const Features = [
 ];
 
 export default ({ userState }: { userState: IStoreState }) => {
-  const { expireTime, status, isExperience } = userState.userInfo.vipInfo;
+  const { expireTime, status, isExperience, officialNum } = userState.userInfo.vipInfo;
 
   // 会员状态
   const isUpgrade = useMemo(() => status === EUserVipStatus.NORMAL || isExperience, [status, isExperience]);
@@ -97,8 +97,8 @@ export default ({ userState }: { userState: IStoreState }) => {
     },
   });
   useEffect(() => {
-    runAsync({ num: Math.ceil(num) });
-  }, [num, runAsync]);
+    runAsync({ num, type: status === EUserVipStatus.NORMAL ? 'upgrade' : 'renew' });
+  }, [num, runAsync, status]);
 
   // 金额
   const payPrice = useMemo(() => data?.price || 0, [data?.price]);
@@ -107,8 +107,8 @@ export default ({ userState }: { userState: IStoreState }) => {
   useEffect(() => {
     if (!isRenew || isUpgrade) return;
     setNumActive(numPackage.length - 1);
-    setCustomNum(userState.userInfo.vipInfo.officialNum);
-  }, [isRenew, numPackage.length, userState.userInfo.vipInfo.officialNum, isUpgrade]);
+    setCustomNum(officialNum);
+  }, [isRenew, numPackage.length, officialNum, isUpgrade]);
 
   // 升级
   const { data: officialAccountList, runAsync: runOfficialAccountList } = useRequestV3(
@@ -147,9 +147,7 @@ export default ({ userState }: { userState: IStoreState }) => {
           <div>
             <span className="text-sm block">{userState.userInfo.nickname}</span>
             <b className="opacity-50 block mt-0.5">
-              {userState.userInfo.vipInfo.status === EUserVipStatus.NORMAL
-                ? '您当前未开通会员'
-                : `${dayjs(userState.userInfo.vipInfo.expireTime).format('YYYY/MM/DD')} 到期`}
+              {status === EUserVipStatus.NORMAL ? '您当前未开通会员' : `${dayjs(expireTime).format('YYYY/MM/DD')} 到期`}
             </b>
           </div>
         </div>
@@ -198,7 +196,7 @@ export default ({ userState }: { userState: IStoreState }) => {
                 <article className="">
                   <b className="text-gray-800 mr-4 flex-shrink-0 block">公众号数</b>
                   {isRenew && !isExperience ? (
-                    <span className="text-base mt-1 block text-gray-900">{userState.userInfo.vipInfo.officialNum}</span>
+                    <span className="text-base mt-1 block text-gray-900">{officialNum}</span>
                   ) : (
                     <ul className="w-full grid grid-cols-1 md:grid-cols-3! gap-2 mt-2">
                       {numPackage.map((item, itemIdx) => (

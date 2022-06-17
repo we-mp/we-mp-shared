@@ -51,6 +51,7 @@ export interface IGetUserInfoData {
       unitPrice: number;
       currentPrice: number;
       remainDay: number;
+      type: '' | 'formal' | 'experience';
     };
   };
   roleInfo: IUserRoleInfo;

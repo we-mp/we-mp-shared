@@ -69,7 +69,7 @@ export default class {
         curYearlyFeed: payInfo.currentPrice,
         curYearlyRemainDay: payInfo.remainDay,
         remainDay: Math.floor(Math.abs(payInfo.expireTime - +new Date()) / (24 * 3600 * 1000)) + 1,
-        isExperience: false,
+        isExperience: payInfo.type === 'experience',
       };
 
       result.data.vipPackageInfo = {

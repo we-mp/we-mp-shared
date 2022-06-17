@@ -2,7 +2,7 @@
 import request from '@/libs/request';
 
 export const AccountService = {
-  async CreateUpgradeOrder({ num }: { num: number }) {
+  async CreateUpgradeOrder({ num, type }: { num: number; type: 'renew' | 'upgrade' }) {
     const res = await request.post<
       IResponse<{
         orderId: string;
@@ -11,7 +11,7 @@ export const AccountService = {
       }>
     >('/api/account/buy/official_num', {
       num,
-      type: 'renew',
+      type,
     });
     return res.data.data;
   },
