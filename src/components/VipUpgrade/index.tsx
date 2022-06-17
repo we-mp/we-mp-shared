@@ -7,7 +7,8 @@ import { IStoreState } from '../../store/User';
 import { useRequestV3 } from 'cool-hooks';
 import { AccountService } from '../../services/Account';
 
-export default ({ userState, isRenew }: { userState: IStoreState; isRenew?: boolean }) => {
+export default ({ userState }: { userState: IStoreState }) => {
+  const isRenew = false;
   const [numActive, setNumActive] = useState(0);
   const [customNum, setCustomNum] = useState(1);
   const numPackage = useMemo(
