@@ -185,6 +185,7 @@ const ExpandOfficialAccessible = ({ userState }: ExpandOfficialAccessibleProps) 
               >
                 提交退款
               </Button>
+              <div className="bg-gray-100 text-gray-500 p-2 rounded-md mt-2">微信支付需收取0.6%的手续费</div>
             </article>
           ) : (
             ''
@@ -221,7 +222,7 @@ const ExpandOfficialAccessible = ({ userState }: ExpandOfficialAccessibleProps) 
                   align="t"
                   trigger={
                     <div className="cursor-pointer">
-                      实收费用
+                      预估费用
                       <i className="inline-block align-middle i-ic-round-info text-gray-300 ml-0.5" />
                     </div>
                   }
