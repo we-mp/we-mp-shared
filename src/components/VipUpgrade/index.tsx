@@ -1,13 +1,44 @@
 /* eslint-disable @typescript-eslint/indent */
 /* eslint-disable max-len */
 import { Button, Loading, Message, NumberPicker } from '@alifd/next';
-import React, { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import dayjs from 'dayjs';
 import { EUserVipStatus } from '../../models/User';
 import { IStoreState } from '../../store/User';
 import { useRequestV3 } from 'cool-hooks';
 import { AccountService } from '../../services/Account';
 import services from '@/services';
+
+const Features = [
+  {
+    icon: 'i-ic-round-data-exploration',
+    label: '数据统计分析',
+  },
+  {
+    icon: 'i-ic-round-quickreply',
+    label: '自动回复配置',
+  },
+  {
+    icon: 'i-ic-round-comment-bank',
+    label: '自定义菜单配置',
+  },
+  {
+    icon: 'i-ic-round-flag',
+    label: '粉丝统计与打标',
+  },
+  {
+    icon: 'i-ic-round-qr-code-scanner',
+    label: '渠道二维码、活码',
+  },
+  {
+    icon: 'i-ic-round-send',
+    label: '智能消息推送',
+  },
+  {
+    icon: 'i-ic-round-account-circle',
+    label: '子账号管理',
+  },
+];
 
 export default ({ userState }: { userState: IStoreState }) => {
   const isRenew = false;
@@ -77,6 +108,7 @@ export default ({ userState }: { userState: IStoreState }) => {
   }, [num, runAsync]);
 
   useEffect(() => {
+    if (!isRenew) return;
     setNumActive(numPackage.length - 1);
     setCustomNum(userState.userInfo.vipInfo.officialNum);
   }, [isRenew, numPackage.length, userState.userInfo.vipInfo.officialNum]);
@@ -129,36 +161,7 @@ export default ({ userState }: { userState: IStoreState }) => {
         <div className="p-6 flex-shrink-0 bg-white">
           <b className="text-sm text-gray-800 mb-3 block">会员专属权益</b>
           <ul className=" leading-8 text-gray-500">
-            {[
-              {
-                icon: 'i-ic-round-data-exploration',
-                label: '数据统计分析',
-              },
-              {
-                icon: 'i-ic-round-quickreply',
-                label: '自动回复配置',
-              },
-              {
-                icon: 'i-ic-round-comment-bank',
-                label: '自定义菜单配置',
-              },
-              {
-                icon: 'i-ic-round-flag',
-                label: '粉丝统计与打标',
-              },
-              {
-                icon: 'i-ic-round-qr-code-scanner',
-                label: '渠道二维码、活码',
-              },
-              {
-                icon: 'i-ic-round-send',
-                label: '智能消息推送',
-              },
-              {
-                icon: 'i-ic-round-account-circle',
-                label: '子账号管理',
-              },
-            ].map((item) => (
+            {Features.map((item) => (
               <li key={item.label} className="flex items-center gap-2">
                 <i className={`${item.icon} block text-base text-gray-300`} />
                 {item.label}
