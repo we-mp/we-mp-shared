@@ -41,10 +41,10 @@ const Features = [
 ];
 
 export default ({ userState }: { userState: IStoreState }) => {
-  const { expireTime, status } = userState.userInfo.vipInfo;
+  const { expireTime, status, isExperience } = userState.userInfo.vipInfo;
 
   // 会员状态
-  const isUpgrade = useMemo(() => status === EUserVipStatus.NORMAL, [status]);
+  const isUpgrade = useMemo(() => status === EUserVipStatus.NORMAL || isExperience, [status, isExperience]);
   const isRenew = useMemo(() => expireTime > +new Date(), [expireTime]);
 
   // 套餐
@@ -105,10 +105,10 @@ export default ({ userState }: { userState: IStoreState }) => {
 
   // 续费
   useEffect(() => {
-    if (!isRenew) return;
+    if (!isRenew || isUpgrade) return;
     setNumActive(numPackage.length - 1);
     setCustomNum(userState.userInfo.vipInfo.officialNum);
-  }, [isRenew, numPackage.length, userState.userInfo.vipInfo.officialNum]);
+  }, [isRenew, numPackage.length, userState.userInfo.vipInfo.officialNum, isUpgrade]);
 
   // 升级
   const { data: officialAccountList, runAsync: runOfficialAccountList } = useRequestV3(
@@ -197,7 +197,7 @@ export default ({ userState }: { userState: IStoreState }) => {
               <div className="flex-grow">
                 <article className="">
                   <b className="text-gray-800 mr-4 flex-shrink-0 block">公众号数</b>
-                  {isRenew ? (
+                  {isRenew && !isExperience ? (
                     <span className="text-base mt-1 block text-gray-900">{userState.userInfo.vipInfo.officialNum}</span>
                   ) : (
                     <ul className="w-full grid grid-cols-1 md:grid-cols-3! gap-2 mt-2">
@@ -249,13 +249,6 @@ export default ({ userState }: { userState: IStoreState }) => {
                       )}
                     </ul>
                   )}
-
-                  {/* {isUpgrade && customNum > Number(officialAccountList?.data.total) && (
-                    <Message type="notice" className="mt-3">
-                      所选数量超出已接入公众号数量，请先解绑{Number(officialAccountList?.data.total) - customNum}
-                      个公众号
-                    </Message>
-                  )} */}
                 </article>
 
                 <article className=" mt-6">

@@ -37,6 +37,7 @@ export interface IUserVipInfo {
   remainDay: number;
   curYearlyFeed: number;
   curYearlyRemainDay: number;
+  isExperience: boolean;
 }
 
 export interface IGetUserInfoData {
