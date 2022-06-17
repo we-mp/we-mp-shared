@@ -98,8 +98,8 @@ const ExpandOfficialAccessible = ({ userState }: ExpandOfficialAccessibleProps) 
           <div className="">
             <span>调整数量</span>
             <NumberPicker
-              defaultValue={num}
               min={1}
+              value={num}
               onChange={(curNum) => {
                 if (curNum < userOfficialNum) {
                   Message.notice('所选数量小于已接入公众号数量，请先解绑');
