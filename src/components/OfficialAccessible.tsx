@@ -1,7 +1,8 @@
 import UserStore from '@/subtree/shared/src/store/User';
-import { Button, Progress } from '@alifd/next';
+import { Button, Dialog, Message, Progress } from '@alifd/next';
 import React from 'react';
 import { openExpandOfficialAccessiblePopup } from './ExpandOfficialAccessible';
+import VipUpgrade from './VipUpgrade';
 
 const OfficialAccessible = ({
   count,
@@ -32,7 +33,16 @@ const OfficialAccessible = ({
             type="primary"
             className="ml-6"
             onClick={() => {
-              openExpandOfficialAccessiblePopup({ userState });
+              if (userState.userInfo.vipInfo.isExperience) {
+                Message.notice('请先升级为高级会员');
+                Dialog.show({
+                  footer: false,
+                  className: 'p-0 rounded-lg!',
+                  content: <VipUpgrade userState={userState} />,
+                });
+              } else {
+                openExpandOfficialAccessiblePopup({ userState });
+              }
             }}
           >
             调整
