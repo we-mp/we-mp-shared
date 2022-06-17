@@ -52,6 +52,7 @@ const initialState: IStoreState = {
       curYearlyFeed: 0,
       curYearlyRemainDay: 0,
       remainDay: 0,
+      isExperience: false,
     },
   },
   permissionInfo: {
