@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/indent */
 /* eslint-disable max-len */
 import { NumberPicker, Select, Button, Table, Balloon, Dialog, Message, Loading } from '@alifd/next';
 import React, { useEffect, useMemo, useState } from 'react';
@@ -45,10 +46,12 @@ const ExpandOfficialAccessible = ({ userState }: ExpandOfficialAccessibleProps) 
         title: `今年(${curYearlyRemainDay}天)`,
         feed: currentYearFeed,
       },
-      ...new Array(remainPeriod).fill('').map((item, index) => ({
-        title: `${dayjs().year() + index + 1}年(365天)`,
-        feed: unitPrice * diffNum,
-      })),
+      ...(remainPeriod > 0
+        ? new Array(remainPeriod).fill('').map((item, index) => ({
+            title: `${dayjs().year() + index + 1}年(365天)`,
+            feed: unitPrice * diffNum,
+          }))
+        : []),
     ].map((item) => ({ ...item, preFeed, resultFeed: Math.min((maxPrice * 100 - preFeed * 100) / 100, item.feed) }));
     result.push({
       title: '总计',
@@ -120,7 +123,7 @@ const ExpandOfficialAccessible = ({ userState }: ExpandOfficialAccessibleProps) 
             />
           </div>
 
-          <div className="mt-4">
+          <article className="mt-4">
             <div>
               <span>补退金额</span>
               <div className="flex items-baseline justify-between">
@@ -139,7 +142,34 @@ const ExpandOfficialAccessible = ({ userState }: ExpandOfficialAccessibleProps) 
                 </Button>
               </div>
             </div>
-          </div>
+          </article>
+
+          {data?.price && data.price < 0 && (
+            <article className="mt-4">
+              <Button
+                type="primary"
+                onClick={() => {
+                  Message.loading('操作中');
+                  OfficialAccountService.getList()
+                    .then(() => {
+                      Dialog.alert({
+                        messageProps: { type: 'success' },
+                        title: '退款成功',
+                        content: '金额将退款至你的微信支付账号中',
+                        onOk: () => {
+                          location.reload();
+                        },
+                        footerActions: ['ok'],
+                      });
+                    })
+                    .catch(catchAndShowError)
+                    .finally(() => Message.hide());
+                }}
+              >
+                提交退款
+              </Button>
+            </article>
+          )}
         </div>
       </div>
 
