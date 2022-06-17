@@ -110,10 +110,10 @@ const ExpandOfficialAccessible = ({ count, maxCount, userState }: ExpandOfficial
             <NumberPicker defaultValue={1} min={1} onChange={setNum} className="block mt-2" />
           </div>
           <div className="mt-4">
-            <span className="block mb-1">有效期至</span>
+            <span className="block mb-1">有效期</span>
 
             <Select
-              dataSource={[{ label: `会员到期 (${dayjs().format('YYYY-MM-DD')})`, value: '1' }]}
+              dataSource={[{ label: `至会员到期 (${dayjs().format('YYYY-MM-DD')})`, value: '1' }]}
               defaultValue={'1'}
               isPreview
               // renderPreview={(val: { label: string }) => <div className=" leading-10 mt-1.5">{val.label}</div>}
