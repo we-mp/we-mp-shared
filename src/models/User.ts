@@ -34,6 +34,7 @@ export interface IUserVipInfo {
   expireTime: number;
   status: EUserVipStatus;
   officialNum: number;
+  remainDay: number;
   curYearlyFeed: number;
   curYearlyRemainDay: number;
 }

@@ -6,6 +6,7 @@ import dayjs from 'dayjs';
 import { IStoreState } from '@/subtree/shared/src/store/User';
 import { useRequestV3 } from 'cool-hooks';
 import { AccountService } from '../services/Account';
+import catchAndShowError from '../libs/catchAndShowError';
 
 interface ExpandOfficialAccessibleProps {
   count: number;
@@ -15,16 +16,14 @@ interface ExpandOfficialAccessibleProps {
 
 const ExpandOfficialAccessible = ({ count, maxCount, userState }: ExpandOfficialAccessibleProps) => {
   const [num, setNum] = useState(1);
-  const { expireTime, curYearlyFeed, curYearlyRemainDay } = userState.userInfo.vipInfo;
+  const { curYearlyFeed, curYearlyRemainDay, remainDay } = userState.userInfo.vipInfo;
   const { unitPrice, maxPrice } = userState.vipPackageInfo;
-  const preFeed = curYearlyFeed;
-  const periodNum = Math.ceil((expireTime - +new Date()) / 86400000 / 365) - 1;
-  const currentYearFeed = useMemo(
-    () => (unitPrice / 365) * curYearlyRemainDay * num,
-    [curYearlyRemainDay, num, unitPrice],
-  );
 
   const feedDataSource = useMemo(() => {
+    const preFeed = curYearlyFeed % 365;
+    const remainPeriod = parseInt(String(remainDay / 365), 10) - 1;
+    const currentYearFeed = (unitPrice / 365) * curYearlyRemainDay * num;
+
     const result: Array<{
       title: string;
       feed?: number;
@@ -36,8 +35,8 @@ const ExpandOfficialAccessible = ({ count, maxCount, userState }: ExpandOfficial
         // feed: Math.floor(unitPrice * num - (unitPrice / 365) * dayPass * num),
         feed: currentYearFeed,
       },
-      ...new Array(periodNum).fill('').map((item, index) => ({
-        title: `${dayjs().year() + index}年(365天)`,
+      ...new Array(remainPeriod).fill('').map((item, index) => ({
+        title: `${dayjs().year() + index + 1}年(365天)`,
         feed: unitPrice * num,
       })),
     ].map((item) => ({ ...item, preFeed, resultFeed: Math.min((maxPrice * 100 - preFeed * 100) / 100, item.feed) }));
@@ -47,8 +46,7 @@ const ExpandOfficialAccessible = ({ count, maxCount, userState }: ExpandOfficial
     });
 
     return result;
-  }, [curYearlyRemainDay, currentYearFeed, maxPrice, num, periodNum, preFeed, unitPrice]);
-  // const totalFeed = useMemo(() => feedDataSource[feedDataSource.length - 1].resultFeed, [feedDataSource]);
+  }, [curYearlyFeed, curYearlyRemainDay, maxPrice, num, remainDay, unitPrice]);
 
   const [detailExpand, setDetailExpand] = useState(false);
 
@@ -75,7 +73,7 @@ const ExpandOfficialAccessible = ({ count, maxCount, userState }: ExpandOfficial
   const totalFeed = useMemo(() => data?.price, [data?.price]);
 
   useEffect(() => {
-    runAsync({ num: Math.ceil(num) });
+    runAsync({ num: Math.ceil(num) }).catch(catchAndShowError);
   }, [num, runAsync]);
 
   return (
