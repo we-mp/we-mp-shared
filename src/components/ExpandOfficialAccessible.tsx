@@ -26,13 +26,14 @@ const ExpandOfficialAccessible = ({ userState }: ExpandOfficialAccessibleProps) 
 
   // 调整数量
   const [num, setNum] = useState(officialNum);
+  const diffNum = useMemo(() => num - officialNum, [officialNum, num]);
 
   // 费用表格
   const [detailExpand, setDetailExpand] = useState(false);
   const feedDataSource = useMemo(() => {
     const preFeed = curYearlyFeed % 365;
     const remainPeriod = parseInt(String(remainDay / 365), 10) - 1;
-    const currentYearFeed = (unitPrice / 365) * curYearlyRemainDay * num;
+    const currentYearFeed = (unitPrice / 365) * curYearlyRemainDay * diffNum;
 
     const result: Array<{
       title: string;
@@ -46,7 +47,7 @@ const ExpandOfficialAccessible = ({ userState }: ExpandOfficialAccessibleProps) 
       },
       ...new Array(remainPeriod).fill('').map((item, index) => ({
         title: `${dayjs().year() + index + 1}年(365天)`,
-        feed: unitPrice * num,
+        feed: unitPrice * diffNum,
       })),
     ].map((item) => ({ ...item, preFeed, resultFeed: Math.min((maxPrice * 100 - preFeed * 100) / 100, item.feed) }));
     result.push({
@@ -55,7 +56,7 @@ const ExpandOfficialAccessible = ({ userState }: ExpandOfficialAccessibleProps) 
     });
 
     return result;
-  }, [curYearlyFeed, curYearlyRemainDay, maxPrice, num, remainDay, unitPrice]);
+  }, [curYearlyFeed, curYearlyRemainDay, maxPrice, diffNum, remainDay, unitPrice]);
 
   // 订单
   const { runAsync: runOrderAsync } = useRequestV3(AccountService.GetExpandOrder, {
@@ -78,8 +79,8 @@ const ExpandOfficialAccessible = ({ userState }: ExpandOfficialAccessibleProps) 
     },
   });
   useEffect(() => {
-    runAsync({ num: num - officialNum }).catch(catchAndShowError);
-  }, [num, runAsync, officialNum]);
+    runAsync({ num: diffNum }).catch(catchAndShowError);
+  }, [diffNum, runAsync, officialNum]);
 
   return (
     <div>
@@ -121,7 +122,7 @@ const ExpandOfficialAccessible = ({ userState }: ExpandOfficialAccessibleProps) 
 
           <div className="mt-4">
             <div>
-              <span>应付金额</span>
+              <span>补退金额</span>
               <div className="flex items-baseline justify-between">
                 <b className="text-gray-900 block mt-1">
                   <span className="text-2xl">{data?.price}</span>
@@ -153,7 +154,7 @@ const ExpandOfficialAccessible = ({ userState }: ExpandOfficialAccessibleProps) 
                   align="t"
                   trigger={
                     <div className="cursor-pointer">
-                      应收费用
+                      补退金额
                       <i className="inline-block align-middle i-ic-round-info text-gray-300 ml-0.5" />
                     </div>
                   }
