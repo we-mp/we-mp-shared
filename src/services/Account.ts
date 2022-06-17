@@ -40,7 +40,7 @@ export const AccountService = {
     return res.data.data;
   },
 
-  async CreateExpandOrder({ num }: { num: number }) {
+  async CreateExpandOrder({ num, type }: { num: number; type: 'expansion' | 'shrink' }) {
     const res = await request.post<
       IResponse<{
         orderId: string;
@@ -49,7 +49,7 @@ export const AccountService = {
       }>
     >('/api/account/buy/official_num', {
       num,
-      type: 'expansion',
+      type,
     });
     return res.data.data;
   },
@@ -73,6 +73,12 @@ export const AccountService = {
         };
       }>
     >('/api/account/h5/official/cps/pay_wx', {
+      orderId,
+    });
+    return res.data.data;
+  },
+  async SubmitShrink({ orderId }: { orderId: string }) {
+    const res = await request.post<IResponse<{}>>('/api/account/vip/shrink', {
       orderId,
     });
     return res.data.data;
