@@ -102,7 +102,7 @@ const ExpandOfficialAccessible = ({ userState }: ExpandOfficialAccessibleProps) 
               min={1}
               onChange={(curNum) => {
                 if (curNum < userOfficialNum) {
-                  Message.notice('超出已接入公众号数量，请先解绑');
+                  Message.notice('所选数量小于已接入公众号数量，请先解绑');
                   return;
                 }
                 setNum(curNum);

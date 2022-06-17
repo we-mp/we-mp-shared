@@ -41,35 +41,32 @@ const Features = [
 ];
 
 export default ({ userState }: { userState: IStoreState }) => {
-  const { expireTime } = userState.userInfo.vipInfo;
+  const { expireTime, status } = userState.userInfo.vipInfo;
 
-  const [numActive, setNumActive] = useState(0);
-  const [customNum, setCustomNum] = useState(1);
-  const isReUpgrade = useMemo(
-    () => userState.userInfo.vipInfo.expireTime > 0 && userState.userInfo.vipInfo.expireTime < +new Date(),
-    [userState.userInfo.vipInfo.expireTime],
-  );
+  // 会员状态
+  const isUpgrade = useMemo(() => status === EUserVipStatus.NORMAL, [status]);
   const isRenew = useMemo(() => expireTime > +new Date(), [expireTime]);
+
+  // 套餐
   const numPackage = useMemo(
     () => [
-      ...(isReUpgrade
-        ? []
-        : [
-            { label: '1个', num: 1 },
-            { label: '10个', num: 10 },
-            {
-              label: '不限',
-              // num: userState.vipPackageInfo.maxPrice / userState.vipPackageInfo.unitPrice,
-              num: 10000,
-              tip: `仅需${userState.vipPackageInfo.maxPrice}元`,
-            },
-          ]),
+      { label: '1个', num: 1 },
+      { label: '10个', num: 10 },
+      {
+        label: '不限',
+        num: 10000,
+        tip: `仅需${userState.vipPackageInfo.maxPrice}元`,
+      },
 
       { label: '自定义' },
     ],
-    [isReUpgrade, userState.vipPackageInfo.maxPrice],
+    [userState.vipPackageInfo.maxPrice],
   );
+  const [numActive, setNumActive] = useState(0);
+
+  // 数量
   const isCustom = useMemo(() => numActive === numPackage.length - 1, [numActive, numPackage.length]);
+  const [customNum, setCustomNum] = useState(1);
   const num = useMemo(
     () => (isCustom ? customNum : Number(numPackage[numActive].num)),
     [customNum, isCustom, numActive, numPackage],
@@ -78,11 +75,8 @@ export default ({ userState }: { userState: IStoreState }) => {
     () => num * userState.vipPackageInfo.unitPrice,
     [num, userState.vipPackageInfo.unitPrice],
   );
-  // const payPrice = useMemo(
-  //   () => Math.min(payOriginPrice, userState.vipPackageInfo.maxPrice),
-  //   [payOriginPrice, userState.vipPackageInfo.maxPrice],
-  // );
 
+  // 订单
   const { runAsync: runOrderAsync } = useRequestV3(AccountService.GetUpgradeOrder, {
     pollingInterval: 3000,
     manual: true,
@@ -102,32 +96,38 @@ export default ({ userState }: { userState: IStoreState }) => {
       runOrderAsync({ orderId });
     },
   });
-
-  const payPrice = useMemo(() => data?.price || 0, [data?.price]);
-
   useEffect(() => {
     runAsync({ num: Math.ceil(num) });
   }, [num, runAsync]);
 
+  // 金额
+  const payPrice = useMemo(() => data?.price || 0, [data?.price]);
+
+  // 续费
   useEffect(() => {
     if (!isRenew) return;
     setNumActive(numPackage.length - 1);
     setCustomNum(userState.userInfo.vipInfo.officialNum);
   }, [isRenew, numPackage.length, userState.userInfo.vipInfo.officialNum]);
 
+  // 升级
   const { data: officialAccountList, runAsync: runOfficialAccountList } = useRequestV3(
     services.officialAccount.getList,
     {
       manual: true,
       onSuccess: (res) => {
-        setCustomNum(res.data.total);
+        if (res.data.total) {
+          setNumActive(numPackage.length - 1);
+          setCustomNum(res.data.total);
+        }
       },
     },
   );
+  const userOfficialNum = useMemo(() => officialAccountList?.data.total || 0, [officialAccountList?.data.total]);
   useEffect(() => {
-    if (!isReUpgrade) return;
+    if (!isUpgrade) return;
     runOfficialAccountList();
-  }, [isReUpgrade, runOfficialAccountList]);
+  }, [isUpgrade, numPackage, runOfficialAccountList, userOfficialNum]);
 
   return (
     <div className="md:w-[824px]! ">
@@ -210,6 +210,10 @@ export default ({ userState }: { userState: IStoreState }) => {
                               : 'border  border-gray-200'
                           }`}
                           onClick={() => {
+                            if (item.num && item.num < userOfficialNum) {
+                              Message.notice('所选数量小于已接入公众号数量，请先解绑');
+                              return;
+                            }
                             setNumActive(itemIdx);
                           }}
                         >
@@ -232,7 +236,13 @@ export default ({ userState }: { userState: IStoreState }) => {
                           <NumberPicker
                             value={customNum}
                             min={1}
-                            onChange={(value) => setCustomNum(value)}
+                            onChange={(curNum) => {
+                              if (curNum < userOfficialNum) {
+                                Message.notice('所选数量小于已接入公众号数量，请先解绑');
+                                return;
+                              }
+                              setCustomNum(curNum);
+                            }}
                             className="w-full! block"
                           />
                         </li>
@@ -240,12 +250,12 @@ export default ({ userState }: { userState: IStoreState }) => {
                     </ul>
                   )}
 
-                  {isReUpgrade && customNum > Number(officialAccountList?.data.total) && (
+                  {/* {isUpgrade && customNum > Number(officialAccountList?.data.total) && (
                     <Message type="notice" className="mt-3">
                       所选数量超出已接入公众号数量，请先解绑{Number(officialAccountList?.data.total) - customNum}
                       个公众号
                     </Message>
-                  )}
+                  )} */}
                 </article>
 
                 <article className=" mt-6">
