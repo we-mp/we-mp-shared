@@ -33,7 +33,7 @@ export default ({ officialNum, showOverGuide }: { officialNum: number; showOverG
           children: '去扩容',
         },
         onOk: () => {
-          openExpandOfficialAccessiblePopup({ count: officialNum, maxCount, userState });
+          openExpandOfficialAccessiblePopup({ userState });
         },
       });
       return;
@@ -58,7 +58,7 @@ export default ({ officialNum, showOverGuide }: { officialNum: number; showOverG
           children: '去扩容',
         },
         onOk: () => {
-          openExpandOfficialAccessiblePopup({ count: officialNum, maxCount, userState });
+          openExpandOfficialAccessiblePopup({ userState });
         },
         cancelProps: {
           children: '去解绑',

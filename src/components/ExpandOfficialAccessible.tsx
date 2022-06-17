@@ -1,24 +1,34 @@
 /* eslint-disable max-len */
 import { NumberPicker, Select, Button, Table, Balloon, Dialog, Message, Loading } from '@alifd/next';
 import React, { useEffect, useMemo, useState } from 'react';
-import OfficialAccessible from './OfficialAccessible';
 import dayjs from 'dayjs';
 import { IStoreState } from '@/subtree/shared/src/store/User';
 import { useRequestV3 } from 'cool-hooks';
 import { AccountService } from '../services/Account';
 import catchAndShowError from '../libs/catchAndShowError';
+import { OfficialAccountService } from '../services/OfficialAccount';
 
 interface ExpandOfficialAccessibleProps {
-  count: number;
-  maxCount: number;
   userState: IStoreState;
 }
 
-const ExpandOfficialAccessible = ({ count, maxCount, userState }: ExpandOfficialAccessibleProps) => {
-  const [num, setNum] = useState(1);
-  const { curYearlyFeed, curYearlyRemainDay, remainDay } = userState.userInfo.vipInfo;
+const ExpandOfficialAccessible = ({ userState }: ExpandOfficialAccessibleProps) => {
+  const { curYearlyFeed, curYearlyRemainDay, remainDay, officialNum } = userState.userInfo.vipInfo;
   const { unitPrice, maxPrice } = userState.vipPackageInfo;
 
+  // 公众号列表
+  const [userOfficialNum, setUserOfficialNum] = useState(0);
+  useRequestV3(OfficialAccountService.getList, {
+    onSuccess: (res) => {
+      setUserOfficialNum(res.data.total);
+    },
+  });
+
+  // 调整数量
+  const [num, setNum] = useState(officialNum);
+
+  // 费用表格
+  const [detailExpand, setDetailExpand] = useState(false);
   const feedDataSource = useMemo(() => {
     const preFeed = curYearlyFeed % 365;
     const remainPeriod = parseInt(String(remainDay / 365), 10) - 1;
@@ -32,7 +42,6 @@ const ExpandOfficialAccessible = ({ count, maxCount, userState }: ExpandOfficial
     }> = [
       {
         title: `今年(${curYearlyRemainDay}天)`,
-        // feed: Math.floor(unitPrice * num - (unitPrice / 365) * dayPass * num),
         feed: currentYearFeed,
       },
       ...new Array(remainPeriod).fill('').map((item, index) => ({
@@ -48,8 +57,7 @@ const ExpandOfficialAccessible = ({ count, maxCount, userState }: ExpandOfficial
     return result;
   }, [curYearlyFeed, curYearlyRemainDay, maxPrice, num, remainDay, unitPrice]);
 
-  const [detailExpand, setDetailExpand] = useState(false);
-
+  // 订单
   const { runAsync: runOrderAsync } = useRequestV3(AccountService.GetExpandOrder, {
     pollingInterval: 3000,
     manual: true,
@@ -69,28 +77,12 @@ const ExpandOfficialAccessible = ({ count, maxCount, userState }: ExpandOfficial
       runOrderAsync({ orderId });
     },
   });
-
-  const totalFeed = useMemo(() => data?.price, [data?.price]);
-
   useEffect(() => {
-    runAsync({ num: Math.ceil(num) }).catch(catchAndShowError);
-  }, [num, runAsync]);
+    runAsync({ num: num - officialNum }).catch(catchAndShowError);
+  }, [num, runAsync, officialNum]);
 
   return (
     <div>
-      <div
-        className="rounded-md py-4 flex justify-between px-4 bg-cover"
-        style={{
-          backgroundImage: 'url(https://st-gdx.dancf.com/gaodingx/4449/configs/activity/20220420-144858-b557.png)',
-        }}
-      >
-        {/* <div>
-            <span className=" text-gray-800 text-opacity-50 block">会员有效期</span>
-            <span className="block mt-0.5 text-gray-800">{dayjs().format('YYYY-MM-DD')}</span>
-          </div> */}
-        <OfficialAccessible count={count} maxCount={maxCount} showBtn={false} className="w-32" />
-      </div>
-
       <div className="flex flex-col md:flex-row w-[300px] md:w-[380px] mt-6">
         <div className="qrcode-container md:mr-6 mb-5 md:mb-0 mx-auto" data-v-55103214="" data-v-3527fb0f="">
           <Loading visible={loading}>
@@ -102,10 +94,20 @@ const ExpandOfficialAccessible = ({ count, maxCount, userState }: ExpandOfficial
           <span className="bottom-right" data-v-55103214="" />
         </div>
         <div className="flex-grow text-gray-500">
-          {/* <div className="flex gap-6"> */}
           <div className="">
-            <span>扩充数量</span>
-            <NumberPicker defaultValue={1} min={1} onChange={setNum} className="block mt-2" />
+            <span>调整数量</span>
+            <NumberPicker
+              defaultValue={num}
+              min={1}
+              onChange={(curNum) => {
+                if (curNum < userOfficialNum) {
+                  Message.notice('超出已接入公众号数量，请先解绑');
+                  return;
+                }
+                setNum(curNum);
+              }}
+              className="block mt-2"
+            />
           </div>
           <div className="mt-4">
             <span className="block mb-1">有效期</span>
@@ -114,17 +116,15 @@ const ExpandOfficialAccessible = ({ count, maxCount, userState }: ExpandOfficial
               dataSource={[{ label: `至会员到期 (${dayjs().format('YYYY-MM-DD')})`, value: '1' }]}
               defaultValue={'1'}
               isPreview
-              // renderPreview={(val: { label: string }) => <div className=" leading-10 mt-1.5">{val.label}</div>}
             />
           </div>
-          {/* </div> */}
 
           <div className="mt-4">
             <div>
               <span>应付金额</span>
               <div className="flex items-baseline justify-between">
                 <b className="text-gray-900 block mt-1">
-                  <span className="text-2xl">{totalFeed}</span>
+                  <span className="text-2xl">{data?.price}</span>
                   <span> 元</span>
                 </b>
                 <Button
@@ -138,13 +138,6 @@ const ExpandOfficialAccessible = ({ count, maxCount, userState }: ExpandOfficial
                 </Button>
               </div>
             </div>
-            {/* <div>
-                <Message type="notice" className="mt-2">
-                  有效期至
-                  <br />
-                  {dayjs().format('')}
-                </Message>
-              </div> */}
           </div>
         </div>
       </div>
@@ -198,7 +191,7 @@ const ExpandOfficialAccessible = ({ count, maxCount, userState }: ExpandOfficial
 
 export const openExpandOfficialAccessiblePopup = (props: ExpandOfficialAccessibleProps) => {
   return Dialog.show({
-    title: '公众号可接入数量扩容',
+    title: '调整可接入公众号数量',
     footer: false,
     content: <ExpandOfficialAccessible {...props} />,
   });
