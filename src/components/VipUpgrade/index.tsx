@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/indent */
 /* eslint-disable max-len */
 import { Button, Loading, Message, NumberPicker } from '@alifd/next';
 import React, { useEffect, useMemo, useState } from 'react';
@@ -6,24 +7,34 @@ import { EUserVipStatus } from '../../models/User';
 import { IStoreState } from '../../store/User';
 import { useRequestV3 } from 'cool-hooks';
 import { AccountService } from '../../services/Account';
+import services from '@/services';
 
 export default ({ userState }: { userState: IStoreState }) => {
   const isRenew = false;
   const [numActive, setNumActive] = useState(0);
   const [customNum, setCustomNum] = useState(1);
+  const isReUpgrade = useMemo(
+    () => userState.userInfo.vipInfo.expireTime > 0 && userState.userInfo.vipInfo.expireTime < +new Date(),
+    [userState.userInfo.vipInfo.expireTime],
+  );
   const numPackage = useMemo(
     () => [
-      { label: '1个', num: 1 },
-      { label: '10个', num: 10 },
-      {
-        label: '不限',
-        // num: userState.vipPackageInfo.maxPrice / userState.vipPackageInfo.unitPrice,
-        num: 10000,
-        tip: `仅需${userState.vipPackageInfo.maxPrice}元`,
-      },
+      ...(isReUpgrade
+        ? []
+        : [
+            { label: '1个', num: 1 },
+            { label: '10个', num: 10 },
+            {
+              label: '不限',
+              // num: userState.vipPackageInfo.maxPrice / userState.vipPackageInfo.unitPrice,
+              num: 10000,
+              tip: `仅需${userState.vipPackageInfo.maxPrice}元`,
+            },
+          ]),
+
       { label: '自定义' },
     ],
-    [userState.vipPackageInfo.maxPrice],
+    [isReUpgrade, userState.vipPackageInfo.maxPrice],
   );
   const isCustom = useMemo(() => numActive === numPackage.length - 1, [numActive, numPackage.length]);
   const num = useMemo(
@@ -70,8 +81,22 @@ export default ({ userState }: { userState: IStoreState }) => {
     setCustomNum(userState.userInfo.vipInfo.officialNum);
   }, [isRenew, numPackage.length, userState.userInfo.vipInfo.officialNum]);
 
+  const { data: officialAccountList, runAsync: runOfficialAccountList } = useRequestV3(
+    services.officialAccount.getList,
+    {
+      manual: true,
+      onSuccess: (res) => {
+        setCustomNum(res.data.total);
+      },
+    },
+  );
+  useEffect(() => {
+    if (!isReUpgrade) return;
+    runOfficialAccountList();
+  }, [isReUpgrade, runOfficialAccountList]);
+
   return (
-    <div className="md:w-[820px]! ">
+    <div className="md:w-[824px]! ">
       <header
         className="py-4 px-6 text-white flex items-center justify-between"
         style={{
@@ -210,9 +235,12 @@ export default ({ userState }: { userState: IStoreState }) => {
                     </ul>
                   )}
 
-                  {/* <Message type="notice" className="mt-3">
-                    当前公众号数量超出选择数量，超出部分的公众号将自动解绑
-                  </Message> */}
+                  {isReUpgrade && customNum > Number(officialAccountList?.data.total) && (
+                    <Message type="notice" className="mt-3">
+                      所选数量超出已接入公众号数量，请先解绑{Number(officialAccountList?.data.total) - customNum}
+                      个公众号
+                    </Message>
+                  )}
                 </article>
 
                 <article className=" mt-6">
