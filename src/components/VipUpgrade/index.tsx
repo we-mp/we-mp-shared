@@ -40,6 +40,7 @@ const Features = [
   },
 ];
 
+export const VipFeatures = Features;
 export default ({ userState }: { userState: IStoreState }) => {
   const { expireTime, status, isExperience, officialNum } = userState.userInfo.vipInfo;
 
