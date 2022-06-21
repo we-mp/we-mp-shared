@@ -120,7 +120,7 @@ const ExpandOfficialAccessible = ({ userState }: ExpandOfficialAccessibleProps) 
         </div>
         <div className="flex-grow text-gray-500">
           <div className="">
-            <span>调整数量</span>
+            <span>扩容数量</span>
             <NumberPicker
               min={1}
               value={num}
@@ -146,7 +146,7 @@ const ExpandOfficialAccessible = ({ userState }: ExpandOfficialAccessibleProps) 
 
           <article className="mt-4">
             <div>
-              <span>补退金额</span>
+              <span>支付金额</span>
               <div className="flex items-baseline justify-between">
                 <b className="text-gray-900 block mt-1">
                   <span className="text-2xl">{data?.price}</span>
@@ -208,7 +208,7 @@ const ExpandOfficialAccessible = ({ userState }: ExpandOfficialAccessibleProps) 
                   align="t"
                   trigger={
                     <div className="cursor-pointer">
-                      补退金额
+                      应付金额
                       <i className="inline-block align-middle i-ic-round-info text-gray-300 ml-0.5" />
                     </div>
                   }

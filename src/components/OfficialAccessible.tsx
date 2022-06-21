@@ -42,7 +42,7 @@ const OfficialAccessible = ({
                 });
               } else if (userState.userInfo.vipInfo.officialNum === 10000) {
                 Dialog.alert({
-                  title: '已达上限，无法调整',
+                  title: '已达上限，无需扩容',
                   content: '请联系客服进行处理',
                   footerActions: ['ok'],
                   closeMode: [],
@@ -52,7 +52,7 @@ const OfficialAccessible = ({
               }
             }}
           >
-            调整
+            扩容
           </Button>
         )}
       </header>
