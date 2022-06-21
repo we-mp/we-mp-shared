@@ -40,6 +40,7 @@ const Features = [
   },
 ];
 
+export const VipFeatures = Features;
 export default ({ userState }: { userState: IStoreState }) => {
   const { expireTime, status, isExperience, officialNum } = userState.userInfo.vipInfo;
 
@@ -111,23 +112,15 @@ export default ({ userState }: { userState: IStoreState }) => {
   }, [isRenew, numPackage.length, officialNum, isUpgrade]);
 
   // 升级
-  const { data: officialAccountList, runAsync: runOfficialAccountList } = useRequestV3(
-    services.officialAccount.getList,
-    {
-      manual: true,
-      onSuccess: (res) => {
-        if (res.data.total) {
-          setNumActive(numPackage.length - 1);
-          setCustomNum(res.data.total);
-        }
-      },
+  const { data: officialAccountList } = useRequestV3(services.officialAccount.getList, {
+    onSuccess: (res) => {
+      if (!res.data.total) return;
+      if (isUpgrade) {
+        setCustomNum(res.data.total);
+      }
     },
-  );
+  });
   const userOfficialNum = useMemo(() => officialAccountList?.data.total || 0, [officialAccountList?.data.total]);
-  useEffect(() => {
-    if (!isUpgrade) return;
-    runOfficialAccountList();
-  }, [isUpgrade, numPackage, runOfficialAccountList, userOfficialNum]);
 
   return (
     <div className="md:w-[824px]! ">
@@ -195,58 +188,55 @@ export default ({ userState }: { userState: IStoreState }) => {
               <div className="flex-grow">
                 <article className="">
                   <b className="text-gray-800 mr-4 flex-shrink-0 block">公众号数</b>
-                  {isRenew && !isExperience ? (
-                    <span className="text-base mt-1 block text-gray-900">{officialNum}</span>
-                  ) : (
-                    <ul className="w-full grid grid-cols-1 md:grid-cols-3! gap-2 mt-2">
-                      {numPackage.map((item, itemIdx) => (
-                        <li
-                          key={item.label}
-                          className={`rounded-md  py-2 w-full flex items-center relative cursor-pointer ${
-                            itemIdx === numActive
-                              ? ' border-indigo-500 border-2 text-indigo-600'
-                              : 'border  border-gray-200'
-                          }`}
-                          onClick={() => {
-                            if (item.num && item.num < userOfficialNum) {
+
+                  <ul className="w-full grid grid-cols-1 md:grid-cols-3! gap-2 mt-2">
+                    {numPackage.map((item, itemIdx) => (
+                      <li
+                        key={item.label}
+                        className={`rounded-md  py-2 w-full flex items-center relative cursor-pointer ${
+                          itemIdx === numActive
+                            ? ' border-indigo-500 border-2 text-indigo-600'
+                            : 'border  border-gray-200'
+                        }`}
+                        onClick={() => {
+                          if (item.num && item.num < userOfficialNum) {
+                            Message.notice('所选数量小于已接入公众号数量，请先解绑');
+                            return;
+                          }
+                          setNumActive(itemIdx);
+                        }}
+                      >
+                        <div className="flex-grow text-center text-xs">{item.label}</div>
+                        {item.tip && (
+                          <span
+                            className=" absolute -right-3 -top-4 scale-90 bg-red-500 font-bold text-xs text-white px-2 py-1 rounded-full rounded-bl-none"
+                            style={{
+                              color: 'rgb(135, 71, 7)',
+                              background: 'rgb(255, 214, 133)',
+                            }}
+                          >
+                            {item.tip}
+                          </span>
+                        )}
+                      </li>
+                    ))}
+                    {isCustom && (
+                      <li>
+                        <NumberPicker
+                          value={customNum}
+                          min={1}
+                          onChange={(curNum) => {
+                            if (curNum < userOfficialNum) {
                               Message.notice('所选数量小于已接入公众号数量，请先解绑');
                               return;
                             }
-                            setNumActive(itemIdx);
+                            setCustomNum(curNum);
                           }}
-                        >
-                          <div className="flex-grow text-center text-xs">{item.label}</div>
-                          {item.tip && (
-                            <span
-                              className=" absolute -right-3 -top-4 scale-90 bg-red-500 font-bold text-xs text-white px-2 py-1 rounded-full rounded-bl-none"
-                              style={{
-                                color: 'rgb(135, 71, 7)',
-                                background: 'rgb(255, 214, 133)',
-                              }}
-                            >
-                              {item.tip}
-                            </span>
-                          )}
-                        </li>
-                      ))}
-                      {isCustom && (
-                        <li>
-                          <NumberPicker
-                            value={customNum}
-                            min={1}
-                            onChange={(curNum) => {
-                              if (curNum < userOfficialNum) {
-                                Message.notice('所选数量小于已接入公众号数量，请先解绑');
-                                return;
-                              }
-                              setCustomNum(curNum);
-                            }}
-                            className="w-full! block"
-                          />
-                        </li>
-                      )}
-                    </ul>
-                  )}
+                          className="w-full! block"
+                        />
+                      </li>
+                    )}
+                  </ul>
                 </article>
 
                 <article className=" mt-6">
