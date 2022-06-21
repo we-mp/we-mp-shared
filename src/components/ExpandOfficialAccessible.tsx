@@ -7,7 +7,6 @@ import { IStoreState } from '@/subtree/shared/src/store/User';
 import { useRequestV3 } from 'cool-hooks';
 import { AccountService } from '../services/Account';
 import catchAndShowError from '../libs/catchAndShowError';
-import { OfficialAccountService } from '../services/OfficialAccount';
 
 interface ExpandOfficialAccessibleProps {
   userState: IStoreState;
@@ -17,17 +16,8 @@ const ExpandOfficialAccessible = ({ userState }: ExpandOfficialAccessibleProps) 
   const { curYearlyRemainDay, officialNum, records } = userState.userInfo.vipInfo;
   const { unitPrice, maxPrice } = userState.vipPackageInfo;
 
-  // 公众号列表
-  const [userOfficialNum, setUserOfficialNum] = useState(0);
-  useRequestV3(OfficialAccountService.getList, {
-    onSuccess: (res) => {
-      setUserOfficialNum(res.data.total);
-    },
-  });
-
-  // 调整数量
-  const [num, setNum] = useState(officialNum);
-  const diffNum = useMemo(() => num - officialNum, [officialNum, num]);
+  // 数量
+  const [diffNum, setDiffNum] = useState(1);
 
   // 费用表格
   const [detailExpand, setDetailExpand] = useState(false);
@@ -123,13 +113,9 @@ const ExpandOfficialAccessible = ({ userState }: ExpandOfficialAccessibleProps) 
             <span>扩容数量</span>
             <NumberPicker
               min={1}
-              value={num}
+              value={diffNum}
               onChange={(curNum) => {
-                if (curNum < userOfficialNum) {
-                  Message.notice('所选数量小于已接入公众号数量，请先解绑');
-                  return;
-                }
-                setNum(curNum);
+                setDiffNum(curNum);
               }}
               className="block mt-2"
             />
@@ -246,7 +232,7 @@ const ExpandOfficialAccessible = ({ userState }: ExpandOfficialAccessibleProps) 
 
 export const openExpandOfficialAccessiblePopup = (props: ExpandOfficialAccessibleProps) => {
   return Dialog.show({
-    title: '调整可接入公众号数量',
+    title: '可接入公众号数量扩容',
     footer: false,
     content: <ExpandOfficialAccessible {...props} />,
   });
