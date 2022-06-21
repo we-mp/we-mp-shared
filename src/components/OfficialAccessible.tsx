@@ -40,6 +40,13 @@ const OfficialAccessible = ({
                   className: 'p-0 rounded-lg!',
                   content: <VipUpgrade userState={userState} />,
                 });
+              } else if (userState.userInfo.vipInfo.officialNum === 10000) {
+                Dialog.alert({
+                  title: '已达上限，无法调整',
+                  content: '请联系客服进行处理',
+                  footerActions: ['ok'],
+                  closeMode: [],
+                });
               } else {
                 openExpandOfficialAccessiblePopup({ userState });
               }

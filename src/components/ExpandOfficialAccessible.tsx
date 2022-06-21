@@ -55,7 +55,11 @@ const ExpandOfficialAccessible = ({ userState }: ExpandOfficialAccessibleProps) 
           };
         }
       })
-      .map((item) => ({ ...item, resultFeed: Math.min((maxPrice * 100 - item.preFeed * 100) / 100, item.feed) }));
+      .map((item) => ({
+        ...item,
+        resultFeed:
+          diffNum >= 0 ? Math.min((maxPrice * 100 - item.preFeed * 100) / 100, item.feed) : Math.max(item.feed, -0.99),
+      }));
     result.push({
       title: '总计',
       resultFeed: result.reduce((prev, next) => prev + next.resultFeed, 0),
