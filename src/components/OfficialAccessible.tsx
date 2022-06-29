@@ -34,7 +34,7 @@ const OfficialAccessible = ({
             className="ml-6"
             onClick={() => {
               if (userState.userInfo.vipInfo.isExperience) {
-                Message.notice('请先升级为高级会员');
+                Message.notice('请先升级为正式会员');
                 Dialog.show({
                   footer: false,
                   className: 'p-0 rounded-lg!',
