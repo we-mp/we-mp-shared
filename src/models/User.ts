@@ -22,6 +22,7 @@ export interface IUserAccountInfo {
   headImgUrl: string;
   id: number;
   nickname: string;
+  phone: string;
 }
 
 export interface IUserRoleInfo {

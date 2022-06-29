@@ -83,4 +83,12 @@ export const AccountService = {
     });
     return res.data.data;
   },
+  async BindPhoneSendCode(payload: { phone: string }) {
+    const res = await request.post<{ data: {} }>('/api/account/phone/send', payload);
+    return res.data.data;
+  },
+  async BindPhoneSubmit(payload: { phone: string; code: string }) {
+    const res = await request.post<{ data: {} }>('/api/account/phone/bind', payload);
+    return res.data.data;
+  },
 };
