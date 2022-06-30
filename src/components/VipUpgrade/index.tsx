@@ -206,10 +206,10 @@ const Vip2Container = ({ userState }: { userState: IStoreState }) => {
         <span className="bottom-left" data-v-55103214="" />
         <span className="bottom-right" data-v-55103214="" />
       </div>
-      <div className="flex-grow">
-        <article>
+      <div className="flex-grow w-full">
+        <article className="">
           <b className="text-gray-800 mr-4 flex-shrink-0 block">VIP等级</b>
-          <ul className="w-full grid grid-cols-1 md:grid-cols-3! gap-2 mt-2">
+          <ul className="w-full grid grid-cols-2 md:grid-cols-3! gap-2 mt-2">
             {vipLevelList.map((item) => (
               <li
                 key={item.label}
@@ -325,7 +325,7 @@ export default ({ userState }: { userState: IStoreState }) => {
   return (
     <div className="md:w-[824px]! ">
       <Header userState={userState} />
-      <div className="flex bg-gray-50 flex-col md:flex-row!">
+      <div className="flex flex-col md:flex-row!">
         <Aside />
         <div className="p-6 flex-grow">
           {/* <header
@@ -363,7 +363,7 @@ export default ({ userState }: { userState: IStoreState }) => {
               ))}
             </ul>
           </header> */}
-          <section className="rounded-md border border-gray-200 bg-white text-sm overflow-hidden">
+          <section className="rounded-md border border-gray-200 bg-white text-sm overflow-hidden shadow-xl shadow-gray-200">
             <Vip2Container userState={userState} />
             <footer className="bg-gray-50 px-6 py-4 text-xs text-gray-400">请使用微信扫码支付</footer>
           </section>
