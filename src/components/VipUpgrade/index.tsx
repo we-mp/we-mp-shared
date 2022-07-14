@@ -3,7 +3,7 @@
 import { Button, Loading, Message, NumberPicker } from '@alifd/next';
 import { useEffect, useMemo, useState } from 'react';
 import dayjs from 'dayjs';
-import { EUserVipStatus } from '../../models/User';
+import { EUserVipStatus, VipType } from '../../models/User';
 import { IStoreState } from '../../store/User';
 import { useRequestV3 } from 'cool-hooks';
 import { AccountService } from '../../services/Account';
@@ -109,12 +109,23 @@ const numPackage = [
     label: '50个',
     num: 50,
   },
-
   { label: '自定义' },
 ];
 
 const Vip2Container = ({ userState }: { userState: IStoreState }) => {
-  const { expireTime, status, isExperience, officialNum } = userState.userInfo.vipInfo;
+  const { expireTime, status, isExperience, officialNum, type: vipType } = userState.userInfo.vipInfo;
+
+  // 公众号
+  const { data: officialAccountList } = useRequestV3(services.officialAccount.getList, {
+    onSuccess: (res) => {
+      if (!res.data.total) return;
+      // if (isUpgrade) {
+      setCustomNum(res.data.total);
+      // }
+    },
+    onError: catchAndShowError,
+  });
+  const userOfficialNum = useMemo(() => officialAccountList?.data.total || 0, [officialAccountList?.data.total]);
 
   // 会员状态
   const isUpgrade = useMemo(() => status === EUserVipStatus.NORMAL || isExperience, [status, isExperience]);
@@ -161,44 +172,95 @@ const Vip2Container = ({ userState }: { userState: IStoreState }) => {
   const payPrice = useMemo(() => data?.price || 0, [data?.price]);
 
   // 续费
-  useEffect(() => {
-    if (!isRenew || isUpgrade) return;
-    setNumActive(numPackage.length - 1);
-    setCustomNum(officialNum);
-  }, [isRenew, officialNum, isUpgrade]);
-
-  // 升级
-  const { data: officialAccountList } = useRequestV3(services.officialAccount.getList, {
-    onSuccess: (res) => {
-      if (!res.data.total) return;
-      if (isUpgrade) {
-        setCustomNum(res.data.total);
-      }
-    },
-    onError: catchAndShowError,
-  });
-  const userOfficialNum = useMemo(() => officialAccountList?.data.total || 0, [officialAccountList?.data.total]);
+  // useEffect(() => {
+  //   if (!isRenew || isUpgrade) return;
+  //   setNumActive(numPackage.length - 1);
+  //   setCustomNum(officialNum);
+  // }, [isRenew, officialNum, isUpgrade]);
 
   const vipLevelList = useMemo(
     () => [
       {
         label: '黄金版',
-        value: 'formal',
+        value: VipType.FORMAL,
       },
       {
         label: '铂金版',
-        value: 'advanced',
+        value: VipType.ADVANCED,
         tip: `仅需${userState.vipPackageInfo.maxPrice}元`,
       },
     ],
     [userState.vipPackageInfo.maxPrice],
   );
-  const [vipLevel, setVipLevel] = useState<'experience' | 'formal' | 'advanced'>('formal');
+  const [vipLevel, setVipLevel] = useState<VipType>(vipLevelList[0].value);
 
   useEffect(() => {
-    runAsync({ num, type: status === EUserVipStatus.NORMAL ? 'upgrade' : 'renew', userType: vipLevel });
-  }, [num, runAsync, status, vipLevel]);
+    let type: 'renew' | 'upgrade' = 'upgrade';
+    if (status === EUserVipStatus.VIP && vipType !== VipType.EXPERIENCE) {
+      type = 'renew';
+    }
 
+    runAsync({ num, type, userType: vipLevel });
+  }, [num, runAsync, status, vipLevel, vipType]);
+
+  const OfficialNumChoose = (
+    <article className="mt-6">
+      <b className="text-gray-800 mr-4 flex-shrink-0 block">公众号数</b>
+
+      <ul className="w-full grid grid-cols-1 md:grid-cols-3! gap-2 mt-2">
+        {vipLevel === VipType.ADVANCED ? (
+          <p className="text-gray-900 text-sm">无限</p>
+        ) : (
+          <>
+            {numPackage.map((item, itemIdx) => (
+              <li
+                key={item.label}
+                className={`rounded-md  py-2 w-full flex items-center relative cursor-pointer ${
+                  itemIdx === numActive ? ' border-indigo-500 border-2 text-indigo-600' : 'border  border-gray-200'
+                }`}
+                onClick={() => {
+                  if (item.num && item.num < userOfficialNum) {
+                    Message.notice('所选数量小于已接入公众号数量，请先解绑');
+                    return;
+                  }
+                  setNumActive(itemIdx);
+                }}
+              >
+                <div className="flex-grow text-center text-xs">{item.label}</div>
+                {/* {item.tip && (
+    <span
+      className=" absolute -right-3 -top-4 scale-90 bg-red-500 font-bold text-xs text-white px-2 py-1 rounded-full rounded-bl-none"
+      style={{
+        color: 'rgb(135, 71, 7)',
+        background: 'rgb(255, 214, 133)',
+      }}
+    >
+      {item.tip}
+    </span>
+  )} */}
+              </li>
+            ))}
+            {isCustom && (
+              <li>
+                <NumberPicker
+                  value={customNum}
+                  min={1}
+                  onChange={(curNum) => {
+                    if (curNum < userOfficialNum) {
+                      Message.notice('所选数量小于已接入公众号数量，请先解绑');
+                      return;
+                    }
+                    setCustomNum(curNum);
+                  }}
+                  className="w-full! block"
+                />
+              </li>
+            )}
+          </>
+        )}
+      </ul>
+    </article>
+  );
   return (
     <div className="flex p-6 flex-col md:flex-row! items-center">
       <div className="qrcode-container md:mr-7!  mb-5 md:mb-0! mx-auto" data-v-55103214="" data-v-3527fb0f="">
@@ -212,7 +274,7 @@ const Vip2Container = ({ userState }: { userState: IStoreState }) => {
       </div>
       <div className="flex-grow w-full">
         <article className="">
-          <b className="text-gray-800 mr-4 flex-shrink-0 block">VIP等级</b>
+          <b className="text-gray-800 mr-4 flex-shrink-0 block">会员版本</b>
           <ul className="w-full grid grid-cols-2 md:grid-cols-3! gap-2 mt-2">
             {vipLevelList.map((item) => (
               <li
@@ -241,62 +303,7 @@ const Vip2Container = ({ userState }: { userState: IStoreState }) => {
           </ul>
         </article>
 
-        <article className="mt-6">
-          <b className="text-gray-800 mr-4 flex-shrink-0 block">公众号数</b>
-
-          <ul className="w-full grid grid-cols-1 md:grid-cols-3! gap-2 mt-2">
-            {vipLevel === 'vip2' ? (
-              <>
-                {numPackage.map((item, itemIdx) => (
-                  <li
-                    key={item.label}
-                    className={`rounded-md  py-2 w-full flex items-center relative cursor-pointer ${
-                      itemIdx === numActive ? ' border-indigo-500 border-2 text-indigo-600' : 'border  border-gray-200'
-                    }`}
-                    onClick={() => {
-                      if (item.num && item.num < userOfficialNum) {
-                        Message.notice('所选数量小于已接入公众号数量，请先解绑');
-                        return;
-                      }
-                      setNumActive(itemIdx);
-                    }}
-                  >
-                    <div className="flex-grow text-center text-xs">{item.label}</div>
-                    {/* {item.tip && (
-          <span
-            className=" absolute -right-3 -top-4 scale-90 bg-red-500 font-bold text-xs text-white px-2 py-1 rounded-full rounded-bl-none"
-            style={{
-              color: 'rgb(135, 71, 7)',
-              background: 'rgb(255, 214, 133)',
-            }}
-          >
-            {item.tip}
-          </span>
-        )} */}
-                  </li>
-                ))}
-                {isCustom && (
-                  <li>
-                    <NumberPicker
-                      value={customNum}
-                      min={1}
-                      onChange={(curNum) => {
-                        if (curNum < userOfficialNum) {
-                          Message.notice('所选数量小于已接入公众号数量，请先解绑');
-                          return;
-                        }
-                        setCustomNum(curNum);
-                      }}
-                      className="w-full! block"
-                    />
-                  </li>
-                )}
-              </>
-            ) : (
-              <p className="text-gray-900 text-sm">无限</p>
-            )}
-          </ul>
-        </article>
+        {OfficialNumChoose}
 
         <article className=" mt-6">
           <b className="text-gray-800 mr-4">应付金额</b>
