@@ -119,9 +119,10 @@ const Vip2Container = ({ userState }: { userState: IStoreState }) => {
   const { data: officialAccountList } = useRequestV3(services.officialAccount.getList, {
     onSuccess: (res) => {
       if (!res.data.total) return;
-      // if (isUpgrade) {
       setCustomNum(res.data.total);
-      // }
+      if (res.data.total > 1) {
+        setNumActive(numPackage.length - 1);
+      }
     },
     onError: catchAndShowError,
   });
@@ -140,6 +141,7 @@ const Vip2Container = ({ userState }: { userState: IStoreState }) => {
     () => (isCustom ? customNum : Number(numPackage[numActive].num)),
     [customNum, isCustom, numActive],
   );
+
   // const payOriginPrice = useMemo(
   //   () => num * userState.vipPackageInfo.unitPrice,
   //   [num, userState.vipPackageInfo.unitPrice],
