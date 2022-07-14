@@ -1,7 +1,7 @@
 import { openExpandOfficialAccessiblePopup } from '../components/ExpandOfficialAccessible';
 import { Dialog } from '@alifd/next';
 import { useMemoizedFn } from 'cool-hooks';
-import React, { useEffect, useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 import UserStore from '../store/User';
 import { EUserVipStatus } from '../models/User';
 import { event } from '@ice/stark-data';
