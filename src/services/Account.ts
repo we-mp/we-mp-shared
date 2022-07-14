@@ -1,12 +1,9 @@
 /* eslint-disable @typescript-eslint/indent */
 import request from '@/libs/request';
+import { VipType } from '../models/User';
 
 export const AccountService = {
-  async CreateUpgradeOrder(payload: {
-    num: number;
-    type: 'renew' | 'upgrade';
-    userType: 'experience' | 'formal' | 'advanced';
-  }) {
+  async CreateUpgradeOrder(payload: { num: number; type: 'renew' | 'upgrade'; userType: VipType }) {
     const res = await request.post<
       IResponse<{
         orderId: string;
@@ -27,7 +24,7 @@ export const AccountService = {
       IResponse<{
         payInfo: {
           appId: 'wx53fdd06dd718e04c';
-          nonceStr: 'uCMGIFdiVk0WQS9auM7AWlJh7yxSdThK';
+          nonceStr: string;
           package: 'prepay_id=wx15185249703935f0db31b70f5b0c050000';
           paySign: string;
           prepay_id: 'wx15185249703935f0db31b70f5b0c050000';
@@ -63,7 +60,7 @@ export const AccountService = {
       IResponse<{
         payInfo: {
           appId: 'wx53fdd06dd718e04c';
-          nonceStr: 'uCMGIFdiVk0WQS9auM7AWlJh7yxSdThK';
+          nonceStr: string;
           package: 'prepay_id=wx15185249703935f0db31b70f5b0c050000';
           paySign: string;
           prepay_id: 'wx15185249703935f0db31b70f5b0c050000';

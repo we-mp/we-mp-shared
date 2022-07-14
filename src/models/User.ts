@@ -31,6 +31,11 @@ export interface IUserRoleInfo {
   name: string;
 }
 
+export enum VipType {
+  EXPERIENCE = 'experience',
+  FORMAL = 'formal',
+  ADVANCED = 'advanced',
+}
 export interface IUserVipInfo {
   expireTime: number;
   status: EUserVipStatus;
@@ -40,6 +45,7 @@ export interface IUserVipInfo {
   curYearlyRemainDay: number;
   isExperience: boolean;
   records: IGetUserInfoData['accountInfo']['payInfo']['items'];
+  type: VipType;
 }
 
 export interface IGetUserInfoData {
@@ -53,7 +59,7 @@ export interface IGetUserInfoData {
       unitPrice: number;
       currentPrice: number;
       remainDay: number;
-      type: '' | 'formal' | 'experience';
+      type: VipType;
       items: Array<{
         endDate: number;
         id: number;

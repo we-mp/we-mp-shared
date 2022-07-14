@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/indent */
 import request from '@/libs/request';
-import { EUserVipStatus, IGetUserInfoData, IUserInfo, IUserVipOrderConfigInfo } from '../models/User';
+import { EUserVipStatus, IGetUserInfoData, IUserInfo, IUserVipOrderConfigInfo, VipType } from '../models/User';
 
 const defaultRoleInfo = {
   headImgUrl: '',
@@ -12,6 +12,7 @@ const defaultAccountInfo = {
   headImgUrl: '',
   id: 0,
   nickname: '',
+  phone: '',
 };
 
 const defaultVipInfo = {
@@ -23,6 +24,7 @@ const defaultVipInfo = {
   remainDay: 0,
   isExperience: false,
   records: [],
+  type: VipType.EXPERIENCE,
 };
 
 export default class {
@@ -72,6 +74,7 @@ export default class {
         remainDay: Math.floor(Math.abs(payInfo.expireTime - +new Date()) / (24 * 3600 * 1000)) + 1,
         isExperience: payInfo.type === 'experience',
         records: payInfo.items,
+        type: payInfo.type,
       };
 
       result.data.vipPackageInfo = {
