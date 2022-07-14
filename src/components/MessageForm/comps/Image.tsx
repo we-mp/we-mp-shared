@@ -56,7 +56,7 @@ export default ({
         {item.data.images.map((imageItem, imageIndex) => {
           return (
             <div key={`${imageItem.mediaId}-${imageIndex}`} className={styles.ImageItem}>
-              <Img width={132} height={132} enableAliCDNSuffix src={imageItem.imageUrl} type="cover" />
+              <Img width={132} height={132} src={imageItem.imageUrl} type="cover" />
               <div className={styles.ImageItemMask}>
                 <Icon
                   type="ashbin"
