@@ -9,11 +9,15 @@ import catchAndShowError from '../libs/catchAndShowError';
 
 import { IRolePermissionItem } from '../models/Member';
 
-interface IStoreState {
+export interface IStoreState {
   userInfo: IUserInfo;
   permissionInfo: {
     list: IRolePermissionItem[];
     openTrueKeyList: string[];
+  };
+  vipPackageInfo: {
+    maxPrice: number;
+    unitPrice: number;
   };
 }
 
@@ -42,15 +46,22 @@ const initialState: IStoreState = {
       headImgUrl: '',
     },
     vipInfo: {
-      vipId: 0,
       expireTime: 0,
-      permission: EUserVipStatus.NOTHING,
-      autoRenew: false,
+      status: EUserVipStatus.NORMAL,
+      officialNum: 0,
+      curYearlyFeed: 0,
+      curYearlyRemainDay: 0,
+      remainDay: 0,
+      isExperience: false,
     },
   },
   permissionInfo: {
     list: [],
     openTrueKeyList: [],
+  },
+  vipPackageInfo: {
+    maxPrice: 9999,
+    unitPrice: 666,
   },
 };
 
@@ -82,7 +93,9 @@ const Provider = ({ children }: PropsWithChildren<{}>) => {
         const res = await services.user.getUserInfo();
 
         setState((draft) => {
-          draft.userInfo = res.data;
+          const { vipPackageInfo, ...userInfo } = res.data;
+          draft.userInfo = userInfo;
+          draft.vipPackageInfo = vipPackageInfo;
         });
 
         result = res.data;

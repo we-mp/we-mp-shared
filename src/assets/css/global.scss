@@ -1,7 +1,7 @@
 @import 'cool-common-css/src/normalize.scss';
 @import 'cool-common-css/src/atom.scss';
 @import 'cool-common-css/src/responsive.scss';
-@import 'cool-common-css/src/fonts/Roboto.scss';
+// @import 'cool-common-css/src/fonts/Roboto.scss';
 @import '@cool/cool-ui/es/main.scss';
 
 // next
@@ -11,6 +11,7 @@
 body {
   font-family: Roboto, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, 'Noto Sans', 'sans-serif',
     'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji' !important;
+  -webkit-font-smoothing: antialiased;
 }
 
 // 全局加载的
@@ -448,6 +449,12 @@ a:active {
 }
 .c-cap {
   color: var(--color-caption);
+}
+
+.next-dialog.p-0 {
+  .next-dialog-body-no-footer {
+    padding: 0;
+  }
 }
 
 // 临时
