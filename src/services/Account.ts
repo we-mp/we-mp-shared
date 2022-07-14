@@ -21,7 +21,7 @@ export const AccountService = {
     });
     return res.data.data;
   },
-  async GetUpgradePayInfo({ orderId }: { orderId: string }) {
+  async GetUpgradePayInfo(payload: { orderId: string; openId: string }) {
     const res = await request.post<
       IResponse<{
         payInfo: {
@@ -34,9 +34,7 @@ export const AccountService = {
           timeStamp: '1655290369';
         };
       }>
-    >('/api/account/h5/official/cps/pay_wx', {
-      orderId,
-    });
+    >('/api/account/h5/official/cps/pay_wx', payload);
     return res.data.data;
   },
 
