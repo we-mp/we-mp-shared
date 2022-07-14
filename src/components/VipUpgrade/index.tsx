@@ -8,6 +8,7 @@ import { IStoreState } from '../../store/User';
 import { useRequestV3 } from 'cool-hooks';
 import { AccountService } from '../../services/Account';
 import services from '@/services';
+import catchAndShowError from '../../libs/catchAndShowError';
 
 const Features = [
   {
@@ -145,6 +146,7 @@ const Vip2Container = ({ userState }: { userState: IStoreState }) => {
         }, 1200);
       }
     },
+    onError: catchAndShowError,
   });
   const { data, runAsync, loading } = useRequestV3(AccountService.CreateUpgradeOrder, {
     debounceWait: 300,
@@ -152,6 +154,7 @@ const Vip2Container = ({ userState }: { userState: IStoreState }) => {
     onSuccess: ({ orderId }) => {
       runOrderAsync({ orderId });
     },
+    onError: catchAndShowError,
   });
   useEffect(() => {
     // TODO
@@ -176,6 +179,7 @@ const Vip2Container = ({ userState }: { userState: IStoreState }) => {
         setCustomNum(res.data.total);
       }
     },
+    onError: catchAndShowError,
   });
   const userOfficialNum = useMemo(() => officialAccountList?.data.total || 0, [officialAccountList?.data.total]);
 
