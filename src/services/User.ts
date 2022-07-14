@@ -117,7 +117,7 @@ export default class {
     }
 
     // 开放会员
-    if ([3].indexOf(currentAccountId) >= 0) {
+    if ([3, 5].indexOf(currentAccountId) >= 0) {
       result.data.experienceFunctions.push('vip/all');
     }
 
