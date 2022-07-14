@@ -70,6 +70,7 @@ const ExpandOfficialAccessible = ({ userState }: ExpandOfficialAccessibleProps) 
         }, 1200);
       }
     },
+    onError: catchAndShowError,
   });
   const { data, runAsync, loading, mutate } = useRequestV3(AccountService.CreateExpandOrder, {
     debounceWait: 300,
@@ -77,6 +78,7 @@ const ExpandOfficialAccessible = ({ userState }: ExpandOfficialAccessibleProps) 
     onSuccess: ({ orderId }) => {
       runOrderAsync({ orderId });
     },
+    onError: catchAndShowError,
   });
   useEffect(() => {
     cancelGetOrder();
