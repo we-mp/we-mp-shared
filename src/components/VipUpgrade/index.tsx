@@ -156,10 +156,6 @@ const Vip2Container = ({ userState }: { userState: IStoreState }) => {
     },
     onError: catchAndShowError,
   });
-  useEffect(() => {
-    // TODO
-    runAsync({ num, type: status === EUserVipStatus.NORMAL ? 'upgrade' : 'renew' });
-  }, [num, runAsync, status]);
 
   // 金额
   const payPrice = useMemo(() => data?.price || 0, [data?.price]);
@@ -187,17 +183,21 @@ const Vip2Container = ({ userState }: { userState: IStoreState }) => {
     () => [
       {
         label: '黄金版',
-        value: 'vip2',
+        value: 'formal',
       },
       {
         label: '铂金版',
-        value: 'vip3',
+        value: 'advanced',
         tip: `仅需${userState.vipPackageInfo.maxPrice}元`,
       },
     ],
     [userState.vipPackageInfo.maxPrice],
   );
-  const [vipLevel, setVipLevel] = useState('vip3');
+  const [vipLevel, setVipLevel] = useState<'experience' | 'formal' | 'advanced'>('formal');
+
+  useEffect(() => {
+    runAsync({ num, type: status === EUserVipStatus.NORMAL ? 'upgrade' : 'renew', userType: vipLevel });
+  }, [num, runAsync, status, vipLevel]);
 
   return (
     <div className="flex p-6 flex-col md:flex-row! items-center">

@@ -2,17 +2,18 @@
 import request from '@/libs/request';
 
 export const AccountService = {
-  async CreateUpgradeOrder({ num, type }: { num: number; type: 'renew' | 'upgrade' }) {
+  async CreateUpgradeOrder(payload: {
+    num: number;
+    type: 'renew' | 'upgrade';
+    userType: 'experience' | 'formal' | 'advanced';
+  }) {
     const res = await request.post<
       IResponse<{
         orderId: string;
         qrcode: string;
         price: number;
       }>
-    >('/api/account/buy/official_num', {
-      num,
-      type,
-    });
+    >('/api/account/buy/official_num', payload);
     return res.data.data;
   },
   async GetUpgradeOrder({ orderId }: { orderId: string }) {
