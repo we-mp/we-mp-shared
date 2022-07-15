@@ -20,7 +20,7 @@ const ExpandOfficialAccessible = ({ userState }: ExpandOfficialAccessibleProps) 
   const [diffNum, setDiffNum] = useState(1);
 
   // 费用表格
-  const [detailExpand, setDetailExpand] = useState(false);
+  const [detailExpand] = useState(false);
   const feedDataSource = useMemo(() => {
     const result: Array<{
       title: string;
@@ -140,7 +140,7 @@ const ExpandOfficialAccessible = ({ userState }: ExpandOfficialAccessibleProps) 
                   <span className="text-2xl">{data?.price}</span>
                   <span> 元</span>
                 </b>
-                <Button
+                {/* <Button
                   size="small"
                   text
                   type="primary"
@@ -148,7 +148,7 @@ const ExpandOfficialAccessible = ({ userState }: ExpandOfficialAccessibleProps) 
                   onClick={() => setDetailExpand((prev) => !prev)}
                 >
                   详情
-                </Button>
+                </Button> */}
               </div>
             </div>
           </article>
