@@ -5,7 +5,7 @@ import { useEffect, useMemo, useState } from 'react';
 import dayjs from 'dayjs';
 import { EUserVipStatus, VipType } from '../../models/User';
 import { IStoreState } from '../../store/User';
-import { useRequestV3 } from 'cool-hooks';
+import { useMemoizedFn, useRequestV3 } from 'cool-hooks';
 import { AccountService } from '../../services/Account';
 import services from '@/services';
 import catchAndShowError from '../../libs/catchAndShowError';
@@ -88,7 +88,7 @@ const Header = ({ userState }: { userState: IStoreState }) => {
         <div>
           <span className="text-sm block">{userState.userInfo.nickname}</span>
           <b className="opacity-50 block mt-0.5">
-            {status === EUserVipStatus.NORMAL ? '您当前未开通会员' : `${dayjs(expireTime).format('YYYY/MM/DD')} 到期`}
+            {status === EUserVipStatus.VIP ? `${dayjs(expireTime).format('YYYY/MM/DD')} 到期` : '您当前未开通会员'}
           </b>
         </div>
       </div>
@@ -113,15 +113,27 @@ const numPackage = [
 ];
 
 const Vip2Container = ({ userState }: { userState: IStoreState }) => {
-  const { expireTime, status, isExperience, officialNum, type: vipType } = userState.userInfo.vipInfo;
+  const { status, isExperience, officialNum, type: vipType } = userState.userInfo.vipInfo;
 
   // 公众号
   const { data: officialAccountList } = useRequestV3(services.officialAccount.getList, {
     onSuccess: (res) => {
       if (!res.data.total) return;
-      setCustomNum(res.data.total);
-      if (res.data.total > 1) {
+
+      // CONDI: 如果已有绑定公众号 => 设置默认为自定义
+      if (officialNum || res.data.total) {
         setNumActive(numPackage.length - 1);
+      }
+
+      // CONDI: 如果已绑定数量大于1
+      if (res.data.total > 1) {
+        if (isUpgrade) {
+          // CONDI: 如果是升级 => 设置为当前已绑定的
+          setCustomNum(res.data.total);
+        } else {
+          // CONDI: 设置为已购买的
+          setCustomNum(officialNum);
+        }
       }
     },
     onError: catchAndShowError,
@@ -129,8 +141,11 @@ const Vip2Container = ({ userState }: { userState: IStoreState }) => {
   const userOfficialNum = useMemo(() => officialAccountList?.data.total || 0, [officialAccountList?.data.total]);
 
   // 会员状态
-  const isUpgrade = useMemo(() => status === EUserVipStatus.NORMAL || isExperience, [status, isExperience]);
-  const isRenew = useMemo(() => expireTime > +new Date(), [expireTime]);
+  const isUpgrade = useMemo(
+    () => status === EUserVipStatus.NORMAL || isExperience || status === EUserVipStatus.EXPIRED,
+    [status, isExperience],
+  ); // 会员过期 || 不是会员 || 体验会员 = 需要升级
+  // const isRenew = useMemo(() => expireTime > +new Date(), [expireTime]);
 
   const [numActive, setNumActive] = useState(0);
 
@@ -194,16 +209,29 @@ const Vip2Container = ({ userState }: { userState: IStoreState }) => {
     ],
     [userState.vipPackageInfo.maxPrice],
   );
-  const [vipLevel, setVipLevel] = useState<VipType>(vipLevelList[0].value);
+  const [vipLevel, setVipLevel] = useState<VipType>(vipType === VipType.ADVANCED ? VipType.ADVANCED : VipType.FORMAL);
 
   useEffect(() => {
-    let type: 'renew' | 'upgrade' = 'upgrade';
-    if (status === EUserVipStatus.VIP && vipType !== VipType.EXPERIENCE) {
-      type = 'renew';
-    }
+    // let type: 'renew' | 'upgrade' = 'upgrade';
+    // if (status === EUserVipStatus.VIP && vipType !== VipType.EXPERIENCE) {
+    //   type = 'renew';
+    // }
 
-    runAsync({ num, type, userType: vipLevel });
-  }, [num, runAsync, status, vipLevel, vipType]);
+    runAsync({ num, type: isUpgrade ? 'upgrade' : 'renew', userType: vipLevel });
+  }, [isUpgrade, num, runAsync, vipLevel]);
+
+  const isAllowChoose = useMemoizedFn((curNum: number) => {
+    if (curNum < userOfficialNum) {
+      Message.notice('所选数量小于已接入公众号数量，请先解绑');
+      return false;
+    }
+    // CONDI: 如果是续费 => 不能小于已购买数量
+    if (!isUpgrade && curNum < officialNum) {
+      Message.notice('所选数量不可小于已购买数量');
+      return false;
+    }
+    return true;
+  });
 
   const OfficialNumChoose = (
     <article className="mt-6">
@@ -221,10 +249,7 @@ const Vip2Container = ({ userState }: { userState: IStoreState }) => {
                   itemIdx === numActive ? ' border-indigo-500 border-2 text-indigo-600' : 'border  border-gray-200'
                 }`}
                 onClick={() => {
-                  if (item.num && item.num < userOfficialNum) {
-                    Message.notice('所选数量小于已接入公众号数量，请先解绑');
-                    return;
-                  }
+                  if (item.num && !isAllowChoose(item.num)) return;
                   setNumActive(itemIdx);
                 }}
               >
@@ -248,10 +273,7 @@ const Vip2Container = ({ userState }: { userState: IStoreState }) => {
                   value={customNum}
                   min={1}
                   onChange={(curNum) => {
-                    if (curNum < userOfficialNum) {
-                      Message.notice('所选数量小于已接入公众号数量，请先解绑');
-                      return;
-                    }
+                    if (!isAllowChoose(curNum)) return;
                     setCustomNum(curNum);
                   }}
                   className="w-full! block"
@@ -277,15 +299,20 @@ const Vip2Container = ({ userState }: { userState: IStoreState }) => {
       <div className="flex-grow w-full">
         <article className="">
           <b className="text-gray-800 mr-4 flex-shrink-0 block">会员版本</b>
-          <ul className="w-full grid grid-cols-2 md:grid-cols-3! gap-2 mt-2">
+          <ul
+            className={'w-full grid grid-cols-2 md:grid-cols-3! gap-2 mt-2 '}
+            title={isUpgrade ? '' : '会员期间无法调整版本'}
+          >
             {vipLevelList.map((item) => (
               <li
                 key={item.label}
-                className={`rounded-md  py-2 w-full flex items-center relative cursor-pointer ${
+                className={`rounded-md  py-2 w-full flex items-center relative  ${
                   vipLevel === item.value ? ' border-indigo-500 border-2 text-indigo-600' : 'border  border-gray-200'
-                }`}
+                } ${isUpgrade ? 'cursor-pointer' : 'opacity-30 cursor-not-allowed'}`}
                 onClick={() => {
-                  setVipLevel(item.value);
+                  if (isUpgrade) {
+                    setVipLevel(item.value);
+                  }
                 }}
               >
                 <div className="flex-grow text-center text-xs">{item.label}</div>

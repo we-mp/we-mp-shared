@@ -3,6 +3,7 @@ import { IRolePermissionItem } from './Member';
 export enum EUserVipStatus {
   NORMAL,
   VIP,
+  EXPIRED,
 }
 
 export interface IUserInfo {
