@@ -11,7 +11,7 @@ export default ({ officialNum, showOverGuide }: { officialNum: number; showOverG
   const maxCount = useMemo(() => userState.userInfo.vipInfo.officialNum, [userState.userInfo.vipInfo.officialNum]);
 
   const preHandler = useMemoizedFn((handler: () => any) => {
-    if (userState.userInfo.id !== 3) {
+    if (!userState.userInfo.experienceFunctions.includes('vip/all')) {
       handler();
       return;
     }
@@ -38,7 +38,7 @@ export default ({ officialNum, showOverGuide }: { officialNum: number; showOverG
   });
 
   useEffect(() => {
-    if (userState.userInfo.id !== 3) return;
+    if (!userState.userInfo.experienceFunctions.includes('vip/all')) return;
     if (!showOverGuide) return;
     if (officialNum > maxCount) {
       Dialog.show({
