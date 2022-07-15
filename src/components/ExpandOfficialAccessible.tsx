@@ -126,7 +126,12 @@ const ExpandOfficialAccessible = ({ userState }: ExpandOfficialAccessibleProps) 
             <span className="block mb-1">有效期</span>
 
             <Select
-              dataSource={[{ label: `至会员到期 (${dayjs().format('YYYY-MM-DD')})`, value: '1' }]}
+              dataSource={[
+                {
+                  label: `至会员到期 (${dayjs(userState.userInfo.vipInfo.expireTime).format('YYYY-MM-DD')})`,
+                  value: '1',
+                },
+              ]}
               defaultValue={'1'}
               isPreview
             />
