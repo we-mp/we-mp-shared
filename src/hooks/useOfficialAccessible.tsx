@@ -11,11 +11,6 @@ export default ({ officialNum, showOverGuide }: { officialNum: number; showOverG
   const maxCount = useMemo(() => userState.userInfo.vipInfo.officialNum, [userState.userInfo.vipInfo.officialNum]);
 
   const preHandler = useMemoizedFn((handler: () => any) => {
-    if (!userState.userInfo.experienceFunctions.includes('vip/all')) {
-      handler();
-      return;
-    }
-
     if (userState.userInfo.vipInfo.status !== EUserVipStatus.VIP) {
       if (event.has('upgradeVip')) event.emit('upgradeVip');
       return;
@@ -38,7 +33,6 @@ export default ({ officialNum, showOverGuide }: { officialNum: number; showOverG
   });
 
   useEffect(() => {
-    if (!userState.userInfo.experienceFunctions.includes('vip/all')) return;
     if (!showOverGuide) return;
     if (officialNum > maxCount) {
       Dialog.show({
