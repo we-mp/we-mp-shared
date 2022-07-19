@@ -116,11 +116,6 @@ export default class {
       result.data.experienceFunctions.push('message/multipleImage');
     }
 
-    // 开放会员
-    if ([1, 3, 5].indexOf(currentAccountId) >= 0) {
-      result.data.experienceFunctions.push('vip/all');
-    }
-
     return result;
   }
 
