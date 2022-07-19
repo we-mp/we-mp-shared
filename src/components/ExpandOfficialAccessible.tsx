@@ -20,39 +20,41 @@ const ExpandOfficialAccessible = ({ userState }: ExpandOfficialAccessibleProps) 
   const [diffNum, setDiffNum] = useState(1);
 
   // 费用表格
-  const [detailExpand] = useState(false);
+  const [detailExpand, setDetailExpand] = useState(true);
   const feedDataSource = useMemo(() => {
     const result: Array<{
       title: string;
-      feed?: number;
+      remainDays?: number;
+      feed: number;
       preFeed?: number;
-      resultFeed: number;
+      resultFeed?: number;
     }> = records
       .map((item, itemIdx) => {
         if (itemIdx === 0) {
           const currentYearFeed =
             (unitPrice / 365) * (diffNum > 0 ? curYearlyRemainDay : 365 - curYearlyRemainDay) * diffNum;
           return {
-            title: `今年(${curYearlyRemainDay}天)`,
+            title: '今年',
             feed: currentYearFeed,
             preFeed: item.price,
           };
         } else {
           return {
-            title: `${dayjs(item.startDate).year()}年(365天)`,
+            title: `${dayjs(item.startDate).year()}年`,
             feed: unitPrice * diffNum,
             preFeed: item.price,
           };
         }
       })
-      .map((item) => ({
+      .map((item, itemIdx) => ({
         ...item,
+        remainDays: itemIdx === 0 ? curYearlyRemainDay : 365,
         resultFeed:
           diffNum >= 0 ? Math.min((maxPrice * 100 - item.preFeed * 100) / 100, item.feed) : Math.max(item.feed, -0.99),
       }));
     result.push({
       title: '总计',
-      resultFeed: result.reduce((prev, next) => prev + next.resultFeed, 0),
+      feed: result.reduce((prev, next) => prev + next.feed, 0),
     });
 
     return result;
@@ -145,7 +147,7 @@ const ExpandOfficialAccessible = ({ userState }: ExpandOfficialAccessibleProps) 
                   <span className="text-2xl">{data?.price}</span>
                   <span> 元</span>
                 </b>
-                {/* <Button
+                <Button
                   size="small"
                   text
                   type="primary"
@@ -153,7 +155,7 @@ const ExpandOfficialAccessible = ({ userState }: ExpandOfficialAccessibleProps) 
                   onClick={() => setDetailExpand((prev) => !prev)}
                 >
                   详情
-                </Button> */}
+                </Button>
               </div>
             </div>
           </article>
@@ -192,9 +194,10 @@ const ExpandOfficialAccessible = ({ userState }: ExpandOfficialAccessibleProps) 
 
       {detailExpand && (
         <div className="border border-gray-200 my-2 rounded-md">
-          <Table dataSource={feedDataSource}>
-            <Table.Column title="年度/剩余天数" dataIndex="title" />
-            <Table.Column title="已付年费" dataIndex="preFeed" />
+          <Table dataSource={feedDataSource} size="small">
+            <Table.Column title="年度" dataIndex="title" />
+            <Table.Column title="剩余天数" dataIndex="remainDays" />
+            {/* <Table.Column title="已付年费" dataIndex="preFeed" /> */}
             <Table.Column
               title={
                 <Balloon.Tooltip
@@ -206,14 +209,14 @@ const ExpandOfficialAccessible = ({ userState }: ExpandOfficialAccessibleProps) 
                     </div>
                   }
                 >
-                  (单公众号年费 / 365) * (剩余天数) * 数量
+                  (单公众号年费 / 365) * 剩余天数 * 数量
                 </Balloon.Tooltip>
               }
               dataIndex="feed"
               cell={(val) => (val ? parseInt(String(Number(val) * 100), 10) / 100 : '')}
             />
 
-            <Table.Column
+            {/* <Table.Column
               title={
                 <Balloon.Tooltip
                   align="t"
@@ -229,7 +232,7 @@ const ExpandOfficialAccessible = ({ userState }: ExpandOfficialAccessibleProps) 
               }
               dataIndex="resultFeed"
               cell={(val) => parseInt(String(Number(val) * 100), 10) / 100}
-            />
+            /> */}
           </Table>
         </div>
       )}
