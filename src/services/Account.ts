@@ -3,12 +3,13 @@ import request from '@/libs/request';
 import { VipType } from '../models/User';
 
 export const AccountService = {
-  async CreateUpgradeOrder(payload: { num: number; type: 'renew' | 'upgrade'; userType: VipType }) {
+  async CreateUpgradeOrder(payload: { num: number; type: 'renew' | 'upgrade'; userType: VipType; code?: string }) {
     const res = await request.post<
       IResponse<{
         orderId: string;
         qrcode: string;
         price: number;
+        originPrice: number;
       }>
     >('/api/account/buy/official_num', payload);
     return res.data.data;
