@@ -43,6 +43,6 @@ export default () => {
   }, [onAppHistoryRequestChange]);
 };
 
-export function updateApphistoryCanLeave(canLeave: boolean) {
+export function updateAppHistoryCanLeave(canLeave: boolean) {
   event.emit(APP_HISTORY_CAN_LEAVE_KEY, canLeave);
 }
