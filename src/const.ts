@@ -20,4 +20,5 @@ export enum CrossAxisAlignment {
 }
 
 export const APP_HISTORY_EVENT_KEY = 'appHistoryEvent';
+export const APP_HISTORY_CAN_LEAVE_KEY = 'appHistoryCanLeave';
 export const APP_HISTORY_EFFECT_PATH_UPDATE_EVENT_KEY = 'appHistoryEffectPathUpdateEvent';
