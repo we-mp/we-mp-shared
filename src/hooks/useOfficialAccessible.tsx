@@ -1,27 +1,18 @@
 import { openExpandOfficialAccessiblePopup } from '../components/ExpandOfficialAccessible';
 import { Dialog } from '@alifd/next';
 import { useMemoizedFn } from 'cool-hooks';
-import React, { useEffect, useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 import UserStore from '../store/User';
 import { EUserVipStatus } from '../models/User';
-import VipUpgrade from '../components/VipUpgrade';
+import { event } from '@ice/stark-data';
 
 export default ({ officialNum, showOverGuide }: { officialNum: number; showOverGuide?: boolean }) => {
   const userState = UserStore.useState();
   const maxCount = useMemo(() => userState.userInfo.vipInfo.officialNum, [userState.userInfo.vipInfo.officialNum]);
 
   const preHandler = useMemoizedFn((handler: () => any) => {
-    if (userState.userInfo.id !== 3) {
-      handler();
-      return;
-    }
-
     if (userState.userInfo.vipInfo.status !== EUserVipStatus.VIP) {
-      Dialog.show({
-        footer: false,
-        className: 'p-0 rounded-lg!',
-        content: <VipUpgrade userState={userState} />,
-      });
+      if (event.has('upgradeVip')) event.emit('upgradeVip');
       return;
     }
 
@@ -42,7 +33,6 @@ export default ({ officialNum, showOverGuide }: { officialNum: number; showOverG
   });
 
   useEffect(() => {
-    if (userState.userInfo.id !== 3) return;
     if (!showOverGuide) return;
     if (officialNum > maxCount) {
       Dialog.show({

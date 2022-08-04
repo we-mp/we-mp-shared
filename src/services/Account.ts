@@ -1,18 +1,17 @@
 /* eslint-disable @typescript-eslint/indent */
 import request from '@/libs/request';
+import { VipType } from '../models/User';
 
 export const AccountService = {
-  async CreateUpgradeOrder({ num, type }: { num: number; type: 'renew' | 'upgrade' }) {
+  async CreateUpgradeOrder(payload: { num: number; type: 'renew' | 'upgrade'; userType: VipType; code?: string }) {
     const res = await request.post<
       IResponse<{
         orderId: string;
         qrcode: string;
         price: number;
+        originPrice: number;
       }>
-    >('/api/account/buy/official_num', {
-      num,
-      type,
-    });
+    >('/api/account/buy/official_num', payload);
     return res.data.data;
   },
   async GetUpgradeOrder({ orderId }: { orderId: string }) {
@@ -21,12 +20,12 @@ export const AccountService = {
     });
     return res.data.data;
   },
-  async GetUpgradePayInfo({ orderId }: { orderId: string }) {
+  async GetUpgradePayInfo(payload: { orderId: string; openId: string }) {
     const res = await request.post<
       IResponse<{
         payInfo: {
           appId: 'wx53fdd06dd718e04c';
-          nonceStr: 'uCMGIFdiVk0WQS9auM7AWlJh7yxSdThK';
+          nonceStr: string;
           package: 'prepay_id=wx15185249703935f0db31b70f5b0c050000';
           paySign: string;
           prepay_id: 'wx15185249703935f0db31b70f5b0c050000';
@@ -34,9 +33,7 @@ export const AccountService = {
           timeStamp: '1655290369';
         };
       }>
-    >('/api/account/h5/official/cps/pay_wx', {
-      orderId,
-    });
+    >('/api/account/h5/official/cps/pay_wx', payload);
     return res.data.data;
   },
 
@@ -64,7 +61,7 @@ export const AccountService = {
       IResponse<{
         payInfo: {
           appId: 'wx53fdd06dd718e04c';
-          nonceStr: 'uCMGIFdiVk0WQS9auM7AWlJh7yxSdThK';
+          nonceStr: string;
           package: 'prepay_id=wx15185249703935f0db31b70f5b0c050000';
           paySign: string;
           prepay_id: 'wx15185249703935f0db31b70f5b0c050000';
