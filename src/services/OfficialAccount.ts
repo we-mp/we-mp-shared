@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/indent */
 import request from '@/libs/request';
 import {
   IGroupOfficeAccountItem,
@@ -7,7 +8,7 @@ import {
   IOfficialAccountCommonMiniProgramItem,
 } from '../models/OfficialAccount';
 
-export default class {
+class OfficialAccount {
   async getList() {
     const res = await request.get<IResponse<IOfficeAccountList>>('/api/official_account/find?page=0&page_size=999');
     return res.data;
@@ -108,3 +109,7 @@ export default class {
     return res.data;
   }
 }
+
+export default OfficialAccount;
+
+export const OfficialAccountService = new OfficialAccount();

@@ -18,13 +18,11 @@ export default ({
   item,
   itemIdx,
   insertMode,
-  excludeInsertMode,
   maxTextLength,
 }: {
   itemIdx: number;
   item: IMessageItem;
   insertMode: InsertMode;
-  excludeInsertMode: InsertMode;
   maxTextLength?: number;
 }) => {
   const { isPreview } = useContext(messageFormStoreState);
@@ -52,17 +50,6 @@ export default ({
     [cursorIdx, item, itemIdx, onPutItem],
   );
 
-  const insertModeList = useMemo(() => {
-    const result: InsertMode = [];
-    insertMode.forEach((insertModeItem) => {
-      if (excludeInsertMode.findIndex((findInsertModeItem) => findInsertModeItem === insertModeItem) < 0) {
-        result.push(insertModeItem);
-      }
-    });
-
-    return result;
-  }, [excludeInsertMode, insertMode]);
-
   const insertVisible = useMemo(() => {
     let visible = true;
 
@@ -70,12 +57,12 @@ export default ({
       visible = false;
     }
 
-    if (insertModeList.length <= 0) {
+    if (insertMode.length <= 0) {
       visible = false;
     }
 
     return visible;
-  }, [insertModeList.length, isPreview]);
+  }, [insertMode.length, isPreview]);
 
   const initCursorIdx = usePersistFn(() => {
     setCursorIdx(item.data.content ? item.data.content.length : 0);
@@ -124,7 +111,7 @@ export default ({
         <Box direction="row" align="center" padding={[12, 0, 0, 0]}>
           <div style={{ fontSize: '12px', color: '#A2A6AD', marginRight: '12px', whiteSpace: 'nowrap' }}>点击插入</div>
           <Button.Group size="small">
-            {insertModeList.map((insertItem) => {
+            {insertMode.map((insertItem) => {
               switch (insertItem) {
                 case 'emoji':
                   return (

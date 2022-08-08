@@ -1,11 +1,13 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { usePersistFn } from 'cool-hooks';
 import { event } from '@ice/stark-data';
 import { appHistory } from '@ice/stark';
 import { Dialog } from '@cool/cool-ui';
-import { APP_HISTORY_EVENT_KEY } from '../const';
+import { APP_HISTORY_CAN_LEAVE_KEY, APP_HISTORY_EVENT_KEY } from '../const';
 
-export default ({ canLeave }: { canLeave: boolean }) => {
+export default () => {
+  const [canLeave, setCanLeave] = useState(true);
+
   const onAppHistoryRequestChange = usePersistFn((payload: { method: 'push'; path: string }) => {
     const { method, path } = payload;
 
@@ -33,8 +35,14 @@ export default ({ canLeave }: { canLeave: boolean }) => {
 
   useEffect(() => {
     event.on(APP_HISTORY_EVENT_KEY, onAppHistoryRequestChange);
+    event.on(APP_HISTORY_CAN_LEAVE_KEY, setCanLeave);
     return () => {
       event.off(APP_HISTORY_EVENT_KEY, onAppHistoryRequestChange);
+      event.off(APP_HISTORY_CAN_LEAVE_KEY, setCanLeave);
     };
   }, [onAppHistoryRequestChange]);
 };
+
+export function updateAppHistoryCanLeave(canLeave: boolean) {
+  event.emit(APP_HISTORY_CAN_LEAVE_KEY, canLeave);
+}

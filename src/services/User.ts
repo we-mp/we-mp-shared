@@ -1,5 +1,6 @@
+/* eslint-disable @typescript-eslint/indent */
 import request from '@/libs/request';
-import { EUserVipStatus, IGetUserInfoData, IUserInfo, IUserVipOrderConfigInfo } from '../models/User';
+import { EUserVipStatus, IGetUserInfoData, IUserInfo, IUserVipOrderConfigInfo, VipType } from '../models/User';
 
 const defaultRoleInfo = {
   headImgUrl: '',
@@ -11,35 +12,75 @@ const defaultAccountInfo = {
   headImgUrl: '',
   id: 0,
   nickname: '',
+  phone: '',
 };
 
 const defaultVipInfo = {
-  permission: EUserVipStatus.NOTHING,
-  vipId: 0,
+  status: EUserVipStatus.NORMAL,
   expireTime: 0,
-  autoRenew: false,
+  officialNum: 0,
+  curYearlyFeed: 0,
+  curYearlyRemainDay: 0,
+  remainDay: 0,
+  isExperience: false,
+  records: [],
+  type: VipType.EXPERIENCE,
 };
 
 export default class {
-  async getUserInfo(): Promise<IResponse<IUserInfo>> {
+  async getUserInfo(): Promise<
+    IResponse<
+      IUserInfo & {
+        vipPackageInfo: {
+          maxPrice: number;
+          unitPrice: number;
+        };
+      }
+    >
+  > {
     const res = await request.get<IResponse<IGetUserInfoData>>('/api/user/info');
 
-    const result: IResponse<IUserInfo> = {
+    const result: IResponse<
+      IUserInfo & {
+        vipPackageInfo: {
+          maxPrice: number;
+          unitPrice: number;
+        };
+      }
+    > = {
       ...res.data,
       data: {
         ...res.data.data.userInfo,
         roleInfo: res.data.data.roleInfo ? res.data.data.roleInfo : defaultRoleInfo,
         accountInfo: defaultAccountInfo,
         vipInfo: defaultVipInfo,
+        vipPackageInfo: {
+          maxPrice: 0,
+          unitPrice: 0,
+        },
       },
     };
 
     // STEP: 将vip信息从accountInfo中拆解出来
     if (res.data.data.accountInfo) {
-      const { permission, vipId, expireTime, autoRenew, ...accountInfo } = res.data.data.accountInfo;
-      const vipInfo = { permission, vipId, expireTime, autoRenew };
+      const { payInfo, ...accountInfo } = res.data.data.accountInfo;
       result.data.accountInfo = accountInfo;
-      result.data.vipInfo = vipInfo;
+      result.data.vipInfo = {
+        status: payInfo.expireTime > +new Date() ? EUserVipStatus.VIP : EUserVipStatus.NORMAL,
+        expireTime: payInfo.expireTime,
+        officialNum: payInfo.officialNum,
+        curYearlyFeed: payInfo.currentPrice,
+        curYearlyRemainDay: payInfo.remainDay,
+        remainDay: Math.floor(Math.abs(payInfo.expireTime - +new Date()) / (24 * 3600 * 1000)) + 1,
+        isExperience: payInfo.type === 'experience',
+        records: payInfo.items,
+        type: payInfo.type,
+      };
+
+      result.data.vipPackageInfo = {
+        maxPrice: payInfo.maxPrice,
+        unitPrice: payInfo.unitPrice,
+      };
     }
 
     result.data.experienceFunctions = result.data.experienceFunctions || [];
@@ -67,6 +108,16 @@ export default class {
 
     if (currentAccountId === 474) {
       result.data.experienceFunctions.push('massPush/isToAllSetting');
+    }
+
+    if (currentAccountId === 2105) {
+      result.data.experienceFunctions.push('massPush/filters');
+    }
+
+    // 开放多图功能
+    const multipleImageExperienceAccountList = [1, 6];
+    if (multipleImageExperienceAccountList.indexOf(currentAccountId) >= 0) {
+      result.data.experienceFunctions.push('message/multipleImage');
     }
 
     return result;

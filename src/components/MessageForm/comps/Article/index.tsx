@@ -13,6 +13,8 @@ import TextForm from '../Text';
 import ImageForm from '../Image';
 
 import formStyles from '../../../../assets/css/form.module.scss';
+import ActiveQrcode from '../ActiveQrcode';
+import { IActiveQrcodeTableItem } from '@/subtree/shared/src/models/ActiveQrcode';
 
 type IMessageItem = Wechat.Message.IMessageItem & {
   tip?: string;
@@ -24,15 +26,17 @@ const Article: FC<{
   item: IMessageItem;
   radioProps?: RadioProps;
   insertMode?: InsertMode;
-  excludeInsertMode?: InsertMode;
   maxTextLength?: number;
+  isImageMultiple?: boolean;
+  activeQrcodePlanList?: IActiveQrcodeTableItem[];
 }> = ({
   item,
   itemIdx,
   radioProps = {},
   insertMode = InsertModeList,
-  excludeInsertMode = [],
   maxTextLength = undefined,
+  isImageMultiple = false,
+  activeQrcodePlanList = [],
 }) => {
   const { isPreview, typeOptions } = useContext(messageFormStoreState);
   const { onPutItem, onDeleteItem, onChooseImage, onChooseMpNews, onTypeChange, onMoveUpItem, onMoveDownItem } =
@@ -43,7 +47,6 @@ const Article: FC<{
       itemIdx,
       isPreview,
       insertMode,
-      excludeInsertMode,
       maxTextLength,
       onPutItem,
     };
@@ -51,6 +54,9 @@ const Article: FC<{
     switch (item.msgType) {
       case 'text':
         return <TextForm {...baseProps} item={item} />;
+
+      case 'activeqrcode':
+        return <ActiveQrcode {...baseProps} item={item} planList={activeQrcodePlanList} />;
 
       case 'miniProgramPage':
         return (
@@ -78,17 +84,35 @@ const Article: FC<{
           <ImageForm
             {...baseProps}
             item={item}
-            onChooseImage={() => {
+            isMultiple={isImageMultiple}
+            onChooseImage={(isMultiple) => {
               onChooseImage((e, type) => {
+                const imageItem = {
+                  imageUrl: e.url,
+                  mediaId: e.id,
+                  type,
+                };
                 onPutItem<IMessageItem>(itemIdx, {
                   msgType: item.msgType,
                   data: {
                     ...item.data,
-                    imageUrl: e.url,
-                    mediaId: e.id,
-                    type,
+                    images: isMultiple ? item.data.images.concat(imageItem) : [imageItem],
                   },
                 });
+              });
+            }}
+            onDeleteImage={(imageItemIdx) => {
+              const tempImages = JSON.parse(
+                JSON.stringify(item.data.images),
+              ) as Wechat.Message.IMessageImageItem['data']['images'];
+              tempImages.splice(imageItemIdx, 1);
+
+              onPutItem<IMessageItem>(itemIdx, {
+                msgType: item.msgType,
+                data: {
+                  ...item.data,
+                  images: tempImages,
+                },
               });
             }}
           />
@@ -157,11 +181,11 @@ const Article: FC<{
     }
   }, [
     insertMode,
-    excludeInsertMode,
     isPreview,
     item,
     itemIdx,
     maxTextLength,
+    activeQrcodePlanList,
     onChooseImage,
     onChooseMpNews,
     onPutItem,

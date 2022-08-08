@@ -31,6 +31,11 @@ export default class {
     return res.data;
   }
 
+  async deleteLocalImage(id: number) {
+    const res = await request.delete(`/api/platform_image/${id}`);
+    return res.data;
+  }
+
   async getOfficialImageList(
     mpId: number,
     page = 0,
@@ -139,6 +144,14 @@ export default class {
       headers: {
         'Content-Type': 'multipart/form-data',
       },
+    });
+    return res.data;
+  }
+
+  async putImageName(id: number, oldName: string) {
+    const res = await request.post('/api/platform_image/old_name', {
+      id,
+      oldName,
     });
     return res.data;
   }

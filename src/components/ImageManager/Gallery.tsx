@@ -1,4 +1,4 @@
-import { useImmerState, useMount, useLatest, useScroll, useUpdateEffect } from 'cool-hooks';
+import { useImmerState, useMount, useLatest, useScroll, useUpdateEffect, usePersistFn } from 'cool-hooks';
 import React, { forwardRef, PropsWithChildren, RefObject, useImperativeHandle, useCallback } from 'react';
 
 import services from '@/services';
@@ -6,6 +6,9 @@ import { IMediaImageItem, IMediaImageResData } from '../../models/Media';
 
 import style from './Gallery.module.scss';
 import catchAndShowError from '../../libs/catchAndShowError';
+import { Icon } from '@alifd/next';
+import { NameEditPopApi } from './NameEdit';
+import { Dialog } from '@cool/cool-ui';
 
 interface IGalleryProps {
   type: 'local' | 'mp';
@@ -32,6 +35,43 @@ export default forwardRef(
     const stateRef = useLatest(state);
     const scrollRef = React.useRef(null);
     const { isReachBottom } = useScroll(scrollRef);
+
+    const showEditNamePop = usePersistFn((editId: number, editName: string) => {
+      NameEditPopApi({
+        id: editId,
+        name: editName,
+        onSuccess: (payload) => {
+          setState((draft) => {
+            const templateList = JSON.parse(JSON.stringify(draft.list)) as IMediaImageItem[];
+            const findIndex = templateList.findIndex((item) => item.id === editId);
+
+            if (findIndex < 0) return draft;
+            templateList[findIndex].oldName = payload;
+            return {
+              ...draft,
+              list: templateList,
+            };
+          });
+        },
+      });
+    });
+
+    const deleteImage = useCallback(async (itemId: number, itemIdx: number) => {
+      try {
+        await services.media.deleteLocalImage(itemId);
+
+        setState((pre) => {
+          const next = [...pre.list];
+          next.splice(itemIdx, 1);
+          return {
+            ...pre,
+            list: next,
+          };
+        });
+      } catch (err) {
+        catchAndShowError(err);
+      }
+    }, []);
 
     const loadMoreData = useCallback(
       async (page = 0, pageSize = 20) => {
@@ -105,20 +145,61 @@ export default forwardRef(
     return (
       <div className={`${style.Gallery} scroll-bar-pretty`} ref={scrollRef}>
         <ul className={style.GalleryList}>
-          {state.list.map((item) => (
+          {state.list.map((item, itemIdx) => (
             <li key={item.id} className={style.GalleryItem}>
-              <i
-                className={style.GalleryItemImage}
-                style={{
-                  backgroundImage: `url(${item.url})`,
-                }}
-                onClick={() => {
-                  onItemTap?.(item);
-                }}
-              />
-              <span className={style.GalleryItemName} title={item.name}>
-                {item.name}
-              </span>
+              <div className={style.GalleryItemImageWrapper}>
+                <i
+                  className={style.GalleryItemImage}
+                  style={{
+                    backgroundImage: `url(${item.url})`,
+                  }}
+                  onClick={() => {
+                    onItemTap?.(item);
+                  }}
+                />
+                <div className={style.GalleryItemImageAction}>
+                  <div className={style.GalleryItemImageActionItem} style={{ borderRight: '1px solid #fff' }}>
+                    <Icon
+                      size={14}
+                      type="edit-pen"
+                      style={{ color: '#fff', cursor: 'pointer' }}
+                      onClick={() => {
+                        showEditNamePop(item.id, item.oldName);
+                      }}
+                    />
+                  </div>
+                  <div className={style.GalleryItemImageActionItem}>
+                    <Icon
+                      size={14}
+                      type="ashbin"
+                      style={{ color: '#fff', cursor: 'pointer' }}
+                      onClick={() => {
+                        Dialog.confirm({
+                          closeable: false,
+                          title: '是否删除该图片',
+                          onOk: () => {
+                            deleteImage(item.id, itemIdx);
+                          },
+                        });
+                      }}
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div className={style.GalleryItemFooter}>
+                <span className={style.GalleryItemName} title={item.oldName}>
+                  {item.oldName ? item.oldName : item.name}
+                </span>
+                <Icon
+                  type="edit-pen"
+                  size={12}
+                  className={style.GalleryItemNameEditIcon}
+                  onClick={() => {
+                    showEditNamePop(item.id, item.oldName);
+                  }}
+                />
+              </div>
             </li>
           ))}
         </ul>

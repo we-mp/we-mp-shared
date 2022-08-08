@@ -4,6 +4,8 @@ export interface IMediaImageItem {
   id: number;
   /** 素材名称 */
   name: string;
+  /** 素材原始名称 */
+  oldName: string;
   /** 素材地址 */
   url: string;
 }

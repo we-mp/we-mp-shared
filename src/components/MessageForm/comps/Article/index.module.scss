@@ -1,0 +1,70 @@
+$ImageWidth: 132px;
+
+.ImageList {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, $ImageWidth);
+  gap: 12px 12px;
+}
+
+.ImageItem {
+  position: relative;
+  width: $ImageWidth;
+  height: $ImageWidth;
+  border: 1px solid #dcdfe6;
+  border-radius: 8px;
+  overflow: hidden;
+  &:hover {
+    .ImageItemDeleteIcon {
+      display: block;
+    }
+    .ImageItemMask {
+      display: block;
+    }
+  }
+}
+
+.ImageItemAdd {
+  justify-content: center;
+  align-items: center;
+  width: $ImageWidth;
+  height: $ImageWidth;
+  border: 1px solid #dcdfe6;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.ImageReplyType {
+  display: flex;
+  align-items: center;
+  height: 60px;
+}
+
+.ImageReplyTypeLabel {
+  margin: 2px 16px 0 0;
+  font-size: 14px;
+}
+
+.ImageItemMask {
+  position: absolute;
+  z-index: 0;
+  left: 0;
+  top: 0;
+  display: none;
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: rgba(#000, 0.3);
+}
+
+.ImageItemDeleteIcon {
+  position: absolute;
+  z-index: 0;
+  right: 0;
+  top: 0;
+  display: none;
+  color: #fff;
+  cursor: pointer;
+  transform: translate3d(-50%, 25%, 0);
+}

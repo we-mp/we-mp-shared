@@ -1,19 +1,9 @@
 import { IRolePermissionItem } from './Member';
 
-export enum EUserVipLevel {
-  NORMAL = 0,
-  VIP1 = 1,
-}
-
-export const UserVipLevelText = {
-  [EUserVipLevel.NORMAL]: '普通会员',
-  [EUserVipLevel.VIP1]: '付费会员',
-};
-
 export enum EUserVipStatus {
-  CAN_RENEW = 'renew',
-  CAN_UPGRADE = 'upgrade',
-  NOTHING = '',
+  NORMAL,
+  VIP,
+  EXPIRED,
 }
 
 export interface IUserInfo {
@@ -33,6 +23,7 @@ export interface IUserAccountInfo {
   headImgUrl: string;
   id: number;
   nickname: string;
+  phone: string;
 }
 
 export interface IUserRoleInfo {
@@ -41,16 +32,46 @@ export interface IUserRoleInfo {
   name: string;
 }
 
+export enum VipType {
+  EXPERIENCE = 'experience',
+  FORMAL = 'formal',
+  ADVANCED = 'advanced',
+}
 export interface IUserVipInfo {
-  vipId: EUserVipLevel;
   expireTime: number;
-  permission: EUserVipStatus;
-  autoRenew: boolean;
+  status: EUserVipStatus;
+  officialNum: number;
+  remainDay: number;
+  curYearlyFeed: number;
+  curYearlyRemainDay: number;
+  isExperience: boolean;
+  records: IGetUserInfoData['accountInfo']['payInfo']['items'];
+  type: VipType;
 }
 
 export interface IGetUserInfoData {
   userInfo: IUserInfo;
-  accountInfo: IUserAccountInfo & IUserVipInfo;
+  accountInfo: IUserAccountInfo & {
+    payInfo: {
+      expireTime: number;
+      maxPrice: number;
+      officialNum: number;
+      remainPrice: number;
+      unitPrice: number;
+      currentPrice: number;
+      remainDay: number;
+      type: VipType;
+      items: Array<{
+        endDate: number;
+        id: number;
+        num: number;
+        price: number;
+        startDate: number;
+        status: number;
+        type: 'formal' | 'experience';
+      }>;
+    };
+  };
   roleInfo: IUserRoleInfo;
 }
 
@@ -64,6 +85,7 @@ export interface IUserVipOrderConfigInfo {
   list: IUserVipOrderConfigPackageItem[];
 }
 
+// eslint-disable-next-line @typescript-eslint/no-empty-interface
 export interface IUserPermissionItem extends IRolePermissionItem {}
 
 export function getPermissionOpenKeyList(list: IUserPermissionItem[]) {
