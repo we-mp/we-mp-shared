@@ -110,6 +110,10 @@ export default class {
       result.data.experienceFunctions.push('massPush/isToAllSetting');
     }
 
+    if (currentAccountId === 2105) {
+      result.data.experienceFunctions.push('massPush/filters');
+    }
+
     // 开放多图功能
     const multipleImageExperienceAccountList = [1, 6];
     if (multipleImageExperienceAccountList.indexOf(currentAccountId) >= 0) {

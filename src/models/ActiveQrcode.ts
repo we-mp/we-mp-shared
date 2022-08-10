@@ -4,6 +4,7 @@ export enum EActiveQrcodeStatus {
 
 export enum EActiveQrcodeType {
   RANDOM = 'random',
+  ORDER = 'order',
 }
 
 export enum EActiveQrcodeImageStatus {
