@@ -20,7 +20,11 @@ export interface IActiveQrcodeImageItem {
   status: EActiveQrcodeImageStatus;
   type: 'localhost';
   useNum: number;
+  todayNum: number;
   weight: number;
+  close: boolean;
+  loopNum: number;
+  todayLimit: number;
 }
 
 export interface IActiveQrcodeTableItem {
