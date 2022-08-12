@@ -88,4 +88,35 @@ export const AccountService = {
     const res = await request.post<{ data: {} }>('/api/account/phone/bind', payload);
     return res.data.data;
   },
+  async DiscountCodeRecords(payload: { codeId: number; page: number; pageSize: number }) {
+    const res = await request.post<{
+      data: {
+        list: Array<{
+          commission: 0;
+          id: 2463;
+          nickname: '';
+          originalPrice: 3600;
+          payTime: 1659755942000;
+          totalPrice: 3168;
+        }>;
+        page: number;
+        pageSize: number;
+        total: number;
+      };
+    }>('/api/account/discountCode/records', payload);
+    return res.data.data;
+  },
+  async DiscountCodeList() {
+    const res = await request.post<{
+      data: {
+        list: Array<{
+          code: 'ec8d1c';
+          commissionRate: 0;
+          discount: 0.88;
+          id: 2;
+        }>;
+      };
+    }>('/api/account/discountCode/list');
+    return res.data.data;
+  },
 };
