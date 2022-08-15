@@ -37,16 +37,18 @@ export const AccountService = {
     return res.data.data;
   },
 
-  async CreateExpandOrder({ num, type }: { num: number; type: 'expansion' | 'shrink' }) {
+  async CreateExpandOrder({ num, type, code }: { num: number; type: 'expansion' | 'shrink'; code?: string }) {
     const res = await request.post<
       IResponse<{
         orderId: string;
         qrcode: string;
         price: number;
+        originPrice: number;
       }>
     >('/api/account/buy/official_num', {
       num,
       type,
+      code,
     });
     return res.data.data;
   },

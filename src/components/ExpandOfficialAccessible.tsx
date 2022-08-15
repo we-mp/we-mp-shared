@@ -4,9 +4,10 @@ import { NumberPicker, Select, Button, Table, Balloon, Dialog, Message, Loading 
 import React, { useEffect, useMemo, useState } from 'react';
 import dayjs from 'dayjs';
 import { IStoreState } from '@/subtree/shared/src/store/User';
-import { useRequestV3 } from 'cool-hooks';
+import { useMemoizedFn, useRequestV3 } from 'cool-hooks';
 import { AccountService } from '../services/Account';
 import catchAndShowError from '../libs/catchAndShowError';
+import DiscountSection from './DiscountSection';
 
 interface ExpandOfficialAccessibleProps {
   userState: IStoreState;
@@ -18,47 +19,6 @@ const ExpandOfficialAccessible = ({ userState }: ExpandOfficialAccessibleProps) 
 
   // 数量
   const [diffNum, setDiffNum] = useState(1);
-
-  // 费用表格
-  const [detailExpand, setDetailExpand] = useState(true);
-  const feedDataSource = useMemo(() => {
-    const result: Array<{
-      title: string;
-      remainDays?: number;
-      feed: number;
-      preFeed?: number;
-      resultFeed?: number;
-    }> = records
-      .map((item, itemIdx) => {
-        if (itemIdx === 0) {
-          const currentYearFeed =
-            (unitPrice / 365) * (diffNum > 0 ? curYearlyRemainDay : 365 - curYearlyRemainDay) * diffNum;
-          return {
-            title: '今年',
-            feed: currentYearFeed,
-            preFeed: item.price,
-          };
-        } else {
-          return {
-            title: `${dayjs(item.startDate).year()}年`,
-            feed: unitPrice * diffNum,
-            preFeed: item.price,
-          };
-        }
-      })
-      .map((item, itemIdx) => ({
-        ...item,
-        remainDays: itemIdx === 0 ? curYearlyRemainDay : 365,
-        resultFeed:
-          diffNum >= 0 ? Math.min((maxPrice * 100 - item.preFeed * 100) / 100, item.feed) : Math.max(item.feed, -0.99),
-      }));
-    result.push({
-      title: '总计',
-      feed: result.reduce((prev, next) => prev + next.feed, 0),
-    });
-
-    return result;
-  }, [unitPrice, diffNum, curYearlyRemainDay, records, maxPrice]);
 
   // 订单
   const { runAsync: runOrderAsync, cancel: cancelGetOrder } = useRequestV3(AccountService.GetExpandOrder, {
@@ -82,7 +42,8 @@ const ExpandOfficialAccessible = ({ userState }: ExpandOfficialAccessibleProps) 
     },
     onError: catchAndShowError,
   });
-  useEffect(() => {
+
+  const initData = useMemoizedFn(async ({ code }: { code?: string } = {}) => {
     cancelGetOrder();
 
     if (diffNum === 0) {
@@ -90,15 +51,65 @@ const ExpandOfficialAccessible = ({ userState }: ExpandOfficialAccessibleProps) 
         price: 0,
         orderId: '',
         qrcode: '',
+        originPrice: 0,
       });
       return;
     }
-    runAsync({ num: Math.abs(diffNum), type: diffNum > 0 ? 'expansion' : 'shrink' }).catch(catchAndShowError);
+    const res = await runAsync({ num: Math.abs(diffNum), type: diffNum > 0 ? 'expansion' : 'shrink', code });
+
+    return res;
+  });
+  useEffect(() => {
+    initData();
   }, [diffNum, runAsync, officialNum, mutate, cancelGetOrder]);
+
+  // 费用表格
+  const [detailExpand, setDetailExpand] = useState(true);
+  const feedDataSource = useMemo(() => {
+    const discount = data?.price && data?.originPrice ? data.price / data.originPrice : 1;
+    const result: Array<{
+      title: string;
+      remainDays?: number;
+      feed: number;
+      preFeed?: number;
+      resultFeed: number;
+    }> = records
+      .map((item, itemIdx) => {
+        if (itemIdx === 0) {
+          const currentYearFeed =
+            (unitPrice / 365) * (diffNum > 0 ? curYearlyRemainDay : 365 - curYearlyRemainDay) * diffNum;
+          return {
+            title: '今年',
+            feed: currentYearFeed,
+            preFeed: item.price,
+          };
+        } else {
+          return {
+            title: `${dayjs(item.startDate).year()}年`,
+            feed: unitPrice * diffNum,
+            preFeed: item.price,
+          };
+        }
+      })
+      .map((item, itemIdx) => ({
+        ...item,
+        remainDays: itemIdx === 0 ? curYearlyRemainDay : 365,
+        resultFeed: discount * item.feed,
+        // resultFeed:
+        //   diffNum >= 0 ? Math.min((maxPrice * 100 - item.preFeed * 100) / 100, item.feed) : Math.max(item.feed, -0.99),
+      }));
+    result.push({
+      title: '总计',
+      feed: result.reduce((prev, next) => prev + next.feed, 0),
+      resultFeed: result.reduce((prev, next) => prev + next.resultFeed, 0),
+    });
+
+    return result;
+  }, [unitPrice, diffNum, curYearlyRemainDay, records, maxPrice, data?.originPrice, data?.price]);
 
   return (
     <div>
-      <div className="flex flex-col md:flex-row  md:w-[400px]">
+      <div className="flex flex-col md:flex-row  md:w-[460px]">
         <div className="qrcode-container md:mr-6 mb-5 md:mb-0 mx-auto" data-v-55103214="" data-v-3527fb0f="">
           <Loading visible={loading}>
             {data?.qrcode ? (
@@ -138,6 +149,13 @@ const ExpandOfficialAccessible = ({ userState }: ExpandOfficialAccessibleProps) 
               isPreview
             />
           </div>
+
+          <DiscountSection
+            onSubmit={async (code) => {
+              const res = await initData({ code });
+              return !!res?.orderId;
+            }}
+          />
 
           <article className="mt-4">
             <div>
@@ -216,6 +234,12 @@ const ExpandOfficialAccessible = ({ userState }: ExpandOfficialAccessibleProps) 
               cell={(val) => (val ? parseInt(String(Number(val) * 100), 10) / 100 : '')}
             />
 
+            <Table.Column
+              title={'实付金额'}
+              dataIndex="resultFeed"
+              cell={(val) => (val ? parseInt(String(Number(val) * 100), 10) / 100 : '')}
+            />
+
             {/* <Table.Column
               title={
                 <Balloon.Tooltip
@@ -244,6 +268,8 @@ export const openExpandOfficialAccessiblePopup = (props: ExpandOfficialAccessibl
   return Dialog.show({
     title: '可接入公众号数量扩容',
     footer: false,
+    width: 520,
+    v2: true,
     content: <ExpandOfficialAccessible {...props} />,
   });
 };
