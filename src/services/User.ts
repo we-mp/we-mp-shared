@@ -110,7 +110,7 @@ export default class {
       result.data.experienceFunctions.push('massPush/isToAllSetting');
     }
 
-    if ([2105, 75].indexOf(currentAccountId) > -1) {
+    if ([2105, 75, 649].indexOf(currentAccountId) > -1) {
       result.data.experienceFunctions.push('massPush/filters');
     }
 
