@@ -33,6 +33,8 @@ export interface IActiveQrcodeTableItem {
   status: EActiveQrcodeStatus;
   type: EActiveQrcodeType;
   images: IActiveQrcodeImageItem[];
+  totalTodayNum: number;
+  totalNum: number;
 }
 
 export interface IActiveQrcodePostObj {
@@ -40,4 +42,17 @@ export interface IActiveQrcodePostObj {
   name: string;
   type: EActiveQrcodeType;
   images: IActiveQrcodeImageItem[];
+}
+
+export interface IActiveQrcodeDataItem {
+  date: number;
+  num: number;
+}
+
+export interface IActiveQrcodeDataDetailItem {
+  date: number;
+  num: number;
+  name: string;
+  link: string;
+  linkKey: string;
 }

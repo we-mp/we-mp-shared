@@ -1,5 +1,10 @@
 import request from '@/libs/request';
-import { IActiveQrcodePostObj, IActiveQrcodeTableItem } from '@/subtree/shared/src/models/ActiveQrcode';
+import {
+  IActiveQrcodeDataDetailItem,
+  IActiveQrcodeDataItem,
+  IActiveQrcodePostObj,
+  IActiveQrcodeTableItem,
+} from '@/subtree/shared/src/models/ActiveQrcode';
 
 export default class {
   async getList(page: number, pageSize: number) {
@@ -40,5 +45,55 @@ export default class {
       id,
     });
     return res.data;
+  }
+
+  async getData(payload: { planId: number; start: number; end: number }) {
+    const res = await request.post<IResponse<{ list: IActiveQrcodeDataItem[] }>>(
+      '/api/active_qrcode/report/plan',
+      payload,
+    );
+    return res.data.data;
+  }
+
+  async getDataDetail(payload: { planId: number; date: number }) {
+    const res = await request.post<IResponse<{ list: IActiveQrcodeDataDetailItem[] }>>(
+      '/api/active_qrcode/report/image',
+      payload,
+    );
+    return res.data.data;
+  }
+
+  async getDataWithFirstDetail(payload: { planId: number; start: number; end: number }) {
+    const res = await request.post<IResponse<{ list: IActiveQrcodeDataItem[] }>>(
+      '/api/active_qrcode/report/plan',
+      payload,
+    );
+
+    const list: Array<
+      IActiveQrcodeDataItem & { id: string; children: Array<Partial<IActiveQrcodeDataDetailItem> & { id: string }> }
+    > = [];
+
+    for (let i = 0, len = res.data.data.list.length; i < len; i += 1) {
+      const item = res.data.data.list[i];
+      const isFirst = i === 0;
+      let detailRes: { list: IActiveQrcodeDataDetailItem[] } = { list: [] };
+      if (isFirst) {
+        const firstDetailRes = await request.post<IResponse<{ list: IActiveQrcodeDataDetailItem[] }>>(
+          '/api/active_qrcode/report/image',
+          { planId: payload.planId, date: item.date },
+        );
+        detailRes = firstDetailRes.data.data;
+      }
+
+      const parentId = `${item.date}-parent`;
+      list.push({
+        ...item,
+        id: parentId,
+        children: isFirst
+          ? detailRes.list.map((detailItem) => ({ ...detailItem, id: `${item.date}-child-${detailItem.linkKey}` }))
+          : [{ id: `${item.date}-child` }],
+      });
+    }
+    return { list };
   }
 }
