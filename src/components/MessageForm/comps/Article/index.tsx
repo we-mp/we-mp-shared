@@ -15,6 +15,8 @@ import ImageForm from '../Image';
 import formStyles from '../../../../assets/css/form.module.scss';
 import ActiveQrcode from '../ActiveQrcode';
 import { IActiveQrcodeTableItem } from '@/subtree/shared/src/models/ActiveQrcode';
+import Video from '../Video';
+import Voice from '../Voice';
 
 type IMessageItem = Wechat.Message.IMessageItem & {
   tip?: string;
@@ -118,6 +120,51 @@ const Article: FC<{
           />
         );
 
+      case 'voice':
+        return (
+          <Voice
+            {...baseProps}
+            item={item}
+            onChooseVoice={(link) => {
+              onPutItem<IMessageItem>(itemIdx, {
+                msgType: item.msgType,
+                data: {
+                  ...item.data,
+                  voiceUrl: link,
+                },
+              });
+            }}
+          />
+        );
+
+      case 'video':
+        return (
+          <Video
+            {...baseProps}
+            item={item}
+            onChooseVideo={(link) => {
+              onPutItem<IMessageItem>(itemIdx, {
+                msgType: item.msgType,
+                data: {
+                  ...item.data,
+                  videoUrl: link,
+                },
+              });
+            }}
+            onChooseImage={() => {
+              onChooseImage((e, type) => {
+                onPutItem<IMessageItem>(itemIdx, {
+                  msgType: item.msgType,
+                  data: {
+                    ...item.data,
+                    thumbMediaUrl: e.url,
+                  },
+                });
+              });
+            }}
+          />
+        );
+
       case 'news': {
         return (
           <News
@@ -199,6 +246,7 @@ const Article: FC<{
         dataSource={typeOptions}
         // @ts-ignore Fusion类型错误
         isPreview={isPreview}
+        style={{ whiteSpace: 'nowrap' }}
         className="next-radio-group-full mt0n mb2n"
         onChange={(newVal: typeof item.msgType) => {
           onTypeChange(itemIdx, newVal);

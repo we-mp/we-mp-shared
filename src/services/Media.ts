@@ -155,4 +155,15 @@ export default class {
     });
     return res.data;
   }
+
+  async uploadFile(file: File) {
+    const formData = new FormData();
+    formData.append('material', file);
+    const res = await request.post<IResponse<{ link: string }>>('/api/platform_material/upload', formData, {
+      headers: {
+        'Content-Type': 'multipart/form-data',
+      },
+    });
+    return res.data;
+  }
 }
