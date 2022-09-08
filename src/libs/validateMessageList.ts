@@ -7,6 +7,26 @@ const ValidatorRules = {
       message: '文本内容不能为空',
     },
   },
+  voice: {
+    voiceUrl: {
+      required: true,
+      message: '语音内容不能为空',
+    },
+  },
+  video: {
+    title: {
+      required: true,
+      message: '视频标题不能为空',
+    },
+    description: {
+      required: true,
+      message: '视频描述不能为空',
+    },
+    videoUrl: {
+      required: true,
+      message: '视频内容不能为空',
+    },
+  },
   activeqrcode: {
     name: {
       required: true,
