@@ -16,6 +16,7 @@ function EditorTop({
   editorHistory = {},
   moreMenu = [],
   backFunc,
+  className,
 }: PropsWithChildren<{
   moreMenu?: Array<
     ItemProps & {
@@ -31,10 +32,11 @@ function EditorTop({
     unRedo?: () => void;
   };
   backFunc?: () => void;
+  className?: string;
 }>) {
   const { canRedo, canUndo, onUndo, unRedo } = editorHistory;
   return (
-    <div className={styles.EditorTop}>
+    <div className={`${styles.EditorTop} ${className}`}>
       <div className={styles.Left}>
         {showBack && (
           <>
