@@ -75,6 +75,8 @@ const useFansSync = () => {
           type: 'notice',
         },
         title: '同步粉丝已开始，稍后将自动刷新数据',
+        footerActions: ['ok'],
+        closeMode: [],
       });
     } catch (err) {
       catchAndShowError(err);
