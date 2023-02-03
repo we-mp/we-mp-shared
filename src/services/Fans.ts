@@ -274,4 +274,9 @@ export default class {
     const res = await request.get<IResponse<{ total: number }>>(`/api/fans_message/unread_total/${officialId}`);
     return res.data;
   }
+
+  async OutputFans(body: { officialId: number; searchInfos: IGetFansListSearchInfos }) {
+    const res = await request.post<IResponse<{ link: string }>>('/api/fans/download/fansOpenid', body);
+    return res.data;
+  }
 }
