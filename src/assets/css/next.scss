@@ -743,6 +743,34 @@
   }
 }
 
+.next-table-theme-4 {
+  // --table-normal-border-width: 0
+
+  --table-th-color: #8d97a6;
+  --table-th-bg: #fbfafc;
+  --table-normal-border-color: #f5f7fa;
+  --table-body-font-size: 13px;
+  --table-header-padding-top: 10px;
+  --table-cell-padding-top: 10px;
+
+  th {
+    border-bottom-color: #f5f7fa;
+  }
+  th .next-table-cell-wrapper {
+    min-height: auto;
+    font-weight: 500;
+  }
+
+  th.next-table-prerow .next-table-cell-wrapper {
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+
+  .next-table-sort {
+    right: 0;
+  }
+}
+
 .next-table-wrapper-header {
   display: flex;
   align-items: center;
