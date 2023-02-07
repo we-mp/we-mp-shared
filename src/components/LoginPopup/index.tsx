@@ -1,6 +1,7 @@
 import { Dialog, Icon, Loading } from '@cool/cool-ui';
-import React, { forwardRef, PropsWithChildren, useState } from 'react';
+import { forwardRef, PropsWithChildren, useState } from 'react';
 import { createComponentApi, useInterval, useMount, usePersistFn } from 'cool-hooks';
+import queryString from 'query-string';
 
 import services from '@/services';
 import { ILoginQRCodeResData } from '../../models/login';
@@ -17,7 +18,7 @@ interface IProps {
   onSuccess?: () => void;
 }
 
-const LoginPopup = ({ onClose, onSuccess }: PropsWithChildren<IProps>) => {
+const QrCodeRender = ({ onSuccess }: { onSuccess?: () => void }) => {
   const [waitTimes, setWaitTimes] = useState(0);
   const [interval, setInterval] = useState<number | null>(null);
   const [QRCodeInfo, setQRCodeInfo] = useState<ILoginQRCodeResData['data']>({
@@ -30,7 +31,6 @@ const LoginPopup = ({ onClose, onSuccess }: PropsWithChildren<IProps>) => {
     // STEP: 储存在本地
     tokenHelper.saveToken(token);
 
-    onClose?.();
     onSuccess?.();
   });
 
@@ -115,32 +115,115 @@ const LoginPopup = ({ onClose, onSuccess }: PropsWithChildren<IProps>) => {
   });
 
   return (
+    <div className="flex items-center justify-center flex-col">
+      <b className="text-gray-900 text-xl text-center block">微信扫码一键登录</b>
+      <div className="text-gray-500 text-opacity-80! text-center mt-1">未注册的微信号将自动创建西皮士账号</div>
+      <Loading style={{ display: 'block' }} visible={false}>
+        <div className={`${styles.QRCode} overflow-hidden rounded-xl`}>
+          <img className={`${styles.QRCodePic} w-44 h-44`} src={QRCodeInfo?.url} />
+        </div>
+      </Loading>
+    </div>
+  );
+};
+
+function generateWechatAuthLink({
+  appId,
+  scope = 'snsapi_base',
+}: // componentAppid,
+{
+  appId: string;
+  scope?: 'snsapi_userinfo' | 'snsapi_base' | 'snsapi_login';
+  //   componentAppid?: string;
+}) {
+  return `https://open.weixin.qq.com/connect/qrconnect?${queryString.stringify({
+    appid: appId,
+    scope,
+    redirect_uri: queryString.exclude(location.href, ['code', 'state']),
+    response_type: 'code',
+    state: '',
+    // ...(componentAppid ? { component_appid: componentAppid } : {}),
+  })}#wechat_redirect`;
+}
+
+const LoginPopup = ({ onClose, onSuccess }: PropsWithChildren<IProps>) => {
+  const [mode, setMode] = useState('qrCode');
+
+  return (
     <Dialog
       closeMode={['esc', 'mask']}
       footer={false}
-      className="next-dialog-no-padding"
+      className="next-dialog-no-padding overflow-visible!"
       animation={{ in: 'zoomIn', out: 'zoomOut' }}
       visible
     >
-      <div className={styles.Popup}>
-        <button className={styles.BtnClose} onClick={onClose}>
-          <Icon size={14} type="close" />
+      <div className={`${styles.Popup} md:flex justify-between`}>
+        <button className={`${styles.BtnClose} -right-9 -top-9 text-white `} onClick={onClose}>
+          <Icon size={12} type="close" />
         </button>
-        <aside className={styles.Aside}>
-          <i className={styles.Pic} />
+        <aside className={`${styles.Aside} md:rounded-l-md overflow-hidden md:h-full h-14 w-full md:w-60! `}>
+          <i className={`${styles.Pic} rounded-t-lg  md:rounded-none!`} />
         </aside>
-        <div className={styles.Left}>
-          <div className={styles.Container}>
-            <div className="pt5n" />
-            <b className={styles.Title}>微信扫码登录注册</b>
-            <Loading style={{ display: 'block' }} visible={false}>
-              <div className={styles.QRCode}>
-                <img className={styles.QRCodePic} src={QRCodeInfo?.url} />
+        <div
+          className={`${styles.Left} md:rounded-none rounded-t-md -mt-1 md:mt-0 relative z-10 bg-white md:rounded-br-md md:rounded-tr-md rounded-b-md overflow-hidden`}
+        >
+          <div className="flex-grow  md:pt-6 flex items-center justify-center flex-col">
+            {mode === 'qrCode' && (
+              <QrCodeRender
+                onSuccess={() => {
+                  onClose?.();
+                  onSuccess?.();
+                }}
+              />
+            )}
+
+            {mode === 'wechat' && (
+              <div className=" pt-24 py-20 px-6">
+                <b className="text-gray-900 text-xl text-center block">微信一键登录</b>
+                <div className="text-gray-500 text-opacity-80! text-center mt-1">
+                  未注册的微信号将自动创建西皮士账号
+                </div>
+                <div
+                  className="mt-6 text-sm px-2 py-2.5 rounded-lg w-full text-center bg-green-500 font-bold text-white"
+                  onClick={() => {
+                    const url = generateWechatAuthLink({
+                      appId: 'wx53fdd06dd718e04c',
+                      scope: 'snsapi_login',
+                    });
+                    console.log(url);
+                  }}
+                >
+                  微信登录
+                </div>
               </div>
-            </Loading>
+            )}
+
+            <div className="px-6 hidden">
+              {mode === 'wechat' && (
+                <div
+                  className="text-indigo-500 text-center"
+                  onClick={() => {
+                    setMode('qrCode');
+                  }}
+                >
+                  扫码登录
+                </div>
+              )}
+              {mode === 'qrCode' && (
+                <div
+                  // className="border border-gray-200 text-sm px-2 py-2 rounded-lg w-full text-center"
+                  className="text-indigo-500 text-center"
+                  onClick={() => {
+                    setMode('wechat');
+                  }}
+                >
+                  微信登录
+                </div>
+              )}
+            </div>
           </div>
 
-          <footer className={styles.Footer}>
+          <footer className={`${styles.Footer} py-2 px-4 text-gray-400 `}>
             登录即表示您已同意<a className={styles.FooterLink}>《服务条款》</a>
           </footer>
         </div>
