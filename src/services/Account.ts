@@ -15,7 +15,9 @@ export const AccountService = {
     return res.data.data;
   },
   async GetUpgradeOrder({ orderId }: { orderId: string }) {
-    const res = await request.post<IResponse<{ ok: boolean }>>('/api/account/buy/official_num/order', {
+    const res = await request.post<
+      IResponse<{ goodsName: string; num: number; ok: boolean; price: number; title: string }>
+    >('/api/account/buy/official_num/order', {
       orderId,
     });
     return res.data.data;
@@ -53,7 +55,9 @@ export const AccountService = {
     return res.data.data;
   },
   async GetExpandOrder({ orderId }: { orderId: string }) {
-    const res = await request.post<IResponse<{ ok: boolean }>>('/api/account/buy/official_num/order', {
+    const res = await request.post<
+      IResponse<{ goodsName: string; num: number; ok: boolean; price: number; title: string }>
+    >('/api/account/buy/official_num/order', {
       orderId,
     });
     return res.data.data;
