@@ -98,7 +98,6 @@ export default class {
 
     if (experienceAccountList.indexOf(currentAccountId) >= 0) {
       result.data.experienceFunctions.push('massPush/isToAllSetting');
-      result.data.experienceFunctions.push('massPush/filters');
       result.data.experienceFunctions.push('dataOverview/TradeData');
     }
 
@@ -108,10 +107,6 @@ export default class {
 
     if (currentAccountId === 474) {
       result.data.experienceFunctions.push('massPush/isToAllSetting');
-    }
-
-    if ([988, 2105, 75, 649, 2217, 2613].indexOf(currentAccountId) > -1) {
-      result.data.experienceFunctions.push('massPush/filters');
     }
 
     // 开放多图功能
