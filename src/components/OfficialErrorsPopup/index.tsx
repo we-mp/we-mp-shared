@@ -52,9 +52,11 @@ function OfficialErrorsPopup({ errors, onClose }: IProps) {
   );
 }
 
-const FormDialogRef = forwardRef<{ close: () => void }, PropsWithChildren<IProps>>((props) => {
-  return <OfficialErrorsPopup {...props} />;
-});
+const FormDialogRef = forwardRef<{ close: () => void }, PropsWithChildren<IProps>>(
+  (props: PropsWithChildren<IProps>, ref) => {
+    return <OfficialErrorsPopup {...props} />;
+  },
+);
 
 export const OfficialErrorsPopupApi = createComponentApi(FormDialogRef);
 

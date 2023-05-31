@@ -42,6 +42,7 @@ export default (props: IMessageFormProps) => {
             insertMode={props.insertMode}
             maxTextLength={props.maxTextLength}
             radioProps={props.radioProps}
+            couponList={props.couponList}
           />
         ))}
 

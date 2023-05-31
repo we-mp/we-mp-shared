@@ -11,12 +11,14 @@ import MpNews from '../MpNews';
 import MiniForm from '../Mini';
 import TextForm from '../Text';
 import ImageForm from '../Image';
+import CardCouponFrom from '../CardCoupon';
 
 import formStyles from '../../../../assets/css/form.module.scss';
 import ActiveQrcode from '../ActiveQrcode';
 import { IActiveQrcodeTableItem } from '@/subtree/shared/src/models/ActiveQrcode';
 import Video from '../Video';
 import Voice from '../Voice';
+import { ICardCouponItem } from '@/subtree/shared/src/models/CouponList';
 
 type IMessageItem = Wechat.Message.IMessageItem & {
   tip?: string;
@@ -31,6 +33,7 @@ const Article: FC<{
   maxTextLength?: number;
   isImageMultiple?: boolean;
   activeQrcodePlanList?: IActiveQrcodeTableItem[];
+  couponList?: ICardCouponItem[];
 }> = ({
   item,
   itemIdx,
@@ -39,6 +42,7 @@ const Article: FC<{
   maxTextLength = undefined,
   isImageMultiple = false,
   activeQrcodePlanList = [],
+  couponList = [],
 }) => {
   const { isPreview, typeOptions } = useContext(messageFormStoreState);
   const { onPutItem, onDeleteItem, onChooseImage, onChooseMpNews, onTypeChange, onMoveUpItem, onMoveDownItem } =
@@ -222,7 +226,8 @@ const Article: FC<{
             }}
           />
         );
-
+      case 'coupon':
+        return <CardCouponFrom {...baseProps} couponList={couponList} item={item} />;
       default:
         return null;
     }
