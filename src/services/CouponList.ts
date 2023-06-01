@@ -15,6 +15,8 @@ class CouponList {
       return {
          ...item,
          data:{
+          id: card.id,
+          cardId: card.cardId,
           title:card.title,
           brandName:card.brand_name,
           logoUrl:card.logo_url

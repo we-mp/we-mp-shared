@@ -1,6 +1,8 @@
 /* eslint-disable @typescript-eslint/indent */
 export interface ICardCouponItem {
   id: number;
+  cardId:number;
+  cardType:string,
   card: {
     member_card: {
       base_info: {
@@ -11,6 +13,8 @@ export interface ICardCouponItem {
     };
   };
   data: {
+    id: number;
+    cardId:number;
     title: string;
     brandName: string;
     logoUrl: string;

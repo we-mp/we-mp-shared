@@ -42,11 +42,7 @@ function CardCoupon({
             const conponItem = couponList?.find((v) => v.id === value);
             onPutItem(itemIdx, {
               ...item,
-              data: {
-                id: conponItem.id,
-                cardId: conponItem.cardId,
-                ...conponItem?.data,
-              },
+              data: conponItem?.data
             });
           }}
         />
