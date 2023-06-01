@@ -1,5 +1,5 @@
 import { form } from '@cool/cool-ui';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Wechat } from 'wechat-mp-specs/typings/message';
 
 function CardCoupon({
@@ -15,16 +15,17 @@ function CardCoupon({
   itemIdx: number;
   onPutItem: (itemIdx: number, item: Wechat.Message.IMessageItem) => void;
 }) {
-  const [selectItem, setSelectItem] = useState(() => {
-    if (item.data.couponId) {
-      const t = couponList.find((v) => v.id === item.data.couponId) || {};
-      return {
+ 
+  const [selectItem, setSelectItem] = useState({});
+  useEffect(()=>{
+    if (item.data.id && couponList.length) {
+      const t = couponList.find((v) => v.id === item.data.id) || {};
+      setSelectItem ({
         label: t.data.title,
         value: t.id,
-      };
+      })
     }
-    return {};
-  });
+  },[item,couponList])
   return (
     <>
       <form.Article label="卡券">
@@ -43,7 +44,8 @@ function CardCoupon({
             onPutItem(itemIdx, {
               ...item,
               data: {
-                couponId: conponItem.id,
+                id: conponItem.id,
+                cardId:conponItem.cardId,
                 content: '',
                 ...conponItem?.data,
               },

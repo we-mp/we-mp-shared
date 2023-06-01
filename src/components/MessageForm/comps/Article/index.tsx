@@ -2,7 +2,7 @@ import { Button, form, Icon } from '@cool/cool-ui';
 import React, { FC, useContext, useMemo } from 'react';
 import { Wechat } from 'wechat-mp-specs/typings/message';
 import type { RadioProps } from '@alifd/next/types/radio';
-
+import style from './index.module.scss'
 import { messageFormStoreState, messageFormStoreDispatcher, InsertMode, InsertModeList } from '../../store';
 
 // Comps
@@ -226,7 +226,7 @@ const Article: FC<{
             }}
           />
         );
-      case 'coupon':
+      case 'wxcard':
         return <CardCouponFrom {...baseProps} couponList={couponList} item={item} />;
       default:
         return null;
@@ -252,7 +252,7 @@ const Article: FC<{
         // @ts-ignore Fusion类型错误
         isPreview={isPreview}
         style={{ whiteSpace: 'nowrap' }}
-        className="next-radio-group-full mt0n mb2n"
+        className={`next-radio-group-full mt0n mb2n ${style.RadioGroup}`}
         onChange={(newVal: typeof item.msgType) => {
           onTypeChange(itemIdx, newVal);
         }}

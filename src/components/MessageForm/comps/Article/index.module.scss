@@ -68,3 +68,8 @@ $ImageWidth: 132px;
   cursor: pointer;
   transform: translate3d(-50%, 25%, 0);
 }
+.RadioGroup {
+  label {
+    padding: 0 !important;
+  }
+}
