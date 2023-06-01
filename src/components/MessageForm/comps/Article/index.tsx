@@ -2,7 +2,7 @@ import { Button, form, Icon } from '@cool/cool-ui';
 import React, { FC, useContext, useMemo } from 'react';
 import { Wechat } from 'wechat-mp-specs/typings/message';
 import type { RadioProps } from '@alifd/next/types/radio';
-import style from './index.module.scss'
+import style from './index.module.scss';
 import { messageFormStoreState, messageFormStoreDispatcher, InsertMode, InsertModeList } from '../../store';
 
 // Comps

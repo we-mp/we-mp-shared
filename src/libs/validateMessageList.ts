@@ -33,6 +33,12 @@ const ValidatorRules = {
       message: '请选择活码计划',
     },
   },
+  wxcard: {
+    id: {
+      required: true,
+      message: '请选择卡券',
+    },
+  },
   image: {
     images: {
       length: 1,

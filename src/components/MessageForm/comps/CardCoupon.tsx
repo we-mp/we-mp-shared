@@ -15,17 +15,16 @@ function CardCoupon({
   itemIdx: number;
   onPutItem: (itemIdx: number, item: Wechat.Message.IMessageItem) => void;
 }) {
- 
   const [selectItem, setSelectItem] = useState({});
-  useEffect(()=>{
+  useEffect(() => {
     if (item.data.id && couponList.length) {
       const t = couponList.find((v) => v.id === item.data.id) || {};
-      setSelectItem ({
-        label: t.data.title,
+      setSelectItem({
+        label: t.data?.title,
         value: t.id,
-      })
+      });
     }
-  },[item,couponList])
+  }, [item, couponList]);
   return (
     <>
       <form.Article label="卡券">
@@ -45,8 +44,7 @@ function CardCoupon({
               ...item,
               data: {
                 id: conponItem.id,
-                cardId:conponItem.cardId,
-                content: '',
+                cardId: conponItem.cardId,
                 ...conponItem?.data,
               },
             });
