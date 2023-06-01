@@ -3,26 +3,26 @@ import request from '@/libs/request';
 import { ICardCouponItem } from '../models/CouponList';
 
 class CouponList {
-  async get({officialId}:{officialId:number}) {
+  async get({ officialId }: { officialId: number }) {
     const res = await request.post<IResponse<{ list: ICardCouponItem[] }>>('/api/card/page', {
       officialId,
-      pageSize: 99
+      pageSize: 99,
     });
 
     const { list } = res.data.data;
-    return list.map(item=>{
-      const card = item.card.member_card.base_info
+    return list.map((item) => {
+      const card = item.card.member_card.base_info;
       return {
-         ...item,
-         data:{
-          id: card.id,
-          cardId: card.cardId,
-          title:card.title,
-          brandName:card.brand_name,
-          logoUrl:card.logo_url
-         }   
-      }
-    })
+        ...item,
+        data: {
+          id: item.id,
+          cardId: item.cardId,
+          title: card.title,
+          brandName: card.brand_name,
+          logoUrl: card.logo_url,
+        },
+      };
+    });
   }
 }
 
