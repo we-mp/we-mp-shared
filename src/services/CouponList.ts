@@ -1,8 +1,7 @@
 /* eslint-disable @typescript-eslint/indent */
 import request from '@/libs/request';
-import { ICardCouponItem, ICardRelateInfoItem } from '../models/CouponList';
+import { ICardCouponItem, IRelactiveItem } from '../models/CouponList';
 import LinkOfficial from '@/subtree/shared/src/services/LinkOfficial';
-import { IRelactiveItem } from '@/models/Relactive';
 const LinkOfficialService = new LinkOfficial();
 class CouponList {
   async get({ officialId }: { officialId: number }) {
