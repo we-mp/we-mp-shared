@@ -20,7 +20,7 @@ function CardCoupon({
     if (item.data.id && couponList.length) {
       const t = couponList.find((v) => v.id === item.data.id) || {};
       setSelectItem({
-        label: t.data?.title,
+        label: t.data?.label,
         value: t.id,
       });
     }
@@ -33,7 +33,7 @@ function CardCoupon({
           isPreview={isPreview}
           style={{ width: '100%' }}
           dataSource={couponList?.map((item) => ({
-            label: item.data.title,
+            label: item.data.label,
             value: item.id,
           }))}
           value={selectItem}
@@ -42,7 +42,7 @@ function CardCoupon({
             const conponItem = couponList?.find((v) => v.id === value);
             onPutItem(itemIdx, {
               ...item,
-              data: conponItem?.data
+              data: conponItem?.data,
             });
           }}
         />
