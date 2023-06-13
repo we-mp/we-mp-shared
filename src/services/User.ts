@@ -96,14 +96,14 @@ export default class {
 
     // STEP: 额外的用户开放的特殊功能
     const currentAccountId = res.data.data.accountInfo.id;
-    const experienceAccountList = [1, 6, 22, 23, 27, 145, 195];
+    const experienceAccountList = [1, 5, 6, 22, 23, 27, 145, 195];
 
     if (experienceAccountList.indexOf(currentAccountId) >= 0) {
       result.data.experienceFunctions.push('massPush/isToAllSetting');
-      result.data.experienceFunctions.push('dataOverview/TradeData');   
-        // STEP: 开放卡券相关功能
-        result.data.experienceFunctions.push('messagePush/cardCouponPush');
-        result.data.experienceFunctions.push('fansCenter/fansActivity/relativeCardCoupon');
+      result.data.experienceFunctions.push('dataOverview/TradeData');
+      // STEP: 开放卡券相关功能
+      result.data.experienceFunctions.push('messagePush/cardCouponPush');
+      result.data.experienceFunctions.push('fansCenter/fansActivity/relativeCardCoupon');
     }
 
     if (currentAccountId === 13 && result.data.isSuperAdmin) {
