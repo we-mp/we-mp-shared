@@ -25,6 +25,7 @@ const defaultVipInfo = {
   isExperience: false,
   records: [],
   type: VipType.EXPERIENCE,
+  currentOfficialNum: 0,
 };
 
 export default class {
@@ -75,6 +76,7 @@ export default class {
         isExperience: payInfo.type === 'experience',
         records: payInfo.items,
         type: payInfo.type,
+        currentOfficialNum: payInfo.currentOfficialNum,
       };
 
       result.data.vipPackageInfo = {
@@ -98,9 +100,10 @@ export default class {
 
     if (experienceAccountList.indexOf(currentAccountId) >= 0) {
       result.data.experienceFunctions.push('massPush/isToAllSetting');
-      result.data.experienceFunctions.push('dataOverview/TradeData');
-      // STEP: 开放卡券相关功能
-      result.data.experienceFunctions.push('coupon');
+      result.data.experienceFunctions.push('dataOverview/TradeData');   
+        // STEP: 开放卡券相关功能
+        result.data.experienceFunctions.push('messagePush/cardCouponPush');
+        result.data.experienceFunctions.push('fansCenter/fansActivity/relativeCardCoupon');
     }
 
     if (currentAccountId === 13 && result.data.isSuperAdmin) {

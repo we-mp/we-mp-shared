@@ -47,6 +47,7 @@ export interface IUserVipInfo {
   isExperience: boolean;
   records: IGetUserInfoData['accountInfo']['payInfo']['items'];
   type: VipType;
+  currentOfficialNum: number;
 }
 
 export interface IGetUserInfoData {
@@ -61,6 +62,7 @@ export interface IGetUserInfoData {
       currentPrice: number;
       remainDay: number;
       type: VipType;
+      currentOfficialNum: number;
       items: Array<{
         endDate: number;
         id: number;
