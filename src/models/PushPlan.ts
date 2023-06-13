@@ -123,7 +123,7 @@ export interface IGetPushPlanAccruedNumInfo {
     /** 公众号id */
     id: number;
     /** 预估推送人数 */
-    num: number;
+    num?: number;
   }>;
 }
 

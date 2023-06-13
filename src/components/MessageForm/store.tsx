@@ -73,6 +73,7 @@ export interface IMessageFormProps extends IStoreDispatcher, IStoreState {
   isImageMultiple?: boolean;
   activeQrcodePlanList?: IActiveQrcodeTableItem[];
   couponList?: ICardCouponItem[];
+  couponType:string;
 }
 
 export const messageFormStoreState = createContext<IStoreState>({

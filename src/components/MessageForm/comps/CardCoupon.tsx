@@ -5,12 +5,14 @@ import { Wechat } from 'wechat-mp-specs/typings/message';
 function CardCoupon({
   isPreview,
   couponList = [],
+  couponType = '',
   item,
   itemIdx,
   onPutItem,
 }: {
   isPreview: boolean;
   couponList: any[];
+  couponType:string;
   item?: any;
   itemIdx: number;
   onPutItem: (itemIdx: number, item: Wechat.Message.IMessageItem) => void;
@@ -25,11 +27,12 @@ function CardCoupon({
       });
     }
   }, [item, couponList]);
+
   return (
     <>
-      <form.Article label="卡券">
+      <form.Article label={couponType === 'multi' ? '关联卡券计划' : '卡券'}>
         <form.Select
-          placeholder="请选择卡券"
+          placeholder={`请选择${couponType === 'multi' ? '关联卡券计划' : '卡券'}`}
           isPreview={isPreview}
           style={{ width: '100%' }}
           dataSource={couponList?.map((item) => ({

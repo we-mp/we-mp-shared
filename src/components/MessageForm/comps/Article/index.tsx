@@ -34,6 +34,7 @@ const Article: FC<{
   isImageMultiple?: boolean;
   activeQrcodePlanList?: IActiveQrcodeTableItem[];
   couponList?: ICardCouponItem[];
+  couponType?:string;
 }> = ({
   item,
   itemIdx,
@@ -43,6 +44,7 @@ const Article: FC<{
   isImageMultiple = false,
   activeQrcodePlanList = [],
   couponList = [],
+  couponType = ''
 }) => {
   const { isPreview, typeOptions } = useContext(messageFormStoreState);
   const { onPutItem, onDeleteItem, onChooseImage, onChooseMpNews, onTypeChange, onMoveUpItem, onMoveDownItem } =
@@ -227,7 +229,7 @@ const Article: FC<{
           />
         );
       case 'wxcard':
-        return <CardCouponFrom {...baseProps} couponList={couponList} item={item} />;
+        return <CardCouponFrom {...baseProps} couponList={couponList} couponType={couponType} item={item} />;
       default:
         return null;
     }

@@ -9,8 +9,7 @@ class CouponList {
       officialId,
       pageSize: 99,
     });
-    const { list } = res.data.data;
-    return list.map((item) => {
+    const list: ICardCouponItem[] = res.data.data.list.map((item) => {
       const card = item.card.member_card.base_info;
       return {
         ...item,
@@ -25,15 +24,18 @@ class CouponList {
         },
       };
     });
+    return {
+      type: 'single',
+      list,
+    };
   }
   async relate({ officialId }: { officialId: number }) {
     const res = await request.post<IResponse<{ list: IRelactiveItem[] }>>('/api/card_template/relate/page', {
       page: 1,
       pageSize: 99,
     });
-    const { list } = res.data.data;
 
-    return list.map((item) => {
+    const list: IRelactiveItem[] = res.data.data.list.map((item) => {
       const card = item.cardRelateInfo.find((v) => v.officialInfo.id === officialId) || {
         title: 'xxxx',
         brandName: 'xxx',
@@ -53,10 +55,13 @@ class CouponList {
         },
       };
     });
+    return {
+      type: 'multi',
+      list,
+    };
   }
   async checkAndGetList({ officialId }: { officialId: number }) {
     const checkRes = await LinkOfficialService.check(officialId);
-    console.log(checkRes.data.isMaster);
     if (checkRes.data.isMaster) {
       return await this.relate({ officialId });
     } else {

@@ -24,13 +24,15 @@ const Item = ({ item, onClick, onRemove }: { item: IItem; onClick: () => void; o
           e.stopPropagation();
         }}
       />
-      <p className={styles.TargetItemText}>
-        {String(
-          // accruedNumInfo.officialAccountList.find((accruedItem) => accruedItem.id === item.id)?.num ?? 0,
-          item.num,
-        ).replace(new RegExp('(\\d)(?=(\\d{3})+$)', 'ig'), '$1,')}
-        人
-      </p>
+      {item.num !== undefined && (
+        <p className={styles.TargetItemText}>
+          {String(
+            // accruedNumInfo.officialAccountList.find((accruedItem) => accruedItem.id === item.id)?.num ?? 0,
+            item.num,
+          ).replace(new RegExp('(\\d)(?=(\\d{3})+$)', 'ig'), '$1,')}
+          人
+        </p>
+      )}
     </li>
   );
 };

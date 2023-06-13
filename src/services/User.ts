@@ -99,6 +99,8 @@ export default class {
     if (experienceAccountList.indexOf(currentAccountId) >= 0) {
       result.data.experienceFunctions.push('massPush/isToAllSetting');
       result.data.experienceFunctions.push('dataOverview/TradeData');
+      // STEP: 开放卡券相关功能
+      result.data.experienceFunctions.push('coupon');
     }
 
     if (currentAccountId === 13 && result.data.isSuperAdmin) {
