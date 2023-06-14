@@ -6,7 +6,7 @@ import { IOfficialAccountCommonMiniProgramItem } from '../../models/OfficialAcco
 import { IMpNewsManagerProps } from '../MpNewsManager';
 import { Wechat } from 'wechat-mp-specs/typings/message';
 import { IActiveQrcodeTableItem } from '../../models/ActiveQrcode';
-import { ICardCouponItem } from '../../models/CouponList';
+import { ICardCouponItem, IRelactiveItem } from '../../models/CouponList';
 
 type IMessageItem = Wechat.Message.IMessageItem;
 export enum EInsertModeType {
@@ -72,8 +72,8 @@ export interface IMessageFormProps extends IStoreDispatcher, IStoreState {
   maxTextLength?: number;
   isImageMultiple?: boolean;
   activeQrcodePlanList?: IActiveQrcodeTableItem[];
-  couponList?: ICardCouponItem[];
-  couponType:string;
+  couponList?: ICardCouponItem[] | IRelactiveItem[];
+  couponType: string;
 }
 
 export const messageFormStoreState = createContext<IStoreState>({

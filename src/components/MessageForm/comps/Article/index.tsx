@@ -1,5 +1,5 @@
 import { Button, form, Icon } from '@cool/cool-ui';
-import React, { FC, useContext, useMemo } from 'react';
+import React, { FC, useContext, useEffect, useMemo, useState } from 'react';
 import { Wechat } from 'wechat-mp-specs/typings/message';
 import type { RadioProps } from '@alifd/next/types/radio';
 import style from './index.module.scss';
@@ -19,6 +19,7 @@ import { IActiveQrcodeTableItem } from '@/subtree/shared/src/models/ActiveQrcode
 import Video from '../Video';
 import Voice from '../Voice';
 import { ICardCouponItem } from '@/subtree/shared/src/models/CouponList';
+import UserStore from '@/subtree/shared/src/store/User';
 
 type IMessageItem = Wechat.Message.IMessageItem & {
   tip?: string;
@@ -34,7 +35,7 @@ const Article: FC<{
   isImageMultiple?: boolean;
   activeQrcodePlanList?: IActiveQrcodeTableItem[];
   couponList?: ICardCouponItem[];
-  couponType?:string;
+  couponType?: string;
 }> = ({
   item,
   itemIdx,
@@ -44,7 +45,7 @@ const Article: FC<{
   isImageMultiple = false,
   activeQrcodePlanList = [],
   couponList = [],
-  couponType = ''
+  couponType = '',
 }) => {
   const { isPreview, typeOptions } = useContext(messageFormStoreState);
   const { onPutItem, onDeleteItem, onChooseImage, onChooseMpNews, onTypeChange, onMoveUpItem, onMoveDownItem } =
@@ -245,38 +246,51 @@ const Article: FC<{
     onPutItem,
   ]);
 
+  const userState = UserStore.useState();
+  const [tabs, setTabs] = useState(typeOptions);
+  useEffect(() => {
+    const { userInfo, permissionInfo } = userState;
+    if (!userInfo.id) return;
+    let permissionKeyList = [...permissionInfo.openTrueKeyList, ...userInfo.experienceFunctions];
+    if (!permissionKeyList.includes('messagePush/cardCouponPush')) {
+      setTabs((state) => state.filter((v) => v.value !== 'wxcard'));
+    }
+  }, [userState]);
+
   return (
-    <article className={formStyles.Article}>
-      <Radio.Group
-        shape="button"
-        value={item.msgType}
-        dataSource={typeOptions}
-        // @ts-ignore Fusion类型错误
-        isPreview={isPreview}
-        style={{ whiteSpace: 'nowrap' }}
-        className={`next-radio-group-full mt0n mb2n ${style.RadioGroup}`}
-        onChange={(newVal: typeof item.msgType) => {
-          onTypeChange(itemIdx, newVal);
-        }}
-        {...radioProps}
-      />
+    <UserStore.Provider>
+      <article className={formStyles.Article}>
+        <Radio.Group
+          shape="button"
+          value={item.msgType}
+          dataSource={tabs}
+          // @ts-ignore Fusion类型错误
+          isPreview={isPreview}
+          style={{ whiteSpace: 'nowrap' }}
+          className={`next-radio-group-full mt0n mb2n ${style.RadioGroup}`}
+          onChange={(newVal: typeof item.msgType) => {
+            onTypeChange(itemIdx, newVal);
+          }}
+          {...radioProps}
+        />
 
-      {Form}
+        {Form}
 
-      <footer className={formStyles.ArticleFooter} style={{ display: isPreview ? 'none' : 'flex' }}>
-        <Button.Group className="mt2n" size="small">
-          <Button onClick={() => onMoveUpItem(itemIdx)}>上移</Button>
-          <Button onClick={() => onMoveDownItem(itemIdx)}>下移</Button>
-          <Button
-            onClick={() => {
-              onDeleteItem(itemIdx);
-            }}
-          >
-            <Icon type="ashbin" />
-          </Button>
-        </Button.Group>
-      </footer>
-    </article>
+        <footer className={formStyles.ArticleFooter} style={{ display: isPreview ? 'none' : 'flex' }}>
+          <Button.Group className="mt2n" size="small">
+            <Button onClick={() => onMoveUpItem(itemIdx)}>上移</Button>
+            <Button onClick={() => onMoveDownItem(itemIdx)}>下移</Button>
+            <Button
+              onClick={() => {
+                onDeleteItem(itemIdx);
+              }}
+            >
+              <Icon type="ashbin" />
+            </Button>
+          </Button.Group>
+        </footer>
+      </article>
+    </UserStore.Provider>
   );
 };
 
