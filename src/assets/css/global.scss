@@ -14,6 +14,13 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+*,
+::before,
+::after {
+  border-width: 0;
+  border-style: solid;
+}
+
 // 全局加载的
 // 1. css变量
 
