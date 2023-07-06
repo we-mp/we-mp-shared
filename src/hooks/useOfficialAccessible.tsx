@@ -16,7 +16,7 @@ export default ({ officialNum, showOverGuide }: { officialNum: number; showOverG
       return;
     }
 
-    if (officialNum >= maxCount) {
+    if (!userState.userInfo.vipInfo.isExperience && officialNum >= maxCount) {
       Dialog.alert({
         title: '已达公众号可接入上限',
         okProps: {
