@@ -2,21 +2,32 @@
 import request from '@/libs/request';
 import { VipType } from '../models/User';
 
+export type IAccountCreateUpgradeOrderRes = {
+  orderId: string;
+  qrcode: string;
+  price: number;
+  originPrice: number;
+  yearBillList: Array<{
+    year: '2023年8月~2024年8月';
+    day: 365;
+    originPrice: 15300;
+    price: 10800;
+  }>;
+};
 export const AccountService = {
   async CreateUpgradeOrder(payload: { num: number; type: 'renew' | 'upgrade'; userType: VipType; code?: string }) {
-    const res = await request.post<
-      IResponse<{
-        orderId: string;
-        qrcode: string;
-        price: number;
-        originPrice: number;
-      }>
-    >('/api/account/buy/official_num', payload);
+    const res = await request.post<IResponse<IAccountCreateUpgradeOrderRes>>('/api/account/buy/official_num', payload);
     return res.data.data;
   },
   async GetUpgradeOrder({ orderId }: { orderId: string }) {
     const res = await request.post<
-      IResponse<{ goodsName: string; num: number; ok: boolean; price: number; title: string }>
+      IResponse<{
+        goodsName: string;
+        num: number;
+        ok: boolean;
+        price: number;
+        title: string;
+      }>
     >('/api/account/buy/official_num/order', {
       orderId,
     });
