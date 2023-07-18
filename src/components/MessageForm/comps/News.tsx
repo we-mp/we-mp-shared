@@ -98,7 +98,7 @@ export default ({
           }}
           // @ts-ignore Fusion类型错误
           isPreview={isPreview}
-          renderPreview={(val: string) => <p style={{ whiteSpace: 'pre-wrap' }}>{val}</p>}
+          renderPreview={(val: string) => <p style={{ wordWrap: 'break-word', wordBreak: 'normal' }}>{val}</p>}
         />
       </form.Article>
 

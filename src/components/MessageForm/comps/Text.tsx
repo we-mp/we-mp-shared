@@ -81,7 +81,7 @@ export default ({
         isPreview={isPreview}
         maxLength={maxTextLength}
         showLimitHint
-        renderPreview={(val: string) => <p style={{ whiteSpace: 'pre-wrap' }}>{val}</p>}
+        renderPreview={(val: string) => <p style={{ wordWrap: 'break-word', wordBreak: 'normal' }}>{val}</p>}
         autoHeight={{ minRows: 10, maxRows: 20 }}
         className="mt2n"
         style={{
