@@ -1,4 +1,4 @@
-import { IGetPushPlanAccruedNumInfo, IGetPushPlanAccruedNumInfoBody } from '@/subtree/shared/src/models/PushPlan';
+import { IGetPushPlanAccruedNumInfo } from '@/subtree/shared/src/models/PushPlan';
 import services from '@/services';
 import catchAndShowError from '@/subtree/shared/src/libs/catchAndShowError';
 
@@ -6,10 +6,11 @@ interface State {
   accruedNumInfo: IGetPushPlanAccruedNumInfo;
   accruedNumInfoLoading: boolean;
 }
+type IReloadAccruedNumInfoReq = Parameters<typeof services.plan.getAccruedNum>[0];
 
 interface Dispatcher extends CoolStore.Dispatch<State> {
   setAccruedNumInfo: (setState: CoolStore.SetState<State>, payload: State['accruedNumInfo']) => void;
-  reloadAccruedNumInfo: (setState: CoolStore.SetState<State>, payload: IGetPushPlanAccruedNumInfoBody) => void;
+  reloadAccruedNumInfo: (setState: CoolStore.SetState<State>, payload: IReloadAccruedNumInfoReq) => void;
 }
 
 const store: CoolStore.Store<State, Dispatcher> = {
