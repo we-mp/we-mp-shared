@@ -13,6 +13,13 @@ export type IAccountCreateUpgradeOrderRes = {
     originPrice: 15300;
     price: 10800;
   }>;
+  renewDetailList: Array<{
+    name: '基础套餐费';
+    num: 23;
+    discount: '0.8';
+    price: 11040;
+    originPrice: 13800;
+  }>;
 };
 export const AccountService = {
   async CreateUpgradeOrder(payload: { num: number; type: 'renew' | 'upgrade'; userType: VipType; code?: string }) {
