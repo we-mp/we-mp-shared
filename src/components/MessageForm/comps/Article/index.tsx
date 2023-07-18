@@ -1,7 +1,7 @@
 import { Button, form, Icon } from '@cool/cool-ui';
 import React, { FC, useContext, useEffect, useMemo, useState } from 'react';
 import { Wechat } from 'wechat-mp-specs/typings/message';
-import type { RadioProps } from '@alifd/next/types/radio';
+import type { GroupProps } from '@alifd/next/types/radio';
 import style from './index.module.scss';
 import { messageFormStoreState, messageFormStoreDispatcher, InsertMode, InsertModeList } from '../../store';
 
@@ -29,7 +29,7 @@ const { Radio } = form;
 const Article: FC<{
   itemIdx: number;
   item: IMessageItem;
-  radioProps?: RadioProps;
+  radioProps?: GroupProps;
   insertMode?: InsertMode;
   maxTextLength?: number;
   isImageMultiple?: boolean;
@@ -256,7 +256,6 @@ const Article: FC<{
       setTabs((state) => state.filter((v) => v.value !== 'wxcard'));
     }
   }, [userState]);
-
   return (
     <UserStore.Provider>
       <article className={formStyles.Article}>
