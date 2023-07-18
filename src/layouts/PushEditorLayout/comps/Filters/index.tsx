@@ -84,6 +84,7 @@ interface Props {
   handleDeleteFilter: (itemIdx: number) => void;
   onTypeChange: (value: EPushTargetType) => void;
   handleFilterChange: (itemIdx: number, item: IPushTargetFilterItem) => void;
+  typeFilter?: string[];
 }
 
 function getIncludeOptionDisabled(type: string, targetFilters: IPushTargetFilterItem[]) {
@@ -105,6 +106,7 @@ export default ({
   handleAddFilter,
   handleDeleteFilter,
   handleFilterChange,
+  typeFilter,
 }: Props) => {
   const [tagList, setTagList] = useState<Array<{ label: string; value: string }>>([]);
 
@@ -159,7 +161,13 @@ export default ({
                 autoWidth={false}
                 hiddenSelected
               >
-                {TYPE_OPTIONS.map((selectItem) => (
+                {TYPE_OPTIONS.filter((selectItem) => {
+                  if (typeFilter?.length) {
+                    return typeFilter.indexOf(selectItem.value) !== -1;
+                  } else {
+                    return true;
+                  }
+                }).map((selectItem) => (
                   <Select.Option
                     value={selectItem.value}
                     key={selectItem.value}
@@ -181,7 +189,7 @@ export default ({
                   autoWidth={false}
                   hiddenSelected
                 >
-                  {INCLUDE_OPTIONS[item.type].map((selectItem) => (
+                  {INCLUDE_OPTIONS[item.type as keyof typeof INCLUDE_OPTIONS]?.map((selectItem) => (
                     <Select.Option
                       value={selectItem.value}
                       key={selectItem.value}
@@ -226,6 +234,7 @@ export default ({
                       popupProps={{
                         wrapperClassName: styles.ArticleSelectMultiple,
                       }}
+                      // @ts-ignore type
                       isPreview={!isEditing}
                       listClassName={styles.ArticleSelectMultiple}
                       footer={<span className={styles.ArticleSelectFooter}>仅展示所选目标公众号的共有标签</span>}

@@ -35,7 +35,7 @@ function createPostStateStore<
     handleFilterTypeChange: (setState: CoolStore.SetState<State>, value: EPushTargetType) => void;
     handleDeleteFilter: (setState: CoolStore.SetState<State>, itemIdx: number) => void;
     handleFilterChange: (setState: CoolStore.SetState<State>, itemIdx: number, item: IPushTargetFilterItem) => void;
-    handleAddFilter: (setState: CoolStore.SetState<State>) => void;
+    handleAddFilter: (setState: CoolStore.SetState<State>, defaultValue?: IPushTargetFilterItem) => void;
     setIsSavingPostState: (setState: CoolStore.SetState<State>, isSaving: boolean) => void;
   }
 
@@ -145,13 +145,15 @@ function createPostStateStore<
           draft.postState.targetFilters[itemIdx] = item;
         });
       },
-      handleAddFilter(setState) {
+      handleAddFilter(setState, defaultValue?: IPushTargetFilterItem) {
         setState((draft) => {
-          draft.postState.targetFilters.push({
-            type: 'sex',
-            isInclude: true,
-            data: [],
-          });
+          draft.postState.targetFilters.push(
+            defaultValue || {
+              type: 'sex',
+              isInclude: true,
+              data: [],
+            },
+          );
         });
       },
       async setIsSavingPostState(setState, isSaving) {
