@@ -374,6 +374,39 @@ body {
   --tag-bordered-border-color-hover: var(--element-hover-border-color);
 }
 
+// AtomCss
+:root {
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-ring-shadow: 0 0 #0000;
+  --un-ring-offset-shadow: 0 0 #0000;
+  --un-ring-shadow: 0 0 #0000;
+  --text-gray-50: rgba(249, 250, 251, 1);
+  --text-gray-100: rgba(243, 244, 246, 1);
+  --text-gray-200: rgb(229, 231, 235);
+  --text-gray-300: rgba(209, 213, 219, var(--un-text-opacity, 1));
+  --text-gray-400: rgba(156, 163, 175, var(--un-text-opacity, 1));
+  --text-gray-500: rgb(107 114 128);
+  --text-gray-600: rgba(75, 85, 99, var(--un-text-opacity, 1));
+  --text-gray-700: rgba(55, 65, 81, var(--un-text-opacity, 1));
+  --text-gray-800: rgba(31, 41, 55, var(--un-text-opacity, 1));
+  --text-gray-900: rgba(17, 24, 39, var(--un-text-opacity, 1));
+  --text-indigo-600: rgba(79, 70, 229, var(--un-text-opacity, 1));
+  --bg-gray-50: rgba(249, 250, 251, var(--un-bg-opacity, 1));
+  --bg-gray-100: rgba(243, 244, 246, var(--un-bg-opacity, 1));
+  --bg-gray-200: rgba(229, 231, 235, var(--un-bg-opacity, 1));
+  --bg-gray-900: rgba(17, 24, 39, var(--un-bg-opacity, 1));
+  --shadow-xl: rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 20px 25px -5px,
+    rgba(0, 0, 0, 0.1) 0px 8px 10px -6px;
+  --shadow: rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 1px 3px 0px,
+    rgba(0, 0, 0, 0.1) 0px 1px 2px -1px;
+  --shadow-md: rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px,
+    rgba(0, 0, 0, 0.1) 0px 2px 4px -2px;
+  --shadow-sm: rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px;
+  --border-gray-100: rgba(243, 244, 246, var(--un-border-opacity, 1));
+  --border-gray-200: rgba(229, 231, 235, var(--un-border-opacity, 1));
+  --border-gray-300: rgba(209, 213, 219, var(--un-border-opacity, 1));
+}
+
 .icestark-child-app {
   *,
   *::before,
