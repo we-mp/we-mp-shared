@@ -9,6 +9,21 @@
 @import '@alifd/next/es/core2/style/_size.css';
 @import './next.min.scss';
 
+// Tooltip
+.next-balloon-tooltip {
+  .next-balloon-arrow {
+    .next-balloon-arrow-content {
+      box-shadow: var(--popup-local-shadow);
+    }
+  }
+
+  // 暗色主题
+  &.next-dark {
+    --balloon-tooltip-color-bg: var(--bg-gray-900);
+    --balloon-tooltip-color: #fff;
+  }
+}
+
 // Button
 
 .next-btn {
