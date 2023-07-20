@@ -921,15 +921,14 @@
 }
 
 .next-balloon-tooltip {
-  background: #fff;
+  --balloon-tooltip-color-bg: #fff;
   border-color: #e6e8ed;
-  color: $color-sub-title;
+  --balloon-tooltip-color: $color-sub-title
   font-size: 13px;
   padding: 16px;
   box-shadow: 0 3px 8px rgb(0 0 0 / 5%);
   .next-balloon-arrow {
     .next-balloon-arrow-content {
-      background: #fff;
       border-color: #e6e8ed;
     }
   }
