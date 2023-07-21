@@ -3,15 +3,16 @@ import { usePersistFn } from 'cool-hooks';
 import React, { useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { Wechat } from 'wechat-mp-specs/typings/message';
 import Emoticon from '../../ Emoticon';
-
 import { messageFormStoreState, messageFormStoreDispatcher, InsertMode } from '../store';
-
+import getStringLengthByUTF8 from '../../../libs/getStringLengthByUTF8';
 // Comps
 import PopInsert from './PopInsert';
-
-type IMessageItem = Wechat.Message.IMessageTextItem & {
+interface IMessageItem extends Wechat.Message.IMessageTextItem {
   tip?: string;
-};
+  data: {
+    content: string;
+  };
+}
 
 const { Input } = form;
 export default ({
@@ -72,39 +73,61 @@ export default ({
     initCursorIdx();
   }, []);
 
+  const [utf8Length, setUtf8Length] = useState(0);
+  useEffect(() => {
+    setUtf8Length(getStringLengthByUTF8(item.data.content));
+  }, [item]);
+
   return (
     <form.Article label="文本内容">
-      <Input.TextArea
-        value={item.data.content}
-        placeholder="请输入文本内容"
-        // @ts-ignore Fusion类型错误
-        isPreview={isPreview}
-        maxLength={maxTextLength}
-        showLimitHint
-        renderPreview={(val: string) => <p style={{ wordWrap: 'break-word', wordBreak: 'normal' }}>{val}</p>}
-        autoHeight={{ minRows: 10, maxRows: 20 }}
-        className="mt2n"
-        style={{
-          display: 'block',
-          width: '100%',
-        }}
-        onChange={(content) => {
-          onPutItem(itemIdx, {
-            ...item,
-            data: {
-              content,
-            },
-          });
-        }}
-        onMouseUp={(e) => {
-          const textareaDom = e.target as HTMLTextAreaElement;
-          setCursorIdx(textareaDom.selectionStart);
-        }}
-        onKeyUp={(e) => {
-          const textareaDom = e.target as HTMLTextAreaElement;
-          setCursorIdx(textareaDom.selectionStart);
-        }}
-      />
+      <div className="relative">
+        <Input.TextArea
+          // @ts-ignore Fusion类型错误
+          composition
+          cutString={false}
+          value={item.data.content}
+          placeholder="请输入文本内容"
+          isPreview={isPreview}
+          maxLength={maxTextLength}
+          showLimitHint
+          renderPreview={(val: string) => (
+            <p style={{ wordWrap: 'break-word', wordBreak: 'normal', whiteSpace: 'pre-wrap' }}>{val}</p>
+          )}
+          autoHeight={{ minRows: 10, maxRows: 20 }}
+          className="mt2n"
+          style={{
+            display: 'block',
+            width: '100%',
+          }}
+          onChange={(content) => {
+            onPutItem(itemIdx, {
+              ...item,
+              data: {
+                content,
+              },
+            });
+          }}
+          onMouseUp={(e) => {
+            const textareaDom = e.target as HTMLTextAreaElement;
+            setCursorIdx(textareaDom.selectionStart);
+          }}
+          onKeyUp={(e) => {
+            const textareaDom = e.target as HTMLTextAreaElement;
+            setCursorIdx(textareaDom.selectionStart);
+          }}
+        />
+        {maxTextLength != undefined && !isPreview && (
+          <div
+            className={`w-1/2 rounded text-end absolute bottom-[1px] right-[1px] pb-1 pr-2 bg-white`}
+            style={{
+              color: utf8Length > maxTextLength ? '#ff3000' : '#9ca0a9',
+            }}
+          >
+            {utf8Length}/{maxTextLength}
+          </div>
+        )}
+      </div>
+
       {item.tip && <div style={{ fontSize: '12px', color: '#7b838a', marginTop: '8px' }}>{item.tip}</div>}
 
       {insertVisible && (
