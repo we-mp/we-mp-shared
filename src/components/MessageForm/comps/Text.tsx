@@ -90,7 +90,9 @@ export default ({
           isPreview={isPreview}
           maxLength={maxTextLength}
           showLimitHint
-          renderPreview={(val: string) => <p style={{ wordWrap: 'break-word', wordBreak: 'normal' }}>{val}</p>}
+          renderPreview={(val: string) => (
+            <p style={{ wordWrap: 'break-word', wordBreak: 'normal', whiteSpace: 'pre-wrap' }}>{val}</p>
+          )}
           autoHeight={{ minRows: 10, maxRows: 20 }}
           className="mt2n"
           style={{
@@ -114,7 +116,7 @@ export default ({
             setCursorIdx(textareaDom.selectionStart);
           }}
         />
-        {maxTextLength != undefined && (
+        {maxTextLength != undefined && !isPreview && (
           <div
             className={`w-1/2 rounded text-end absolute bottom-[1px] right-[1px] pb-1 pr-2 bg-white`}
             style={{
