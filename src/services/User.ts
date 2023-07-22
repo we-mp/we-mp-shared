@@ -96,7 +96,7 @@ export default class {
 
     // STEP: 额外的用户开放的特殊功能
     const currentAccountId = res.data.data.accountInfo.id;
-    const experienceAccountList = [1, 5, 6, 13, 15, 22, 23, 27, 145, 195, 343];
+    const experienceAccountList = [1, 5, 6, 13, 15, 22, 23, 27, 145, 195, 343, 1039];
 
     if (experienceAccountList.indexOf(currentAccountId) >= 0) {
       result.data.experienceFunctions.push('massPush/isToAllSetting');
