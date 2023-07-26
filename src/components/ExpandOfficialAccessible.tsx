@@ -1,9 +1,9 @@
 /* eslint-disable @typescript-eslint/indent */
 /* eslint-disable max-len */
-import { NumberPicker, Select, Button, Table, Balloon, Dialog, Message, Loading } from '@alifd/next';
+import { NumberPicker, Select, Button, Table, Balloon, Dialog, Message, Loading, Radio } from '@alifd/next';
 import React, { useEffect, useMemo, useState } from 'react';
 import dayjs from 'dayjs';
-import { IStoreState } from '@/subtree/shared/src/store/User';
+import { IStoreState } from '../store/User';
 import { useMemoizedFn, useRequestV3 } from 'cool-hooks';
 import { AccountService } from '../services/Account';
 import catchAndShowError from '../libs/catchAndShowError';
@@ -107,9 +107,22 @@ const ExpandOfficialAccessible = ({ userState }: ExpandOfficialAccessibleProps) 
     return result;
   }, [unitPrice, diffNum, curYearlyRemainDay, records, maxPrice, data?.originPrice, data?.price]);
 
+  const [payment, setPayment] = useState('quick');
+
   return (
     <div>
       <div className="flex flex-col md:flex-row  md:w-[460px]">
+        <Radio.Group
+          shape="button"
+          dataSource={[
+            { label: '快捷支付', value: 'quick' },
+            { label: '对公支付', value: 'corp' },
+          ]}
+          value={payment}
+          onChange={(val: string) => setPayment(val)}
+          className="mb-6"
+        />
+
         <div className="qrcode-container md:mr-6 mb-5 md:mb-0 mx-auto" data-v-55103214="" data-v-3527fb0f="">
           <Loading visible={loading}>
             {data?.qrcode ? (
