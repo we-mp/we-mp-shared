@@ -252,7 +252,7 @@ const Article: FC<{
     const { userInfo, permissionInfo } = userState;
     if (!userInfo.id) return;
     let permissionKeyList = [...permissionInfo.openTrueKeyList, ...userInfo.experienceFunctions];
-    if (!permissionKeyList.includes('messagePush/cardCouponPush')) {
+    if (!permissionKeyList.includes('card')) {
       setTabs((state) => state.filter((v) => v.value !== 'wxcard'));
     }
   }, [userState]);

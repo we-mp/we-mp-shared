@@ -1,6 +1,13 @@
 /* eslint-disable @typescript-eslint/indent */
+// @ts-ignore type
 import request from '@/libs/request';
 import { EUserVipStatus, IGetUserInfoData, IUserInfo, IUserVipOrderConfigInfo, VipType } from '../models/User';
+
+interface IResponse<T> {
+  code: number;
+  data: T;
+  message: string;
+}
 
 const defaultRoleInfo = {
   headImgUrl: '',
@@ -85,7 +92,10 @@ export default class {
       };
     }
 
-    result.data.experienceFunctions = result.data.experienceFunctions || [];
+    result.data.experienceFunctions = [
+      ...(result.data.experienceFunctions || []),
+      ...result.data.accountInfo.experiencePermissions,
+    ];
     result.data.isSuperAdmin = result.data.roleInfo.name === '超级管理员';
 
     // STEP: 管理员开放一些特殊功能
@@ -101,9 +111,6 @@ export default class {
     if (experienceAccountList.indexOf(currentAccountId) >= 0) {
       result.data.experienceFunctions.push('massPush/isToAllSetting');
       result.data.experienceFunctions.push('dataOverview/TradeData');
-      // STEP: 开放卡券相关功能
-      result.data.experienceFunctions.push('messagePush/cardCouponPush');
-      result.data.experienceFunctions.push('fansCenter/fansActivity/relativeCardCoupon');
     }
 
     if (currentAccountId === 13 && result.data.isSuperAdmin) {

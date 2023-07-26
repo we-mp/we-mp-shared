@@ -24,6 +24,7 @@ export interface IUserAccountInfo {
   id: number;
   nickname: string;
   phone: string;
+  experiencePermissions: string[];
 }
 
 export interface IUserRoleInfo {
