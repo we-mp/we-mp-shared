@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/indent */
 // @ts-ignore type
 import request from '@/libs/request';
 import { EUserVipStatus, IGetUserInfoData, IUserInfo, IUserVipOrderConfigInfo, VipType } from '../models/User';
@@ -20,6 +19,7 @@ const defaultAccountInfo = {
   id: 0,
   nickname: '',
   phone: '',
+  experiencePermissions: [],
 };
 
 const defaultVipInfo = {
