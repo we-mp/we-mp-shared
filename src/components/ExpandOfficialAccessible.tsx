@@ -3,7 +3,7 @@
 import { NumberPicker, Select, Button, Table, Balloon, Dialog, Message, Loading, Radio } from '@alifd/next';
 import React, { useEffect, useMemo, useState } from 'react';
 import dayjs from 'dayjs';
-import { IStoreState } from '../store/User';
+import { IStoreState } from '@/subtree/shared/src/store/User';
 import { useMemoizedFn, useRequestV3 } from 'cool-hooks';
 import { AccountService } from '../services/Account';
 import catchAndShowError from '../libs/catchAndShowError';
@@ -52,6 +52,7 @@ const ExpandOfficialAccessible = ({ userState }: ExpandOfficialAccessibleProps) 
         orderId: '',
         qrcode: '',
         originPrice: 0,
+        yearBillList: [],
       });
       return;
     }
@@ -112,30 +113,56 @@ const ExpandOfficialAccessible = ({ userState }: ExpandOfficialAccessibleProps) 
   return (
     <div>
       <div className="flex flex-col md:flex-row  md:w-[460px]">
-        <Radio.Group
-          shape="button"
-          dataSource={[
-            { label: '快捷支付', value: 'quick' },
-            { label: '对公支付', value: 'corp' },
-          ]}
-          value={payment}
-          onChange={(val: string) => setPayment(val)}
-          className="mb-6"
-        />
+        <section className=" flex-shrink-0 md:mr-8  mb-5 md:mb-0">
+          <Radio.Group
+            shape="button"
+            dataSource={[
+              { label: '快捷支付', value: 'quick' },
+              { label: '对公支付', value: 'corp' },
+            ]}
+            value={payment}
+            onChange={(val: string) => setPayment(val)}
+            className="mb-4"
+            size="small"
+          />
 
-        <div className="qrcode-container md:mr-6 mb-5 md:mb-0 mx-auto" data-v-55103214="" data-v-3527fb0f="">
-          <Loading visible={loading}>
-            {data?.qrcode ? (
-              <img src={data.qrcode} alt="" className="w-40 h-40" />
-            ) : (
-              <div className="w-40 h-40 text-gray-400 flex items-center justify-center">无需扫码</div>
-            )}
-          </Loading>
-          <span className="top-left" data-v-55103214="" />
-          <span className="top-right" data-v-55103214="" />
-          <span className="bottom-left" data-v-55103214="" />
-          <span className="bottom-right" data-v-55103214="" />
-        </div>
+          {payment === 'quick' && (
+            <div className="qrcode-container  mx-auto" data-v-55103214="" data-v-3527fb0f="">
+              <Loading visible={loading}>
+                {data?.qrcode ? (
+                  <img src={data.qrcode} alt="" className="w-40 h-40" />
+                ) : (
+                  <div className="w-40 h-40 text-gray-400 flex items-center justify-center">无需扫码</div>
+                )}
+              </Loading>
+              <span className="top-left" data-v-55103214="" />
+              <span className="top-right" data-v-55103214="" />
+              <span className="bottom-left" data-v-55103214="" />
+              <span className="bottom-right" data-v-55103214="" />
+            </div>
+          )}
+
+          {payment === 'corp' && (
+            <article>
+              <div className="qrcode-container  mx-auto" data-v-55103214="" data-v-3527fb0f="">
+                <Loading visible={loading}>
+                  <img
+                    src="https://cps-materialcdn.cpshelp.cn/20230607c3733b76f43f33df0547731fd03e83a092165363b03442f8b7b3.png?h=396&w=396"
+                    className="w-40 h-40"
+                    alt=""
+                    data-v-3527fb0f=""
+                  />
+                </Loading>
+                <span className="top-left" data-v-55103214="" />
+                <span className="top-right" data-v-55103214="" />
+                <span className="bottom-left" data-v-55103214="" />
+                <span className="bottom-right" data-v-55103214="" />
+              </div>
+              <span className="block text-center text-gray-500 mt-2">请扫码联系客服</span>
+            </article>
+          )}
+        </section>
+
         <div className="flex-grow text-gray-500">
           <div className="">
             <span>扩容数量</span>
