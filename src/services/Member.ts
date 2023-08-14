@@ -92,6 +92,26 @@ export default class {
     const currentAccountId = userInfo.data.data.accountInfo.id;
     const experienceAccountList = [1, 6, 22, 23, 145, 195];
 
+    if (currentAccountId === 1 || currentAccountId === 988) {
+      const findTargetIdx = res.data.data.list.findIndex((item) => item.name === '系统管理');
+      if (findTargetIdx >= 0) {
+        res.data.data.list[findTargetIdx] = {
+          ...res.data.data.list[findTargetIdx],
+          child: [
+            ...(res.data.data.list[findTargetIdx].child || []),
+            ...[
+              {
+                child: [],
+                key: 'systemSetting/authThirdPartManage/List',
+                name: '授权管理',
+                open: true,
+              },
+            ],
+          ],
+        };
+      }
+    }
+
     if (
       experienceAccountList.indexOf(currentAccountId) >= 0 ||
       (currentAccountId === 13 && userInfo.data.data.roleInfo.name === '超级管理员')
