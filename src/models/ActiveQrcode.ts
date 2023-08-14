@@ -42,6 +42,8 @@ export interface IActiveQrcodePostObj {
   name: string;
   type: EActiveQrcodeType;
   images: IActiveQrcodeImageItem[];
+  qrType: string;
+  bid: string;
 }
 
 export interface IActiveQrcodeDataItem {
