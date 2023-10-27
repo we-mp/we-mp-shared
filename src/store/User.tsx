@@ -1,5 +1,5 @@
 import { useImmerState } from 'cool-hooks';
-import { createContext, PropsWithChildren, useContext, useMemo } from 'react';
+import React, { createContext, PropsWithChildren, useContext, useMemo } from 'react';
 
 import services from '@/services';
 import { EUserVipStatus, IUserInfo, VipType } from '@/subtree/shared/src/models/User';
