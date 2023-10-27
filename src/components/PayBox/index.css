@@ -1,0 +1,7 @@
+
+.content-bg-gray-50 .semi-modal-content {
+        background-color: rgb(249 250 251 / var(--tw-bg-opacity, 1));
+}
+.table-border-none {
+    --semi-color-border: transparent;
+}
