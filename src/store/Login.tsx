@@ -30,6 +30,7 @@ const Provider = ({ children }: PropsWithChildren<{}>) => {
       });
 
       localStorage.removeItem('tokenInfo');
+      localStorage.removeItem('token');
       history.replace('/');
       Message.success({
         title: '退出成功',

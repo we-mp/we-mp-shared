@@ -51,6 +51,7 @@ export default class {
     this.token = token;
 
     // STEP: 储存到本地
+    localStorage.setItem('token', token);
     localStorage.setItem(
       'tokenInfo',
       JSON.stringify({
@@ -65,6 +66,7 @@ export default class {
     this.token = '';
 
     localStorage.removeItem('tokenInfo');
+    localStorage.removeItem('token');
   }
 
   async getCustomToken() {
@@ -99,7 +101,8 @@ export default class {
   private getTokenFromLocalStorage() {
     let token = '';
     // STEP: 从localStorage中获取
-    const tokenFromLocalStorage = JSON.parse(localStorage.getItem('tokenInfo') ?? '{}');
+    const tokenFromLocalStorage =
+      localStorage.getItem('token') || JSON.parse(localStorage.getItem('tokenInfo') ?? '{}');
     if (tokenFromLocalStorage.default) {
       token = tokenFromLocalStorage.default.token;
     }
