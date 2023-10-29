@@ -101,10 +101,12 @@ export default class {
   private getTokenFromLocalStorage() {
     let token = '';
     // STEP: 从localStorage中获取
-    const tokenFromLocalStorage =
-      localStorage.getItem('token') || JSON.parse(localStorage.getItem('tokenInfo') ?? '{}');
-    if (tokenFromLocalStorage.default) {
-      token = tokenFromLocalStorage.default.token;
+    const tokenFromLocalStorage = localStorage.getItem('token');
+    if (tokenFromLocalStorage) return tokenFromLocalStorage;
+
+    const tokenObjFromLocalStorage = JSON.parse(localStorage.getItem('tokenInfo') ?? '{}');
+    if (tokenObjFromLocalStorage.default) {
+      token = tokenObjFromLocalStorage.default.token;
     }
     return token;
   }
