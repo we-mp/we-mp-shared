@@ -1,5 +1,6 @@
 import { useImmerState } from 'cool-hooks';
 import React, { createContext, PropsWithChildren, useContext, useMemo } from 'react';
+import { store as starkStore } from '@ice/stark-data';
 
 import services from '@/services';
 import { EUserVipStatus, IUserInfo, VipType } from '@/subtree/shared/src/models/User';
@@ -122,6 +123,13 @@ const Provider = ({ children }: PropsWithChildren<{}>) => {
       } catch (err) {
         catchAndShowError(err);
       }
+
+      starkStore.set('auth', {
+        hasInit: true,
+        ...Object.fromEntries(
+          result.list.reduce((prev, cur) => [...prev, ...(cur.child || [])], []).map((item) => [item.key, item.open]),
+        ),
+      });
       return result;
     }
 
