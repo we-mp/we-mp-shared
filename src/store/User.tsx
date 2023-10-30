@@ -1,5 +1,5 @@
 import { useImmerState } from 'cool-hooks';
-import React, { createContext, PropsWithChildren, useContext, useMemo } from 'react';
+import React, { createContext, PropsWithChildren, useContext, useMemo, useEffect } from 'react';
 import { store as starkStore } from '@ice/stark-data';
 
 import services from '@/services';
@@ -139,6 +139,9 @@ const Provider = ({ children }: PropsWithChildren<{}>) => {
     };
   }, [setState]);
 
+  useEffect(() => {
+    starkStore.set('user', state);
+  }, [state]);
   return (
     <stateCtx.Provider value={state}>
       <dispatcherCtx.Provider value={dispatcher}>{children}</dispatcherCtx.Provider>
