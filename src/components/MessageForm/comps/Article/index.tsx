@@ -247,15 +247,16 @@ const Article: FC<{
   ]);
 
   const userState = UserStore.useState();
-  const [tabs, setTabs] = useState(typeOptions);
-  useEffect(() => {
-    const { userInfo, permissionInfo } = userState;
-    if (!userInfo.id) return;
-    let permissionKeyList = [...permissionInfo.openTrueKeyList, ...userInfo.experienceFunctions];
+  const tabs = useMemo(() => {
+    let permissionKeyList = [...userState.permissionInfo.openTrueKeyList, ...userState.userInfo.experienceFunctions];
+
     if (!permissionKeyList.includes('card')) {
-      setTabs((state) => state.filter((v) => v.value !== 'wxcard'));
+      return typeOptions.filter((v) => v.value !== 'wxcard');
+    } else {
+      return typeOptions;
     }
-  }, [userState]);
+  }, [userState.permissionInfo.openTrueKeyList, typeOptions, userState.userInfo.experienceFunctions]);
+
   return (
     <UserStore.Provider>
       <article className={formStyles.Article}>
