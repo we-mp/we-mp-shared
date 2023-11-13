@@ -6,32 +6,37 @@ import styles from './index.module.scss';
 import useLinkCover from './useLinkCover';
 import useOfficialId from '../../hooks/useOfficialId';
 import OfficialHelperLayoutEvent from '../../libs/OfficialHelperLayoutEvent';
+import UserStore from '../../store/User';
 
 const Container = ({ goSetting, onCancelLink }: { goSetting?: () => void; onCancelLink?: () => void }) => {
+  const userState = UserStore.useState();
+
   return (
     <div className={styles.LinkCover}>
       <i className={styles.Icon} />
       <p className={styles.Text}>影子组成员设置将自动保持与主号同步，无需重复设置</p>
-      <footer className={styles.Footer}>
-        <Popconfirm
-          title="是否取消关联"
-          onConfirm={onCancelLink}
-          okButtonProps={{
-            warning: true,
-          }}
-          cancelButtonProps={{
-            type: 'secondary',
-          }}
-        >
-          <Button type="secondary" size="small">
-            取消关联
-          </Button>
-        </Popconfirm>
+      {userState.userInfo.isSuperAdmin && (
+        <footer className={styles.Footer}>
+          <Popconfirm
+            title="是否取消关联"
+            onConfirm={onCancelLink}
+            okButtonProps={{
+              warning: true,
+            }}
+            cancelButtonProps={{
+              type: 'secondary',
+            }}
+          >
+            <Button type="secondary" size="small">
+              取消关联
+            </Button>
+          </Popconfirm>
 
-        <Button type="primary" size="small" className="ml1n" onClick={goSetting}>
-          前往主号设置
-        </Button>
-      </footer>
+          <Button type="primary" size="small" className="ml1n" onClick={goSetting}>
+            前往主号设置
+          </Button>
+        </footer>
+      )}
     </div>
   );
 };
