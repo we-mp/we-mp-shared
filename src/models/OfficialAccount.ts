@@ -85,7 +85,7 @@ export interface IGroupOfficeAccountItem {
   officialInfoList: IOfficeAccountItem[];
   // officialNum: number;
   // userID: number;
-  masterId: number; // 服务端暂时没有返回
+  masterId: number;
 }
 export interface IGroupOfficeAccountList {
   page: number;
