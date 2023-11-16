@@ -159,7 +159,7 @@ const ExpandOfficialAccessible = ({ userState }: ExpandOfficialAccessibleProps) 
                 <span className="bottom-right" data-v-55103214="" />
               </div>
               <span className="block text-center text-gray-500 mt-2">请扫码联系客服</span>
-              <span className="block text-xs text-gray-500 bg-gray-100/70 px-2 py-2 mt-2 rounded ">
+              <span className="block text-xs text-gray-500 bg-gray-100/70 px-2 py-2 mt-2 rounded-full text-center ">
                 账号ID: {userState.userInfo.accountInfo.id}
               </span>
             </article>
