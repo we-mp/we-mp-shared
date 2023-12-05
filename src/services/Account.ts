@@ -139,6 +139,7 @@ export const AccountService = {
           discount: 0.88;
           id: 2;
         }>;
+        totalCommission: number;
       };
     }>('/api/account/discountCode/list');
     return res.data.data;
