@@ -35,6 +35,7 @@ export interface IActiveQrcodeTableItem {
   images: IActiveQrcodeImageItem[];
   totalTodayNum: number;
   totalNum: number;
+  groupId: number;
 }
 
 export interface IActiveQrcodePostObj {
