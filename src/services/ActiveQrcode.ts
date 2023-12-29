@@ -7,11 +7,12 @@ import {
 } from '@/subtree/shared/src/models/ActiveQrcode';
 
 export default class {
-  async getList(page: number, pageSize: number) {
+  async getList(page: number, pageSize: number, groupId?: number) {
     const res = await request.get<IResponse<IPage<IActiveQrcodeTableItem>>>('/api/active_qrcode/list', {
       params: {
         page,
         page_size: pageSize,
+        groupId: groupId,
       },
     });
     return res.data.data;
@@ -95,5 +96,29 @@ export default class {
       });
     }
     return { list };
+  }
+
+  async GroupList(payload: {}) {
+    const res = await request.post<IResponse<{ list: Array<{ id: number; name: string }> }>>(
+      '/api/active_qrcode/group/list',
+      payload,
+    );
+    return res.data.data;
+  }
+  async GroupAdd(payload: { name: string }) {
+    const res = await request.post<IResponse<{}>>('/api/active_qrcode/group/add', payload);
+    return res.data.data;
+  }
+  async GroupDelete(payload: { id: number }) {
+    const res = await request.post<IResponse<{}>>('/api/active_qrcode/group/delete', payload);
+    return res.data.data;
+  }
+  async GroupUpdate(payload: { id: number; name: string }) {
+    const res = await request.post<IResponse<{}>>('/api/active_qrcode/group/update', payload);
+    return res.data.data;
+  }
+  async GroupMove(payload: { groupId: number; planIds: number[] }) {
+    const res = await request.post<IResponse<{}>>('/api/active_qrcode/group/addPlan', payload);
+    return res.data.data;
   }
 }
