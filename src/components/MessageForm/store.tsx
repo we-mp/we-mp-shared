@@ -37,8 +37,8 @@ export const InsertModeList = [
   EInsertModeType.LINK,
   EInsertModeType.MINIPROGRAM,
   EInsertModeType.INTERACTIVE_LINK,
-  EInsertModeType.ACTIVE_LINE,
-  EInsertModeType.IOS_ACTIVE_LINK,
+  // EInsertModeType.ACTIVE_LINE,
+  // EInsertModeType.IOS_ACTIVE_LINK,
   EInsertModeType.CUSTOM_VARIABLE,
 ];
 
