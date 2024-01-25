@@ -3,7 +3,7 @@ import { Button, Balloon, BalloonProps, Message } from '@cool/cool-ui';
 import styles from './index.module.scss';
 import InsertForm, { IInsertFormProps } from './components/InsertForm';
 
-type PopInsetType = 'link' | 'miniProgram' | 'interactiveLink' | 'activeLink' | 'iosActiveLink' | 'customVariable';
+type PopInsetType = 'link' | 'miniProgram' | 'interactiveLink' | 'customVariable';
 
 export interface PopInsertProps extends BalloonProps {
   insertType?: PopInsetType;
