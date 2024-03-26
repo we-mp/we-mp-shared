@@ -36,6 +36,10 @@ export interface IActiveQrcodeTableItem {
   totalTodayNum: number;
   totalNum: number;
   groupId: number;
+  qrType: string;
+  bid: string;
+  bName: string;
+  createTime: number;
 }
 
 export interface IActiveQrcodePostObj {
