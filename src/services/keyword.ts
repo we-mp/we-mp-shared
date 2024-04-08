@@ -112,6 +112,20 @@ export default class {
       messageList = getDelayMessageList(plan.replyList, plan.intervalList);
     }
 
+    // CONDI: 去除无用数据
+    messageList = messageList.map((item) => {
+      return {
+        ...item,
+        replyList: item.replyList.map((nextItem) => {
+          if (nextItem.msgType === 'activeqrcode') {
+            return { ...nextItem, data: { id: nextItem.data.id, name: '', images: [] } };
+          } else {
+            return nextItem;
+          }
+        }),
+      };
+    });
+
     const res = await request.post('/api/keyword/insert', {
       ...plan,
       replyList: [],
@@ -137,6 +151,20 @@ export default class {
     if (isInterval) {
       messageList = getDelayMessageList(plan.replyList, plan.intervalList);
     }
+
+    // CONDI: 去除无用数据
+    messageList = messageList.map((item) => {
+      return {
+        ...item,
+        replyList: item.replyList.map((nextItem) => {
+          if (nextItem.msgType === 'activeqrcode') {
+            return { ...nextItem, data: { id: nextItem.data.id, name: '', images: [] } };
+          } else {
+            return nextItem;
+          }
+        }),
+      };
+    });
 
     const res = await request.put('/api/keyword/update', {
       ...plan,
