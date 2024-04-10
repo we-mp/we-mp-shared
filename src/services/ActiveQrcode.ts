@@ -121,4 +121,17 @@ export default class {
     const res = await request.post<IResponse<{}>>('/api/active_qrcode/group/addPlan', payload);
     return res.data.data;
   }
+  async GetMemberClearQrcode(payload: { id: number; appId: string }) {
+    const res = await request.post<IResponse<{ url: string; callback: string }>>(
+      '/api/active_qrcode/clean/get',
+      payload,
+    );
+    return res.data.data;
+  }
+  async GetMemberClearResult(payload: { code: string }) {
+    const res = await request.get<IResponse<{ ok: boolean }>>('/api/active_qrcode/clean/check', {
+      params: payload,
+    });
+    return res.data.data;
+  }
 }
