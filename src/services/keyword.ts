@@ -125,6 +125,18 @@ export default class {
         }),
       };
     });
+    plan.customReplyList = plan.customReplyList.map((item) => {
+      return {
+        ...item,
+        replyList: item.replyList.map((nextItem) => {
+          if (nextItem.msgType === 'activeqrcode') {
+            return { ...nextItem, data: { id: nextItem.data.id, name: '', images: [] } };
+          } else {
+            return nextItem;
+          }
+        }),
+      };
+    });
 
     const res = await request.post('/api/keyword/insert', {
       ...plan,
@@ -154,6 +166,18 @@ export default class {
 
     // CONDI: 去除无用数据
     messageList = messageList.map((item) => {
+      return {
+        ...item,
+        replyList: item.replyList.map((nextItem) => {
+          if (nextItem.msgType === 'activeqrcode') {
+            return { ...nextItem, data: { id: nextItem.data.id, name: '', images: [] } };
+          } else {
+            return nextItem;
+          }
+        }),
+      };
+    });
+    plan.customReplyList = plan.customReplyList.map((item) => {
       return {
         ...item,
         replyList: item.replyList.map((nextItem) => {
