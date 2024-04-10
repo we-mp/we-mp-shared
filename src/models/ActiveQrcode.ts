@@ -42,6 +42,16 @@ export interface IActiveQrcodeTableItem {
   createTime: number;
 }
 
+export interface IActiveQrcodeBackground {
+  background: string;
+  backGroundWide: number;
+  backGroundHigh: number;
+  qrCodeWide: number;
+  qrCodeHigh: number;
+  qrCodeX: number;
+  qrCodeY: number;
+}
+
 export interface IActiveQrcodePostObj {
   id: number;
   name: string;
@@ -49,6 +59,8 @@ export interface IActiveQrcodePostObj {
   images: IActiveQrcodeImageItem[];
   qrType: string;
   bid: string;
+  logoUrl?: string;
+  backGroundMessage?: IActiveQrcodeBackground;
 }
 
 export interface IActiveQrcodeDataItem {
