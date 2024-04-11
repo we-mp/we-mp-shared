@@ -7,12 +7,13 @@ import {
 } from '@/subtree/shared/src/models/ActiveQrcode';
 
 export default class {
-  async getList(page: number, pageSize: number, groupId?: number) {
+  async getList(page: number, pageSize: number, groupId?: number, search?: object) {
     const res = await request.get<IResponse<IPage<IActiveQrcodeTableItem>>>('/api/active_qrcode/list', {
       params: {
         page,
         page_size: pageSize,
         groupId: groupId,
+        ...search,
       },
     });
     return res.data.data;
