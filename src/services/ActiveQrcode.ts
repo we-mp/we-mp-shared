@@ -134,4 +134,8 @@ export default class {
     });
     return res.data.data;
   }
+  async GetPlanDataList(payload: { planIds: number[]; start: number; end: number }) {
+    const res = await request.post('/api/active_qrcode/data/plans', payload);
+    return res.data.data;
+  }
 }
