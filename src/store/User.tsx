@@ -85,6 +85,10 @@ function getOpenTrueKeyList(list: IRolePermissionItem[]): string[] {
   );
 }
 
+function flatMapPermissionItems(items: IRolePermissionItem[]): Array<[string, boolean]> {
+  return items.flatMap((item) => [[item.key, item.open], ...(item.child ? flatMapPermissionItems(item.child) : [])]);
+}
+
 const stateCtx = createContext<IStoreState>(initialState);
 const dispatcherCtx = createContext<IStoreDispatcher>(initialDispatcher);
 const Provider = ({ children }: PropsWithChildren<{}>) => {
@@ -126,9 +130,7 @@ const Provider = ({ children }: PropsWithChildren<{}>) => {
 
       starkStore.set('auth', {
         hasInit: true,
-        ...Object.fromEntries(
-          result.list.reduce((prev, cur) => [...prev, ...(cur.child || [])], []).map((item) => [item.key, item.open]),
-        ),
+        ...Object.fromEntries(flatMapPermissionItems(result.list)),
       });
       return result;
     }
