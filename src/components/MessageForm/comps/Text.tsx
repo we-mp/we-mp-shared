@@ -1,5 +1,6 @@
 import { Box, Button, form } from '@cool/cool-ui';
 import { usePersistFn } from 'cool-hooks';
+import { useMemoizedFn } from 'ahooks';
 import React, { useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { Wechat } from 'wechat-mp-specs/typings/message';
 import Emoticon from '../../ Emoticon';
@@ -7,6 +8,7 @@ import { messageFormStoreState, messageFormStoreDispatcher, InsertMode } from '.
 import getStringLengthByUTF8 from '../../../libs/getStringLengthByUTF8';
 // Comps
 import PopInsert from './PopInsert';
+import MaterialSelectPop from '../../Material/SelectPop';
 interface IMessageItem extends Wechat.Message.IMessageTextItem {
   tip?: string;
   data: {
@@ -20,16 +22,19 @@ export default ({
   itemIdx,
   insertMode,
   maxTextLength,
+  chooseFromMaterial,
 }: {
   itemIdx: number;
   item: IMessageItem;
   insertMode: InsertMode;
   maxTextLength?: number;
+  chooseFromMaterial?: boolean;
 }) => {
   const { isPreview } = useContext(messageFormStoreState);
   const { onPutItem } = useContext(messageFormStoreDispatcher);
 
   const [cursorIdx, setCursorIdx] = useState(0);
+  const [focus, setFocus] = useState(false);
 
   const handleInsert = useCallback(
     (insertValue: string) => {
@@ -65,8 +70,32 @@ export default ({
     return visible;
   }, [insertMode.length, isPreview]);
 
+  const showPlaceholder = useMemo(() => {
+    if (isPreview || focus) return false;
+    return !item.data.content;
+  }, [isPreview, focus, chooseFromMaterial, item.data.content]);
+
   const initCursorIdx = usePersistFn(() => {
     setCursorIdx(item.data.content ? item.data.content.length : 0);
+  });
+
+  const handleChooseFromMaterial = useMemoizedFn(() => {
+    MaterialSelectPop.show({
+      defaultType: 'text',
+      onSubmit: (payload, records) => {
+        if (!records || records?.length <= 0) return;
+
+        const newContent = records[0].text?.content || '';
+        onPutItem(itemIdx, {
+          ...item,
+          data: {
+            content: newContent,
+          },
+        });
+
+        setCursorIdx(newContent ? newContent.length : 0);
+      },
+    });
   });
 
   useEffect(() => {
@@ -86,7 +115,7 @@ export default ({
           composition
           cutString={false}
           value={item.data.content}
-          placeholder="请输入文本内容"
+          placeholder={chooseFromMaterial ? undefined : '请输入文本内容'}
           isPreview={isPreview}
           maxLength={maxTextLength}
           showLimitHint
@@ -115,7 +144,30 @@ export default ({
             const textareaDom = e.target as HTMLTextAreaElement;
             setCursorIdx(textareaDom.selectionStart);
           }}
+          onFocus={() => {
+            setFocus(true);
+          }}
+          onBlur={() => {
+            setFocus(false);
+          }}
         />
+
+        {showPlaceholder && chooseFromMaterial && (
+          <div className="absolute left-0 top-0 right-0 bottom-0 py-2.5 px-3 pointer-events-none">
+            <div className="h-full text-sm text-gray-400 bg-white">
+              <div className="pointer-events-none flex items-baseline">
+                请输入文本内容，或
+                <span
+                  className=" border-b hover:text-blue-600 hover:border-blue-500 border-gray-300 border-dotted cursor-pointer pointer-events-auto mx-0.5"
+                  onClick={handleChooseFromMaterial}
+                >
+                  从素材库选择
+                </span>
+              </div>
+            </div>
+          </div>
+        )}
+
         {maxTextLength != undefined && !isPreview && (
           <div
             className={`w-1/2 rounded text-end absolute bottom-[1px] right-[1px] pb-1 pr-2 bg-white`}

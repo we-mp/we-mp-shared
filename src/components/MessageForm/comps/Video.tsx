@@ -1,12 +1,14 @@
-import services from '@/services';
-import { Input, Upload } from '@alifd/next';
-import { Button, form, Message } from '@cool/cool-ui';
-import Img from '@icedesign/img';
+import { Input } from '@alifd/next';
+import { Button, form } from '@cool/cool-ui';
 import { usePersistFn } from 'cool-hooks';
-import React, { useContext, useMemo } from 'react';
+import { useMemoizedFn } from 'ahooks';
+import React, { useContext, useMemo, useState } from 'react';
 import { Wechat } from 'wechat-mp-specs/typings/message';
-import catchAndShowError from '../../../libs/catchAndShowError';
 import { messageFormStoreDispatcher } from '../store';
+import MaterialChooseBtn from './Material/MaterialChooseBtn';
+import { chooseMedia } from '@uni/video';
+import uploadMedias from '../../../libs/uploadMedias';
+import MaterialSelectPop from '../../Material/SelectPop';
 
 type IMessageItem = Wechat.Message.IMessageVideoItem;
 
@@ -14,44 +16,40 @@ function Video({
   item,
   itemIdx,
   isPreview,
-  onChooseVideo,
-  onChooseImage,
+  chooseFromMaterial,
 }: {
   item: IMessageItem;
   itemIdx: number;
   isPreview: boolean;
-  onChooseVideo: (link: string) => void;
-  onChooseImage: () => void;
+  chooseFromMaterial?: boolean;
 }) {
+  const [isCreateMode, setIsCreateMode] = useState(!!item.data.videoUrl);
+
   const { onPutItem } = useContext(messageFormStoreDispatcher);
 
-  const beforeUpload = usePersistFn((file: File) => {
-    return new Promise((resolve, reject) => {
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        if (e.total > 10 * 1024 * 1024) {
-          Message.warning({
-            title: '视频最大不能超过10MB',
-            className: 'message-filled',
-            duration: 1200,
-          });
+  const handleVideo = useMemoizedFn(() => {
+    chooseMedia({
+      count: 1,
+      sourceType: ['album', 'camera'],
+      accept: 'video/*',
+      success: async (res) => {
+        const chooseRes = res as unknown as { files: File[] };
+        if (!chooseRes.files || chooseRes.files.length <= 0) return;
 
-          reject();
-          return;
-        }
-        resolve(file);
-      };
-      reader.readAsDataURL(file);
+        const links = await uploadMedias({
+          links: res.files.map((item) => window.URL.createObjectURL(item)),
+          type: 'video',
+        });
+
+        onPutItem<IMessageItem>(itemIdx, {
+          msgType: item.msgType,
+          data: {
+            ...item.data,
+            videoUrl: links[0],
+          },
+        });
+      },
     });
-  });
-
-  const customRequest = usePersistFn(async ({ file }: { file: File }) => {
-    try {
-      const res = await services.media.uploadFile(file);
-      onChooseVideo(res.data.link);
-    } catch (err) {
-      catchAndShowError(err);
-    }
   });
 
   const handleChange = usePersistFn((key: keyof IMessageItem['data'], val: string) => {
@@ -64,6 +62,25 @@ function Video({
     });
   });
 
+  const handleChooseFromMaterial = useMemoizedFn(() => {
+    MaterialSelectPop.show({
+      defaultType: 'video',
+      onSubmit: (payload, records) => {
+        if (!records || records?.length <= 0) return;
+
+        onPutItem<IMessageItem>(itemIdx, {
+          msgType: item.msgType,
+          data: {
+            ...item.data,
+            videoUrl: records[0].video?.link || '',
+          },
+        });
+
+        setIsCreateMode(true);
+      },
+    });
+  });
+
   const inputBaseProps = useMemo(() => {
     return {
       className: 'mt2n',
@@ -71,6 +88,29 @@ function Video({
       isPreview,
     };
   }, [isPreview]);
+
+  if (chooseFromMaterial && !isCreateMode) {
+    return (
+      <div className="text-xs">
+        <div className="flex items-center justify-center py-8">
+          <div
+            className="rounded-md w-16 h-16 bg-blue-100 bg-opacity-20 flex flex-col justify-center items-center cursor-pointer hover:shadow-lg text-blue-600 font-500"
+            onClick={() => {
+              setIsCreateMode(true);
+            }}
+          >
+            <i className="md-add ic-outline text-blue-300 block! text-2xl -mt-1.5 " />
+            创建
+          </div>
+          <div className="relative mx-7 h-16 border-r border-gray-100">
+            <span className="absolute top-4 -left-3.5 px-2 py-2 bg-white  text-gray-300">或</span>
+          </div>
+
+          <MaterialChooseBtn onClick={handleChooseFromMaterial} />
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div>
@@ -137,18 +177,7 @@ function Video({
           </div>
         )}
 
-        <Upload
-          action=""
-          multiple={false}
-          beforeUpload={beforeUpload}
-          accept="video/mp4"
-          request={customRequest}
-          style={{
-            display: isPreview ? 'none' : 'block',
-          }}
-        >
-          <Button>点击上传视频</Button>
-        </Upload>
+        <Button onClick={handleVideo}>点击上传视频</Button>
       </form.Article>
     </div>
   );

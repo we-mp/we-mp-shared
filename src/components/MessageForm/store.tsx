@@ -72,6 +72,7 @@ export interface IMessageFormProps extends IStoreDispatcher, IStoreState {
   maxTextLength?: number;
   isImageMultiple?: boolean;
   activeQrcodePlanList?: IActiveQrcodeTableItem[];
+  chooseFromMaterial?: boolean;
   couponList?: ICardCouponItem[] | IRelactiveItem[];
   couponType?: string;
 }

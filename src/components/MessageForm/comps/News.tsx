@@ -1,10 +1,15 @@
 import Img from '@icedesign/img';
 import { usePersistFn } from 'cool-hooks';
 import { Button, form } from '@cool/cool-ui';
-import React, { useContext, useMemo } from 'react';
+import React, { useContext, useMemo, useState } from 'react';
 
 import { messageFormStoreDispatcher } from '../store';
 import { Wechat } from 'wechat-mp-specs/typings/message';
+import MaterialChooseBtn from './Material/MaterialChooseBtn';
+import { useMemoizedFn } from 'ahooks';
+import { chooseImage } from '@uni/image';
+import uploadImages from '../../../libs/uploadImages';
+import MaterialSelectPop from '../../Material/SelectPop';
 
 // Comps
 type IMessageItem = Wechat.Message.IMessageNewsItem;
@@ -15,14 +20,16 @@ export default ({
   item,
   itemIdx,
   isPreview,
-  onChooseImage,
+  chooseFromMaterial,
 }: {
   itemIdx: number;
   item: IMessageItem;
   isPreview: boolean;
-  onChooseImage: () => void;
+  chooseFromMaterial?: boolean;
 }) => {
   if (item.data.articles.length === 0) return null;
+
+  const [isCreateMode, setIsCreateMode] = useState(!!item.data.articles[0].picUrl);
 
   const { onPutItem } = useContext(messageFormStoreDispatcher);
   const data = useMemo(() => item.data.articles[0], [item.data.articles]);
@@ -41,6 +48,71 @@ export default ({
       },
     });
   });
+
+  const handleImage = useMemoizedFn(() => {
+    chooseImage({
+      count: 1,
+      sourceType: ['album', 'camera'],
+      success: async (res) => {
+        const chooseRes = res as unknown as { files: File[] };
+        if (!chooseRes.files || chooseRes.files.length <= 0) return;
+
+        const links = await uploadImages({ links: res.tempFilePaths });
+
+        handleChange('picUrl', links[0]);
+      },
+    });
+  });
+
+  const handleChooseFromMaterial = useMemoizedFn(() => {
+    MaterialSelectPop.show({
+      defaultType: 'link',
+      onSubmit: (payload, records) => {
+        if (!records || records?.length <= 0) return;
+
+        const artile = records[0].link;
+        onPutItem<IMessageItem>(itemIdx, {
+          msgType: item.msgType,
+          data: {
+            ...item.data,
+            articles: [
+              {
+                title: artile?.title || '',
+                description: artile?.desc || '',
+                url: artile?.link || '',
+                picUrl: artile?.imgUrl || '',
+              },
+            ],
+          },
+        });
+
+        setIsCreateMode(true);
+      },
+    });
+  });
+
+  if (chooseFromMaterial && !isCreateMode) {
+    return (
+      <div className="text-xs">
+        <div className="flex items-center justify-center py-8">
+          <div
+            className="rounded-md w-16 h-16 bg-blue-100 bg-opacity-20 flex flex-col justify-center items-center cursor-pointer hover:shadow-lg text-blue-600 font-500"
+            onClick={() => {
+              setIsCreateMode(true);
+            }}
+          >
+            <i className="md-add ic-outline text-blue-300 block! text-2xl -mt-1.5 " />
+            创建
+          </div>
+          <div className="relative mx-7 h-16 border-r border-gray-100">
+            <span className="absolute top-4 -left-3.5 px-2 py-2 bg-white  text-gray-300">或</span>
+          </div>
+
+          <MaterialChooseBtn onClick={handleChooseFromMaterial} />
+        </div>
+      </div>
+    );
+  }
 
   return (
     <>
@@ -61,7 +133,7 @@ export default ({
           )}
 
           {!isPreview && (
-            <Button className="mt2n" onClick={onChooseImage}>
+            <Button className="mt2n" onClick={handleImage}>
               点击选择图片
             </Button>
           )}

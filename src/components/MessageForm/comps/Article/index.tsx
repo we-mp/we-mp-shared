@@ -36,6 +36,7 @@ const Article: FC<{
   activeQrcodePlanList?: IActiveQrcodeTableItem[];
   couponList?: ICardCouponItem[];
   couponType?: string;
+  chooseFromMaterial?: boolean;
 }> = ({
   item,
   itemIdx,
@@ -46,6 +47,7 @@ const Article: FC<{
   activeQrcodePlanList = [],
   couponList = [],
   couponType = '',
+  chooseFromMaterial,
 }) => {
   const { isPreview, typeOptions } = useContext(messageFormStoreState);
   const { onPutItem, onDeleteItem, onChooseImage, onChooseMpNews, onTypeChange, onMoveUpItem, onMoveDownItem } =
@@ -57,6 +59,7 @@ const Article: FC<{
       isPreview,
       insertMode,
       maxTextLength,
+      chooseFromMaterial,
       onPutItem,
     };
 
@@ -68,25 +71,7 @@ const Article: FC<{
         return <ActiveQrcode {...baseProps} item={item} planList={activeQrcodePlanList} />;
 
       case 'miniProgramPage':
-        return (
-          <MiniForm
-            {...baseProps}
-            item={item}
-            onChooseImage={() => {
-              onChooseImage((e, type) => {
-                onPutItem<IMessageItem>(itemIdx, {
-                  ...item,
-                  data: {
-                    ...item.data,
-                    thumbMediaId: e.id,
-                    thumbUrl: e.url,
-                    type,
-                  },
-                });
-              });
-            }}
-          />
-        );
+        return <MiniForm {...baseProps} item={item} />;
 
       case 'image':
         return (
@@ -94,22 +79,6 @@ const Article: FC<{
             {...baseProps}
             item={item}
             isMultiple={isImageMultiple}
-            onChooseImage={(isMultiple) => {
-              onChooseImage((e, type) => {
-                const imageItem = {
-                  imageUrl: e.url,
-                  mediaId: e.id,
-                  type,
-                };
-                onPutItem<IMessageItem>(itemIdx, {
-                  msgType: item.msgType,
-                  data: {
-                    ...item.data,
-                    images: isMultiple ? item.data.images.concat(imageItem) : [imageItem],
-                  },
-                });
-              });
-            }}
             onDeleteImage={(imageItemIdx) => {
               const tempImages = JSON.parse(
                 JSON.stringify(item.data.images),
@@ -145,58 +114,10 @@ const Article: FC<{
         );
 
       case 'video':
-        return (
-          <Video
-            {...baseProps}
-            item={item}
-            onChooseVideo={(link) => {
-              onPutItem<IMessageItem>(itemIdx, {
-                msgType: item.msgType,
-                data: {
-                  ...item.data,
-                  videoUrl: link,
-                },
-              });
-            }}
-            onChooseImage={() => {
-              onChooseImage((e, type) => {
-                onPutItem<IMessageItem>(itemIdx, {
-                  msgType: item.msgType,
-                  data: {
-                    ...item.data,
-                    thumbMediaUrl: e.url,
-                  },
-                });
-              });
-            }}
-          />
-        );
+        return <Video {...baseProps} item={item} />;
 
       case 'news': {
-        return (
-          <News
-            {...baseProps}
-            item={item}
-            isPreview={isPreview}
-            onChooseImage={() => {
-              onChooseImage((e) => {
-                onPutItem<Wechat.Message.IMessageNewsItem>(itemIdx, {
-                  ...item,
-                  msgType: item.msgType,
-                  data: {
-                    ...item.data,
-                    articles: [
-                      {
-                        ...item.data.articles[0],
-                        picUrl: e.url,
-                      },
-                    ],
-                  },
-                });
-              });
-            }}
-          />
-        );
+        return <News {...baseProps} item={item} isPreview={isPreview} />;
       }
 
       case 'mpNews':

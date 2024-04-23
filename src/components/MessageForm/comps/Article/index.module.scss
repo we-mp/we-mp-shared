@@ -61,12 +61,11 @@ $ImageWidth: 132px;
 .ImageItemDeleteIcon {
   position: absolute;
   z-index: 0;
-  right: 0;
-  top: 0;
+  right: 8px;
+  bottom: 8px;
   display: none;
   color: #fff;
   cursor: pointer;
-  transform: translate3d(-50%, 25%, 0);
 }
 .RadioGroup {
   label {
