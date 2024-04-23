@@ -106,6 +106,8 @@ const Article: FC<{
                 msgType: item.msgType,
                 data: {
                   ...item.data,
+                  mediaId: 0,
+                  type: 'localhost',
                   voiceUrl: link,
                 },
               });

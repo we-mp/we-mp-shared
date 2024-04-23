@@ -96,9 +96,11 @@ export default ({
             title: newValue?.title || '',
             appid: newValue?.appid || '',
             pagePath: newValue?.pagePath || '',
-            thumbUrl: newValue?.imgUrl || '',
             name: newValue?.username || '',
             logo: newValue?.appIcon || '',
+            thumbUrl: newValue?.imgUrl || '',
+            thumbMediaId: 0,
+            type: 'localhost',
           },
         });
 

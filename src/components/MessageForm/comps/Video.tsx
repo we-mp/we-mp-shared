@@ -45,6 +45,8 @@ function Video({
           msgType: item.msgType,
           data: {
             ...item.data,
+            mediaId: 0,
+            type: 'localhost',
             videoUrl: links[0],
           },
         });
@@ -72,6 +74,8 @@ function Video({
           msgType: item.msgType,
           data: {
             ...item.data,
+            mediaId: 0,
+            type: 'localhost',
             videoUrl: records[0].video?.link || '',
           },
         });

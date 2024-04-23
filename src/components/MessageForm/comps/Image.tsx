@@ -66,7 +66,7 @@ export default ({
           ...item,
           data: {
             ...item.data,
-            images: records.map((item) => ({ imageUrl: item.image?.link })),
+            images: records.map((item) => ({ type: 'localhost', mediaId: 0, imageUrl: item.image?.link })),
           },
         });
 

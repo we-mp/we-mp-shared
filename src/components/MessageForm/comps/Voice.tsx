@@ -33,7 +33,7 @@ function Voice({
 
         const links = await uploadMedias({
           links: res.files.map((item) => window.URL.createObjectURL(item)),
-          type: 'video',
+          type: 'audio',
         });
 
         onChooseVoice(links[0]);
