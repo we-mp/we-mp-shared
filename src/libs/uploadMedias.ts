@@ -1,12 +1,16 @@
 import services from '@/services';
 
+function convertContentType(type?: string) {
+  return type === 'mpeg' ? 'mp3' : type;
+}
+
 export default async function uploadMedias({ links, type }: { links: string[]; type: 'video' | 'audio' }) {
   const filenames: string[] = [];
 
   const blobs = await Promise.all(links.map((lk) => fetch(lk))).then(async (res) => {
     const blobsPromises: Array<Promise<Blob>> = [];
     res.forEach((r) => {
-      filenames.push(`${+new Date()}.${r.headers.get('content-type')?.split('/')[1]}`);
+      filenames.push(`${+new Date()}.${convertContentType(r.headers.get('content-type')?.split('/')[1])}`);
       blobsPromises.push(r.blob());
     });
     return await Promise.all(blobsPromises);
