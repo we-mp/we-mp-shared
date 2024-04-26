@@ -1,4 +1,4 @@
-import MaterialService, { IMaterialInsertReq, IMaterialListRes } from '../../services/material';
+import MaterialService, { IMaterialInsertReq, IMaterialListRes } from '../../services/Material';
 import EmptyContent from './EmptyContent';
 import { getView } from './View';
 import MaterialViewWrapper from './ViewWrapper';
