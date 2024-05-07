@@ -33,6 +33,10 @@ export interface IGetReplyKeywordsPlanListItemBase {
   state: IReplyKeywordsPlanStatus;
   /** 计划关键词 */
   keywordList: IReplyKeywordsItem[];
+  /** 创建时间 */
+  createTime: number;
+  /** 更新时间 */
+  updateTime: number;
 }
 
 /** 关键词回复计划列表记录 */

@@ -15,12 +15,13 @@ import { IMiniProgramCheckResult } from '../models/MiniProgram';
 import { IPlanBatchResultItem } from '../models/Plan';
 
 export default class {
-  async getPlanList(id: number, page: number, pageSize: number) {
+  async getPlanList(id: number, page: number, pageSize: number, extra?: Record<string, any>) {
     const res = await request.get<IResponse<IGetReplyKeywordsPlanListRes>>('/api/keyword/find', {
       params: {
         target_official_id: id,
         page,
         page_size: pageSize,
+        ...extra,
       },
     });
     return res.data;
