@@ -204,11 +204,9 @@ export default class {
   }
 
   async deletePlan(planId: number, OAId: number) {
-    const res = await request.delete('/api/keyword/delete', {
-      data: {
-        planId,
-        officialId: OAId,
-      },
+    const res = await request.post('/api/keyword/delete', {
+      planId,
+      officialId: OAId,
     });
 
     return res.data;
