@@ -2,7 +2,7 @@ import { Button, Form, Modal, Spin, Tabs } from '@douyinfe/semi-ui';
 import { IconSearch } from '@douyinfe/semi-icons';
 import { useMemo, useRef, useState } from 'react';
 import MaterialService, { IMaterialListRes } from '../../../services/Material';
-import { useGetState, useInfiniteScroll } from 'ahooks';
+import { useInfiniteScroll } from 'ahooks';
 import MaterialList from '../List';
 import React from 'react';
 import SemiInput from '../../SemiInput';
@@ -31,7 +31,7 @@ interface IProps {
 
 function MaterialSelector({ mode, defaultType, showTab, onSubmit, onClose }: IProps) {
   const [activeType, setActiveType] = useState(defaultType);
-  const [search, setSearch] = useGetState({ name: '' });
+  const [search, setSearch] = useState({ name: '' });
   const [value, setValue] = useState<IRecord[]>([]);
 
   const ref = useRef<HTMLDivElement | null>(null);
