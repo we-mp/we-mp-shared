@@ -23,7 +23,7 @@ export default class {
   }
 
   async update(id: number, officialAccountId: number, name: string, roleType?: string) {
-    const res = await request.put('/api/tag/update', {
+    const res = await request.post('/api/tag/update', {
       id,
       officialId: officialAccountId,
       newName: name,
@@ -33,7 +33,7 @@ export default class {
   }
 
   async delete(id: number, officialAccountId: number, roleType?: string) {
-    const res = await request.put('/api/tag/delete', {
+    const res = await request.post('/api/tag/delete', {
       id,
       officialId: officialAccountId,
       type: roleType,
@@ -44,7 +44,7 @@ export default class {
   async batchDelete(ids: number[], officialAccountId: number, roleType?: string) {
     await Promise.all(
       ids.map((id) => {
-        return request.put('/api/tag/delete', {
+        return request.post('/api/tag/delete', {
           id,
           officialId: officialAccountId,
           type: roleType,
@@ -86,7 +86,7 @@ export default class {
   }
 
   async getCommon(targetOfficialIds: number[], roleType?: string) {
-    const res = await request.put<IResponse<{ list: string[] }>>('/api/tag/common', {
+    const res = await request.post<IResponse<{ list: string[] }>>('/api/tag/common', {
       officialIds: targetOfficialIds,
       type: roleType,
     });

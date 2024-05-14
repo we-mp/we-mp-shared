@@ -137,7 +137,7 @@ export default class {
   }
 
   async deleteTag(officialId: number, targetId: number, tagIds: number[]) {
-    const res = await request.put('/api/fans_tag/batch/delete_tag', {
+    const res = await request.post('/api/fans_tag/batch/delete_tag', {
       officialId,
       targetIds: [targetId],
       tagIds,
@@ -146,7 +146,7 @@ export default class {
   }
 
   async batchDeleteTag(officialId: number, targetIds: number[], tagIds: number[]) {
-    const res = await request.put('/api/fans_tag/batch/delete_tag', {
+    const res = await request.post('/api/fans_tag/batch/delete_tag', {
       officialId,
       targetIds,
       tagIds,
@@ -162,7 +162,7 @@ export default class {
       fansId: number;
     }>,
   ) {
-    const res = await request.put('/api/fans_tag/batch/update_tag', {
+    const res = await request.post('/api/fans_tag/batch/update_tag', {
       officialId,
       infoList,
     });
@@ -254,7 +254,7 @@ export default class {
   }
 
   async setMessageChatRead(officialAccountId: number, fansId: number) {
-    const res = await request.put('/api/fans_message/read', {
+    const res = await request.post('/api/fans_message/read', {
       fansId,
       officialId: officialAccountId,
     });
@@ -262,7 +262,7 @@ export default class {
   }
 
   async replyMessageChat(officialAccountId: number, fansId: number, message: Wechat.Message.IMessageItem) {
-    const res = await request.put('/api/fans_message/reply', {
+    const res = await request.post('/api/fans_message/reply', {
       fansId,
       officialId: officialAccountId,
       msg: message,
