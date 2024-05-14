@@ -71,7 +71,7 @@ export default class {
   }
 
   async rename(id: number, name: string) {
-    const res = await request.put<IResponse<IGroupOfficeAccountList>>('/api/group_official/update', {
+    const res = await request.post<IResponse<IGroupOfficeAccountList>>('/api/group_official/update', {
       id,
       name,
     });
@@ -79,18 +79,18 @@ export default class {
   }
 
   async delete(id: number) {
-    await request.delete<IResponse<IGroupOfficeAccountList>>(`/api/group_official/delete/${id}`);
+    await request.post<IResponse<IGroupOfficeAccountList>>(`/api/group_official/delete/${id}`);
   }
 
   async moveOut(groupId: number, officialIds: number[]) {
-    await request.put<IResponse<IGroupOfficeAccountList>>('/api/group_official/delete_relation', {
+    await request.post<IResponse<IGroupOfficeAccountList>>('/api/group_official/delete_relation', {
       groupId,
       officialIds,
     });
   }
 
   async moveTo(groupId: number, targetId: number) {
-    await request.put<IResponse<IGroupOfficeAccountList>>('/api/group_official/move', {
+    await request.post<IResponse<IGroupOfficeAccountList>>('/api/group_official/move', {
       groupId,
       targetId,
     });

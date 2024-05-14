@@ -32,7 +32,7 @@ export default class {
   }
 
   async deleteLocalImage(id: number) {
-    const res = await request.delete(`/api/platform_image/${id}`);
+    const res = await request.post(`/api/platform_image/${id}`);
     return res.data;
   }
 
@@ -55,7 +55,7 @@ export default class {
   }
 
   async checkOfficialImage(targetOfficialAccountIds: number[], messageList: Wechat.Message.IMessageItem[]) {
-    const res = await request.put('/api/material/permanent/beforehand', {
+    const res = await request.post('/api/material/permanent/beforehand', {
       officialIds: targetOfficialAccountIds,
       msgList: messageList,
     });
@@ -130,7 +130,7 @@ export default class {
   }
 
   async deleteGraphic(officialAccountId: number, mediaId: string) {
-    const res = await request.put('/api/material/news/delete', {
+    const res = await request.post('/api/material/news/delete', {
       officialId: officialAccountId,
       mid: mediaId,
     });

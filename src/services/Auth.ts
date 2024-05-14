@@ -62,7 +62,7 @@ export default class {
 
   async updateAccount(payload: Omit<IAuthAccount, 'platformName'>) {
     const id = payload.id - payload.platformId * 1000;
-    const res = await request.put('/api/cps_polymerization/conf', {
+    const res = await request.post('/api/cps_polymerization/conf', {
       ...payload,
       id,
     });
@@ -71,7 +71,7 @@ export default class {
 
   async deleteAccount(payload: { id: number; platformId: number }) {
     const id = payload.id - payload.platformId * 1000;
-    const res = await request.delete(`/api/cps_polymerization/conf/${payload.platformId}/${id}`);
+    const res = await request.post(`/api/cps_polymerization/conf/${payload.platformId}/${id}`);
     return (res as unknown as AxiosResponse<IResponse<{}>>).data.data;
   }
 

@@ -45,12 +45,12 @@ export default class {
   }
 
   async restart(id: number) {
-    const res = await request.put(`/api/application/start/${id}`);
+    const res = await request.post(`/api/application/start/${id}`);
     return res.data;
   }
 
   async stop(id: number) {
-    const res = await request.put(`/api/application/stop/${id}`);
+    const res = await request.post(`/api/application/stop/${id}`);
     return res.data;
   }
 

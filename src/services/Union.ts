@@ -33,12 +33,12 @@ export default class {
       confId: number;
       id: number;
     } = { ...payload, confId: payload.accountId };
-    const res = await request.put<IResponse<{}>>('/api/cps_polymerization/channel', data);
+    const res = await request.post<IResponse<{}>>('/api/cps_polymerization/channel', data);
     return res.data.data;
   }
 
   async deleteChannel(payload: { id: number; platformId: number }) {
-    const res = await request.delete<IResponse<{}>>(
+    const res = await request.post<IResponse<{}>>(
       `/api/cps_polymerization/channel/${payload.platformId}/${payload.id}`,
     );
     return res.data.data;
@@ -159,7 +159,7 @@ export default class {
   }
 
   async updateIncomeReportRemark(data: { date: number; remark: string }) {
-    const res = await request.put('/api/cps_polymerization/income_data', data);
+    const res = await request.post('/api/cps_polymerization/income_data', data);
     return res.data;
   }
 
@@ -257,12 +257,12 @@ export default class {
       callbackSecret: payload.extraConfig?.callbackSecret,
       extra: JSON.stringify(payload.extraConfig),
     };
-    const res = await request.put<IResponse<{}>>('/api/cps_polymerization/conf', data);
+    const res = await request.post<IResponse<{}>>('/api/cps_polymerization/conf', data);
     return res.data.data;
   }
 
   async deleteAccount(id: number) {
-    const res = await request.delete<IResponse<{}>>(`/api/cps_polymerization/conf/${id}`);
+    const res = await request.post<IResponse<{}>>(`/api/cps_polymerization/conf/${id}`);
     return res.data.data;
   }
 
@@ -364,7 +364,7 @@ export default class {
       id: number;
       alias: string;
     } = { id, alias };
-    const res = await request.put<IResponse<{}>>('/api/cps_polymerization/promotion', data);
+    const res = await request.post<IResponse<{}>>('/api/cps_polymerization/promotion', data);
     return res.data.data;
   }
 

@@ -50,7 +50,7 @@ class OfficialAccount {
   }
 
   async delete(id: number) {
-    return (await request.delete(`/api/official_account/delete/${id}`)).data;
+    return (await request.post(`/api/official_account/delete/${id}`)).data;
   }
 
   async sync(id: number) {
@@ -95,7 +95,7 @@ class OfficialAccount {
   }
 
   async saveSortPosition(type: string, position: number[]) {
-    const res = await request.put('/api/official_account/position', {
+    const res = await request.post('/api/official_account/position', {
       type,
       position,
     });
@@ -103,7 +103,7 @@ class OfficialAccount {
   }
 
   async clearQuota(id: number) {
-    const res = await request.put('/api/official_account/clear_quota', {
+    const res = await request.post('/api/official_account/clear_quota', {
       id,
     });
     return res.data;

@@ -143,17 +143,17 @@ export default class MassPushService {
   }
 
   async pause(planId: number) {
-    const res = await request.put(`/api/mass/task/stop/${planId}`);
+    const res = await request.post(`/api/mass/task/stop/${planId}`);
     return res.data;
   }
 
   async restart(planId: number) {
-    const res = await request.put(`/api/mass/task/start/${planId}`);
+    const res = await request.post(`/api/mass/task/start/${planId}`);
     return res.data;
   }
 
   async delete(planId: number) {
-    const res = await request.delete(`/api/mass/task/delete/${planId}`);
+    const res = await request.post(`/api/mass/task/delete/${planId}`);
     return res.data;
   }
 

@@ -18,7 +18,7 @@ export default class {
   }
 
   async cancelGroup(masterId: number) {
-    await request.delete(`/api/official_account/relation/delete/${masterId}`);
+    await request.post(`/api/official_account/relation/delete/${masterId}`);
   }
 
   async check(id: number) {
@@ -27,7 +27,7 @@ export default class {
 
   async changeMaster(oldMasterId: number, newMasterId: number) {
     return (
-      await request.put('/api/official_account/relation/adjustment', {
+      await request.post('/api/official_account/relation/adjustment', {
         oldMasterId,
         newMasterId,
       })
@@ -36,7 +36,7 @@ export default class {
 
   async cancel(masterId: number, slaveId: number) {
     return (
-      await request.put('/api/official_account/relation/cancel', {
+      await request.post('/api/official_account/relation/cancel', {
         masterId,
         slaveId,
       })

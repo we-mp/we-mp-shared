@@ -1,6 +1,6 @@
 import request from '@/libs/request';
 
-type IRequestConfig = Parameters<typeof request['post']>[2];
+type IRequestConfig = Parameters<(typeof request)['post']>[2];
 
 export interface IMaterialUploadReq {}
 
@@ -294,12 +294,12 @@ const MaterialService = {
   },
   /** 提前处理永久图片素材 */
   async PermanentBeforehand(body: IMaterialPermanentBeforehandReq, config?: IRequestConfig): Promise<undefined> {
-    const res = await request.put<{ data: undefined }>(`/api/material/permanent/beforehand`, body, config);
+    const res = await request.post<{ data: undefined }>(`/api/material/permanent/beforehand`, body, config);
     return res.data.data;
   },
   /** 删除图文 */
   async NewsDelete(body: IMaterialNewsDeleteReq, config?: IRequestConfig): Promise<undefined> {
-    const res = await request.put<{ data: undefined }>(`/api/material/news/delete`, body, config);
+    const res = await request.post<{ data: undefined }>(`/api/material/news/delete`, body, config);
     return res.data.data;
   },
   /** 从微信同步图文素材 */

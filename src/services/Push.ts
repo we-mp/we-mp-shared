@@ -196,7 +196,7 @@ export default class PushService {
   }
 
   async delete(planId: number) {
-    const res = await request.delete(`/api/push_plan/${planId}`);
+    const res = await request.post(`/api/push_plan/${planId}`);
     return res.data;
   }
 }
