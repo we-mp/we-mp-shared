@@ -28,7 +28,7 @@ export default class {
   }
 
   async updatePlanStatus(id: number) {
-    const res = await request.put('/api/keyword/update_state', {
+    const res = await request.post('/api/keyword/update_state', {
       id,
     });
 
@@ -191,7 +191,7 @@ export default class {
       };
     });
 
-    const res = await request.put('/api/keyword/update', {
+    const res = await request.post('/api/keyword/update', {
       ...plan,
       replyList: [],
       delayReplyList: messageList,
@@ -235,7 +235,7 @@ export default class {
     if (planId) {
       checkObj.id = planId;
     }
-    const res = await request.put<IResponse<IReplyKeywordsPlanSyncRepeat>>('/api/keyword/check_sync', {
+    const res = await request.post<IResponse<IReplyKeywordsPlanSyncRepeat>>('/api/keyword/check_sync', {
       ...checkObj,
     });
 
@@ -258,14 +258,14 @@ export default class {
       syncObj.id = planId;
     }
 
-    const res = await request.put('/api/keyword/sync', {
+    const res = await request.post('/api/keyword/sync', {
       ...syncObj,
     });
     return res.data;
   }
 
   async batchSync(officialId: number, targetOfficialIds: number[], planIds: number[]) {
-    const res = await request.put('/api/keyword/batch_copy', {
+    const res = await request.post('/api/keyword/batch_copy', {
       ids: planIds,
       officialId,
       targetOfficialIds,
@@ -291,14 +291,14 @@ export default class {
   }
 
   async changeSwitch(id: number) {
-    const res = await request.put('/api/official_account/keyword_switch', {
+    const res = await request.post('/api/official_account/keyword_switch', {
       id,
     });
     return res.data;
   }
 
   async batchDelete(ids: number[]) {
-    const res = await request.put<IResponse<{ list: IPlanBatchResultItem[] }>>('/api/keyword/batch_delete', {
+    const res = await request.post<IResponse<{ list: IPlanBatchResultItem[] }>>('/api/keyword/batch_delete', {
       ids,
     });
 
@@ -309,7 +309,7 @@ export default class {
   }
 
   async batchRestart(ids: number[]) {
-    const res = await request.put<IResponse<{ list: IPlanBatchResultItem[] }>>('/api/keyword/batch_start', {
+    const res = await request.post<IResponse<{ list: IPlanBatchResultItem[] }>>('/api/keyword/batch_start', {
       ids,
     });
 
@@ -321,7 +321,7 @@ export default class {
   }
 
   async batchPause(ids: number[]) {
-    const res = await request.put<IResponse<{ list: IPlanBatchResultItem[] }>>('/api/keyword/batch_stop', {
+    const res = await request.post<IResponse<{ list: IPlanBatchResultItem[] }>>('/api/keyword/batch_stop', {
       ids,
     });
 
