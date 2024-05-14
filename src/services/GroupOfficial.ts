@@ -97,7 +97,7 @@ export default class {
   }
 
   async check(id: number) {
-    return (await request.put<IResponse<IOfficialRelationCheckResult>>(`/api/official_account/relation/check/${id}`))
+    return (await request.post<IResponse<IOfficialRelationCheckResult>>(`/api/official_account/relation/check/${id}`))
       .data;
   }
 

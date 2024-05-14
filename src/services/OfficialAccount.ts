@@ -36,14 +36,14 @@ class OfficialAccount {
   }
 
   async getOwnMiniProgram(officialId: number) {
-    const res = await request.put<IResponse<IOfficialAccountCommonMiniProgramItem[]>>('/api/mini_program/common', {
+    const res = await request.post<IResponse<IOfficialAccountCommonMiniProgramItem[]>>('/api/mini_program/common', {
       targetOfficialIds: [officialId],
     });
     return res.data;
   }
 
   async getCommonMiniProgram(targetOfficialAccountIds: number[]) {
-    const res = await request.put<IResponse<IOfficialAccountCommonMiniProgramItem[]>>('/api/mini_program/common', {
+    const res = await request.post<IResponse<IOfficialAccountCommonMiniProgramItem[]>>('/api/mini_program/common', {
       targetOfficialIds: targetOfficialAccountIds,
     });
     return res.data;

@@ -6,7 +6,7 @@ import { IOfficeAccountList } from '../models/OfficialAccount';
 
 export default class {
   async sync(targetOfficialIds: number[]) {
-    const res = await request.put('/api/mini_program/sync', {
+    const res = await request.post('/api/mini_program/sync', {
       targetOfficialIds,
     });
     return res.data;
@@ -17,7 +17,7 @@ export default class {
 
     const targetOfficialIds = list.data.data.list.map((item) => item.id);
 
-    const res = await request.put('/api/mini_program/sync', {
+    const res = await request.post('/api/mini_program/sync', {
       targetOfficialIds,
     });
     return res.data;
