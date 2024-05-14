@@ -113,7 +113,7 @@ export default class {
   }
 
   async changeSwitch(planId: number) {
-    const res = await request.put('/api/subscription/switch', {
+    const res = await request.post('/api/subscription/switch', {
       id: planId,
     });
     return res.data;
