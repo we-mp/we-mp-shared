@@ -235,7 +235,7 @@ export default class {
         return Promise.reject(new Error('未传入正确平台id'));
     }
 
-    const res = await request.post<IUnionAddAccountReply>('/api/cps_polymerization/conf', data);
+    const res = await request.post<IUnionAddAccountReply>('/api/cps_polymerization/conf/create', data);
     return res.data.data;
   }
 
@@ -262,7 +262,7 @@ export default class {
   }
 
   async deleteAccount(id: number) {
-    const res = await request.post<IResponse<{}>>(`/api/cps_polymerization/conf/${id}`);
+    const res = await request.post<IResponse<{}>>(`/api/cps_polymerization/conf/delete/${id}`);
     return res.data.data;
   }
 
