@@ -49,6 +49,11 @@ export default class {
     return res.data;
   }
 
+  async batchDelete(payload: { ids: number[] }) {
+    const res = await request.post('/api/active_qrcode/batch/delete', payload);
+    return res.data.data;
+  }
+
   async getData(payload: { planId: number; start: number; end: number }) {
     const res = await request.post<IResponse<{ list: IActiveQrcodeDataItem[] }>>(
       '/api/active_qrcode/report/plan',
