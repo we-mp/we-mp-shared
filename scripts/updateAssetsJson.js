@@ -17,49 +17,61 @@ function readFileList(dir, filesList = []) {
   return filesList;
 }
 
-const Path = 'public/assets.json';
-const DepotId = 8500956;
+// GitHub 仓库配置
+const OWNER = 'we-mp';
+const REPO = 'we-mp-main';
+const FILE_PATH = 'public/assets.json';
+const BRANCH = process.env.BRANCH || 'master';
+const GITHUB_TOKEN = process.env.GITHUB_TOKEN || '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';
 
-const codingNetApi = new axios.Axios({
-  baseURL: 'https://e.coding.net/open-api',
+const githubApi = axios.create({
+  baseURL: 'https://api.github.com',
   headers: {
-    Authorization: 'token d9370f63dfbc6891ac67fb3c54d2a0ab4f5234c5',
-    'Content-Type': 'application/json',
+    Authorization: `Bearer ${GITHUB_TOKEN}`,
+    Accept: 'application/vnd.github+json',
+    'X-GitHub-Api-Version': '2022-11-28',
   },
 });
 
-async function GetConfig() {
-  const res = await codingNetApi.post(
-    '',
-    JSON.stringify({
-      Action: 'DescribeGitFile',
-      DepotId,
-      Ref: 'master',
-      Path,
-    }),
-  );
+/**
+ * 获取 assets.json 的内容和文件的 sha
+ */
+async function getConfig() {
+  const res = await githubApi.get(`/repos/${OWNER}/${REPO}/contents/${FILE_PATH}`, {
+    params: { ref: BRANCH },
+  });
 
-  const content = Buffer.from(JSON.parse(res.data).Response.GitFile.Content, 'base64').toString();
+  const { content, sha } = res.data;
+  const decodedContent = Buffer.from(content, 'base64').toString('utf8');
 
-  return JSON.parse(content);
+  return {
+    config: JSON.parse(decodedContent),
+    sha,
+  };
 }
 
-const getLastCommitId = async () => {
-  const { data: commits } = await codingNetApi.post(
-    '',
-    JSON.stringify({
-      Action: 'DescribeGitCommits',
-      Ref: 'master',
-      DepotId,
-      PageSize: 1,
-    }),
-  );
-  return JSON.parse(commits).Response.Commits[0].Sha;
-};
+/**
+ * 将更新后的内容写回 GitHub 仓库
+ */
+async function updateConfig(newConfig, sha) {
+  const encodedContent = Buffer.from(JSON.stringify(newConfig, null, 2)).toString('base64');
+
+  await githubApi.put(`/repos/${OWNER}/${REPO}/contents/${FILE_PATH}`, {
+    message: `Modify ${FILE_PATH}`,
+    content: encodedContent,
+    sha, // 必须携带上一次获取到的 blob sha
+    branch: BRANCH,
+  });
+}
 
 async function main({ app, prefix = app }) {
-  // STEP: 获取文件列表和当前配置
-  const [filesList, currentConfig] = await Promise.all([
+  if (!app) {
+    console.error('请提供 app 参数，例如: node updateAssetsJson.js app=xxx');
+    process.exit(1);
+  }
+
+  // STEP 1: 获取构建文件列表 & 获取当前远程配置
+  const [filesList, { config: currentConfig, sha }] = await Promise.all([
     (() => {
       let result = [];
       readFileList(path.resolve('build'), result);
@@ -69,31 +81,19 @@ async function main({ app, prefix = app }) {
         .map((item) => `${prefix}${item}`);
       return result;
     })(),
-    GetConfig(),
+    getConfig(),
   ]);
 
+  currentConfig.apps = currentConfig.apps || {};
   currentConfig.apps[app] = filesList;
 
-  // STEP: 提交新文件
-  const lastCommitSha = await getLastCommitId();
-  await codingNetApi.post(
-    '',
-    JSON.stringify({
-      Action: 'ModifyGitFiles',
-      DepotId,
-      LastCommitSha: lastCommitSha,
-      Message: `Modify ${Path}`,
-      Ref: 'master',
-      NewRef: '',
-      GitFiles: [
-        {
-          Path,
-          Content: JSON.stringify(currentConfig),
-        },
-      ],
-    }),
-  );
+  // STEP 2: 提交更新到 GitHub
+  await updateConfig(currentConfig, sha);
+  console.log(`成功更新 ${OWNER}/${REPO} 的 ${FILE_PATH}`);
 }
 
 const { app } = Object.fromEntries(process.argv.slice(2).map((item) => item.split('=')));
-main({ app });
+main({ app }).catch((err) => {
+  console.error('更新失败:', err?.response?.data || err.message);
+  process.exit(1);
+});
