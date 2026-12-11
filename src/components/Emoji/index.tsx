@@ -2,7 +2,7 @@ import React from 'react';
 import { BaseEmoji, CategoryName, Picker as EmojiPicker } from 'emoji-mart';
 import 'emoji-mart/css/emoji-mart.css';
 import './index.scss';
-import WechatEmoji from 'wechat-emoji-plus';
+import WechatEmoji from '../../emoji';
 
 export enum EMOJI_TYPE {
   NATIVE,

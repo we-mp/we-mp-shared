@@ -1,7 +1,7 @@
 import { Avatar, Image } from '@douyinfe/semi-ui';
 import { IMessage } from './types';
 import { DEFAULT_PIC, WE_AVATAR_DEFAULT_URL } from '../../assets/const';
-import wechatEmojiPlus from 'wechat-emoji-plus';
+import wechatEmojiPlus from '../../emoji';
 import convertImgUrl from '../../libs/convertImgUrl';
 import { CSSProperties, useState } from 'react';
 import React from 'react';
